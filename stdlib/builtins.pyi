@@ -1302,9 +1302,6 @@ class list(MutableSequence[_T]):
     def __delitem__(self, key: SupportsIndex | slice[SupportsIndex | None], /) -> None: ...
 
     # Overloading looks unnecessary, but is needed to work around complex mypy problems
-    @overload
-    def __add__(self, value: list[_T], /) -> list[_T]: ...
-    @overload
     def __add__(self, value: list[_S], /) -> list[_S | _T]: ...
 
     def __iadd__(self, value: Iterable[_T], /) -> Self: ...  # type: ignore[misc]
