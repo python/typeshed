@@ -75,14 +75,14 @@ assert_type(d_any["key"], Any)
 assert_type(d_any.get("key"), Any | None)
 assert_type(d_any.get("key", None), Any | None)
 assert_type(d_any.get("key", any_value), Any)
-assert_type(d_any.get("key", str_value), Any)
-assert_type(d_any.get("key", int_value), Any)
+assert_type(d_any.get("key", str_value), Any | str)
+assert_type(d_any.get("key", int_value), Any | int)
 
 assert_type(d_str["key"], str)
 assert_type(d_str.get("key"), str | None)
 assert_type(d_str.get("key", None), str | None)
-# Pyright infers str | None here.
-assert_type(d_str.get("key", any_value), str | Any)  # pyright: ignore[reportAssertTypeFailure]
+# Pyright has str instead of Any here
+assert_type(d_str.get("key", any_value), str | Any)
 assert_type(d_str.get("key", str_value), str)
 assert_type(d_str.get("key", int_value), str | int)
 
@@ -91,15 +91,14 @@ result: str
 result = d_any["key"]
 result = d_any.get("key")  # type: ignore[assignment]
 result = d_any.get("key", None)  # type: ignore[assignment]
-result = d_any.get("key", any_value)
-result = d_any.get("key", str_value)
-result = d_any.get("key", int_value)
+result = d_any.get("key", any_value)  # OK
+result = d_any.get("key", str_value)  # OK
+result = d_any.get("key", int_value)  # type: ignore[assignment]
 
 result = d_str["key"]
 result = d_str.get("key")  # type: ignore[assignment]
 result = d_str.get("key", None)  # type: ignore[assignment]
-# Pyright has str | None here, see https://github.com/microsoft/pyright/discussions/9570
-result = d_str.get("key", any_value)  # pyright: ignore[reportAssignmentType]
+result = d_str.get("key", any_value)
 result = d_str.get("key", str_value)
 result = d_str.get("key", int_value)  # type: ignore[arg-type]
 
@@ -145,7 +144,7 @@ def test9() -> str:
 
 
 def test10() -> str:
-    return d_str.get("key", any_value)  # pyright: ignore[reportReturnType]
+    return d_str.get("key", any_value)  # mypy: ignore[no-any-return]
 
 
 def test11() -> str:
