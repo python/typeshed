@@ -433,7 +433,7 @@ _TC = TypeVar("_TC", bound=type[object])
 # Type variable used for the return type of the I/O name() methods.
 # The return type of these methods is usually str, but may be bytes or int
 # for some I/O classes or under certain circumstances.
-_NameT = TypeVar("_NameT", bound=str | bytes | int, default=str)
+_NameT = TypeVar("_NameT", bound=str | bytes | int | None, default=str)
 
 def overload(func: _F) -> _F: ...
 def no_type_check(arg: _F) -> _F: ...
