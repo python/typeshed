@@ -1,5 +1,5 @@
 import datetime
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from collections.abc import Iterable
 from datetime import timedelta, tzinfo
 from typing import Final, Literal, overload
@@ -10,7 +10,6 @@ from .behavior import Behavior
 DATENAMES: Final[tuple[str, ...]]
 RULENAMES: Final[tuple[str, ...]]
 DATESANDRULES: Final[tuple[str, ...]]
-PRODID: Final[str]
 WEEKDAYS: Final[tuple[str, ...]]
 FREQUENCIES: Final[tuple[str, ...]]
 ZERO_DELTA: Final[timedelta]
@@ -43,7 +42,7 @@ class TimezoneComponent(Component):
     normal_attributes: Incomplete
     @staticmethod
     def pickTzid(tzinfo, allowUTC: bool = False) -> str | None: ...
-    def prettyPrint(self, level: int, tabwidth: int) -> None: ...  # type: ignore[override]
+    def prettyPrint(self, level: int = 0, tabwidth: int = 3) -> None: ...
 
 class RecurringComponent(Component):
     isNative: bool
@@ -212,7 +211,7 @@ utcDateTimeList: list[str]
 dateTimeOrDateList: list[str]
 textList: list[str]
 
-def numToDigits(num: float | None, places: int) -> str: ...
+def numToDigits(num: FloatInt | None, places: int) -> str: ...
 def timedeltaToString(delta: datetime.timedelta) -> str: ...
 def timeToString(dateOrDateTime: datetime.date | datetime.datetime) -> str: ...
 def dateToString(date: datetime.date) -> str: ...

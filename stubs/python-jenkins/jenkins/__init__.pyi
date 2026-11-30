@@ -13,7 +13,7 @@ LAUNCHER_COMMAND: Final[str]
 LAUNCHER_JNLP: Final[str]
 LAUNCHER_WINDOWS_SERVICE: Final[str]
 DEFAULT_HEADERS: Final[dict[str, str]]
-DEFAULT_TIMEOUT: Final[float]
+DEFAULT_TIMEOUT: Final[object]  # sentinel
 DEFAULT_RETRIES: Final = 0
 INFO: Final[str]
 PLUGIN_INFO: Final[str]
