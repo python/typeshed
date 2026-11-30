@@ -19,13 +19,3 @@ kafka.*\.__license__
 
 # The max_version param expects an int, even though it has as default value of float('inf').
 kafka.protocol.broker_version_data.BrokerVersionData.api_version
-
-# TODO: This has more attributes.
-kafka.protocol.api_header.RequestHeader.client_id
-kafka.protocol.api_header.RequestHeader.correlation_id
-kafka.protocol.api_header.RequestHeader.request_api_key
-kafka.protocol.api_header.RequestHeader.request_api_version
-kafka.protocol.api_header.ResponseHeader.correlation_id
-kafka.coordinator.assignors.sticky.user_data.StickyAssignorUserData.TopicPartition
-kafka.coordinator.assignors.sticky.user_data.StickyAssignorUserData.generation
-kafka.coordinator.assignors.sticky.user_data.StickyAssignorUserData.previous_assignment
