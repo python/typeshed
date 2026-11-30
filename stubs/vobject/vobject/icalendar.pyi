@@ -10,7 +10,6 @@ from .behavior import Behavior
 DATENAMES: Final[tuple[str, ...]]
 RULENAMES: Final[tuple[str, ...]]
 DATESANDRULES: Final[tuple[str, ...]]
-PRODID: Final[str]
 WEEKDAYS: Final[tuple[str, ...]]
 FREQUENCIES: Final[tuple[str, ...]]
 ZERO_DELTA: Final[timedelta]
@@ -43,7 +42,7 @@ class TimezoneComponent(Component):
     normal_attributes: Incomplete
     @staticmethod
     def pickTzid(tzinfo, allowUTC: bool = False) -> str | None: ...
-    def prettyPrint(self, level: int, tabwidth: int) -> None: ...  # type: ignore[override]
+    def prettyPrint(self, level: int = 0, tabwidth: int = 3) -> None: ...
 
 class RecurringComponent(Component):
     isNative: bool
