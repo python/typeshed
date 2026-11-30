@@ -82,7 +82,7 @@ jobs:
         run: |
           # System package and stub directory names contain no whitespace or glob characters; split both lists into arguments.
           # shellcheck disable=SC2086
-          if [ -n "$STUBS" -o "${{ inputs.all-stubs }}" = "true" ]; then
+          if [ -n "$STUBS" ] || [ "${{ inputs.all-stubs }}" = "true" ]; then
             PACKAGES=$(python tests/get_stubtest_system_requirements.py $STUBS)
             if [ "${{ runner.os }}" = "Linux" ]; then
               if [ -n "$PACKAGES" ]; then
@@ -111,7 +111,7 @@ jobs:
             echo "Testing $STUBS..."
           fi
 
-          if [ -n "$STUBS" -o "${{ inputs.all-stubs }}" = "true" ]; then
+          if [ -n "$STUBS" ] || [ "${{ inputs.all-stubs }}" = "true" ]; then
             if [ "${{ runner.os }}" = "Linux" ]; then
               PYTHON_EXECUTABLE="xvfb-run python"
             else
