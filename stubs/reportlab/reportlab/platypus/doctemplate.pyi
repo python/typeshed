@@ -1,8 +1,8 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from abc import abstractmethod
 from collections.abc import Callable
-from typing import IO, Any, Literal, Protocol, TypeAlias, type_check_only
-from typing_extensions import Self
+from typing import IO, Any, Literal, Protocol, TypeAlias, TypedDict, type_check_only
+from typing_extensions import Self, Unpack
 
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus.flowables import Flowable
@@ -111,11 +111,11 @@ class FrameActionFlowable(Flowable):
     def frameAction(self, frame: Frame) -> None: ...
 
 class Indenter(FrameActionFlowable):
-    width: float
-    height: float
-    left: float
-    right: float
-    def __init__(self, left: float | str = 0, right: float | str = 0) -> None: ...
+    width: FloatInt
+    height: FloatInt
+    left: FloatInt
+    right: FloatInt
+    def __init__(self, left: FloatInt | str = 0, right: FloatInt | str = 0) -> None: ...
     def frameAction(self, frame: Frame) -> None: ...
 
 class NotAtTopPageBreak(FrameActionFlowable):
@@ -133,7 +133,7 @@ class PageTemplate:
     frames: list[Frame]
     onPage: _PageCallback
     onPageEnd: _PageCallback
-    pagesize: tuple[float, float]
+    pagesize: tuple[FloatInt, FloatInt]
     autoNextPageTemplate: Incomplete
     cropBox: Incomplete
     artBox: Incomplete
@@ -145,7 +145,7 @@ class PageTemplate:
         frames: list[Frame] | Frame = [],
         onPage: _PageCallback = ...,
         onPageEnd: _PageCallback = ...,
-        pagesize: tuple[float, float] | None = None,
+        pagesize: tuple[FloatInt, FloatInt] | None = None,
         autoNextPageTemplate=None,
         cropBox=None,
         artBox=None,
@@ -181,17 +181,65 @@ class PageAccumulator:
     def pageEndAction(self, canv: Canvas, doc: BaseDocTemplate) -> None: ...
     def onDrawStr(self, value: object, *args) -> _OnDrawStr: ...
 
+@type_check_only
+class _DocTemplateKwargs(TypedDict, total=False):
+    pagesize: Incomplete
+    pageTemplates: list[PageTemplate]
+    showBoundary: Incomplete
+    width: FloatInt
+    height: FloatInt
+    leftMargin: FloatInt
+    rightMargin: FloatInt
+    topMargin: FloatInt
+    bottomMargin: FloatInt
+    allowSplitting: Incomplete
+    title: Incomplete | None
+    author: Incomplete | None
+    subject: Incomplete | None
+    creator: Incomplete | None
+    producer: Incomplete | None
+    keywords: list[Incomplete]
+    invariant: Incomplete | None
+    pageCompression: Incomplete | None
+    rotation: Incomplete
+    encrypt: Incomplete | None
+    cropMarks: Incomplete | None
+    enforceColorSpace: Incomplete | None
+    displayDocTitle: Incomplete | None
+    lang: Incomplete | None
+    initialFontName: Incomplete | None
+    initialFontSize: Incomplete | None
+    initialLeading: Incomplete | None
+    cropBox: Incomplete | None
+    artBox: Incomplete | None
+    trimBox: Incomplete | None
+    bleedBox: Incomplete | None
+    keepTogetherClass: type[Flowable]
+    hideToolbar: Incomplete | None
+    hideMenubar: Incomplete | None
+    hideWindowUI: Incomplete | None
+    fitWindow: Incomplete | None
+    centerWindow: Incomplete | None
+    nonFullScreenPageMode: Incomplete | None
+    direction: Incomplete | None
+    viewArea: Incomplete | None
+    viewClip: Incomplete | None
+    printArea: Incomplete | None
+    printClip: Incomplete | None
+    printScaling: Incomplete | None
+    duplex: Incomplete | None
+
 class BaseDocTemplate:
     filename: Incomplete
     pagesize: Incomplete
     pageTemplates: list[PageTemplate]
     showBoundary: Incomplete
-    width: float
-    height: float
-    leftMargin: float
-    rightMargin: float
-    topMargin: float
-    bottomMargin: float
+    width: FloatInt
+    height: FloatInt
+    leftMargin: FloatInt
+    rightMargin: FloatInt
+    topMargin: FloatInt
+    bottomMargin: FloatInt
     allowSplitting: Incomplete
     title: Incomplete | None
     author: Incomplete | None
@@ -233,8 +281,7 @@ class BaseDocTemplate:
     page: int
     frame: Frame
     canv: Canvas
-    # TODO: Use TypedDict with Unpack for **kw
-    def __init__(self, filename: str | IO[bytes], **kw) -> None: ...
+    def __init__(self, filename: str | IO[bytes], **kw: Unpack[_DocTemplateKwargs]) -> None: ...
     def setPageCallBack(self, func: Callable[[int], object] | None) -> None: ...
     def setProgressCallBack(self, func: Callable[[str, int], object] | None) -> None: ...
     def clean_hanging(self) -> None: ...

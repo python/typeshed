@@ -1,12 +1,13 @@
-from _typeshed import FileDescriptorOrPath, Incomplete, Unused
-from collections.abc import Callable, Mapping
+from _typeshed import FloatInt, Incomplete, Unused
+from collections.abc import Callable
 from socket import _Address, socket as _socket
 from ssl import SSLContext, _PasswordType
-from typing import Any, AnyStr, Generic, Literal, overload
+from typing import Any, Generic, Literal, overload
 from typing_extensions import Self, TypeVar, deprecated
 
 from .charset import charset_by_id as charset_by_id, charset_by_name as charset_by_name
 from .constants import CLIENT as CLIENT, COMMAND as COMMAND, FIELD_TYPE as FIELD_TYPE, SERVER_STATUS as SERVER_STATUS
+from .converters import _EscaperMapping
 from .cursors import Cursor
 from .err import (
     DatabaseError,
@@ -48,7 +49,7 @@ class Connection(Generic[_C]):
     use_unicode: bool
     client_flag: int
     cursorclass: type[_C]
-    connect_timeout: float | None
+    connect_timeout: FloatInt | None
     host_info: str
     sql_mode: str | None
     init_command: str | None
@@ -78,15 +79,15 @@ class Connection(Generic[_C]):
         client_flag: int = 0,
         cursorclass: type[_C] = ...,
         init_command: str | None = None,
-        connect_timeout: float = 10,
+        connect_timeout: FloatInt = 10,
         read_default_group: str | None = None,
         autocommit: bool | None = False,
         local_infile: bool = False,
         max_allowed_packet: int = 16_777_216,
         defer_connect: bool = False,
         auth_plugin_map: dict[str, Callable[[Connection[Any]], Any]] | None = None,
-        read_timeout: float | None = None,
-        write_timeout: float | None = None,
+        read_timeout: FloatInt | None = None,
+        write_timeout: FloatInt | None = None,
         bind_address: str | None = None,
         binary_prefix: bool = False,
         program_name: str | None = None,
@@ -125,15 +126,15 @@ class Connection(Generic[_C]):
         client_flag: int = 0,
         cursorclass: type[_C] = ...,
         init_command: str | None = None,
-        connect_timeout: float = 10,
+        connect_timeout: FloatInt = 10,
         read_default_group: str | None = None,
         autocommit: bool | None = False,
         local_infile: bool = False,
         max_allowed_packet: int = 16_777_216,
         defer_connect: bool = False,
         auth_plugin_map: dict[str, Callable[[Connection[Any]], Any]] | None = None,
-        read_timeout: float | None = None,
-        write_timeout: float | None = None,
+        read_timeout: FloatInt | None = None,
+        write_timeout: FloatInt | None = None,
         bind_address: str | None = None,
         binary_prefix: bool = False,
         program_name: str | None = None,
@@ -172,15 +173,15 @@ class Connection(Generic[_C]):
         client_flag: int = 0,
         cursorclass: type[_C] = ...,
         init_command: str | None = None,
-        connect_timeout: float = 10,
+        connect_timeout: FloatInt = 10,
         read_default_group: str | None = None,
         autocommit: bool | None = False,
         local_infile: bool = False,
         max_allowed_packet: int = 16_777_216,
         defer_connect: bool = False,
         auth_plugin_map: dict[str, Callable[[Connection[Any]], Any]] | None = None,
-        read_timeout: float | None = None,
-        write_timeout: float | None = None,
+        read_timeout: FloatInt | None = None,
+        write_timeout: FloatInt | None = None,
         bind_address: str | None = None,
         binary_prefix: bool = False,
         program_name: str | None = None,
@@ -210,9 +211,9 @@ class Connection(Generic[_C]):
     def begin(self) -> None: ...
     def rollback(self) -> None: ...
     def select_db(self, db) -> None: ...
-    def escape(self, obj, mapping: Mapping[str, Incomplete] | None = None): ...
-    def literal(self, obj): ...
-    def escape_string(self, s: AnyStr) -> AnyStr: ...
+    def escape(self, obj: object, mapping: _EscaperMapping = None) -> str: ...
+    @deprecated("literal() is deprecated and will be removed in the next version.")
+    def literal(self, obj: object) -> str: ...
 
     @overload
     def cursor(self, cursor: None = None) -> _C: ...
@@ -264,18 +265,11 @@ class MySQLResult:
     warning_count: int
     message: str | None
     field_count: int
-    description: Incomplete
-    rows: Incomplete
+    description: tuple[tuple[str, int, None, int, int, int, bool], ...] | None
+    rows: tuple[tuple[Any, ...], ...] | None
     has_next: bool | None
     unbuffered_active: bool
     def __init__(self, connection: Connection[Any]) -> None: ...
     def __del__(self) -> None: ...
-    first_packet: Incomplete
     def read(self) -> None: ...
     def init_unbuffered_query(self) -> None: ...
-
-class LoadLocalFile:
-    filename: FileDescriptorOrPath
-    connection: Connection[Any]
-    def __init__(self, filename: FileDescriptorOrPath, connection: Connection[Any]) -> None: ...
-    def send_data(self) -> None: ...

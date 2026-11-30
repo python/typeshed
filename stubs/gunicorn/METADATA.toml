@@ -1,6 +1,6 @@
-version = "26.0.0"
+version = "27.0.1"
 upstream-repository = "https://github.com/benoitc/gunicorn"
-dependencies = ["types-gevent"]
+optional-dependencies = ["types-gevent"]
 
 [tool.stubtest]
 supported-platforms = ["linux", "darwin"]

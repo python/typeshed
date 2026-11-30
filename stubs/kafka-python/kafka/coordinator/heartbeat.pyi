@@ -1,15 +1,13 @@
-from _typeshed import Incomplete
-
-log: Incomplete
+from _typeshed import FloatInt, Incomplete
 
 class Heartbeat:
-    DEFAULT_CONFIG: Incomplete
-    config: Incomplete
-    last_send: Incomplete
-    last_receive: Incomplete
-    last_poll: Incomplete
-    last_reset: Incomplete
-    heartbeat_failed: Incomplete
+    DEFAULT_CONFIG: dict[str, Incomplete]
+    config: dict[str, Incomplete]
+    last_send: FloatInt
+    last_receive: FloatInt
+    last_poll: FloatInt
+    last_reset: FloatInt
+    heartbeat_failed: bool | None
     def __init__(self, **configs) -> None: ...
     def poll(self) -> None: ...
     def sent_heartbeat(self) -> None: ...
