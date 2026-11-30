@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 
 from kafka.metrics.compound_stat import AbstractCompoundStat
 from kafka.metrics.stats.sampled_stat import AbstractSampledStat
@@ -8,8 +8,8 @@ class BucketSizing:
     LINEAR: int
 
 class Percentiles(AbstractSampledStat, AbstractCompoundStat):
-    bin_scheme: Incomplete
-    def __init__(self, size_in_bytes, bucketing, max_val, min_val: float = 0.0, percentiles=None) -> None: ...
+    __slots__ = ("_initial_value", "_samples", "_current", "_percentiles", "_buckets", "_bin_scheme")
+    def __init__(self, size_in_bytes, bucketing, max_val, min_val: FloatInt = 0.0, percentiles=None) -> None: ...
     def stats(self): ...
     def value(self, config, now, quantile): ...
     def combine(self, samples, config, now): ...

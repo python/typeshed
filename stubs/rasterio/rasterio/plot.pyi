@@ -1,9 +1,10 @@
 import logging
+from _typeshed import FloatInt
 from collections.abc import Mapping, Sequence
 from typing import Any, Final, Literal
 
+from affine import Affine as Affine
 from numpy.typing import NDArray
-from rasterio._affine_types import Affine
 from rasterio.io import DatasetReader as DatasetReader
 from rasterio.transform import guard_transform as guard_transform
 
@@ -24,8 +25,8 @@ def show(
     ax: Any | None = None,
     title: str | None = None,
     transform: Affine | None = None,
-    percent_range: tuple[float, float] | None = None,
-    adjust: bool = True,
+    percent_range: tuple[FloatInt, FloatInt] | None = None,
+    adjust: bool = False,
     **kwargs: Any,
 ) -> Any: ...
 def plotting_extent(
@@ -42,8 +43,8 @@ def show_hist(
     title: str = "Histogram",
     ax: Any | None = None,
     label: str | Sequence[str] | None = None,
-    range: tuple[float, float] | None = None,
+    range: tuple[FloatInt, FloatInt] | None = None,
     **kwargs: Any,
 ) -> None: ...
 def adjust_band(band: NDArray[Any], kind: Literal["linear", "log"] | None = None) -> NDArray[Any]: ...
-def contrast_strech(arr: NDArray[Any], percent_range: tuple[float, float] = (2.0, 98.0)) -> NDArray[Any]: ...
+def contrast_strech(arr: NDArray[Any], percent_range: tuple[FloatInt, FloatInt] = (2.0, 98.0)) -> NDArray[Any]: ...

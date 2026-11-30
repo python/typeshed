@@ -76,6 +76,7 @@ _ASGILifespanValidatorType: TypeAlias = Callable[[str | None], str]
 _HTTP2FrameSizeValidatorType: TypeAlias = Callable[[ConvertibleToInt], int]
 _HTTPProtocolsValidatorType: TypeAlias = Callable[[str | None], list[str]]
 _HttpParserValidatorType: TypeAlias = Callable[[str | None], str]
+_HTTP2CleartextValidatorType: TypeAlias = Callable[[str | bool | None], str]
 
 _ValidatorType: TypeAlias = (  # noqa: Y047
     _BoolValidatorType
@@ -93,6 +94,7 @@ _ValidatorType: TypeAlias = (  # noqa: Y047
     | _HTTP2FrameSizeValidatorType
     | _HTTPProtocolsValidatorType
     | _HttpParserValidatorType
+    | _HTTP2CleartextValidatorType
 )
 
 KNOWN_SETTINGS: list[Setting]
@@ -111,6 +113,7 @@ class Config:
     def __getattr__(self, name: str) -> Any: ...
     def __setattr__(self, name: str, value: Any) -> None: ...
     def set(self, name: str, value: _ConfigValueType) -> None: ...
+    def validate(self) -> None: ...
     def get_cmd_args_from_env(self) -> list[str]: ...
     def parser(self) -> argparse.ArgumentParser: ...
     @property
@@ -169,6 +172,8 @@ class Setting(metaclass=SettingMeta):
 
     __cmp__ = __lt__
 
+def validate_http2_cleartext(val: str | bool | None) -> str: ...
+
 @overload
 def validate_bool(val: bool) -> bool: ...
 @overload
@@ -178,6 +183,8 @@ def validate_bool(val: Annotated[str, "Case-insensitive boolean string ('true'/'
 
 def validate_dict(val: dict[str, Any]) -> dict[str, Any]: ...
 def validate_pos_int(val: ConvertibleToInt) -> int: ...
+def validate_http2_window_size(val: ConvertibleToInt) -> int: ...
+def validate_http2_stream_limit(val: ConvertibleToInt) -> int: ...
 def validate_http2_frame_size(val: ConvertibleToInt) -> int: ...
 def validate_ssl_version(val: _SSLMethod) -> _SSLMethod: ...
 
@@ -192,7 +199,7 @@ def validate_file_exists(val: str) -> str: ...
 def validate_file_exists(val: None) -> None: ...
 
 def validate_list_string(val: str | list[str] | None) -> list[str]: ...
-def validate_list_of_existing_files(val: str | list[str] | None) -> list[str]: ...
+def validate_list_of_files_or_patterns(val: str | list[str] | None) -> list[str]: ...
 def validate_string_to_addr_list(val: str | None) -> list[str]: ...
 def validate_string_to_list(val: str | None) -> list[str]: ...
 
@@ -1054,6 +1061,15 @@ class HTTPProtocols(Setting):
     default: ClassVar[str]
     desc: ClassVar[str]
 
+class HTTP2Cleartext(Setting):
+    name: ClassVar[str]
+    section: ClassVar[str]
+    cli: ClassVar[list[str]]
+    meta: ClassVar[str]
+    validator: ClassVar[_HTTP2CleartextValidatorType]
+    default: ClassVar[str]
+    desc: ClassVar[str]
+
 class HTTP2MaxConcurrentStreams(Setting):
     name: ClassVar[str]
     section: ClassVar[str]
@@ -1194,6 +1210,15 @@ class ASGIDisconnectGracePeriod(Setting):
     meta: ClassVar[str]
     validator: ClassVar[_IntValidatorType]
     type: ClassVar[type[int]]
+    default: ClassVar[int]
+    desc: ClassVar[str]
+
+class WebSocketMaxMessageSize(Setting):
+    name: ClassVar[str]
+    section: ClassVar[str]
+    cli: ClassVar[list[str]]
+    meta: ClassVar[str]
+    validator: ClassVar[_HttpParserValidatorType]
     default: ClassVar[int]
     desc: ClassVar[str]
 
