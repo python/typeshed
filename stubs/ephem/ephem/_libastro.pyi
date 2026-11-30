@@ -1,18 +1,19 @@
-from _typeshed import Unused
+import builtins
+from _typeshed import FloatInt, Unused
 from datetime import datetime as _datetime
-from typing import Final, NoReturn, Protocol, TypedDict, overload, type_check_only
-from typing_extensions import Self, TypeAlias, deprecated, disjoint_base
+from typing import Final, TypeAlias, TypedDict, overload, type_check_only
+from typing_extensions import Never, Self, deprecated, disjoint_base
 
 _DateInitType: TypeAlias = (
     Date
-    | float
+    | FloatInt
     | str
     | tuple[int]
     | tuple[int, int]
-    | tuple[int, int, float]
-    | tuple[int, int, float, float]
-    | tuple[int, int, float, float, float]
-    | tuple[int, int, float, float, float, float]
+    | tuple[int, int, FloatInt]
+    | tuple[int, int, FloatInt, FloatInt]
+    | tuple[int, int, FloatInt, FloatInt, FloatInt]
+    | tuple[int, int, FloatInt, FloatInt, FloatInt, FloatInt]
     | _datetime
 )
 
@@ -22,6 +23,7 @@ class _DateDescriptor:
     def __get__(self, obj: None, objtype: type | None = None) -> Self: ...
     @overload
     def __get__(self, obj: object, objtype: type | None = None) -> Date: ...
+
     def __set__(self, obj: object, value: _DateInitType) -> None: ...
 
 @type_check_only
@@ -30,7 +32,8 @@ class _AngleDescriptorRadiansHours:
     def __get__(self, obj: None, objtype: type | None = None) -> Self: ...
     @overload
     def __get__(self, obj: object, objtype: type | None = None) -> Angle: ...
-    def __set__(self, obj: object, value: float | str) -> None: ...
+
+    def __set__(self, obj: object, value: FloatInt | str) -> None: ...
 
 @type_check_only
 class _AngleDescriptorRadiansDegrees:
@@ -38,7 +41,8 @@ class _AngleDescriptorRadiansDegrees:
     def __get__(self, obj: None, objtype: type | None = None) -> Self: ...
     @overload
     def __get__(self, obj: object, objtype: type | None = None) -> Angle: ...
-    def __set__(self, obj: object, value: float | str) -> None: ...
+
+    def __set__(self, obj: object, value: FloatInt | str) -> None: ...
 
 @type_check_only
 class _AngleDescriptorDegreesRadians:
@@ -46,11 +50,12 @@ class _AngleDescriptorDegreesRadians:
     def __get__(self, obj: None, objtype: type | None = None) -> Self: ...
     @overload
     def __get__(self, obj: object, objtype: type | None = None) -> Angle: ...
+
     @overload
     @deprecated("Do not pass Angle objects! The radian value will be incorrectly interpreted as degrees.")
     def __set__(self, obj: object, value: Angle) -> None: ...
     @overload
-    def __set__(self, obj: object, value: float | str) -> None: ...
+    def __set__(self, obj: object, value: FloatInt | str) -> None: ...
 
 J2000: Final[float]
 MJD0: Final[float]
@@ -61,7 +66,7 @@ sun_radius: Final[float]
 
 @disjoint_base
 class Angle(float):  # type: ignore[type-var]
-    def __new__(cls, *args: Unused, **kwargs: Unused) -> NoReturn: ...
+    def __new__(cls, *args: Unused, **kwargs: Unused) -> Never: ...
     @property
     def norm(self) -> Angle: ...
     @property
@@ -72,8 +77,9 @@ class Date(float):
     def __new__(cls) -> Date: ...
     @overload
     def __new__(cls, date: _DateInitType, /) -> Date: ...
-    def triple(self) -> tuple[int, int, float]: ...
-    def tuple(self) -> tuple[int, int, int, int, int, float]: ...
+
+    def triple(self) -> builtins.tuple[int, int, float]: ...
+    def tuple(self) -> builtins.tuple[int, int, int, int, int, float]: ...
     def datetime(self) -> _datetime: ...
 
 @disjoint_base
@@ -81,21 +87,21 @@ class Observer:
     lat: _AngleDescriptorRadiansDegrees
     lon: _AngleDescriptorRadiansDegrees
     long: _AngleDescriptorRadiansDegrees
-    elevation: float
-    elev: float
-    temp: float
-    temperature: float
-    pressure: float
+    elevation: FloatInt
+    elev: FloatInt
+    temp: FloatInt
+    temperature: FloatInt
+    pressure: FloatInt
     horizon: _AngleDescriptorRadiansDegrees
     epoch: _DateDescriptor
     date: _DateDescriptor
 
     def __init__(self) -> None: ...
     def sidereal_time(self) -> Angle: ...
-    def radec_of(self, az: float | str, alt: float | str) -> tuple[Angle, Angle]: ...
+    def radec_of(self, az: FloatInt | str, alt: FloatInt | str) -> tuple[Angle, Angle]: ...
 
 @disjoint_base
-class Body(Protocol):
+class Body:
     @property
     def name(self) -> str | None: ...
     @property
@@ -144,15 +150,17 @@ class Body(Protocol):
     def neverup(self) -> bool: ...
     def __init__(self, *args: Unused, **kwargs: Unused) -> None: ...
     def __copy__(self) -> Self: ...
+
     @overload
     def compute(self, observer: Observer, /) -> None: ...
     @overload
     def compute(self, when: _DateInitType = ..., epoch: _DateInitType = ...) -> None: ...
+
     def copy(self) -> Self: ...
     def writedb(self) -> str: ...
     def parallactic_angle(self) -> Angle: ...
 
-class Planet(Body, Protocol):
+class Planet(Body):
     @property
     def hlon(self) -> Angle: ...
     @property
@@ -165,6 +173,7 @@ class Planet(Body, Protocol):
     def phase(self) -> float: ...
     @property
     def hlong(self) -> Angle: ...
+
     @overload
     def __init__(self, observer: Observer, /) -> None: ...
     @overload
@@ -200,7 +209,7 @@ class Saturn(Planet):
     def sun_tilt(self) -> Angle: ...
 
 @disjoint_base
-class PlanetMoon(Protocol):
+class PlanetMoon:
     @property
     def name(self) -> str: ...
     @property
@@ -229,32 +238,36 @@ class PlanetMoon(Protocol):
     def earth_visible(self) -> float: ...
     @property
     def sun_visible(self) -> float: ...
+
     @overload
     def __init__(self, observer: Observer, /) -> None: ...
     @overload
     def __init__(self, when: _DateInitType, /, epoch: _DateInitType = ...) -> None: ...
     @overload
     def __init__(self, **kwargs: Unused) -> None: ...
+
     def __copy__(self) -> Self: ...
+
     @overload
     def compute(self, observer: Observer, /) -> None: ...
     @overload
     def compute(self, when: _DateInitType = ..., epoch: _DateInitType = ...) -> None: ...
+
     def copy(self) -> Self: ...
     def writedb(self) -> str: ...
     def parallactic_angle(self) -> Angle: ...
 
 class FixedBody(Body):
     name: str | None
-    mag: float
+    mag: FloatInt
     _spect: str
-    _ratio: float
+    _ratio: FloatInt
     _pa: _AngleDescriptorRadiansDegrees
     _epoch: _DateDescriptor
     _ra: _AngleDescriptorRadiansHours
     _dec: _AngleDescriptorRadiansDegrees
-    _pmra: float
-    _pmdec: float
+    _pmra: FloatInt
+    _pmdec: FloatInt
     _class: str
 
     def __init__(self) -> None: ...
@@ -267,13 +280,13 @@ class EllipticalBody(Planet):
     _M: _AngleDescriptorDegreesRadians
     _epoch_M: _DateDescriptor
     _epoch: _DateDescriptor
-    _H: float
-    _G: float
-    _g: float
-    _k: float
-    _a: float
-    _size: float
-    _e: float
+    _H: FloatInt
+    _G: FloatInt
+    _g: FloatInt
+    _k: FloatInt
+    _a: FloatInt
+    _size: FloatInt
+    _e: FloatInt
 
     def __init__(self, *args: Unused, **kwargs: Unused) -> None: ...
 
@@ -284,10 +297,10 @@ class ParabolicBody(Planet):
     _inc: _AngleDescriptorDegreesRadians
     _om: _AngleDescriptorDegreesRadians
     _Om: _AngleDescriptorDegreesRadians
-    _q: float
-    _g: float
-    _k: float
-    _size: float
+    _q: FloatInt
+    _g: FloatInt
+    _k: FloatInt
+    _size: FloatInt
 
     def __init__(self, *args: Unused, **kwargs: Unused) -> None: ...
 
@@ -298,11 +311,11 @@ class HyperbolicBody(Planet):
     _inc: _AngleDescriptorDegreesRadians
     _Om: _AngleDescriptorDegreesRadians
     _om: _AngleDescriptorDegreesRadians
-    _e: float
-    _q: float
-    _g: float
-    _k: float
-    _size: float
+    _e: FloatInt
+    _q: FloatInt
+    _g: FloatInt
+    _k: FloatInt
+    _size: FloatInt
 
     def __init__(self, *args: Unused, **kwargs: Unused) -> None: ...
 
@@ -315,19 +328,19 @@ class EarthSatellite(Body):
     _raan: _AngleDescriptorDegreesRadians
     _ap: _AngleDescriptorDegreesRadians
     _M: _AngleDescriptorDegreesRadians
-    n: float
-    inc: float
-    raan: float
-    e: float
-    ap: float
-    M: float
-    decay: float
-    drag: float
-    orbit: float
-    _n: float
-    _e: float
-    _decay: float
-    _drag: float
+    n: FloatInt
+    inc: FloatInt
+    raan: FloatInt
+    e: FloatInt
+    ap: FloatInt
+    M: FloatInt
+    decay: FloatInt
+    drag: FloatInt
+    orbit: FloatInt
+    _n: FloatInt
+    _e: FloatInt
+    _decay: FloatInt
+    _drag: FloatInt
     _orbit: int
     catalog_number: str | None
 
@@ -350,30 +363,36 @@ class _MoonPhases(TypedDict):
     full: Date
 
 def builtin_planets() -> list[tuple[int, str, str]]: ...
-def degrees(angle: float | str, /) -> Angle: ...
-def hours(angle: float | str, /) -> Angle: ...
+def degrees(angle: FloatInt | str, /) -> Angle: ...
+def hours(angle: FloatInt | str, /) -> Angle: ...
 def now() -> Date: ...
 def separation(
-    obj1: tuple[float | str, float | str] | Body | Observer, obj2: tuple[float | str, float | str] | Body | Observer, /
+    obj1: tuple[FloatInt | str, FloatInt | str] | Body | Observer,
+    obj2: tuple[FloatInt | str, FloatInt | str] | Body | Observer,
+    /,
 ) -> Angle: ...
 def readdb(db_line: str, /) -> Body: ...
 def readtle(name: str, line1: str, line2: str, /) -> EarthSatellite: ...
-def unrefract(pressure: float, temperature: float, apparent_alt: float, /) -> Angle: ...
-def uranometria(ra: float | str, dec: float | str, /) -> int: ...
-def uranometria2000(ra: float | str, dec: float | str, /) -> int: ...
-def millennium_atlas(ra: float | str, dec: float | str, /) -> int: ...
+def unrefract(pressure: FloatInt, temperature: FloatInt, apparent_alt: FloatInt, /) -> Angle: ...
+def uranometria(ra: FloatInt | str, dec: FloatInt | str, /) -> int: ...
+def uranometria2000(ra: FloatInt | str, dec: FloatInt | str, /) -> int: ...
+def millennium_atlas(ra: FloatInt | str, dec: FloatInt | str, /) -> int: ...
+
 @overload
 def constellation(position: Body) -> tuple[str, str]: ...
 @overload
-def constellation(position: tuple[Angle | float, Angle | float], epoch: Date | float = ...) -> tuple[str, str]: ...
+def constellation(position: tuple[Angle | FloatInt, Angle | FloatInt], epoch: Date | FloatInt = ...) -> tuple[str, str]: ...
+
 def julian_date(date: _DateInitType | Observer = ..., /) -> float: ...
 def delta_t(date: _DateInitType | Observer = ..., /) -> float: ...
 def moon_phases(date: _DateInitType | Observer = ...) -> _MoonPhases: ...
-def eq_ecl(epoch: Date | float, ra: Angle | float, dec: Angle | float, /) -> tuple[Angle, Angle]: ...
-def ecl_eq(epoch: Date | float, lon: Angle | float, lat: Angle | float, /) -> tuple[Angle, Angle]: ...
-def eq_gal(epoch: Date | float, ra: Angle | float, dec: Angle | float, /) -> tuple[Angle, Angle]: ...
-def gal_eq(epoch: Date | float, glon: Angle | float, glat: Angle | float, /) -> tuple[Angle, Angle]: ...
-def precess(epoch1: Date | float, epoch2: Date | float, ra: Angle | float, dec: Angle | float, /) -> tuple[Angle, Angle]: ...
+def eq_ecl(epoch: Date | FloatInt, ra: Angle | FloatInt, dec: Angle | FloatInt, /) -> tuple[Angle, Angle]: ...
+def ecl_eq(epoch: Date | FloatInt, lon: Angle | FloatInt, lat: Angle | FloatInt, /) -> tuple[Angle, Angle]: ...
+def eq_gal(epoch: Date | FloatInt, ra: Angle | FloatInt, dec: Angle | FloatInt, /) -> tuple[Angle, Angle]: ...
+def gal_eq(epoch: Date | FloatInt, glon: Angle | FloatInt, glat: Angle | FloatInt, /) -> tuple[Angle, Angle]: ...
+def precess(
+    epoch1: Date | FloatInt, epoch2: Date | FloatInt, ra: Angle | FloatInt, dec: Angle | FloatInt, /
+) -> tuple[Angle, Angle]: ...
 def _next_pass(
     observer: Observer, body: Body, /
 ) -> tuple[Date | None, Angle | None, Date | None, Angle | None, Date | None, Angle | None]: ...

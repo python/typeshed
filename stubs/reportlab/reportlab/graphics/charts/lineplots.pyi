@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from typing import Final
 
 from reportlab.graphics.charts.linecharts import AbstractLineChart
@@ -45,10 +45,12 @@ class LinePlot(AbstractLineChart):
     behindAxes: int
     gridFirst: int
     def __init__(self) -> None: ...
+
     @property
     def joinedLines(self): ...
     @joinedLines.setter
     def joinedLines(self, v) -> None: ...
+
     def demo(self): ...
     def calcPositions(self) -> None: ...
     def drawLabel(self, G, rowNo, colNo, x, y) -> None: ...
@@ -57,8 +59,8 @@ class LinePlot(AbstractLineChart):
     def addCrossHair(self, name, xv, yv, strokeColor=..., strokeWidth: int = 1, beforeLines: bool = True): ...
 
 class LinePlot3D(LinePlot):
-    theta_x: float
-    theta_y: float
+    theta_x: FloatInt
+    theta_y: FloatInt
     zDepth: int
     zSpace: int
     def calcPositions(self) -> None: ...

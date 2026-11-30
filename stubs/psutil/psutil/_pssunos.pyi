@@ -1,11 +1,11 @@
 import sys
+from _typeshed import FloatInt
 
 # sys.platform.startswith(("sunos", "solaris")):
 if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darwin":
     from _typeshed import Incomplete
     from collections.abc import Callable
-    from typing import Final, Literal, NamedTuple, TypeVar, overload
-    from typing_extensions import ParamSpec
+    from typing import Final, Literal, NamedTuple, ParamSpec, TypeVar, overload
 
     from psutil._common import (
         AF_INET6 as AF_INET6,
@@ -38,21 +38,21 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
     proc_info_map: Final[dict[str, int]]
 
     class scputimes(NamedTuple):
-        user: float
-        system: float
-        idle: float
-        iowait: float
+        user: FloatInt
+        system: FloatInt
+        idle: FloatInt
+        iowait: FloatInt
 
     class pcputimes(NamedTuple):
-        user: float
-        system: float
-        children_user: float
-        children_system: float
+        user: FloatInt
+        system: FloatInt
+        children_user: FloatInt
+        children_system: FloatInt
 
     class svmem(NamedTuple):
         total: int
         available: int
-        percent: float
+        percent: FloatInt
         used: int
         free: int
 
@@ -96,6 +96,7 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
     def net_connections(kind: str, _pid: Literal[-1] = -1) -> list[ntp.sconn]: ...
     @overload
     def net_connections(kind: str, _pid: int = -1) -> list[ntp.pconn]: ...
+
     def net_if_stats() -> dict[str, ntp.snicstats]: ...
     def boot_time() -> float: ...
     def users() -> list[ntp.suser]: ...
@@ -148,4 +149,4 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
         def memory_maps(self) -> list[tuple[str, str, str, int, int, int]]: ...
         def num_fds(self) -> int: ...
         def num_ctx_switches(self) -> ntp.pctxsw: ...
-        def wait(self, timeout: float | None = None) -> int | None: ...
+        def wait(self, timeout: FloatInt | None = None) -> int | None: ...

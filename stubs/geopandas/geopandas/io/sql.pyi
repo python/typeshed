@@ -2,8 +2,7 @@ import sqlite3
 from _typeshed import Incomplete, SupportsLenAndGetItem
 from collections.abc import Container, Iterator, Mapping
 from contextlib import AbstractContextManager
-from typing import Any, Protocol, overload, type_check_only
-from typing_extensions import TypeAlias
+from typing import Any, Protocol, TypeAlias, overload, type_check_only
 
 from pandas._typing import Scalar
 
@@ -77,7 +76,7 @@ _SqlalchemyConnectableLike: TypeAlias = _SqlalchemyConnectionLike | _SqlalchemyE
 # ---------------------
 # End SQLAlchemy hack
 
-_SQLConnection: TypeAlias = str | _SqlalchemyConnectableLike | sqlite3.Connection  # coppied from pandas.io.sql
+_SQLConnection: TypeAlias = str | _SqlalchemyConnectableLike | sqlite3.Connection  # copied from pandas.io.sql
 
 @overload
 def _read_postgis(

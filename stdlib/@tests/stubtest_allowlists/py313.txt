@@ -1,8 +1,8 @@
 # =========================
 # New errors in Python 3.13
 # =========================
-
-
+# No way to express keyword-only ParamSpec
+copy.replace
 # ====================================
 # Pre-existing errors from Python 3.12
 # ====================================
@@ -30,6 +30,7 @@ typing_extensions.TypeAliasType.__value__
 # >= 3.11
 # =======
 
+# Only exists for an error message.
 typing.NewType.__mro_entries__
 
 
@@ -48,17 +49,64 @@ ast.Ellipsis.__new__  # Implementation has *args, but shouldn't allow any
 
 _?hashlib.scrypt  # Raises TypeError if salt, n, r or p are None
 
-importlib.abc.Traversable.open  # Problematic protocol signature at runtime, see source code comments.
-
 # Will always raise. Not included to avoid type checkers inferring that
 # TypeAliasType instances are callable.
 typing_extensions.TypeAliasType.__call__
+
+
+# =====
+# <3.15
+# =====
+
+tkinter.simpledialog.[A-Z_]+
+tkinter.simpledialog.TclVersion
+tkinter.simpledialog.TkVersion
+
+# The runtime does some hacks to deprecate passing various parameters
+# positionally or by keyword. We just present a signature in the stub
+# that describes the way users are supposed to call the constructor.
+typing_extensions.sentinel.__init__
+
+# TypeVarTuple is a wrapper class that returns typing.TypeVarTuple instances.
+# Keep __new__ checked because it is the wrapper's public constructor.
+typing_extensions\.TypeVarTuple
+typing_extensions\.TypeVarTuple\.(?!__new__).*
+
+
+# =============================================================
+# Allowlist entries that cannot or should not be fixed; <3.15
+# =============================================================
+
+# typing.IO uses positional-or-keyword arguments, but in the stubs we prefer
+# to mark these as positional-only for compatibility with existing sub-classes.
+typing(_extensions)?\.BinaryIO\.write
+typing(_extensions)?\.IO\.read
+typing(_extensions)?\.IO\.readline
+typing(_extensions)?\.IO\.readlines
+typing(_extensions)?\.IO\.seek
+typing(_extensions)?\.IO\.truncate
+typing(_extensions)?\.IO\.write
+typing(_extensions)?\.IO\.writelines
+
+# These have a pos-or-keyword first parameter at runtime, but deliberately have a pos-only first parameter in the stub. #6812
+posixpath.join
+ntpath.join
+
+# runtime is *args, **kwargs due to a wrapper; we have more accurate signatures in the stubs
+_frozen_importlib_external.FileLoader.load_module
+importlib.abc.FileLoader.load_module
 
 
 # =============================================================
 # Allowlist entries that cannot or should not be fixed; >= 3.13
 # =============================================================
 
+# `cleanup_socket` was added in 3.13 to the concrete `_UnixSelectorEventLoop.create_unix_server`,
+# not to the abstract `AbstractEventLoop.create_unix_server`. The stub adds it on the abstract
+# method so code typing the loop as `AbstractEventLoop` can still pass `cleanup_socket=...`. See #15742.
+asyncio.events.AbstractEventLoop.create_unix_server
+
+_colorize.attr  # Loop variable that leaks into the module namespace
 _pyrepl\..+  # The internal implementation of the REPL on py313+; not for public consumption
 codecs.backslashreplace_errors  # Runtime incorrectly has `self`
 codecs.ignore_errors  # Runtime incorrectly has `self`
@@ -81,9 +129,6 @@ multiprocessing.managers._BaseDictProxy.values
 # To match `dict`, we lie about the runtime, but use overloads to match the correct behavior
 types.MappingProxyType.get
 
-typing_extensions.Protocol  # Super-special typing primitive
-
-
 # =============================================================
 # Allowlist entries that cannot or should not be fixed; >= 3.12
 # =============================================================
@@ -98,7 +143,6 @@ importlib.metadata.DeprecatedNonAbstract.__new__
 
 # Deprecated argument is supported at runtime by renaming it through a decorator.
 importlib.resources._common.files
-importlib.resources.files
 
 sys._monitoring  # Doesn't really exist. See comments in the stub.
 sys.last_exc  # not always defined
@@ -113,8 +157,6 @@ typing.TypeVarTuple.__mro_entries__
 # These exist at runtime because the protocol uses PEP-695 syntax in CPython
 typing.SupportsAbs.__type_params__
 typing.SupportsRound.__type_params__
-typing_extensions.SupportsAbs.__type_params__
-typing_extensions.SupportsRound.__type_params__
 
 
 # =============================================================

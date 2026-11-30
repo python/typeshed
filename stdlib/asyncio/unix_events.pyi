@@ -1,6 +1,6 @@
 import sys
 import types
-from _typeshed import StrPath
+from _typeshed import FloatInt, StrPath
 from abc import ABCMeta, abstractmethod
 from collections.abc import Callable
 from socket import socket
@@ -95,6 +95,7 @@ if sys.platform != "win32":
         if sys.version_info >= (3, 12):
             # Doesn't actually have ABCMeta metaclass at runtime, but mypy complains if we don't have it in the stub.
             # See discussion in #7412
+            @deprecated("Deprecated since Python 3.12; removed in Python 3.14.")
             class BaseChildWatcher(AbstractChildWatcher, metaclass=ABCMeta):
                 def close(self) -> None: ...
                 def is_active(self) -> bool: ...
@@ -160,8 +161,8 @@ if sys.platform != "win32":
                 sock: socket | None = None,
                 backlog: int = 100,
                 ssl: _SSLContext = None,
-                ssl_handshake_timeout: float | None = None,
-                ssl_shutdown_timeout: float | None = None,
+                ssl_handshake_timeout: FloatInt | None = None,
+                ssl_shutdown_timeout: FloatInt | None = None,
                 start_serving: bool = True,
                 cleanup_socket: bool = True,
             ) -> Server: ...

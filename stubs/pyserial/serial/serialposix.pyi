@@ -1,5 +1,5 @@
 import sys
-from _typeshed import ReadableBuffer
+from _typeshed import FloatInt, ReadableBuffer
 from typing_extensions import Never
 
 from serial.serialutil import SerialBase
@@ -20,12 +20,7 @@ if sys.platform == "linux":
     SER_RS485_RTS_AFTER_SEND: int
     SER_RS485_RX_DURING_TX: int
 
-    class PlatformSpecific(PlatformSpecificBase): ...
-
-elif sys.platform == "cygwin":
-    class PlatformSpecific(PlatformSpecificBase): ...
-
-elif sys.platform == "darwin":
+if sys.platform == "darwin":
     IOSSIOSPEED: int
 
     class PlatformSpecific(PlatformSpecificBase):
@@ -71,7 +66,7 @@ class Serial(SerialBase, PlatformSpecific):
     def write(self, b: ReadableBuffer, /) -> int | None: ...
     def reset_input_buffer(self) -> None: ...
     def reset_output_buffer(self) -> None: ...
-    def send_break(self, duration: float = 0.25) -> None: ...
+    def send_break(self, duration: FloatInt = 0.25) -> None: ...
     @property
     def cts(self) -> bool: ...
     @property

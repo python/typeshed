@@ -1,4 +1,4 @@
-from _typeshed import ReadableBuffer, Unused
+from _typeshed import FloatInt, MaybeNone, ReadableBuffer, Unused
 from collections.abc import Callable, Mapping
 from types import GenericAlias
 from typing import Any, AnyStr, Generic, Literal, TypeVar, final, overload
@@ -82,6 +82,7 @@ def compile(
     cache_pattern: bool | None = None,
     **kwargs: Any,
 ) -> Pattern[AnyStr]: ...
+
 @overload
 def search(
     pattern: str | Pattern[str],
@@ -91,7 +92,7 @@ def search(
     endpos: int | None = None,
     partial: bool = False,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> Match[str] | None: ...
@@ -104,10 +105,11 @@ def search(
     endpos: int | None = None,
     partial: bool = False,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> Match[bytes] | None: ...
+
 @overload
 def match(
     pattern: str | Pattern[str],
@@ -117,7 +119,7 @@ def match(
     endpos: int | None = None,
     partial: bool = False,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> Match[str] | None: ...
@@ -130,7 +132,7 @@ def match(
     endpos: int | None = None,
     partial: bool = False,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> Match[bytes] | None: ...
@@ -146,7 +148,7 @@ def fullmatch(
     endpos: int | None = None,
     partial: bool = False,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> Match[str] | None: ...
@@ -159,10 +161,11 @@ def fullmatch(
     endpos: int | None = None,
     partial: bool = False,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> Match[bytes] | None: ...
+
 @overload
 def split(
     pattern: str | Pattern[str],
@@ -170,10 +173,10 @@ def split(
     maxsplit: int = 0,
     flags: int = 0,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
-) -> list[str | Any]: ...
+) -> list[str | MaybeNone]: ...
 @overload
 def split(
     pattern: bytes | Pattern[bytes],
@@ -181,10 +184,11 @@ def split(
     maxsplit: int = 0,
     flags: int = 0,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
-) -> list[bytes | Any]: ...
+) -> list[bytes | MaybeNone]: ...
+
 @overload
 def splititer(
     pattern: str | Pattern[str],
@@ -192,7 +196,7 @@ def splititer(
     maxsplit: int = 0,
     flags: int = 0,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> _regex.Splitter[str]: ...
@@ -203,10 +207,11 @@ def splititer(
     maxsplit: int = 0,
     flags: int = 0,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> _regex.Splitter[bytes]: ...
+
 @overload
 def findall(
     pattern: str | Pattern[str],
@@ -216,7 +221,7 @@ def findall(
     endpos: int | None = None,
     overlapped: bool = False,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> list[Any]: ...
@@ -229,10 +234,11 @@ def findall(
     endpos: int | None = None,
     overlapped: bool = False,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> list[Any]: ...
+
 @overload
 def finditer(
     pattern: str | Pattern[str],
@@ -243,7 +249,7 @@ def finditer(
     overlapped: bool = False,
     partial: bool = False,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> _regex.Scanner[str]: ...
@@ -257,10 +263,11 @@ def finditer(
     overlapped: bool = False,
     partial: bool = False,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> _regex.Scanner[bytes]: ...
+
 @overload
 def sub(
     pattern: str | Pattern[str],
@@ -271,7 +278,7 @@ def sub(
     pos: int | None = None,
     endpos: int | None = None,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> str: ...
@@ -285,10 +292,11 @@ def sub(
     pos: int | None = None,
     endpos: int | None = None,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> bytes: ...
+
 @overload
 def subf(
     pattern: str | Pattern[str],
@@ -299,7 +307,7 @@ def subf(
     pos: int | None = None,
     endpos: int | None = None,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> str: ...
@@ -313,10 +321,11 @@ def subf(
     pos: int | None = None,
     endpos: int | None = None,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> bytes: ...
+
 @overload
 def subn(
     pattern: str | Pattern[str],
@@ -327,7 +336,7 @@ def subn(
     pos: int | None = None,
     endpos: int | None = None,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> tuple[str, int]: ...
@@ -341,10 +350,11 @@ def subn(
     pos: int | None = None,
     endpos: int | None = None,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> tuple[bytes, int]: ...
+
 @overload
 def subfn(
     pattern: str | Pattern[str],
@@ -355,7 +365,7 @@ def subfn(
     pos: int | None = None,
     endpos: int | None = None,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> tuple[str, int]: ...
@@ -369,15 +379,18 @@ def subfn(
     pos: int | None = None,
     endpos: int | None = None,
     concurrent: bool | None = None,
-    timeout: float | None = None,
+    timeout: FloatInt | None = None,
     ignore_unused: bool = False,
     **kwargs: Any,
 ) -> tuple[bytes, int]: ...
+
 def purge() -> None: ...
+
 @overload
 def cache_all(value: bool = True) -> None: ...
 @overload
 def cache_all(value: None) -> bool: ...
+
 def escape(pattern: AnyStr, special_only: bool = True, literal_spaces: bool = False) -> AnyStr: ...
 
 DEFAULT_VERSION = RegexFlag.VERSION0
@@ -398,6 +411,7 @@ class Pattern(Generic[AnyStr]):
     def pattern(self) -> AnyStr: ...
     @property
     def named_lists(self) -> Mapping[str, frozenset[AnyStr]]: ...
+
     @overload
     def search(
         self: Pattern[str],
@@ -406,7 +420,7 @@ class Pattern(Generic[AnyStr]):
         endpos: int | None = None,
         concurrent: bool | None = None,
         partial: bool = False,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> Match[str] | None: ...
     @overload
     def search(
@@ -416,8 +430,9 @@ class Pattern(Generic[AnyStr]):
         endpos: int | None = None,
         concurrent: bool | None = None,
         partial: bool = False,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> Match[bytes] | None: ...
+
     @overload
     def match(
         self: Pattern[str],
@@ -426,7 +441,7 @@ class Pattern(Generic[AnyStr]):
         endpos: int | None = None,
         concurrent: bool | None = None,
         partial: bool = False,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> Match[str] | None: ...
     @overload
     def match(
@@ -436,9 +451,11 @@ class Pattern(Generic[AnyStr]):
         endpos: int | None = None,
         concurrent: bool | None = None,
         partial: bool = False,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> Match[bytes] | None: ...
+
     prefixmatch = match
+
     @overload
     def fullmatch(
         self: Pattern[str],
@@ -447,7 +464,7 @@ class Pattern(Generic[AnyStr]):
         endpos: int | None = None,
         concurrent: bool | None = None,
         partial: bool = False,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> Match[str] | None: ...
     @overload
     def fullmatch(
@@ -457,23 +474,25 @@ class Pattern(Generic[AnyStr]):
         endpos: int | None = None,
         concurrent: bool | None = None,
         partial: bool = False,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> Match[bytes] | None: ...
+
     @overload
     def split(
-        self: Pattern[str], string: str, maxsplit: int = 0, concurrent: bool | None = None, timeout: float | None = None
-    ) -> list[str | Any]: ...
+        self: Pattern[str], string: str, maxsplit: int = 0, concurrent: bool | None = None, timeout: FloatInt | None = None
+    ) -> list[str | MaybeNone]: ...
     @overload
     def split(
         self: Pattern[bytes],
         string: ReadableBuffer,
         maxsplit: int = 0,
         concurrent: bool | None = None,
-        timeout: float | None = None,
-    ) -> list[bytes | Any]: ...
+        timeout: FloatInt | None = None,
+    ) -> list[bytes | MaybeNone]: ...
+
     @overload
     def splititer(
-        self: Pattern[str], string: str, maxsplit: int = 0, concurrent: bool | None = None, timeout: float | None = None
+        self: Pattern[str], string: str, maxsplit: int = 0, concurrent: bool | None = None, timeout: FloatInt | None = None
     ) -> _regex.Splitter[str]: ...
     @overload
     def splititer(
@@ -481,8 +500,9 @@ class Pattern(Generic[AnyStr]):
         string: ReadableBuffer,
         maxsplit: int = 0,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> _regex.Splitter[bytes]: ...
+
     @overload
     def findall(
         self: Pattern[str],
@@ -491,7 +511,7 @@ class Pattern(Generic[AnyStr]):
         endpos: int | None = None,
         overlapped: bool = False,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> list[Any]: ...
     @overload
     def findall(
@@ -501,8 +521,9 @@ class Pattern(Generic[AnyStr]):
         endpos: int | None = None,
         overlapped: bool = False,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> list[Any]: ...
+
     @overload
     def finditer(
         self: Pattern[str],
@@ -512,7 +533,7 @@ class Pattern(Generic[AnyStr]):
         overlapped: bool = False,
         concurrent: bool | None = None,
         partial: bool = False,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> _regex.Scanner[str]: ...
     @overload
     def finditer(
@@ -523,8 +544,9 @@ class Pattern(Generic[AnyStr]):
         overlapped: bool = False,
         concurrent: bool | None = None,
         partial: bool = False,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> _regex.Scanner[bytes]: ...
+
     @overload
     def sub(
         self: Pattern[str],
@@ -534,7 +556,7 @@ class Pattern(Generic[AnyStr]):
         pos: int | None = None,
         endpos: int | None = None,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> str: ...
     @overload
     def sub(
@@ -545,8 +567,9 @@ class Pattern(Generic[AnyStr]):
         pos: int | None = None,
         endpos: int | None = None,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> bytes: ...
+
     @overload
     def subf(
         self: Pattern[str],
@@ -556,7 +579,7 @@ class Pattern(Generic[AnyStr]):
         pos: int | None = None,
         endpos: int | None = None,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> str: ...
     @overload
     def subf(
@@ -567,8 +590,9 @@ class Pattern(Generic[AnyStr]):
         pos: int | None = None,
         endpos: int | None = None,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> bytes: ...
+
     @overload
     def subn(
         self: Pattern[str],
@@ -578,7 +602,7 @@ class Pattern(Generic[AnyStr]):
         pos: int | None = None,
         endpos: int | None = None,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> tuple[str, int]: ...
     @overload
     def subn(
@@ -589,8 +613,9 @@ class Pattern(Generic[AnyStr]):
         pos: int | None = None,
         endpos: int | None = None,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> tuple[bytes, int]: ...
+
     @overload
     def subfn(
         self: Pattern[str],
@@ -600,7 +625,7 @@ class Pattern(Generic[AnyStr]):
         pos: int | None = None,
         endpos: int | None = None,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> tuple[str, int]: ...
     @overload
     def subfn(
@@ -611,8 +636,9 @@ class Pattern(Generic[AnyStr]):
         pos: int | None = None,
         endpos: int | None = None,
         concurrent: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> tuple[bytes, int]: ...
+
     @overload
     def scanner(
         self: Pattern[str],
@@ -622,7 +648,7 @@ class Pattern(Generic[AnyStr]):
         overlapped: bool = False,
         concurrent: bool | None = None,
         partial: bool = False,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> _regex.Scanner[str]: ...
     @overload
     def scanner(
@@ -633,8 +659,9 @@ class Pattern(Generic[AnyStr]):
         overlapped: bool = False,
         concurrent: bool | None = None,
         partial: bool = False,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
     ) -> _regex.Scanner[bytes]: ...
+
     def __copy__(self) -> Self: ...
     def __deepcopy__(self, memo: Unused, /) -> Self: ...
     def __class_getitem__(cls, item: Any, /) -> GenericAlias: ...
@@ -661,58 +688,72 @@ class Match(Generic[AnyStr]):
     def fuzzy_counts(self) -> tuple[int, int, int]: ...
     @property
     def fuzzy_changes(self) -> tuple[list[int], list[int], list[int]]: ...
+
     @overload
     def group(self, group: Literal[0] = 0, /) -> AnyStr: ...
     @overload
-    def group(self, group: int | str = ..., /) -> AnyStr | Any: ...
+    def group(self, group: int | str = ..., /) -> AnyStr | MaybeNone: ...
     @overload
-    def group(self, group1: int | str, group2: int | str, /, *groups: int | str) -> tuple[AnyStr | Any, ...]: ...
+    def group(self, group1: int | str, group2: int | str, /, *groups: int | str) -> tuple[AnyStr | MaybeNone, ...]: ...
+
     @overload
-    def groups(self, default: None = None) -> tuple[AnyStr | Any, ...]: ...
+    def groups(self, default: None = None) -> tuple[AnyStr | MaybeNone, ...]: ...
     @overload
     def groups(self, default: _T) -> tuple[AnyStr | _T, ...]: ...
+
     @overload
-    def groupdict(self, default: None = None) -> dict[str, AnyStr | Any]: ...
+    def groupdict(self, default: None = None) -> dict[str, AnyStr | MaybeNone]: ...
     @overload
     def groupdict(self, default: _T) -> dict[str, AnyStr | _T]: ...
+
     @overload
     def span(self, group: int | str = ..., /) -> tuple[int, int]: ...
     @overload
     def span(self, group1: int | str, group2: int | str, /, *groups: int | str) -> tuple[tuple[int, int], ...]: ...
+
     @overload
     def spans(self, group: int | str = ..., /) -> list[tuple[int, int]]: ...
     @overload
     def spans(self, group1: int | str, group2: int | str, /, *groups: int | str) -> tuple[list[tuple[int, int]], ...]: ...
+
     @overload
     def start(self, group: int | str = ..., /) -> int: ...
     @overload
     def start(self, group1: int | str, group2: int | str, /, *groups: int | str) -> tuple[int, ...]: ...
+
     @overload
     def starts(self, group: int | str = ..., /) -> list[int]: ...
     @overload
     def starts(self, group1: int | str, group2: int | str, /, *groups: int | str) -> tuple[list[int], ...]: ...
+
     @overload
     def end(self, group: int | str = ..., /) -> int: ...
     @overload
     def end(self, group1: int | str, group2: int | str, /, *groups: int | str) -> tuple[int, ...]: ...
+
     @overload
     def ends(self, group: int | str = ..., /) -> list[int]: ...
     @overload
     def ends(self, group1: int | str, group2: int | str, /, *groups: int | str) -> tuple[list[int], ...]: ...
+
     def expand(self, template: AnyStr, /) -> AnyStr: ...
     def expandf(self, format: AnyStr, /) -> AnyStr: ...
+
     @overload
     def captures(self, group: int | str = ..., /) -> list[AnyStr]: ...
     @overload
     def captures(self, group1: int | str, group2: int | str, /, *groups: int | str) -> tuple[list[AnyStr], ...]: ...
+
     def capturesdict(self) -> dict[str, list[AnyStr]]: ...
     def detach_string(self) -> None: ...
-    def allcaptures(self) -> tuple[list[AnyStr]]: ...
-    def allspans(self) -> tuple[list[tuple[int, int]]]: ...
+    def allcaptures(self) -> tuple[list[AnyStr], ...]: ...
+    def allspans(self) -> tuple[list[tuple[int, int]], ...]: ...
+
     @overload
     def __getitem__(self, key: Literal[0], /) -> AnyStr: ...
     @overload
-    def __getitem__(self, key: int | str, /) -> AnyStr | Any: ...
+    def __getitem__(self, key: int | str, /) -> AnyStr | MaybeNone: ...
+
     def __copy__(self) -> Self: ...
     def __deepcopy__(self, memo: Unused, /) -> Self: ...
     def __class_getitem__(cls, item: Any, /) -> GenericAlias: ...

@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 
 from reportlab.platypus.flowables import Flowable
 
@@ -18,14 +18,17 @@ class Barcode(Flowable):
     def decompose(self) -> None: ...
     barHeight: Incomplete
     def computeSize(self, *args) -> None: ...
+
     @property
     def width(self): ...
     @width.setter
     def width(self, v) -> None: ...
+
     @property
     def height(self): ...
     @height.setter
     def height(self, v) -> None: ...
+
     def draw(self) -> None: ...
     def drawHumanReadable(self) -> None: ...
     def rect(self, x, y, w, h) -> None: ...
@@ -40,9 +43,9 @@ class I2of5(Barcode):
     patterns: Incomplete
     barHeight: Incomplete
     barWidth: Incomplete
-    ratio: float
+    ratio: FloatInt
     checksum: int
-    bearers: float
+    bearers: FloatInt
     bearerBox: bool
     quiet: int
     lquiet: Incomplete
@@ -62,9 +65,9 @@ class MSI(Barcode):
     stop: int
     barHeight: Incomplete
     barWidth: Incomplete
-    ratio: float
+    ratio: FloatInt
     checksum: int
-    bearers: float
+    bearers: FloatInt
     quiet: int
     lquiet: Incomplete
     rquiet: Incomplete
@@ -84,9 +87,9 @@ class Codabar(Barcode):
     stop: int
     barHeight: Incomplete
     barWidth: Incomplete
-    ratio: float
+    ratio: FloatInt
     checksum: int
-    bearers: float
+    bearers: FloatInt
     quiet: int
     lquiet: Incomplete
     rquiet: Incomplete
@@ -107,9 +110,9 @@ class Code11(Barcode):
     stop: int
     barHeight: Incomplete
     barWidth: Incomplete
-    ratio: float
+    ratio: FloatInt
     checksum: int
-    bearers: float
+    bearers: FloatInt
     quiet: int
     lquiet: Incomplete
     rquiet: Incomplete

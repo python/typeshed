@@ -1,6 +1,6 @@
 from collections.abc import Callable, Container, Iterable, Mapping, Sequence
-from typing import Any, Final, Literal, NamedTuple
-from typing_extensions import Self, TypeAlias
+from typing import Any, Final, Literal, NamedTuple, TypeAlias
+from typing_extensions import Self
 
 __all__ = ["tabulate", "tabulate_formats", "simple_separated_format"]
 
@@ -24,8 +24,8 @@ class DataRow(NamedTuple):
     sep: str
     end: str
 
-_TableFormatLine: TypeAlias = None | Line | Callable[[list[int], list[str]], str]
-_TableFormatRow: TypeAlias = None | DataRow | Callable[[list[Any], list[int], list[str]], str]
+_TableFormatLine: TypeAlias = Line | Callable[[list[int], list[str]], str] | None
+_TableFormatRow: TypeAlias = DataRow | Callable[[list[Any], list[int], list[str]], str] | None
 
 class TableFormat(NamedTuple):
     lineabove: _TableFormatLine

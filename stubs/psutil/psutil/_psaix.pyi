@@ -1,10 +1,10 @@
 import sys
+from _typeshed import FloatInt
 
 # sys.platform.startswith("aix"):
 if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darwin":
     from collections.abc import Callable
-    from typing import Final, Literal, NamedTuple, TypeVar, overload
-    from typing_extensions import ParamSpec
+    from typing import Final, Literal, NamedTuple, ParamSpec, TypeVar, overload
 
     from psutil._common import (
         NIC_DUPLEX_FULL as NIC_DUPLEX_FULL,
@@ -38,15 +38,15 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
     pfullmem = pmem
 
     class scputimes(NamedTuple):
-        user: float
-        system: float
-        idle: float
-        iowait: float
+        user: FloatInt
+        system: FloatInt
+        idle: FloatInt
+        iowait: FloatInt
 
     class svmem(NamedTuple):
         total: int
         available: int
-        percent: float
+        percent: FloatInt
         used: int
         free: int
 
@@ -73,6 +73,7 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
     def net_connections(kind: str, _pid: Literal[-1] = -1) -> list[ntp.sconn]: ...
     @overload
     def net_connections(kind: str, _pid: int = -1) -> list[ntp.pconn]: ...
+
     def net_if_stats() -> dict[str, ntp.snicstats]: ...
     def boot_time() -> float: ...
     def users() -> list[ntp.suser]: ...
@@ -108,5 +109,5 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
         def open_files(self) -> list[ntp.popenfile]: ...
         def num_fds(self) -> int: ...
         def num_ctx_switches(self) -> ntp.pctxsw: ...
-        def wait(self, timeout: float | None = None) -> int | None: ...
+        def wait(self, timeout: FloatInt | None = None) -> int | None: ...
         def io_counters(self) -> ntp.pio: ...

@@ -1,3 +1,4 @@
+from _typeshed import FloatInt
 from collections.abc import Generator
 from typing import IO, Any, overload
 from typing_extensions import Self
@@ -5,18 +6,16 @@ from typing_extensions import Self
 @overload
 def reverse_iter_lines(
     file_obj: IO[bytes], blocksize: int = 4096, preseek: bool = True, encoding: None = None
-) -> Generator[bytes, None, None]: ...
+) -> Generator[bytes]: ...
 @overload
-def reverse_iter_lines(
-    file_obj: IO[str], blocksize: int = 4096, preseek: bool = True, *, encoding: str
-) -> Generator[str, None, None]: ...
+def reverse_iter_lines(file_obj: IO[str], blocksize: int = 4096, preseek: bool = True, *, encoding: str) -> Generator[str]: ...
 @overload
-def reverse_iter_lines(file_obj: IO[str], blocksize: int, preseek: bool, encoding: str) -> Generator[str, None, None]: ...
+def reverse_iter_lines(file_obj: IO[str], blocksize: int, preseek: bool, encoding: str) -> Generator[str]: ...
 
 class JSONLIterator:
     ignore_errors: bool
     def __init__(
-        self, file_obj: IO[str], ignore_errors: bool = False, reverse: bool = False, rel_seek: float | None = None
+        self, file_obj: IO[str], ignore_errors: bool = False, reverse: bool = False, rel_seek: FloatInt | None = None
     ) -> None: ...
     @property
     def cur_byte_pos(self) -> int: ...

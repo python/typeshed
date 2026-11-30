@@ -1,7 +1,6 @@
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
-from typing import Any
-from typing_extensions import TypeAlias
+from typing import Any, TypeAlias
 
 from openpyxl.cell.rich_text import CellRichText
 from openpyxl.worksheet.formula import ArrayFormula, DataTableFormula
@@ -14,6 +13,7 @@ _CellGetValue: TypeAlias = (  # noqa: Y047 # Used in other modules
     # if numpy is installed also numpy bool and number types
     bool
     | float
+    | int
     | Decimal
     | str
     | CellRichText

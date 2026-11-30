@@ -1,4 +1,4 @@
-from _typeshed import SupportsWrite
+from _typeshed import FloatInt, SupportsWrite
 from array import array
 from collections.abc import Callable, Generator, Sequence
 from typing import Any, Final, Literal, overload
@@ -44,7 +44,7 @@ ctype_text: Final[dict[int, str]]
 class Cell(BaseObject):
     __slots__ = ["ctype", "value", "xf_index"]
     ctype: Literal[0, 1, 2, 3, 4, 5, 6]
-    value: str | float
+    value: str | FloatInt
     xf_index: int | None
     def __init__(self, ctype: Literal[0, 1, 2, 3, 4, 5, 6], value: str, xf_index: int | None = None) -> None: ...
 
@@ -96,8 +96,8 @@ class Sheet(BaseObject):
     row_label_ranges: list[tuple[int, int, int, int]]
     merged_cells: list[tuple[int, int, int, int]]
     rich_text_runlist_map: dict[tuple[int, int], list[tuple[int, int]]]
-    defcolwidth: float | None
-    standardwidth: float | None
+    defcolwidth: FloatInt | None
+    standardwidth: FloatInt | None
     default_row_height: int | None
     default_row_height_mismatch: int | None
     default_row_hidden: int | None
@@ -143,10 +143,12 @@ class Sheet(BaseObject):
     def cell_xf_index(self, rowx: int, colx: int) -> int: ...
     def row_len(self, rowx: int) -> int: ...
     def row(self, rowx: int) -> list[Cell]: ...
+
     @overload
     def __getitem__(self, item: int) -> list[Cell]: ...
     @overload
     def __getitem__(self, item: tuple[int, int]) -> Cell: ...
+
     def get_rows(self) -> Generator[list[Cell]]: ...
     __iter__ = get_rows
     def row_types(self, rowx: int, start_colx: int = 0, end_colx: int | None = None) -> Sequence[int]: ...

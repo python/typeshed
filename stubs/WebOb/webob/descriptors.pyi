@@ -1,8 +1,8 @@
+from _typeshed import FloatInt
 from collections.abc import Callable, Iterable
 from datetime import date, datetime, timedelta
 from time import _TimeTuple, struct_time
-from typing import Any, NamedTuple, TypeVar, overload
-from typing_extensions import TypeAlias
+from typing import Any, NamedTuple, TypeAlias, TypeVar, overload
 
 from webob._types import AsymmetricProperty, AsymmetricPropertyWithDelete, SymmetricProperty, SymmetricPropertyWithDelete
 from webob.byterange import ContentRange, Range
@@ -18,7 +18,7 @@ _DescriptorT = TypeVar("_DescriptorT", bound=AsymmetricPropertyWithDelete[Any, A
 _StringProperty: TypeAlias = SymmetricPropertyWithDelete[str | None]
 _ListProperty: TypeAlias = AsymmetricPropertyWithDelete[tuple[str, ...] | None, Iterable[str] | str | None]
 _DateProperty: TypeAlias = AsymmetricPropertyWithDelete[
-    datetime | None, date | datetime | timedelta | _TimeTuple | struct_time | float | str | None
+    datetime | None, date | datetime | timedelta | _TimeTuple | struct_time | FloatInt | str | None
 ]
 _ContentRangeParams: TypeAlias = (
     ContentRange
@@ -41,6 +41,7 @@ def environ_getter(key: str, default: None, rfc_section: str | None = None) -> S
 def environ_getter(
     key: str, default: _DefaultT, rfc_section: str | None = None
 ) -> AsymmetricPropertyWithDelete[Any | _DefaultT, Any | _DefaultT | None]: ...
+
 @overload
 def environ_decoder(key: str, *, rfc_section: str | None = None, encattr: str | None = None) -> SymmetricProperty[str]: ...
 @overload
@@ -51,9 +52,11 @@ def environ_decoder(
 def environ_decoder(
     key: str, default: None, rfc_section: str | None = None, encattr: str | None = None
 ) -> SymmetricPropertyWithDelete[str | None]: ...
+
 def upath_property(key: str) -> SymmetricProperty[str]: ...
 def deprecated_property(attr: _DescriptorT, name: str, text: str, version: str) -> _DescriptorT: ...
 def header_getter(header: str, rfc_section: str) -> _StringProperty: ...
+
 @overload
 def converter(
     prop: AsymmetricPropertyWithDelete[_GetterReturnType, _SetterValueType],
@@ -68,6 +71,7 @@ def converter(
     serialize: Callable[[_ConvertedSetterValueType], _SetterValueType],
     convert_name: str | None = None,
 ) -> AsymmetricProperty[_ConvertedGetterReturnType, _ConvertedSetterValueType | None]: ...
+
 def list_header(header: str, rfc_section: str) -> _ListProperty: ...
 def parse_list(value: str | None) -> tuple[str, ...] | None: ...
 def serialize_list(value: Iterable[str] | str) -> str: ...

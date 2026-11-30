@@ -1,11 +1,11 @@
 import _tkinter
 import sys
 import tkinter
-from _typeshed import MaybeNone
+from _typeshed import FloatInt, MaybeNone
 from collections.abc import Callable, Iterable, Sequence
 from tkinter.font import _FontDescription
-from typing import Any, Literal, TypedDict, TypeVar, overload, type_check_only
-from typing_extensions import Never, ParamSpec, TypeAlias, Unpack
+from typing import Any, Literal, ParamSpec, TypeAlias, TypedDict, TypeVar, overload, type_check_only
+from typing_extensions import Never, Unpack
 
 __all__ = [
     "Button",
@@ -39,12 +39,12 @@ def tclobjs_to_py(adict: dict[Any, Any]) -> dict[Any, Any]: ...
 def setup_master(master: tkinter.Misc | None = None): ...
 
 _Padding: TypeAlias = (
-    float
+    FloatInt
     | str
-    | tuple[float | str]
-    | tuple[float | str, float | str]
-    | tuple[float | str, float | str, float | str]
-    | tuple[float | str, float | str, float | str, float | str]
+    | tuple[FloatInt | str]
+    | tuple[FloatInt | str, FloatInt | str]
+    | tuple[FloatInt | str, FloatInt | str, FloatInt | str]
+    | tuple[FloatInt | str, FloatInt | str, FloatInt | str, FloatInt | str]
 )
 
 # Last item (option value to apply) varies between different options so use Any.
@@ -72,10 +72,10 @@ _LayoutSpec: TypeAlias = list[tuple[str, _Layout | None]]
 @type_check_only
 class _ElementCreateImageKwargs(TypedDict, total=False):
     border: _Padding
-    height: float | str
+    height: FloatInt | str
     padding: _Padding
     sticky: str
-    width: float | str
+    width: FloatInt | str
 
 _ElementCreateArgsCrossPlatform: TypeAlias = (
     # Could be any sequence here but types are not homogenous so just type it as tuple
@@ -94,8 +94,8 @@ if sys.platform == "win32" and sys.version_info >= (3, 13):
 
     @type_check_only
     class _ElementCreateVsapiKwargsSize(TypedDict):
-        width: float | str
-        height: float | str
+        width: FloatInt | str
+        height: FloatInt | str
 
     _ElementCreateVsapiKwargsDict: TypeAlias = (
         _ElementCreateVsapiKwargsPadding | _ElementCreateVsapiKwargsMargin | _ElementCreateVsapiKwargsSize
@@ -123,6 +123,7 @@ class Style:
     master: tkinter.Misc
     tk: _tkinter.TkappType
     def __init__(self, master: tkinter.Misc | None = None) -> None: ...
+
     # For these methods, values given vary between options. Returned values
     # seem to be str, but this might not always be the case.
     @overload
@@ -131,15 +132,19 @@ class Style:
     def configure(self, style: str, query_opt: str, **kw: Any) -> Any: ...
     @overload
     def configure(self, style: str, query_opt: None = None, **kw: Any) -> None: ...
+
     @overload
     def map(self, style: str, query_opt: str) -> _Statespec: ...
     @overload
     def map(self, style: str, query_opt: None = None, **kw: Iterable[_Statespec]) -> dict[str, _Statespec]: ...
+
     def lookup(self, style: str, option: str, state: Iterable[str] | None = None, default: Any | None = None) -> Any: ...
+
     @overload
     def layout(self, style: str, layoutspec: _LayoutSpec) -> list[Never]: ...  # Always seems to return an empty list
     @overload
     def layout(self, style: str, layoutspec: None = None) -> _LayoutSpec: ...
+
     @overload
     def element_create(
         self,
@@ -149,10 +154,10 @@ class Style:
         /,
         *imagespec: _ImageStatespec,
         border: _Padding = ...,
-        height: float | str = ...,
+        height: FloatInt | str = ...,
         padding: _Padding = ...,
         sticky: str = ...,
-        width: float | str = ...,
+        width: FloatInt | str = ...,
     ) -> None: ...
     @overload
     def element_create(self, elementname: str, etype: Literal["from"], themename: str, fromelement: str = ..., /) -> None: ...
@@ -194,8 +199,8 @@ class Style:
             vs_statespec: _VsapiStatespec = ...,
             /,
             *,
-            width: float | str,
-            height: float | str,
+            width: FloatInt | str,
+            height: FloatInt | str,
         ) -> None: ...
 
     def element_names(self) -> tuple[str, ...]: ...
@@ -203,6 +208,7 @@ class Style:
     def theme_create(self, themename: str, parent: str | None = None, settings: _ThemeSettings | None = None) -> None: ...
     def theme_settings(self, themename: str, settings: _ThemeSettings) -> None: ...
     def theme_names(self) -> tuple[str, ...]: ...
+
     @overload
     def theme_use(self, themename: str) -> None: ...
     @overload
@@ -211,12 +217,14 @@ class Style:
 class Widget(tkinter.Widget):
     def __init__(self, master: tkinter.Misc | None, widgetname: str | None, kw: dict[str, Any] | None = None) -> None: ...
     def identify(self, x: int, y: int) -> str: ...
+
     @overload
     def instate(self, statespec: Sequence[str], callback: None = None) -> bool: ...
     @overload
     def instate(
         self, statespec: Sequence[str], callback: Callable[_P, _T], *args: _P.args, **kw: _P.kwargs
     ) -> Literal[False] | _T: ...
+
     def state(self, statespec: Sequence[str] | None = None) -> tuple[str, ...]: ...
 
 class Button(Widget):
@@ -235,11 +243,12 @@ class Button(Widget):
         state: str = "normal",
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        text: float | str = "",
+        text: FloatInt | str = "",
         textvariable: tkinter.Variable = ...,
         underline: int = -1,
         width: int | Literal[""] = "",
     ) -> None: ...
+
     @overload
     def configure(
         self,
@@ -254,13 +263,14 @@ class Button(Widget):
         state: str = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        text: float | str = ...,
+        text: FloatInt | str = ...,
         textvariable: tkinter.Variable = ...,
         underline: int = ...,
         width: int | Literal[""] = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
     def invoke(self) -> Any: ...
 
@@ -281,7 +291,7 @@ class Checkbutton(Widget):
         state: str = "normal",
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        text: float | str = "",
+        text: FloatInt | str = "",
         textvariable: tkinter.Variable = ...,
         underline: int = -1,
         # Seems like variable can be empty string, but actually setting it to
@@ -290,6 +300,7 @@ class Checkbutton(Widget):
         variable: tkinter.Variable = ...,
         width: int | Literal[""] = "",
     ) -> None: ...
+
     @overload
     def configure(
         self,
@@ -305,7 +316,7 @@ class Checkbutton(Widget):
         state: str = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        text: float | str = ...,
+        text: FloatInt | str = ...,
         textvariable: tkinter.Variable = ...,
         underline: int = ...,
         variable: tkinter.Variable = ...,
@@ -313,6 +324,7 @@ class Checkbutton(Widget):
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
     def invoke(self) -> Any: ...
 
@@ -328,7 +340,7 @@ class Entry(Widget, tkinter.Entry):
         exportselection: bool = True,
         font: _FontDescription = "TkTextFont",
         foreground: str = "",
-        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = "",
+        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], object] = "",
         justify: Literal["left", "center", "right"] = "left",
         name: str = ...,
         show: str = "",
@@ -339,8 +351,9 @@ class Entry(Widget, tkinter.Entry):
         validate: Literal["none", "focus", "focusin", "focusout", "key", "all"] = "none",
         validatecommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = "",
         width: int = 20,
-        xscrollcommand: str | Callable[[float, float], object] = "",
+        xscrollcommand: str | Callable[[FloatInt, FloatInt], object] = "",
     ) -> None: ...
+
     @overload  # type: ignore[override]
     def configure(
         self,
@@ -351,7 +364,7 @@ class Entry(Widget, tkinter.Entry):
         exportselection: bool = ...,
         font: _FontDescription = ...,
         foreground: str = ...,
-        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,
+        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], object] = ...,
         justify: Literal["left", "center", "right"] = ...,
         show: str = ...,
         state: str = ...,
@@ -361,10 +374,11 @@ class Entry(Widget, tkinter.Entry):
         validate: Literal["none", "focus", "focusin", "focusout", "key", "all"] = ...,
         validatecommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,
         width: int = ...,
-        xscrollcommand: str | Callable[[float, float], object] = ...,
+        xscrollcommand: str | Callable[[FloatInt, FloatInt], object] = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     # config must be copy/pasted, otherwise ttk.Entry().config is mypy error (don't know why)
     @overload  # type: ignore[override]
     def config(
@@ -376,7 +390,7 @@ class Entry(Widget, tkinter.Entry):
         exportselection: bool = ...,
         font: _FontDescription = ...,
         foreground: str = ...,
-        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,
+        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], object] = ...,
         justify: Literal["left", "center", "right"] = ...,
         show: str = ...,
         state: str = ...,
@@ -386,10 +400,11 @@ class Entry(Widget, tkinter.Entry):
         validate: Literal["none", "focus", "focusin", "focusout", "key", "all"] = ...,
         validatecommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,
         width: int = ...,
-        xscrollcommand: str | Callable[[float, float], object] = ...,
+        xscrollcommand: str | Callable[[FloatInt, FloatInt], object] = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def config(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     def bbox(self, index) -> tuple[int, int, int, int]: ...  # type: ignore[override]
     def identify(self, x: int, y: int) -> str: ...
     def validate(self): ...
@@ -406,7 +421,7 @@ class Combobox(Entry):
         font: _FontDescription = ...,  # undocumented
         foreground: str = ...,  # undocumented
         height: int = 10,
-        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,  # undocumented
+        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], object] = ...,  # undocumented
         justify: Literal["left", "center", "right"] = "left",
         name: str = ...,
         postcommand: Callable[[], object] | str = "",
@@ -419,8 +434,9 @@ class Combobox(Entry):
         validatecommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,  # undocumented
         values: list[str] | tuple[str, ...] = ...,
         width: int = 20,
-        xscrollcommand: str | Callable[[float, float], object] = ...,  # undocumented
+        xscrollcommand: str | Callable[[FloatInt, FloatInt], object] = ...,  # undocumented
     ) -> None: ...
+
     @overload  # type: ignore[override]
     def configure(
         self,
@@ -432,7 +448,7 @@ class Combobox(Entry):
         font: _FontDescription = ...,
         foreground: str = ...,
         height: int = ...,
-        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,
+        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], object] = ...,
         justify: Literal["left", "center", "right"] = ...,
         postcommand: Callable[[], object] | str = ...,
         show=...,
@@ -444,10 +460,11 @@ class Combobox(Entry):
         validatecommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,
         values: list[str] | tuple[str, ...] = ...,
         width: int = ...,
-        xscrollcommand: str | Callable[[float, float], object] = ...,
+        xscrollcommand: str | Callable[[FloatInt, FloatInt], object] = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     # config must be copy/pasted, otherwise ttk.Combobox().config is mypy error (don't know why)
     @overload  # type: ignore[override]
     def config(
@@ -460,7 +477,7 @@ class Combobox(Entry):
         font: _FontDescription = ...,
         foreground: str = ...,
         height: int = ...,
-        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,
+        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], object] = ...,
         justify: Literal["left", "center", "right"] = ...,
         postcommand: Callable[[], object] | str = ...,
         show=...,
@@ -472,10 +489,11 @@ class Combobox(Entry):
         validatecommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,
         values: list[str] | tuple[str, ...] = ...,
         width: int = ...,
-        xscrollcommand: str | Callable[[float, float], object] = ...,
+        xscrollcommand: str | Callable[[FloatInt, FloatInt], object] = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def config(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     def current(self, newindex: int | None = None) -> int: ...
     def set(self, value: Any) -> None: ...
 
@@ -486,35 +504,37 @@ class Frame(Widget):
         self,
         master: tkinter.Misc | None = None,
         *,
-        border: float | str = ...,
-        borderwidth: float | str = ...,
+        border: FloatInt | str = ...,
+        borderwidth: FloatInt | str = ...,
         class_: str = "",
         cursor: tkinter._Cursor = "",
-        height: float | str = 0,
+        height: FloatInt | str = 0,
         name: str = ...,
         padding: _Padding = ...,
         relief: Literal["raised", "sunken", "flat", "ridge", "solid", "groove"] = ...,
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = "",
-        width: float | str = 0,
+        width: FloatInt | str = 0,
     ) -> None: ...
+
     @overload
     def configure(
         self,
         cnf: dict[str, Any] | None = None,
         *,
-        border: float | str = ...,
-        borderwidth: float | str = ...,
+        border: FloatInt | str = ...,
+        borderwidth: FloatInt | str = ...,
         cursor: tkinter._Cursor = ...,
-        height: float | str = ...,
+        height: FloatInt | str = ...,
         padding: _Padding = ...,
         relief: Literal["raised", "sunken", "flat", "ridge", "solid", "groove"] = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        width: float | str = ...,
+        width: FloatInt | str = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
 
 class Label(Widget):
@@ -524,8 +544,8 @@ class Label(Widget):
         *,
         anchor: Literal["nw", "n", "ne", "w", "center", "e", "sw", "s", "se"] = ...,
         background: str = "",
-        border: float | str = ...,  # alias for borderwidth
-        borderwidth: float | str = ...,  # undocumented
+        border: FloatInt | str = ...,  # alias for borderwidth
+        borderwidth: FloatInt | str = ...,  # undocumented
         class_: str = "",
         compound: Literal["", "text", "image", "top", "left", "center", "right", "bottom", "none"] = "",
         cursor: tkinter._Cursor = "",
@@ -539,12 +559,13 @@ class Label(Widget):
         state: str = "normal",
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = "",
-        text: float | str = "",
+        text: FloatInt | str = "",
         textvariable: tkinter.Variable = ...,
         underline: int = -1,
         width: int | Literal[""] = "",
-        wraplength: float | str = ...,
+        wraplength: FloatInt | str = ...,
     ) -> None: ...
+
     @overload
     def configure(
         self,
@@ -552,8 +573,8 @@ class Label(Widget):
         *,
         anchor: Literal["nw", "n", "ne", "w", "center", "e", "sw", "s", "se"] = ...,
         background: str = ...,
-        border: float | str = ...,
-        borderwidth: float | str = ...,
+        border: FloatInt | str = ...,
+        borderwidth: FloatInt | str = ...,
         compound: Literal["", "text", "image", "top", "left", "center", "right", "bottom", "none"] = ...,
         cursor: tkinter._Cursor = ...,
         font: _FontDescription = ...,
@@ -565,14 +586,15 @@ class Label(Widget):
         state: str = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        text: float | str = ...,
+        text: FloatInt | str = ...,
         textvariable: tkinter.Variable = ...,
         underline: int = ...,
         width: int | Literal[""] = ...,
-        wraplength: float | str = ...,
+        wraplength: FloatInt | str = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
 
 class Labelframe(Widget):
@@ -580,11 +602,11 @@ class Labelframe(Widget):
         self,
         master: tkinter.Misc | None = None,
         *,
-        border: float | str = ...,
-        borderwidth: float | str = ...,  # undocumented
+        border: FloatInt | str = ...,
+        borderwidth: FloatInt | str = ...,  # undocumented
         class_: str = "",
         cursor: tkinter._Cursor = "",
-        height: float | str = 0,
+        height: FloatInt | str = 0,
         labelanchor: Literal["nw", "n", "ne", "en", "e", "es", "se", "s", "sw", "ws", "w", "wn"] = ...,
         labelwidget: tkinter.Misc = ...,
         name: str = ...,
@@ -592,31 +614,33 @@ class Labelframe(Widget):
         relief: Literal["raised", "sunken", "flat", "ridge", "solid", "groove"] = ...,  # undocumented
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = "",
-        text: float | str = "",
+        text: FloatInt | str = "",
         underline: int = -1,
-        width: float | str = 0,
+        width: FloatInt | str = 0,
     ) -> None: ...
+
     @overload
     def configure(
         self,
         cnf: dict[str, Any] | None = None,
         *,
-        border: float | str = ...,
-        borderwidth: float | str = ...,
+        border: FloatInt | str = ...,
+        borderwidth: FloatInt | str = ...,
         cursor: tkinter._Cursor = ...,
-        height: float | str = ...,
+        height: FloatInt | str = ...,
         labelanchor: Literal["nw", "n", "ne", "en", "e", "es", "se", "s", "sw", "ws", "w", "wn"] = ...,
         labelwidget: tkinter.Misc = ...,
         padding: _Padding = ...,
         relief: Literal["raised", "sunken", "flat", "ridge", "solid", "groove"] = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        text: float | str = ...,
+        text: FloatInt | str = ...,
         underline: int = ...,
-        width: float | str = ...,
+        width: FloatInt | str = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
 
 LabelFrame = Labelframe
@@ -637,11 +661,12 @@ class Menubutton(Widget):
         state: str = "normal",
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        text: float | str = "",
+        text: FloatInt | str = "",
         textvariable: tkinter.Variable = ...,
         underline: int = -1,
         width: int | Literal[""] = "",
     ) -> None: ...
+
     @overload
     def configure(
         self,
@@ -656,13 +681,14 @@ class Menubutton(Widget):
         state: str = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        text: float | str = ...,
+        text: FloatInt | str = ...,
         textvariable: tkinter.Variable = ...,
         underline: int = ...,
         width: int | Literal[""] = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
 
 class Notebook(Widget):
@@ -679,6 +705,7 @@ class Notebook(Widget):
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
         width: int = 0,
     ) -> None: ...
+
     @overload
     def configure(
         self,
@@ -693,6 +720,7 @@ class Notebook(Widget):
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
     def add(
         self,
@@ -734,6 +762,7 @@ class Panedwindow(Widget, tkinter.PanedWindow):
         width: int = 0,
     ) -> None: ...
     def add(self, child: tkinter.Widget, *, weight: int = ..., **kw) -> None: ...
+
     @overload  # type: ignore[override]
     def configure(
         self,
@@ -747,6 +776,7 @@ class Panedwindow(Widget, tkinter.PanedWindow):
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     # config must be copy/pasted, otherwise ttk.Panedwindow().config is mypy error (don't know why)
     @overload  # type: ignore[override]
     def config(
@@ -761,6 +791,7 @@ class Panedwindow(Widget, tkinter.PanedWindow):
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def config(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     forget = tkinter.PanedWindow.forget
     def insert(self, pos, child, **kw) -> None: ...
     def pane(self, pane, option=None, **kw): ...
@@ -773,40 +804,54 @@ class Progressbar(Widget):
         self,
         master: tkinter.Misc | None = None,
         *,
+        anchor: Literal["nw", "n", "ne", "w", "center", "e", "sw", "s", "se"] = ...,  # new in Tcl/Tk 9.0
         class_: str = "",
         cursor: tkinter._Cursor = "",
-        length: float | str = 100,
-        maximum: float = 100,
+        font: _FontDescription = ...,  # new in Tcl/Tk 9.0
+        foreground: str = ...,  # new in Tcl/Tk 9.0
+        justify: Literal["left", "center", "right"] = ...,  # new in Tcl/Tk 9.0
+        length: FloatInt | str = 100,
+        maximum: FloatInt = 100,
         mode: Literal["determinate", "indeterminate"] = "determinate",
         name: str = ...,
         orient: Literal["horizontal", "vertical"] = "horizontal",
         phase: int = 0,  # docs say read-only but assigning int to this works
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = "",
-        value: float = 0.0,
+        text: FloatInt | str = "",  # new in Tcl/Tk 9.0
+        value: FloatInt = 0.0,
         variable: tkinter.IntVar | tkinter.DoubleVar = ...,
+        wraplength: FloatInt | str = ...,  # new in Tcl/Tk 9.0
     ) -> None: ...
+
     @overload
     def configure(
         self,
         cnf: dict[str, Any] | None = None,
         *,
+        anchor: Literal["nw", "n", "ne", "w", "center", "e", "sw", "s", "se"] = ...,  # new in Tcl/Tk 9.0
         cursor: tkinter._Cursor = ...,
-        length: float | str = ...,
-        maximum: float = ...,
+        font: _FontDescription = ...,  # new in Tcl/Tk 9.0
+        foreground: str = ...,  # new in Tcl/Tk 9.0
+        justify: Literal["left", "center", "right"] = ...,  # new in Tcl/Tk 9.0
+        length: FloatInt | str = ...,
+        maximum: FloatInt = ...,
         mode: Literal["determinate", "indeterminate"] = ...,
         orient: Literal["horizontal", "vertical"] = ...,
         phase: int = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        value: float = ...,
+        text: FloatInt | str = ...,  # new in Tcl/Tk 9.0
+        value: FloatInt = ...,
         variable: tkinter.IntVar | tkinter.DoubleVar = ...,
+        wraplength: FloatInt | str = ...,  # new in Tcl/Tk 9.0
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
     def start(self, interval: Literal["idle"] | int | None = None) -> None: ...
-    def step(self, amount: float | None = None) -> None: ...
+    def step(self, amount: FloatInt | None = None) -> None: ...
     def stop(self) -> None: ...
 
 class Radiobutton(Widget):
@@ -824,13 +869,14 @@ class Radiobutton(Widget):
         state: str = "normal",
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        text: float | str = "",
+        text: FloatInt | str = "",
         textvariable: tkinter.Variable = ...,
         underline: int = -1,
         value: Any = "1",
         variable: tkinter.Variable | Literal[""] = ...,
         width: int | Literal[""] = "",
     ) -> None: ...
+
     @overload
     def configure(
         self,
@@ -844,7 +890,7 @@ class Radiobutton(Widget):
         state: str = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        text: float | str = ...,
+        text: FloatInt | str = ...,
         textvariable: tkinter.Variable = ...,
         underline: int = ...,
         value: Any = ...,
@@ -853,6 +899,7 @@ class Radiobutton(Widget):
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
     def invoke(self) -> Any: ...
 
@@ -865,17 +912,18 @@ class Scale(Widget, tkinter.Scale):  # type: ignore[misc]
         class_: str = "",
         command: str | Callable[[str], object] = "",
         cursor: tkinter._Cursor = "",
-        from_: float = 0,
-        length: float | str = 100,
+        from_: FloatInt = 0,
+        length: FloatInt | str = 100,
         name: str = ...,
         orient: Literal["horizontal", "vertical"] = "horizontal",
         state: str = ...,  # undocumented
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        to: float = 1.0,
-        value: float = 0,
+        to: FloatInt = 1.0,
+        value: FloatInt = 0,
         variable: tkinter.IntVar | tkinter.DoubleVar = ...,
     ) -> None: ...
+
     @overload  # type: ignore[override]
     def configure(
         self,
@@ -883,18 +931,19 @@ class Scale(Widget, tkinter.Scale):  # type: ignore[misc]
         *,
         command: str | Callable[[str], object] = ...,
         cursor: tkinter._Cursor = ...,
-        from_: float = ...,
-        length: float | str = ...,
+        from_: FloatInt = ...,
+        length: FloatInt | str = ...,
         orient: Literal["horizontal", "vertical"] = ...,
         state: str = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        to: float = ...,
-        value: float = ...,
+        to: FloatInt = ...,
+        value: FloatInt = ...,
         variable: tkinter.IntVar | tkinter.DoubleVar = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     # config must be copy/pasted, otherwise ttk.Scale().config is mypy error (don't know why)
     @overload  # type: ignore[override]
     def config(
@@ -903,18 +952,19 @@ class Scale(Widget, tkinter.Scale):  # type: ignore[misc]
         *,
         command: str | Callable[[str], object] = ...,
         cursor: tkinter._Cursor = ...,
-        from_: float = ...,
-        length: float | str = ...,
+        from_: FloatInt = ...,
+        length: FloatInt | str = ...,
         orient: Literal["horizontal", "vertical"] = ...,
         state: str = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        to: float = ...,
-        value: float = ...,
+        to: FloatInt = ...,
+        value: FloatInt = ...,
         variable: tkinter.IntVar | tkinter.DoubleVar = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def config(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     def get(self, x: int | None = None, y: int | None = None) -> float: ...
 
 # type ignore, because identify() methods of Widget and tkinter.Scale are incompatible
@@ -931,6 +981,7 @@ class Scrollbar(Widget, tkinter.Scrollbar):  # type: ignore[misc]
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = "",
     ) -> None: ...
+
     @overload  # type: ignore[override]
     def configure(
         self,
@@ -944,6 +995,7 @@ class Scrollbar(Widget, tkinter.Scrollbar):  # type: ignore[misc]
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     # config must be copy/pasted, otherwise ttk.Scrollbar().config is mypy error (don't know why)
     @overload  # type: ignore[override]
     def config(
@@ -971,6 +1023,7 @@ class Separator(Widget):
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = "",
     ) -> None: ...
+
     @overload
     def configure(
         self,
@@ -983,6 +1036,7 @@ class Separator(Widget):
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
 
 class Sizegrip(Widget):
@@ -996,6 +1050,7 @@ class Sizegrip(Widget):
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = "",
     ) -> None: ...
+
     @overload
     def configure(
         self,
@@ -1007,6 +1062,7 @@ class Sizegrip(Widget):
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
 
 class Spinbox(Entry):
@@ -1022,9 +1078,9 @@ class Spinbox(Entry):
         font: _FontDescription = ...,  # undocumented
         foreground: str = ...,  # undocumented
         format: str = "",
-        from_: float = 0,
-        increment: float = 1,
-        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,  # undocumented
+        from_: FloatInt = 0,
+        increment: FloatInt = 1,
+        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], object] = ...,  # undocumented
         justify: Literal["left", "center", "right"] = ...,  # undocumented
         name: str = ...,
         show=...,  # undocumented
@@ -1032,14 +1088,15 @@ class Spinbox(Entry):
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
         textvariable: tkinter.Variable = ...,  # undocumented
-        to: float = 0,
+        to: FloatInt = 0,
         validate: Literal["none", "focus", "focusin", "focusout", "key", "all"] = "none",
         validatecommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = "",
         values: list[str] | tuple[str, ...] = ...,
         width: int = ...,  # undocumented
         wrap: bool = False,
-        xscrollcommand: str | Callable[[float, float], object] = "",
+        xscrollcommand: str | Callable[[FloatInt, FloatInt], object] = "",
     ) -> None: ...
+
     @overload  # type: ignore[override]
     def configure(
         self,
@@ -1052,25 +1109,26 @@ class Spinbox(Entry):
         font: _FontDescription = ...,
         foreground: str = ...,
         format: str = ...,
-        from_: float = ...,
-        increment: float = ...,
-        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,
+        from_: FloatInt = ...,
+        increment: FloatInt = ...,
+        invalidcommand: str | list[str] | tuple[str, ...] | Callable[[], object] = ...,
         justify: Literal["left", "center", "right"] = ...,
         show=...,
         state: str = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
         textvariable: tkinter.Variable = ...,
-        to: float = ...,
+        to: FloatInt = ...,
         validate: Literal["none", "focus", "focusin", "focusout", "key", "all"] = ...,
         validatecommand: str | list[str] | tuple[str, ...] | Callable[[], bool] = ...,
         values: list[str] | tuple[str, ...] = ...,
         width: int = ...,
         wrap: bool = ...,
-        xscrollcommand: str | Callable[[float, float], object] = ...,
+        xscrollcommand: str | Callable[[FloatInt, FloatInt], object] = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure  # type: ignore[assignment]
     def set(self, value: Any) -> None: ...
 
@@ -1126,9 +1184,10 @@ class Treeview(Widget, tkinter.XView, tkinter.YView):
         show: Literal["tree", "headings", "tree headings", ""] | list[str] | tuple[str, ...] = ("tree", "headings"),
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        xscrollcommand: str | Callable[[float, float], object] = "",
-        yscrollcommand: str | Callable[[float, float], object] = "",
+        xscrollcommand: str | Callable[[FloatInt, FloatInt], object] = "",
+        yscrollcommand: str | Callable[[FloatInt, FloatInt], object] = "",
     ) -> None: ...
+
     @overload
     def configure(
         self,
@@ -1143,15 +1202,17 @@ class Treeview(Widget, tkinter.XView, tkinter.YView):
         show: Literal["tree", "headings", "tree headings", ""] | list[str] | tuple[str, ...] = ...,
         style: str = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        xscrollcommand: str | Callable[[float, float], object] = ...,
-        yscrollcommand: str | Callable[[float, float], object] = ...,
+        xscrollcommand: str | Callable[[FloatInt, FloatInt], object] = ...,
+        yscrollcommand: str | Callable[[FloatInt, FloatInt], object] = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
+
     config = configure
     def bbox(self, item: str | int, column: str | int | None = None) -> tuple[int, int, int, int] | Literal[""]: ...  # type: ignore[override]
     def get_children(self, item: str | int | None = None) -> tuple[str, ...]: ...
     def set_children(self, item: str | int, *newchildren: str | int) -> None: ...
+
     @overload
     def column(self, column: str | int, option: Literal["width", "minwidth"]) -> int: ...
     @overload
@@ -1174,13 +1235,16 @@ class Treeview(Widget, tkinter.XView, tkinter.YView):
         anchor: Literal["nw", "n", "ne", "w", "center", "e", "sw", "s", "se"] = ...,
         # id is read-only
     ) -> _TreeviewColumnDict | None: ...
+
     def delete(self, *items: str | int) -> None: ...
     def detach(self, *items: str | int) -> None: ...
     def exists(self, item: str | int) -> bool: ...
+
     @overload  # type: ignore[override]
     def focus(self, item: None = None) -> str: ...  # can return empty string
     @overload
     def focus(self, item: str | int) -> Literal[""]: ...
+
     @overload
     def heading(self, column: str | int, option: Literal["text"]) -> str: ...
     @overload
@@ -1204,6 +1268,7 @@ class Treeview(Widget, tkinter.XView, tkinter.YView):
         anchor: Literal["nw", "n", "ne", "w", "center", "e", "sw", "s", "se"] = ...,
         command: str | Callable[[], object] = ...,
     ) -> None: ...
+
     # Internal Method. Leave untyped:
     def identify(self, component, x, y): ...  # type: ignore[override]
     def identify_row(self, y: int) -> str: ...
@@ -1224,6 +1289,7 @@ class Treeview(Widget, tkinter.XView, tkinter.YView):
         open: bool = ...,
         tags: str | list[str] | tuple[str, ...] = ...,
     ) -> str: ...
+
     @overload
     def item(self, item: str | int, option: Literal["text"]) -> str: ...
     @overload
@@ -1250,6 +1316,7 @@ class Treeview(Widget, tkinter.XView, tkinter.YView):
         open: bool = ...,
         tags: str | list[str] | tuple[str, ...] = ...,
     ) -> None: ...
+
     def move(self, item: str | int, parent: str, index: int | Literal["end"]) -> None: ...
     reattach = move
     def next(self, item: str | int) -> str: ...  # returning empty string means last item
@@ -1257,28 +1324,34 @@ class Treeview(Widget, tkinter.XView, tkinter.YView):
     def prev(self, item: str | int) -> str: ...  # returning empty string means first item
     def see(self, item: str | int) -> None: ...
     def selection(self) -> tuple[str, ...]: ...
+
     @overload
     def selection_set(self, items: list[str] | tuple[str, ...] | list[int] | tuple[int, ...], /) -> None: ...
     @overload
     def selection_set(self, *items: str | int) -> None: ...
+
     @overload
     def selection_add(self, items: list[str] | tuple[str, ...] | list[int] | tuple[int, ...], /) -> None: ...
     @overload
     def selection_add(self, *items: str | int) -> None: ...
+
     @overload
     def selection_remove(self, items: list[str] | tuple[str, ...] | list[int] | tuple[int, ...], /) -> None: ...
     @overload
     def selection_remove(self, *items: str | int) -> None: ...
+
     @overload
     def selection_toggle(self, items: list[str] | tuple[str, ...] | list[int] | tuple[int, ...], /) -> None: ...
     @overload
     def selection_toggle(self, *items: str | int) -> None: ...
+
     @overload
     def set(self, item: str | int, column: None = None, value: None = None) -> dict[str, Any]: ...
     @overload
     def set(self, item: str | int, column: str | int, value: None = None) -> Any: ...
     @overload
     def set(self, item: str | int, column: str | int, value: Any) -> Literal[""]: ...
+
     # There's no tag_unbind() or 'add' argument for whatever reason.
     # Also, it's 'callback' instead of 'func' here.
     @overload
@@ -1289,6 +1362,7 @@ class Treeview(Widget, tkinter.XView, tkinter.YView):
     def tag_bind(self, tagname: str, sequence: str | None, callback: str) -> None: ...
     @overload
     def tag_bind(self, tagname: str, *, callback: str) -> None: ...
+
     @overload
     def tag_configure(self, tagname: str, option: Literal["foreground", "background"]) -> str: ...
     @overload
@@ -1307,6 +1381,7 @@ class Treeview(Widget, tkinter.XView, tkinter.YView):
         font: _FontDescription = ...,
         image: tkinter._Image | str = ...,
     ) -> _TreeviewTagDict | MaybeNone: ...  # can be None but annoying to check
+
     @overload
     def tag_has(self, tagname: str, item: None = None) -> tuple[str, ...]: ...
     @overload
@@ -1321,37 +1396,51 @@ class LabeledScale(Frame):
         self,
         master: tkinter.Misc | None = None,
         variable: tkinter.IntVar | tkinter.DoubleVar | None = None,
-        from_: float = 0,
-        to: float = 10,
+        from_: FloatInt = 0,
+        to: FloatInt = 10,
         *,
-        border: float | str = ...,
-        borderwidth: float | str = ...,
+        border: FloatInt | str = ...,
+        borderwidth: FloatInt | str = ...,
         class_: str = "",
         compound: Literal["top", "bottom"] = "top",
         cursor: tkinter._Cursor = "",
-        height: float | str = 0,
+        height: FloatInt | str = 0,
         name: str = ...,
         padding: _Padding = ...,
         relief: Literal["raised", "sunken", "flat", "ridge", "solid", "groove"] = ...,
         style: str = "",
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = "",
-        width: float | str = 0,
+        width: FloatInt | str = 0,
     ) -> None: ...
     # destroy is overridden, signature does not change
     value: Any
 
 class OptionMenu(Menubutton):
-    def __init__(
-        self,
-        master: tkinter.Misc | None,
-        variable: tkinter.StringVar,
-        default: str | None = None,
-        *values: str,
-        # rest of these are keyword-only because *args syntax used above
-        style: str = "",
-        direction: Literal["above", "below", "left", "right", "flush"] = "below",
-        command: Callable[[tkinter.StringVar], object] | None = None,
-    ) -> None: ...
+    if sys.version_info >= (3, 14):
+        def __init__(
+            self,
+            master: tkinter.Misc | None,
+            variable: tkinter.StringVar,
+            default: str | None = None,
+            *values: str,
+            # rest of these are keyword-only because *args syntax used above
+            style: str = "",
+            direction: Literal["above", "below", "left", "right", "flush"] = "below",
+            command: Callable[[str], object] | None = None,
+            name: str | None = None,
+        ) -> None: ...
+    else:
+        def __init__(
+            self,
+            master: tkinter.Misc | None,
+            variable: tkinter.StringVar,
+            default: str | None = None,
+            *values: str,
+            # rest of these are keyword-only because *args syntax used above
+            style: str = "",
+            direction: Literal["above", "below", "left", "right", "flush"] = "below",
+            command: Callable[[str], object] | None = None,
+        ) -> None: ...
     # configure, config, cget, destroy are inherited from Menubutton
     # destroy and __setitem__ are overridden, signature does not change
     def set_menu(self, default: str | None = None, *values: str) -> None: ...

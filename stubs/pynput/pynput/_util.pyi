@@ -1,10 +1,10 @@
 import threading
-from _typeshed import OptExcInfo
+from _typeshed import FloatInt, OptExcInfo
 from collections.abc import Callable
 from queue import Queue
 from types import ModuleType, TracebackType
-from typing import Any, ClassVar, Generic, TypedDict, TypeVar, type_check_only
-from typing_extensions import ParamSpec, Self
+from typing import Any, ClassVar, Generic, ParamSpec, TypedDict, TypeVar, type_check_only
+from typing_extensions import Self
 
 _T = TypeVar("_T")
 _AbstractListenerT = TypeVar("_AbstractListenerT", bound=AbstractListener)
@@ -48,7 +48,7 @@ class AbstractListener(threading.Thread):
     def _mark_ready(self) -> None: ...  # undocumented
     def _run(self) -> None: ...  # undocumented
     def _stop_platform(self) -> None: ...  # undocumented
-    def join(self, timeout: float | None = None, *args: Any) -> None: ...
+    def join(self, timeout: FloatInt | None = None, *args: Any) -> None: ...
 
 class Events(Generic[_T, _AbstractListenerT]):
     _Listener: type[_AbstractListenerT] | None  # undocumented
@@ -67,7 +67,7 @@ class Events(Generic[_T, _AbstractListenerT]):
     ) -> None: ...
     def __iter__(self) -> Self: ...
     def __next__(self) -> _T: ...
-    def get(self, timeout: float | None = None) -> _T | None: ...
+    def get(self, timeout: FloatInt | None = None) -> _T | None: ...
     def _event_mapper(self, event: Callable[_P, object]) -> Callable[_P, None]: ...
 
 class NotifierMixin: ...

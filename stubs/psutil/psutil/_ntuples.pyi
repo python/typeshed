@@ -1,5 +1,5 @@
 import sys
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from socket import AddressFamily, SocketKind
 from typing import Any, NamedTuple
 
@@ -10,7 +10,7 @@ class sswap(NamedTuple):
     total: int
     used: int
     free: int
-    percent: float
+    percent: FloatInt
     sin: int
     sout: int
 
@@ -18,7 +18,7 @@ class sdiskusage(NamedTuple):
     total: int
     used: int
     free: int
-    percent: float
+    percent: FloatInt
 
 # redefine for linux:
 if sys.platform != "linux":
@@ -50,7 +50,7 @@ class suser(NamedTuple):
     name: str
     terminal: str | None
     host: str | None
-    started: float
+    started: FloatInt
     pid: str
 
 class sconn(NamedTuple):
@@ -83,15 +83,15 @@ class scpustats(NamedTuple):
     syscalls: int
 
 class scpufreq(NamedTuple):
-    current: float
-    min: float
-    max: float
+    current: FloatInt
+    min: FloatInt
+    max: FloatInt
 
 class shwtemp(NamedTuple):
     label: str
-    current: float
-    high: float | None
-    critical: float | None
+    current: FloatInt
+    high: FloatInt | None
+    critical: FloatInt | None
 
 class sbattery(NamedTuple):
     percent: int
@@ -104,23 +104,23 @@ class sfan(NamedTuple):
 
 if sys.platform == "win32":
     class pheap(NamedTuple):
-        heap_used: Incomplete
-        mmap_used: Incomplete
-        heap_count: Incomplete
+        heap_used: int
+        mmap_used: int
+        heap_count: int
 
 else:
     # if LINUX or MACOS or BSD:
     class pheap(NamedTuple):
-        heap_used: Incomplete
-        mmap_used: Incomplete
+        heap_used: int
+        mmap_used: int
 
 # redefine for linux:
 if sys.platform != "linux":
     class pcputimes(NamedTuple):
-        user: float
-        system: float
-        children_user: float
-        children_system: float
+        user: FloatInt
+        system: FloatInt
+        children_user: FloatInt
+        children_system: FloatInt
 
     class popenfile(NamedTuple):
         path: str
@@ -128,8 +128,8 @@ if sys.platform != "linux":
 
 class pthread(NamedTuple):
     id: int
-    user_time: float
-    system_time: float
+    user_time: FloatInt
+    system_time: FloatInt
 
 class puids(NamedTuple):
     real: int
@@ -173,21 +173,21 @@ if sys.platform == "linux":
     class scputimes(NamedTuple):
         # Note: scputimes has different fields depending on exactly how Linux
         # is setup, but we'll include the "complete" set of fields
-        user: float
-        nice: float
-        system: float
-        idle: float
-        iowait: float
-        irq: float
-        softirq: float
-        steal: float
-        guest: float
-        guest_nice: float
+        user: FloatInt
+        nice: FloatInt
+        system: FloatInt
+        idle: FloatInt
+        iowait: FloatInt
+        irq: FloatInt
+        softirq: FloatInt
+        steal: FloatInt
+        guest: FloatInt
+        guest_nice: FloatInt
 
     class svmem(NamedTuple):
         total: int
         available: int
-        percent: float
+        percent: FloatInt
         used: int
         free: int
         active: int
@@ -237,32 +237,32 @@ if sys.platform == "linux":
         swap: int
 
     class pmmap_grouped(NamedTuple):
-        path: Incomplete
-        rss: Incomplete
-        size: Incomplete
-        pss: Incomplete
-        shared_clean: Incomplete
-        shared_dirty: Incomplete
-        private_clean: Incomplete
-        private_dirty: Incomplete
-        referenced: Incomplete
-        anonymous: Incomplete
-        swap: Incomplete
+        path: str
+        rss: int
+        size: int
+        pss: int
+        shared_clean: int
+        shared_dirty: int
+        private_clean: int
+        private_dirty: int
+        referenced: int
+        anonymous: int
+        swap: int
 
     class pmmap_ext(NamedTuple):
-        addr: Incomplete
-        perms: Incomplete
-        path: Incomplete
-        rss: Incomplete
-        size: Incomplete
-        pss: Incomplete
-        shared_clean: Incomplete
-        shared_dirty: Incomplete
-        private_clean: Incomplete
-        private_dirty: Incomplete
-        referenced: Incomplete
-        anonymous: Incomplete
-        swap: Incomplete
+        addr: str
+        perms: str
+        path: str
+        rss: int
+        size: int
+        pss: int
+        shared_clean: int
+        shared_dirty: int
+        private_clean: int
+        private_dirty: int
+        referenced: int
+        anonymous: int
+        swap: int
 
     class pio(NamedTuple):
         read_count: int
@@ -273,24 +273,24 @@ if sys.platform == "linux":
         write_chars: int
 
     class pcputimes(NamedTuple):
-        user: float
-        system: float
-        children_user: float
-        children_system: float
-        iowait: float
+        user: FloatInt
+        system: FloatInt
+        children_user: FloatInt
+        children_system: FloatInt
+        iowait: FloatInt
 
 elif sys.platform == "win32":
     class scputimes(NamedTuple):
-        user: float
-        system: float
-        idle: float
-        interrupt: float
-        dpc: float
+        user: FloatInt
+        system: FloatInt
+        idle: FloatInt
+        interrupt: FloatInt
+        dpc: FloatInt
 
     class svmem(NamedTuple):
         total: int
         available: int
-        percent: float
+        percent: FloatInt
         used: int
         free: int
 
@@ -324,14 +324,14 @@ elif sys.platform == "win32":
         uss: int
 
     class pmmap_grouped(NamedTuple):
-        path: Incomplete
-        rss: Incomplete
+        path: str
+        rss: int
 
     class pmmap_ext(NamedTuple):
-        addr: Incomplete
-        perms: Incomplete
-        path: Incomplete
-        rss: Incomplete
+        addr: str
+        perms: str
+        path: str
+        rss: int
 
     class pio(NamedTuple):
         read_count: int
@@ -343,15 +343,15 @@ elif sys.platform == "win32":
 
 elif sys.platform == "darwin":
     class scputimes(NamedTuple):
-        user: float
-        nice: float
-        system: float
-        idle: float
+        user: FloatInt
+        nice: FloatInt
+        system: FloatInt
+        idle: FloatInt
 
     class svmem(NamedTuple):
         total: int
         available: int
-        percent: float
+        percent: FloatInt
         used: int
         free: int
         active: int

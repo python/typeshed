@@ -1,13 +1,13 @@
 import sys
-from _typeshed import FileDescriptor, StrOrBytesPath
+from _typeshed import FileDescriptor, FloatInt, StrOrBytesPath
 from collections.abc import Callable
 from types import TracebackType
-from typing import Any, Literal, Protocol, overload
-from typing_extensions import TypeAlias, TypeVarTuple, Unpack
+from typing import Any, Literal, Protocol, TypeAlias, overload, type_check_only
+from typing_extensions import TypeVarTuple, Unpack
 
 _Ts = TypeVarTuple("_Ts")
 
-# gevent uses zope.interface interanlly which does not work well with type checkers
+# gevent uses zope.interface internally which does not work well with type checkers
 # partially due to the odd call signatures without self and partially due to them
 # behaving essentially like a Protocol, so a mypy plugin is necessary to type check
 # them correctly, and then you still have to give up on some valuable features due
@@ -19,6 +19,7 @@ _Ts = TypeVarTuple("_Ts")
 # properties and methods that are available on all event loops, so these have
 # been added as well, instead of completely mirroring the internal interface
 
+@type_check_only
 class _Loop(Protocol):  # noqa: Y046
     @property
     def approx_timer_resolution(self) -> float: ...
@@ -50,7 +51,7 @@ class _Loop(Protocol):  # noqa: Y046
     def destroy(self) -> None: ...
     def io(self, fd: FileDescriptor, events: int, ref: bool = True, priority: int | None = None) -> _IoWatcher: ...
     def closing_fd(self, fd: FileDescriptor) -> bool: ...
-    def timer(self, after: float, repeat: float = 0.0, ref: bool = True, priority: int | None = None) -> _TimerWatcher: ...
+    def timer(self, after: FloatInt, repeat: FloatInt = 0.0, ref: bool = True, priority: int | None = None) -> _TimerWatcher: ...
     def signal(self, signum: int, ref: bool = True, priority: int | None = None) -> _Watcher: ...
     def idle(self, ref: bool = True, priority: int | None = None) -> _Watcher: ...
     def prepare(self, ref: bool = True, priority: int | None = None) -> _Watcher: ...
@@ -61,11 +62,12 @@ class _Loop(Protocol):  # noqa: Y046
         def install_sigchld(self) -> None: ...
 
     def async_(self, ref: bool = True, priority: int | None = None) -> _AsyncWatcher: ...
-    def stat(self, path: str, interval: float = 0.0, ref: bool = True, priority: bool | None = ...) -> _StatWatcher: ...
+    def stat(self, path: str, interval: FloatInt = 0.0, ref: bool = True, priority: bool | None = ...) -> _StatWatcher: ...
     def run_callback(self, func: Callable[[Unpack[_Ts]], Any], *args: Unpack[_Ts]) -> _Callback: ...
     def run_callback_threadsafe(self, func: Callable[[Unpack[_Ts]], Any], *args: Unpack[_Ts]) -> _Callback: ...
     def fileno(self) -> FileDescriptor | None: ...
 
+@type_check_only
 class _Watcher(Protocol):
     # while IWatcher allows for kwargs the actual implementation does not...
     def start(self, callback: Callable[[Unpack[_Ts]], Any], *args: Unpack[_Ts]) -> None: ...
@@ -73,6 +75,7 @@ class _Watcher(Protocol):
     def close(self) -> None: ...
 
 # this matches Intersection[_Watcher, TimerMixin]
+@type_check_only
 class _TimerWatcher(_Watcher, Protocol):
     # this has one specific allowed keyword argument, if it is given we don't try to check
     # the passed in arguments, but if it isn't passed in, then we do.
@@ -80,14 +83,17 @@ class _TimerWatcher(_Watcher, Protocol):
     def start(self, callback: Callable[[Unpack[_Ts]], Any], *args: Unpack[_Ts], update: bool) -> None: ...
     @overload
     def start(self, callback: Callable[[Unpack[_Ts]], Any], *args: Unpack[_Ts]) -> None: ...
+
     @overload
     def again(self, callback: Callable[[Unpack[_Ts]], Any], *args: Unpack[_Ts], update: bool) -> None: ...
     @overload
     def again(self, callback: Callable[[Unpack[_Ts]], Any], *args: Unpack[_Ts]) -> None: ...
 
 # this matches Intersection[_Watcher, IoMixin]
+@type_check_only
 class _IoWatcher(_Watcher, Protocol):
     EVENT_MASK: int
+
     # pass_events means the first argument of the callback needs to be an integer, but we can't
     # type check the other passed in args in this case
     @overload
@@ -96,6 +102,7 @@ class _IoWatcher(_Watcher, Protocol):
     def start(self, callback: Callable[[Unpack[_Ts]], Any], *args: Unpack[_Ts]) -> None: ...
 
 # this matches Intersection[_Watcher, ChildMixin]
+@type_check_only
 class _ChildWatcher(_Watcher, Protocol):
     @property
     def pid(self) -> int: ...
@@ -105,6 +112,7 @@ class _ChildWatcher(_Watcher, Protocol):
     def rstatus(self) -> int: ...
 
 # this matches Intersection[_Watcher, AsyncMixin]
+@type_check_only
 class _AsyncWatcher(_Watcher, Protocol):
     def send(self) -> None: ...
     def send_ignoring_arg(self, ignored: object, /) -> None: ...
@@ -112,11 +120,13 @@ class _AsyncWatcher(_Watcher, Protocol):
     def pending(self) -> bool: ...
 
 # all implementations return something of this shape
+@type_check_only
 class _StatResult(Protocol):
     @property
     def st_nlink(self) -> int: ...
 
 # this matches Intersection[_Watcher, StatMixin]
+@type_check_only
 class _StatWatcher(_Watcher, Protocol):
     @property
     def path(self) -> StrOrBytesPath: ...
@@ -127,6 +137,7 @@ class _StatWatcher(_Watcher, Protocol):
     @property
     def interval(self) -> float: ...
 
+@type_check_only
 class _Callback(Protocol):
     pending: bool
     def stop(self) -> None: ...
@@ -137,6 +148,7 @@ _SockAddr: TypeAlias = _FullSockAddr | tuple[str, int]
 _AddrinfoResult: TypeAlias = list[tuple[int, int, int, str, _SockAddr]]  # family, type, protocol, cname, sockaddr
 _NameinfoResult: TypeAlias = tuple[str, str]
 
+@type_check_only
 class _Resolver(Protocol):  # noqa: Y046
     def close(self) -> None: ...
     def gethostbyname(self, hostname: str, family: int = 2) -> str: ...

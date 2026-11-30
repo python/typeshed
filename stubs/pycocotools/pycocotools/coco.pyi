@@ -1,7 +1,7 @@
+from _typeshed import FloatInt
 from collections.abc import Collection, Sequence
 from pathlib import Path
-from typing import Generic, Literal, TypedDict, TypeVar, overload, type_check_only
-from typing_extensions import TypeAlias
+from typing import Any, Generic, Literal, TypeAlias, TypedDict, TypeVar, overload, type_check_only
 
 import numpy as np
 import numpy.typing as npt
@@ -17,7 +17,7 @@ class _Image(TypedDict):
     height: int
     file_name: str
 
-_TPolygonSegmentation: TypeAlias = list[list[float]]
+_TPolygonSegmentation: TypeAlias = list[list[FloatInt]]
 
 @type_check_only
 class _RLE(TypedDict):
@@ -30,8 +30,8 @@ class _Annotation(TypedDict):
     image_id: int
     category_id: int
     segmentation: _TPolygonSegmentation | _RLE | _EncodedRLE
-    area: float
-    bbox: list[float]
+    area: FloatInt
+    bbox: list[FloatInt]
     iscrowd: int
 
 _TSeg = TypeVar("_TSeg", _TPolygonSegmentation, _RLE, _EncodedRLE)
@@ -42,8 +42,8 @@ class _AnnotationG(TypedDict, Generic[_TSeg]):
     image_id: int
     category_id: int
     segmentation: _TSeg
-    area: float
-    bbox: list[float]
+    area: FloatInt
+    bbox: list[FloatInt]
     iscrowd: int
 
 @type_check_only
@@ -72,7 +72,7 @@ class COCO:
         self,
         imgIds: Collection[int] | int = [],
         catIds: Collection[int] | int = [],
-        areaRng: Sequence[float] = [],
+        areaRng: Sequence[FloatInt] = [],
         iscrowd: bool | None = None,
     ) -> list[int]: ...
     def getCatIds(
@@ -83,13 +83,15 @@ class COCO:
     def loadCats(self, ids: Collection[int] | int = []) -> list[_Category]: ...
     def loadImgs(self, ids: Collection[int] | int = []) -> list[_Image]: ...
     def showAnns(self, anns: Sequence[_Annotation], draw_bbox: bool = False) -> None: ...
-    def loadRes(self, resFile: str) -> COCO: ...
+    def loadRes(self, resFile: str | npt.NDArray[np.float64] | list[dict[str, Any]]) -> COCO: ...
     def download(self, tarDir: str | None = None, imgIds: Collection[int] = []) -> Literal[-1] | None: ...
     def loadNumpyAnnotations(self, data: npt.NDArray[np.float64]) -> list[_Annotation]: ...
+
     @overload
     def annToRLE(self, ann: _AnnotationG[_RLE]) -> _RLE: ...
     @overload
     def annToRLE(self, ann: _AnnotationG[_EncodedRLE]) -> _EncodedRLE: ...
     @overload
     def annToRLE(self, ann: _AnnotationG[_TPolygonSegmentation]) -> _EncodedRLE: ...
+
     def annToMask(self, ann: _Annotation) -> npt.NDArray[np.uint8]: ...
