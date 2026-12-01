@@ -1,9 +1,12 @@
 from _typeshed import Incomplete
 from collections.abc import Callable, Generator
+from typing import TypeVar
 
 from ..utils import ObjectWrapper
 
 __all__ = ["tenumerate", "tzip", "tmap"]
+
+_T = TypeVar("_T")
 
 class DummyTqdmFile(ObjectWrapper):
     def __init__(self, wrapped) -> None: ...
@@ -12,4 +15,4 @@ class DummyTqdmFile(ObjectWrapper):
 
 def tenumerate(iterable, start: int = 0, total=None, tqdm_class: type[Incomplete] = ..., **tqdm_kwargs): ...
 def tzip(iter1, *iter2plus, **tqdm_kwargs) -> Generator[Incomplete]: ...
-def tmap(function: Callable[..., Incomplete], *sequences, **tqdm_kwargs) -> Generator[Incomplete]: ...
+def tmap(function: Callable[..., _T], *sequences, **tqdm_kwargs) -> Generator[_T]: ...
