@@ -1,3 +1,4 @@
+import builtins
 import sys
 import types
 from _typeshed import ReadableBuffer, SupportsRead, SupportsWrite
@@ -6,9 +7,7 @@ from typing import Any, Final, TypeAlias
 version: Final[int]
 
 if sys.version_info >= (3, 15):
-    from builtins import frozendict
-
-    _MarshallableMapping: TypeAlias = dict[Any, Any] | frozendict[Any, Any]
+    _MarshallableMapping: TypeAlias = dict[Any, Any] | builtins.frozendict[Any, Any]
 else:
     _MarshallableMapping: TypeAlias = dict[Any, Any]
 

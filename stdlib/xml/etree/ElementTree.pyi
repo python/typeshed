@@ -1,3 +1,4 @@
+import builtins
 import sys
 from _collections_abc import dict_keys
 from _typeshed import FileDescriptorOrPath, ReadableBuffer, SupportsRead, SupportsWrite
@@ -5,9 +6,6 @@ from collections.abc import Callable, Generator, ItemsView, Iterable, Iterator, 
 from typing import Any, Final, Generic, Literal, Protocol, SupportsIndex, TypeAlias, TypeGuard, TypeVar, overload, type_check_only
 from typing_extensions import deprecated, disjoint_base
 from xml.parsers.expat import XMLParserType
-
-if sys.version_info >= (3, 15):
-    from builtins import frozendict
 
 __all__ = [
     "C14NWriterTarget",
@@ -96,7 +94,7 @@ class Element(Generic[_Tag]):
     text: str | None
     tail: str | None
     if sys.version_info >= (3, 15):
-        def __init__(self, tag: _Tag, attrib: dict[str, str] | frozendict[str, str] = {}, **extra: str) -> None: ...
+        def __init__(self, tag: _Tag, attrib: dict[str, str] | builtins.frozendict[str, str] = {}, **extra: str) -> None: ...
     else:
         def __init__(self, tag: _Tag, attrib: dict[str, str] = {}, **extra: str) -> None: ...
 
