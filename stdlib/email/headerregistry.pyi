@@ -1,3 +1,4 @@
+import builtins
 import sys
 import types
 from _typeshed import Incomplete
@@ -17,9 +18,6 @@ from email.errors import MessageDefect
 from email.policy import Policy
 from typing import ClassVar, Literal, Protocol, type_check_only
 from typing_extensions import Self
-
-if sys.version_info >= (3, 15):
-    from builtins import frozendict
 
 class BaseHeader(str):
     # max_count is actually more of an abstract ClassVar (not defined on the base class, but expected to be defined in subclasses)
@@ -106,7 +104,7 @@ class ParameterizedMIMEHeader:
 
     if sys.version_info >= (3, 15):
         @property
-        def params(self) -> frozendict[str, str]: ...
+        def params(self) -> builtins.frozendict[str, str]: ...
     else:
         @property
         def params(self) -> types.MappingProxyType[str, str]: ...
