@@ -1,5 +1,5 @@
-from abc import ABCMeta, abstractmethod
 from _typeshed import Incomplete
+from abc import ABCMeta, abstractmethod
 from typing import Any, AnyStr
 
 class BaseTagger(metaclass=ABCMeta):
