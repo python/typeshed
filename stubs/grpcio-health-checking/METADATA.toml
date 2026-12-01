@@ -1,3 +1,3 @@
-version = "1.85.*"
+version = "1.86.*"
 upstream-repository = "https://github.com/grpc/grpc"
 dependencies = ["types-grpcio", "types-protobuf"]
