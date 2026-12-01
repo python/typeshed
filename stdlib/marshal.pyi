@@ -5,6 +5,13 @@ from typing import Any, Final, TypeAlias
 
 version: Final[int]
 
+if sys.version_info >= (3, 15):
+    from builtins import frozendict
+
+    _MarshallableMapping: TypeAlias = dict[Any, Any] | frozendict[Any, Any]
+else:
+    _MarshallableMapping: TypeAlias = dict[Any, Any]
+
 _Marshallable: TypeAlias = (
     # handled in w_complex_object() in marshal.c
     int
@@ -14,7 +21,7 @@ _Marshallable: TypeAlias = (
     | str
     | tuple[_Marshallable, ...]
     | list[Any]
-    | dict[Any, Any]
+    | _MarshallableMapping
     | set[Any]
     | frozenset[_Marshallable]
     | types.CodeType

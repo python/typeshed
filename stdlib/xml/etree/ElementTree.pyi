@@ -6,6 +6,9 @@ from typing import Any, Final, Generic, Literal, Protocol, SupportsIndex, TypeAl
 from typing_extensions import deprecated, disjoint_base
 from xml.parsers.expat import XMLParserType
 
+if sys.version_info >= (3, 15):
+    from builtins import frozendict
+
 __all__ = [
     "C14NWriterTarget",
     "Comment",
@@ -92,7 +95,11 @@ class Element(Generic[_Tag]):
     attrib: dict[str, str]
     text: str | None
     tail: str | None
-    def __init__(self, tag: _Tag, attrib: dict[str, str] = {}, **extra: str) -> None: ...
+    if sys.version_info >= (3, 15):
+        def __init__(self, tag: _Tag, attrib: dict[str, str] | frozendict[str, str] = {}, **extra: str) -> None: ...
+    else:
+        def __init__(self, tag: _Tag, attrib: dict[str, str] = {}, **extra: str) -> None: ...
+
     def append(self, subelement: Element[Any], /) -> None: ...
     def clear(self) -> None: ...
     def extend(self, elements: Iterable[Element[Any]], /) -> None: ...
