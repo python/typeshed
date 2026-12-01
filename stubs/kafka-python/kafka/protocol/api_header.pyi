@@ -16,6 +16,8 @@ class ResponseClassRegistry:
     def get_response_class(cls, request_header): ...
 
 class RequestHeader(ApiHeader):
+    # The attributes are created at runtime by the metaclass, from
+    # kafka/protocol/schemas/resources/RequestHeader.json.
     request_api_key: int
     request_api_version: int
     correlation_id: int
@@ -23,4 +25,6 @@ class RequestHeader(ApiHeader):
     def get_response_class(self): ...
 
 class ResponseHeader(ApiHeader):
+    # The attributes are created at runtime by the metaclass, from
+    # kafka/protocol/schemas/resources/ResponseHeader.json.
     correlation_id: int
