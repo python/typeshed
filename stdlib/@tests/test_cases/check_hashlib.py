@@ -33,7 +33,7 @@ def check_new(name: str) -> None:
     assert_type(dynamic.copy().hexdigest(length=16), str)
     dynamic.digest("16")  # type: ignore
 
-    assert_type(_hashlib.new("shake_128", string=b"data").digest(16), bytes)
+    assert_type(_hashlib.new("shake_128", b"data").digest(16), bytes)
     assert_type(_hashlib.new("SHAKE-256").hexdigest(16), str)
     assert_type(_hashlib.new("MD5"), HASH)
     assert_type(_hashlib.new(name).hexdigest(16), str)
