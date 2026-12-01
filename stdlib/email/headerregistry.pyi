@@ -18,6 +18,9 @@ from email.policy import Policy
 from typing import ClassVar, Literal, Protocol, type_check_only
 from typing_extensions import Self
 
+if sys.version_info >= (3, 15):
+    from builtins import frozendict
+
 class BaseHeader(str):
     # max_count is actually more of an abstract ClassVar (not defined on the base class, but expected to be defined in subclasses)
     max_count: ClassVar[Literal[1] | None]
@@ -99,11 +102,15 @@ class MIMEVersionHeader:
 
 class ParameterizedMIMEHeader:
     max_count: ClassVar[Literal[1]]
-    def init(
-        self, name: str, *, parse_tree: TokenList, defects: Iterable[MessageDefect], params: Mapping[str, Incomplete]
-    ) -> None: ...
-    @property
-    def params(self) -> types.MappingProxyType[str, Incomplete]: ...
+    def init(self, name: str, *, parse_tree: TokenList, defects: Iterable[MessageDefect], params: Mapping[str, str]) -> None: ...
+
+    if sys.version_info >= (3, 15):
+        @property
+        def params(self) -> frozendict[str, str]: ...
+    else:
+        @property
+        def params(self) -> types.MappingProxyType[str, str]: ...
+
     @classmethod
     def parse(cls, value: str, kwds: dict[str, Incomplete]) -> None: ...
 
