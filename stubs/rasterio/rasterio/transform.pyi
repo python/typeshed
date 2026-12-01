@@ -1,6 +1,7 @@
+from _typeshed import ConvertibleToInt, FloatInt
 from collections.abc import Callable, Sequence
 from typing import Final, Literal, TypeAlias, overload
-from typing_extensions import Self, deprecated
+from typing_extensions import Self, TypeVar, deprecated
 
 from affine import Affine as Affine
 from rasterio._transform import GCPTransformerBase, RPCTransformerBase
@@ -10,9 +11,10 @@ from rasterio.enums import TransformDirection as TransformDirection, TransformMe
 from rasterio.errors import RasterioDeprecationWarning as RasterioDeprecationWarning
 from rasterio.rpc import RPC
 
-_Sextuple: TypeAlias = tuple[float, float, float, float, float, float]
+_Sextuple: TypeAlias = tuple[FloatInt, FloatInt, FloatInt, FloatInt, FloatInt, FloatInt]
 _OffsetOptions: TypeAlias = Literal["center", "ul", "ur", "ll", "lr"]
-_RoundOperation: TypeAlias = Callable[[float], int]
+_T = TypeVar("_T", default=int)
+_RoundOperation: TypeAlias = Callable[[FloatInt], _T]
 
 IDENTITY: Final[Affine]
 GDAL_IDENTITY: Final[_Sextuple]
@@ -22,17 +24,17 @@ class TransformMethodsMixin:
         self,
         row: int | Sequence[int],
         col: int | Sequence[int],
-        z: float | Sequence[float] | None = None,
+        z: FloatInt | Sequence[FloatInt] | None = None,
         offset: _OffsetOptions = "center",
         transform_method: TransformMethod = ...,
         **rpc_options: _GDALOption,
     ) -> tuple[float, float] | tuple[list[float], list[float]]: ...
     def index(
         self,
-        x: float | Sequence[float],
-        y: float | Sequence[float],
-        z: float | Sequence[float] | None = None,
-        op: _RoundOperation | None = None,
+        x: FloatInt | Sequence[FloatInt],
+        y: FloatInt | Sequence[FloatInt],
+        z: FloatInt | Sequence[FloatInt] | None = None,
+        op: _RoundOperation[ConvertibleToInt] | None = None,
         precision: int | None = None,
         transform_method: TransformMethod = ...,
         **rpc_options: _GDALOption,
@@ -40,27 +42,29 @@ class TransformMethodsMixin:
 
 def tastes_like_gdal(seq: Affine | _Sextuple) -> bool: ...
 def guard_transform(transform: Affine | _Sextuple) -> Affine: ...
-def from_origin(west: float, north: float, xsize: float, ysize: float) -> Affine: ...
-def from_bounds(west: float, south: float, east: float, north: float, width: float, height: float) -> Affine: ...
+def from_origin(west: FloatInt, north: FloatInt, xsize: FloatInt, ysize: FloatInt) -> Affine: ...
+def from_bounds(
+    west: FloatInt, south: FloatInt, east: FloatInt, north: FloatInt, width: FloatInt, height: FloatInt
+) -> Affine: ...
 def array_bounds(height: int, width: int, transform: Affine) -> tuple[float, float, float, float]: ...
 def from_gcps(gcps: Sequence[GroundControlPoint]) -> Affine: ...
 def xy(
     transform: Affine | Sequence[GroundControlPoint] | RPC,
     rows: int | Sequence[int],
     cols: int | Sequence[int],
-    zs: float | Sequence[float] | None = None,
+    zs: FloatInt | Sequence[FloatInt] | None = None,
     offset: _OffsetOptions = "center",
     **rpc_options: _GDALOption,
 ) -> tuple[float, float] | tuple[list[float], list[float]]: ...
 def rowcol(
     transform: Affine | Sequence[GroundControlPoint] | RPC,
-    xs: float | Sequence[float],
-    ys: float | Sequence[float],
-    zs: float | Sequence[float] | None = None,
-    op: _RoundOperation | None = None,
+    xs: FloatInt | Sequence[FloatInt],
+    ys: FloatInt | Sequence[FloatInt],
+    zs: FloatInt | Sequence[FloatInt] | None = None,
+    op: _RoundOperation[_T] | None = None,
     precision: int | None = None,
     **rpc_options: _GDALOption,
-) -> tuple[int, int] | tuple[list[int], list[int]]: ...
+) -> tuple[_T, _T] | tuple[list[_T], list[_T]]: ...
 def get_transformer(
     transform: Affine | Sequence[GroundControlPoint] | RPC, **rpc_options: _GDALOption
 ) -> type[TransformerBase]: ...
@@ -73,28 +77,28 @@ class TransformerBase:
         self,
         rows: int | Sequence[int],
         cols: int | Sequence[int],
-        zs: float | Sequence[float] | None = None,
+        zs: FloatInt | Sequence[FloatInt] | None = None,
         offset: _OffsetOptions = "center",
     ) -> tuple[float, float] | tuple[list[float], list[float]]: ...
 
     @overload
     def rowcol(
         self,
-        xs: float | Sequence[float],
-        ys: float | Sequence[float],
-        zs: float | Sequence[float] | None = None,
-        op: _RoundOperation | None = None,
-    ) -> tuple[int, int] | tuple[list[int], list[int]]: ...
+        xs: FloatInt | Sequence[FloatInt],
+        ys: FloatInt | Sequence[FloatInt],
+        zs: FloatInt | Sequence[FloatInt] | None = None,
+        op: _RoundOperation[_T] | None = None,
+    ) -> tuple[_T, _T] | tuple[list[_T], list[_T]]: ...
     @overload
     @deprecated("The `precision` parameter is unused since rasterio 1.3 and will be removed in 2.0.0.")
     def rowcol(
         self,
-        xs: float | Sequence[float],
-        ys: float | Sequence[float],
-        zs: float | Sequence[float] | None = None,
-        op: _RoundOperation | None = None,
+        xs: FloatInt | Sequence[FloatInt],
+        ys: FloatInt | Sequence[FloatInt],
+        zs: FloatInt | Sequence[FloatInt] | None = None,
+        op: _RoundOperation[_T] | None = None,
         precision: int | None = None,
-    ) -> tuple[int, int] | tuple[list[int], list[int]]: ...
+    ) -> tuple[_T, _T] | tuple[list[_T], list[_T]]: ...
 
 class GDALTransformerBase(TransformerBase):
     def __init__(self) -> None: ...

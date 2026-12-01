@@ -1,3 +1,4 @@
+from _typeshed import FloatInt
 from collections.abc import Collection
 
 from networkx.classes.graph import Graph, _EdgeData, _Node, _NodeData
@@ -8,5 +9,5 @@ __all__ = ["bethe_hessian_matrix"]
 
 @_dispatchable
 def bethe_hessian_matrix(
-    G: Graph[_Node, _NodeData, _EdgeData], r: float | None = None, nodelist: Collection[_Node] | None = None
+    G: Graph[_Node, _NodeData, _EdgeData], r: FloatInt | None = None, nodelist: Collection[_Node] | None = None
 ) -> csr_array: ...

@@ -1,8 +1,9 @@
 from _typeshed import Incomplete, SupportsItems, SupportsKeysAndGetItem, Unused
-from collections.abc import Callable, Collection, Generator, Hashable, Iterable, Iterator
+from collections.abc import Callable, Collection, Generator, Iterable, Iterator
 from typing import Any, Literal, TypeVar, overload
 
 from networkx import _dispatchable
+from networkx._typing import Scalar
 from networkx.algorithms.planarity import PlanarEmbedding
 from networkx.classes.digraph import DiGraph
 from networkx.classes.graph import Graph, _EdgeData, _NBunch, _Node, _NodeData
@@ -63,11 +64,11 @@ def density(G: Graph[_Node, _NodeData, _EdgeData]): ...
 def degree_histogram(G: Graph[_Node, _NodeData, _EdgeData]) -> list[int]: ...
 
 @overload
-def is_directed(G: PlanarEmbedding[Hashable]) -> Literal[False]: ...  # type: ignore[misc] # Incompatible return types
+def is_directed(G: PlanarEmbedding[_Node]) -> Literal[False]: ...  # type: ignore[misc] # Incompatible return types
 @overload
-def is_directed(G: DiGraph[Hashable]) -> Literal[True]: ...  # type: ignore[misc] # Incompatible return types
+def is_directed(G: DiGraph[_Node]) -> Literal[True]: ...  # type: ignore[misc] # Incompatible return types
 @overload
-def is_directed(G: Graph[Hashable]) -> Literal[False]: ...
+def is_directed(G: Graph[_Node]) -> Literal[False]: ...
 
 def freeze(G: Graph[_Node, _NodeData, _EdgeData]): ...
 def is_frozen(G: Graph[Incomplete]) -> bool: ...
@@ -84,15 +85,15 @@ def to_directed(graph): ...
 def to_undirected(graph): ...
 def create_empty_copy(G: Graph[_Node, _NodeData, _EdgeData], with_data: bool = True): ...
 
-# incomplete: Can "Any scalar value" be enforced?
+# Values can be a dict-like mapping or any scalar value when name is provided
 @overload
 def set_node_attributes(
-    G: Graph[Hashable],
-    values: SupportsItems[_Node, Unused],
+    G: Graph[_Node, _NodeData, _EdgeData],
+    values: SupportsItems[_Node, Unused] | Scalar,
     name: str,
     *,
-    backend=None,  # @_dispatchable adds these arguments, but we can't use this decorator with @overload
-    **backend_kwargs,
+    backend: str | None = None,  # @_dispatchable adds these arguments, but we can't use this decorator with @overload
+    **backend_kwargs: Any,
 ) -> None: ...
 @overload
 def set_node_attributes(
@@ -100,8 +101,8 @@ def set_node_attributes(
     values: SupportsItems[_Node, SupportsKeysAndGetItem[Incomplete, Incomplete] | Iterable[tuple[Incomplete, Incomplete]]],
     name: None = None,
     *,
-    backend=None,
-    **backend_kwargs,
+    backend: str | None = None,
+    **backend_kwargs: Any,
 ) -> None: ...
 
 @_dispatchable
@@ -111,25 +112,35 @@ def remove_node_attributes(G: Graph[_Node, _NodeData, _EdgeData], *attr_names, n
 
 @overload
 def set_edge_attributes(
-    G: Graph[_Node, _NodeData, _EdgeData],
-    values: SupportsItems[tuple[_Node, _Node], Incomplete],
-    name: str,
-    *,
-    backend: str | None = None,  # @_dispatchable adds these arguments, but we can't use this decorator with @overload
-    **backend_kwargs,
-) -> None: ...
-@overload
-def set_edge_attributes(
     G: MultiGraph[_Node, _NodeData, _EdgeData],
-    values: dict[tuple[_Node, _Node, Incomplete], Incomplete],
+    values: dict[tuple[_Node, _Node, Incomplete], Incomplete] | Scalar,
     name: str,
     *,
     backend: str | None = None,
-    **backend_kwargs,
+    **backend_kwargs: Any,
 ) -> None: ...
 @overload
 def set_edge_attributes(
-    G: Graph[Hashable], values, name: None = None, *, backend: str | None = None, **backend_kwargs
+    G: Graph[_Node, _NodeData, _EdgeData],
+    values: SupportsItems[tuple[_Node, _Node], Incomplete] | Scalar,
+    name: str,
+    *,
+    backend: str | None = None,  # @_dispatchable adds these arguments, but we can't use this decorator with @overload
+    **backend_kwargs: Any,
+) -> None: ...
+@overload
+def set_edge_attributes(
+    G: Graph[_Node, _NodeData, _EdgeData],
+    values: (
+        SupportsItems[
+            tuple[_Node, _Node], SupportsKeysAndGetItem[Incomplete, Incomplete] | Iterable[tuple[Incomplete, Incomplete]]
+        ]
+        | Incomplete
+    ),
+    name: None = None,
+    *,
+    backend: str | None = None,
+    **backend_kwargs: Any,
 ) -> None: ...
 
 @_dispatchable
@@ -151,7 +162,7 @@ def is_negatively_weighted(
     G: Graph[_Node, _NodeData, _EdgeData], edge: tuple[_Node, _Node] | None = None, weight: str = "weight"
 ) -> bool: ...
 @_dispatchable
-def is_empty(G: Graph[Hashable]) -> bool: ...
+def is_empty(G: Graph[_Node]) -> bool: ...
 def nodes_with_selfloops(G: Graph[_Node, _NodeData, _EdgeData]) -> Generator[_Node]: ...
 
 @overload
@@ -184,7 +195,7 @@ def selfloop_edges(
 ) -> Generator[tuple[_Node, _Node, int, _U]]: ...
 
 @_dispatchable
-def number_of_selfloops(G: Graph[Hashable]) -> int: ...
+def number_of_selfloops(G: Graph[_Node]) -> int: ...
 def is_path(G: Graph[_Node, _NodeData, _EdgeData], path: Iterable[Incomplete]) -> bool: ...
 def path_weight(G: Graph[_Node, _NodeData, _EdgeData], path: Collection[Incomplete], weight: str) -> int: ...
 def describe(
