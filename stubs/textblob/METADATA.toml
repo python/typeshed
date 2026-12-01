@@ -1,0 +1,3 @@
+version = "0.20.*"
+upstream-repository = "https://github.com/sloria/TextBlob"
+partial-stub = true
