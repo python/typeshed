@@ -1,5 +1,5 @@
 from collections.abc import Callable, Container, Iterable, Iterator, Mapping, Sequence
-from typing import Any, Final, Literal, NamedTuple, Protocol, TypeAlias
+from typing import Any, Final, Literal, NamedTuple, Protocol, TypeAlias, type_check_only
 from typing_extensions import Self
 
 __all__ = ["tabulate", "tabulate_formats", "simple_separated_format"]
@@ -41,11 +41,13 @@ LATEX_ESCAPE_RULES: Final[dict[str, str]]
 tabulate_formats: list[str]
 multiline_formats: dict[str, str]
 
+@type_check_only
 class _IndexLike(Protocol):
     def __iter__(self) -> Iterator[Any]: ...
     @property
     def name(self) -> Any: ...
 
+@type_check_only
 class _DataFrameLike(Protocol):
     def __iter__(self) -> Iterator[Any]: ...
     def keys(self) -> Any: ...
