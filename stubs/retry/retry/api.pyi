@@ -1,4 +1,4 @@
-from _typeshed import FloatInt, IdentityFunction
+from _typeshed import IdentityFunction
 from collections.abc import Callable, Sequence
 from logging import Logger
 from typing import Any, TypeVar
@@ -13,18 +13,18 @@ def retry_call(
     fkwargs: dict[str, Any] | None = None,
     exceptions: type[Exception] | tuple[type[Exception], ...] = ...,
     tries: int = -1,
-    delay: FloatInt = 0,
-    max_delay: FloatInt | None = None,
-    backoff: FloatInt = 1,
-    jitter: tuple[FloatInt, FloatInt] | FloatInt = 0,
+    delay: float | int = 0,
+    max_delay: float | int | None = None,
+    backoff: float | int = 1,
+    jitter: tuple[float | int, float | int] | float | int = 0,
     logger: Logger | None = ...,
 ) -> _R: ...
 def retry(
     exceptions: type[Exception] | tuple[type[Exception], ...] = ...,
     tries: int = -1,
-    delay: FloatInt = 0,
-    max_delay: FloatInt | None = None,
-    backoff: FloatInt = 1,
-    jitter: tuple[FloatInt, FloatInt] | FloatInt = 0,
+    delay: float | int = 0,
+    max_delay: float | int | None = None,
+    backoff: float | int = 1,
+    jitter: tuple[float | int, float | int] | float | int = 0,
     logger: Logger | None = ...,
 ) -> IdentityFunction: ...
