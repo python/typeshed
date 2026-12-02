@@ -11,7 +11,7 @@ __all__ = ["louvain_communities", "louvain_partitions"]
 def louvain_communities(
     G: Graph[_Node],
     weight: str | None = "weight",
-    resolution: FloatInt | None = 1,
+    resolution: float | int | None = 1,
     threshold: FloatInt | None = 1e-07,
     max_level: int | None = None,
     seed: int | RandomState | None = None,
@@ -20,7 +20,7 @@ def louvain_communities(
 def louvain_partitions(
     G: Graph[_Node],
     weight: str | None = "weight",
-    resolution: FloatInt | None = 1,
+    resolution: float | int | None = 1,
     threshold: FloatInt | None = 1e-07,
     seed: int | RandomState | None = None,
 ) -> Generator[list[set[Incomplete]]]: ...

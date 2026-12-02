@@ -25,18 +25,18 @@ INF: Final[float]
 
 def random_string(L=15, seed=None): ...
 @_dispatchable
-def branching_weight(G: DiGraph[_Node], attr: str = "weight", default: FloatInt = 1) -> int | float: ...
+def branching_weight(G: DiGraph[_Node], attr: str = "weight", default: float | int = 1) -> int | float: ...
 @_dispatchable
 def greedy_branching(
-    G: DiGraph[_Node], attr: str = "weight", default: FloatInt = 1, kind: str = "max", seed: int | RandomState | None = None
+    G: DiGraph[_Node], attr: str = "weight", default: float | int = 1, kind: str = "max", seed: int | RandomState | None = None
 ) -> Graph[Incomplete]: ...
 @_dispatchable
 def maximum_branching(
-    G: DiGraph[_Node], attr: str = "weight", default: FloatInt = 1, preserve_attrs: bool = False, partition: str | None = None
+    G: DiGraph[_Node], attr: str = "weight", default: float | int = 1, preserve_attrs: bool = False, partition: str | None = None
 ) -> DiGraph[Incomplete]: ...
 @_dispatchable
 def minimum_branching(
-    G: DiGraph[_Node], attr: str = "weight", default: FloatInt = 1, preserve_attrs: bool = False, partition: str | None = None
+    G: DiGraph[_Node], attr: str = "weight", default: float | int = 1, preserve_attrs: bool = False, partition: str | None = None
 ) -> DiGraph[Incomplete]: ...
 @_dispatchable
 def minimal_branching(
@@ -44,11 +44,11 @@ def minimal_branching(
 ) -> DiGraph[Incomplete]: ...
 @_dispatchable
 def maximum_spanning_arborescence(
-    G: DiGraph[_Node], attr: str = "weight", default: FloatInt = 1, preserve_attrs: bool = False, partition: str | None = None
+    G: DiGraph[_Node], attr: str = "weight", default: float | int = 1, preserve_attrs: bool = False, partition: str | None = None
 ) -> DiGraph[Incomplete]: ...
 @_dispatchable
 def minimum_spanning_arborescence(
-    G: DiGraph[_Node], attr: str = "weight", default: FloatInt = 1, preserve_attrs: bool = False, partition: str | None = None
+    G: DiGraph[_Node], attr: str = "weight", default: float | int = 1, preserve_attrs: bool = False, partition: str | None = None
 ) -> DiGraph[Incomplete]: ...
 
 class ArborescenceIterator:

@@ -67,7 +67,7 @@ def plot_dataframe(
     *,
     # Extracted from `**style_kwds`
     norm: Normalize | None = None,
-    alpha: FloatInt = 1,
+    alpha: float | int = 1,
     facecolor: _ColorOrColors | None = None,
     edgecolor: _ColorOrColors | None = None,
     linewidth: FloatInt = ...,
@@ -229,7 +229,7 @@ class GeoplotAccessor(PlotAccessor):
         kind: Literal["geo"] = "geo",
         # Extracted from `**style_kwds`
         norm: Normalize | None = None,
-        alpha: FloatInt = 1,
+        alpha: float | int = 1,
         facecolor: _ColorOrColors | None = None,
         edgecolor: _ColorOrColors | None = None,
         linewidth: FloatInt = ...,
@@ -260,7 +260,7 @@ class GeoplotAccessor(PlotAccessor):
         *,
         # Extracted from `**style_kwds`
         norm: Normalize | None = None,
-        alpha: FloatInt = 1,
+        alpha: float | int = 1,
         facecolor: _ColorOrColors | None = None,
         edgecolor: _ColorOrColors | None = None,
         linewidth: FloatInt = ...,

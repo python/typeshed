@@ -52,7 +52,7 @@ def plot_line(
     ax: Axes | None = None,
     add_points: Literal[True] = True,
     color: ColorType | None = None,
-    linewidth: FloatInt = 2,
+    linewidth: float | int = 2,
     **kwargs: Any,
 ) -> tuple[PathPatch, Line2D]: ...
 @overload
@@ -62,7 +62,7 @@ def plot_line(
     *,
     add_points: Literal[False],
     color: ColorType | None = None,
-    linewidth: FloatInt = 2,
+    linewidth: float | int = 2,
     **kwargs: Any,
 ) -> PathPatch: ...
 @overload
@@ -71,7 +71,7 @@ def plot_line(
     ax: Axes | None,
     add_points: Literal[False],
     color: ColorType | None = None,
-    linewidth: FloatInt = 2,
+    linewidth: float | int = 2,
     **kwargs: Any,
 ) -> PathPatch: ...
 

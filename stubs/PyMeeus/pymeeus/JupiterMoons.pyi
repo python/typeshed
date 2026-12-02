@@ -26,7 +26,7 @@ class JupiterMoons:
         i: FloatInt,
         lambda_0: FloatInt,
         beta_0: FloatInt,
-        D: FloatInt = 0,
+        D: float | int = 0,
         isFictional: Literal[True] = ...,
     ) -> float: ...
     @overload
@@ -41,7 +41,7 @@ class JupiterMoons:
         i: FloatInt,
         lambda_0: FloatInt,
         beta_0: FloatInt,
-        D: FloatInt = 0,
+        D: float | int = 0,
         isFictional: Literal[False] | None = False,
     ) -> tuple[float, float, float]: ...
 
@@ -58,7 +58,12 @@ class JupiterMoons:
     @overload
     @staticmethod
     def correct_rectangular_positions(
-        R: FloatInt, i_sat: int, DELTA: FloatInt, X_coordinate: FloatInt, Y_coordinate: FloatInt = 0, Z_coordinate: FloatInt = 0
+        R: FloatInt,
+        i_sat: int,
+        DELTA: FloatInt,
+        X_coordinate: FloatInt,
+        Y_coordinate: float | int = 0,
+        Z_coordinate: float | int = 0,
     ) -> tuple[float, float, float]: ...
 
     @overload
@@ -74,11 +79,11 @@ class JupiterMoons:
     def check_coordinates(X: FloatInt, Y: FloatInt) -> float: ...
     @staticmethod
     def check_occultation(
-        X: FloatInt = 0, Y: FloatInt = 0, Z: FloatInt = 0, epoch: Epoch | None = None, i_sat: int | None = None
+        X: float | int = 0, Y: float | int = 0, Z: float | int = 0, epoch: Epoch | None = None, i_sat: int | None = None
     ) -> float: ...
     @staticmethod
     def check_eclipse(
-        X_0: FloatInt = 0, Y_0: FloatInt = 0, Z_0: FloatInt = 0, epoch: Epoch | None = None, i_sat: int | None = None
+        X_0: float | int = 0, Y_0: float | int = 0, Z_0: float | int = 0, epoch: Epoch | None = None, i_sat: int | None = None
     ) -> float: ...
 
 def main() -> None: ...

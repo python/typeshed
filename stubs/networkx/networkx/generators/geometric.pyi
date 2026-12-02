@@ -16,14 +16,14 @@ __all__ = [
 ]
 
 @_dispatchable
-def geometric_edges(G: Graph[_Node], radius: FloatInt, p: FloatInt = 2) -> list[Incomplete]: ...
+def geometric_edges(G: Graph[_Node], radius: FloatInt, p: float | int = 2) -> list[Incomplete]: ...
 @_dispatchable
 def random_geometric_graph(
     n: int | Iterable[Incomplete],
     radius: FloatInt,
     dim: int = 2,
     pos: dict[Incomplete, Incomplete] | None = None,
-    p: FloatInt = 2,
+    p: float | int = 2,
     seed=None,
 ) -> Graph[Incomplete]: ...
 @_dispatchable
@@ -32,7 +32,7 @@ def soft_random_geometric_graph(
     radius: FloatInt,
     dim: int = 2,
     pos: dict[Incomplete, Incomplete] | None = None,
-    p: FloatInt = 2,
+    p: float | int = 2,
     p_dist: Callable[..., Incomplete] | None = None,
     seed=None,
 ) -> Graph[Incomplete]: ...
@@ -60,7 +60,7 @@ def waxman_graph(
 
 # docstring marks p as int, but it still works with floats. So I think it's better for consistency
 @_dispatchable
-def navigable_small_world_graph(n: int, p: FloatInt = 1, q: int = 1, r: FloatInt = 2, dim: int = 2, seed=None): ...
+def navigable_small_world_graph(n: int, p: float | int = 1, q: int = 1, r: float | int = 2, dim: int = 2, seed=None): ...
 @_dispatchable
 def thresholded_random_geometric_graph(
     n: int | Iterable[Incomplete],
@@ -69,7 +69,7 @@ def thresholded_random_geometric_graph(
     dim: int = 2,
     pos: dict[Incomplete, Incomplete] | None = None,
     weight: dict[Incomplete, Incomplete] | None = None,
-    p: FloatInt = 2,
+    p: float | int = 2,
     seed=None,
 ) -> Graph[Incomplete]: ...
 @_dispatchable

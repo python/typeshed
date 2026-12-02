@@ -55,7 +55,7 @@ class SerialBase(io.RawIOBase):
         baudrate: int = 9600,
         bytesize: int = 8,
         parity: str = "N",
-        stopbits: FloatInt = 1,
+        stopbits: float | int = 1,
         timeout: FloatInt | None = None,
         xonxoff: bool = False,
         rtscts: bool = False,

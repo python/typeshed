@@ -103,8 +103,8 @@ def light_palette(
 def diverging_palette(
     h_neg: FloatInt,
     h_pos: FloatInt,
-    s: FloatInt = 75,
-    l: FloatInt = 50,
+    s: float | int = 75,
+    l: float | int = 50,
     sep: int = 1,
     n: int = 6,
     center: Literal["light", "dark"] = "light",
@@ -115,8 +115,8 @@ def diverging_palette(
 def diverging_palette(
     h_neg: FloatInt,
     h_pos: FloatInt,
-    s: FloatInt = 75,
-    l: FloatInt = 50,
+    s: float | int = 75,
+    l: float | int = 50,
     sep: int = 1,
     n: int = 6,
     center: Literal["light", "dark"] = "light",
@@ -138,7 +138,7 @@ def crayon_palette(colors: Iterable[str]) -> _RGBColorPalette: ...
 @overload
 def cubehelix_palette(
     n_colors: int = 6,
-    start: FloatInt = 0,
+    start: float | int = 0,
     rot: FloatInt = 0.4,
     gamma: FloatInt = 1.0,
     hue: FloatInt = 0.8,
@@ -151,7 +151,7 @@ def cubehelix_palette(
 @overload
 def cubehelix_palette(
     n_colors: int = 6,
-    start: FloatInt = 0,
+    start: float | int = 0,
     rot: FloatInt = 0.4,
     gamma: FloatInt = 1.0,
     hue: FloatInt = 0.8,

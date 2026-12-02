@@ -21,7 +21,7 @@ def approximate_current_flow_betweenness_centrality(
     kmax: int = 10000,
     seed: int | RandomState | None = None,
     *,
-    sample_weight: FloatInt = 1,
+    sample_weight: float | int = 1,
 ) -> dict[Incomplete, float]: ...
 @_dispatchable
 def current_flow_betweenness_centrality(
