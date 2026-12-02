@@ -369,8 +369,8 @@ class Hatching(Path):
     spacings: Sequence[FloatInt]
     def __init__(
         self,
-        spacings: float | int | Sequence[float | int] = 2,
-        angles: float | int | Sequence[float | int] = 45,
+        spacings: float | int | Sequence[FloatInt] = 2,
+        angles: float | int | Sequence[FloatInt] = 45,
         xyLists: Sequence[tuple[FloatInt, FloatInt] | list[FloatInt]] = [],
         **kwds: Unpack[_AllPathKwArgs],
     ) -> None: ...

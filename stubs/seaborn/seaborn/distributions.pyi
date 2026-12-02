@@ -80,7 +80,7 @@ def kdeplot(
     bw_adjust: float | int = 1,
     warn_singular: bool = True,
     log_scale: _LogScale | None = None,
-    levels: int | Iterable[float | int] = 10,
+    levels: int | Iterable[FloatInt] = 10,
     thresh: FloatInt = 0.05,
     gridsize: int = 200,
     cut: float | int = 3,
