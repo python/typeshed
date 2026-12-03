@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from typing import Literal
 
 from ._canonical_names import canonical_names as canonical_names, normalize_name as normalize_name
@@ -10,7 +9,7 @@ class KeyboardEvent:
     event_type: Literal["down", "up"] | None
     scan_code: int
     name: str | None
-    time: FloatInt | None
+    time: float | int | None
     device: str | None
     modifiers: tuple[str, ...] | None
     is_keypad: bool | None
@@ -20,7 +19,7 @@ class KeyboardEvent:
         event_type: Literal["down", "up"] | None,
         scan_code: int,
         name: str | None = None,
-        time: FloatInt | None = None,
+        time: float | int | None = None,
         device: str | None = None,
         modifiers: tuple[str, ...] | None = None,
         is_keypad: bool | None = None,
