@@ -93,7 +93,7 @@ class _BaseEntry:
         msgstr: str = "",
         msgid_plural: str = "",
         msgstr_plural: dict[int, str] = {},
-        msgctx: str | None = None,
+        msgctxt: str | None = None,
         obsolete: bool = False,
         encoding: str = ...,
     ) -> None: ...
@@ -118,7 +118,7 @@ class POEntry(_BaseEntry):
         msgstr: str = "",
         msgid_plural: str = "",
         msgstr_plural: dict[int, str] = {},
-        msgctx: str | None = None,
+        msgctxt: str | None = None,
         obsolete: bool = False,
         encoding: str = ...,
         comment: str = ...,
@@ -161,7 +161,7 @@ class MOEntry(_BaseEntry):
         msgstr: str = "",
         msgid_plural: str = "",
         msgstr_plural: dict[int, str] = {},
-        msgctx: str | None = None,
+        msgctxt: str | None = None,
         obsolete: bool = False,
         encoding: str = ...,
     ) -> None: ...
