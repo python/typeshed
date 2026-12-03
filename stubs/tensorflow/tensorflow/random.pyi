@@ -198,7 +198,7 @@ def stateless_truncated_normal(
 def stateless_uniform(
     shape: tf.Tensor | Sequence[int],
     seed: tuple[int, int] | tf.Tensor,
-    minval: FloatInt | tf.Tensor = 0,
+    minval: float | int | tf.Tensor = 0,
     maxval: FloatInt | tf.Tensor | None = None,
     dtype: DTypeLike = ...,
     name: str | None = None,
@@ -214,7 +214,7 @@ def truncated_normal(
 ) -> tf.Tensor: ...
 def uniform(
     shape: tf.Tensor | Sequence[int],
-    minval: FloatInt | tf.Tensor = 0,
+    minval: float | int | tf.Tensor = 0,
     maxval: FloatInt | tf.Tensor | None = None,
     dtype: DTypeLike = ...,
     seed: int | None = None,

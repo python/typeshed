@@ -192,25 +192,25 @@ class Canvas(_PDFColorSetter):
         self,
         x: FloatInt,
         y: FloatInt,
-        size: FloatInt = 5,
-        gap: FloatInt = 1,
+        size: float | int = 5,
+        gap: float | int = 1,
         text=None,
         strokeColor=None,
         strokeWidth: FloatInt | None = None,
-        fontSize: FloatInt = 3,
+        fontSize: float | int = 3,
     ) -> None: ...
     def grid(self, xlist, ylist) -> None: ...
     def bezier(
         self, x1: FloatInt, y1: FloatInt, x2: FloatInt, y2: FloatInt, x3: FloatInt, y3: FloatInt, x4: FloatInt, y4: FloatInt
     ) -> None: ...
     def arc(
-        self, x1: FloatInt, y1: FloatInt, x2: FloatInt, y2: FloatInt, startAng: FloatInt = 0, extent: FloatInt = 90
+        self, x1: FloatInt, y1: FloatInt, x2: FloatInt, y2: FloatInt, startAng: float | int = 0, extent: float | int = 90
     ) -> None: ...
     def rect(
-        self, x: FloatInt, y: FloatInt, width: FloatInt, height: FloatInt, stroke: FloatInt = 1, fill: FloatInt = 0
+        self, x: FloatInt, y: FloatInt, width: FloatInt, height: FloatInt, stroke: float | int = 1, fill: float | int = 0
     ) -> None: ...
     def ellipse(
-        self, x1: FloatInt, y1: FloatInt, x2: FloatInt, y2: FloatInt, stroke: FloatInt = 1, fill: FloatInt = 0
+        self, x1: FloatInt, y1: FloatInt, x2: FloatInt, y2: FloatInt, stroke: float | int = 1, fill: float | int = 0
     ) -> None: ...
     def wedge(
         self,
@@ -220,10 +220,10 @@ class Canvas(_PDFColorSetter):
         y2: FloatInt,
         startAng: FloatInt,
         extent: FloatInt,
-        stroke: FloatInt = 1,
-        fill: FloatInt = 0,
+        stroke: float | int = 1,
+        fill: float | int = 0,
     ) -> None: ...
-    def circle(self, x_cen: FloatInt, y_cen: FloatInt, r: FloatInt, stroke: FloatInt = 1, fill: FloatInt = 0) -> None: ...
+    def circle(self, x_cen: FloatInt, y_cen: FloatInt, r: FloatInt, stroke: float | int = 1, fill: float | int = 0) -> None: ...
     def roundRect(
         self,
         x: FloatInt,
@@ -231,8 +231,8 @@ class Canvas(_PDFColorSetter):
         width: FloatInt,
         height: FloatInt,
         radius: FloatInt,
-        stroke: FloatInt = 1,
-        fill: FloatInt = 0,
+        stroke: float | int = 1,
+        fill: float | int = 0,
     ) -> None: ...
     def shade(self, shading) -> None: ...
     def linearGradient(
@@ -245,7 +245,7 @@ class Canvas(_PDFColorSetter):
         y: FloatInt,
         text: str,
         mode: Literal[0, 1, 2, 3, 4, 5, 6, 7] | None = None,
-        charSpace: FloatInt = 0,
+        charSpace: float | int = 0,
         direction: Literal["LTR", "RTL"] | None = None,
         wordSpace: FloatInt | None = None,
         shaping: bool = False,
@@ -256,7 +256,7 @@ class Canvas(_PDFColorSetter):
         y: FloatInt,
         text: str,
         mode: Literal[0, 1, 2, 3, 4, 5, 6, 7] | None = None,
-        charSpace: FloatInt = 0,
+        charSpace: float | int = 0,
         direction: Literal["LTR", "RTL"] | None = None,
         wordSpace: FloatInt | None = None,
         shaping: bool = False,
@@ -267,7 +267,7 @@ class Canvas(_PDFColorSetter):
         y: FloatInt,
         text: str,
         mode: Literal[0, 1, 2, 3, 4, 5, 6, 7] | None = None,
-        charSpace: FloatInt = 0,
+        charSpace: float | int = 0,
         direction: Literal["LTR", "RTL"] | None = None,
         wordSpace: FloatInt | None = None,
         shaping: bool = False,
@@ -279,7 +279,7 @@ class Canvas(_PDFColorSetter):
         text: str,
         pivotChar: str = ".",
         mode: Literal[0, 1, 2, 3, 4, 5, 6, 7] | None = None,
-        charSpace: FloatInt = 0,
+        charSpace: float | int = 0,
         direction: Literal["LTR", "RTL"] | None = None,
         wordSpace: FloatInt | None = None,
         shaping: bool = False,
@@ -293,19 +293,21 @@ class Canvas(_PDFColorSetter):
     def setLineCap(self, mode) -> None: ...
     def setLineJoin(self, mode) -> None: ...
     def setMiterLimit(self, limit) -> None: ...
-    def setDash(self, array: list[FloatInt] | tuple[FloatInt, ...] | FloatInt = [], phase: FloatInt = 0) -> None: ...
+    def setDash(self, array: list[FloatInt] | tuple[FloatInt, ...] | FloatInt = [], phase: float | int = 0) -> None: ...
     def beginPath(self) -> PDFPathObject: ...
     def drawPath(self, aPath, stroke: int = 1, fill: int = 0, fillMode=None) -> None: ...
     def clipPath(self, aPath, stroke: int = 1, fill: int = 0, fillMode=None) -> None: ...
-    def beginText(self, x: FloatInt = 0, y: FloatInt = 0, direction: Literal["LTR", "RTL"] | None = None) -> PDFTextObject: ...
+    def beginText(
+        self, x: float | int = 0, y: float | int = 0, direction: Literal["LTR", "RTL"] | None = None
+    ) -> PDFTextObject: ...
     def drawText(self, aTextObject: PDFTextObject) -> None: ...
     def setPageCompression(self, pageCompression: bool | Literal[0, 1] | None = 1) -> None: ...
     def setPageDuration(self, duration=None) -> None: ...
     def setPageTransition(
         self,
         effectname: str | None = None,
-        duration: FloatInt = 1,
-        direction: FloatInt = 0,
+        duration: float | int = 1,
+        direction: float | int = 0,
         dimension: str = "H",
         motion: str = "I",
     ) -> None: ...

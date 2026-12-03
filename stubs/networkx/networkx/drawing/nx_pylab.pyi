@@ -177,7 +177,7 @@ def draw_networkx_nodes(  # keep in sync with _DrawNetworkxKwds above
     G: Graph[_Node, _NodeData, _EdgeData],
     pos: Mapping[_Node, Collection[FloatInt]],
     nodelist: Collection[_Node] | None = None,
-    node_size: FloatInt | Collection[FloatInt] = 300,
+    node_size: float | int | Collection[FloatInt] = 300,
     node_color: ColorType | Collection[ColorType] | Collection[FloatInt] = "#1f78b4",
     node_shape: str = "o",
     alpha: FloatInt | Collection[FloatInt] | None = None,
@@ -202,14 +202,14 @@ def draw_networkx_edges(  # keep in sync with _DrawNetworkxKwds above
     style: str | Collection[str] = "solid",
     alpha: FloatInt | Collection[FloatInt] | None = None,
     arrowstyle: str | Collection[str] | None = None,
-    arrowsize: FloatInt | list[int] | list[FloatInt] = 10,  # documented as int, mpl accepts float
+    arrowsize: float | int | list[int] | list[FloatInt] = 10,  # documented as int, mpl accepts float
     edge_cmap: Colormap | None = None,
     edge_vmin: FloatInt | None = None,
     edge_vmax: FloatInt | None = None,
     ax: Axes | None = None,
     arrows: None = None,
     label: str | None = None,  # documented as str, mpl accepts any object as it calls str on it
-    node_size: FloatInt | Collection[FloatInt] = 300,
+    node_size: float | int | Collection[FloatInt] = 300,
     nodelist: Sequence[_Node] | None = None,
     node_shape: str = "o",
     connectionstyle: str | Iterable[str] = "arc3",
@@ -227,14 +227,14 @@ def draw_networkx_edges(
     style: str | Collection[str] = "solid",
     alpha: FloatInt | Collection[FloatInt] | None = None,
     arrowstyle: str | Collection[str] | None = None,
-    arrowsize: FloatInt | list[int] | list[FloatInt] = 10,  # documented as int, mpl accepts float
+    arrowsize: float | int | list[int] | list[FloatInt] = 10,  # documented as int, mpl accepts float
     edge_cmap: Colormap | None = None,
     edge_vmin: FloatInt | None = None,
     edge_vmax: FloatInt | None = None,
     ax: Axes | None = None,
     arrows: None = None,
     label: str | None = None,  # documented as str, mpl accepts any object as it calls str on it
-    node_size: FloatInt | Collection[FloatInt] = 300,
+    node_size: float | int | Collection[FloatInt] = 300,
     nodelist: Sequence[_Node] | None = None,
     node_shape: str = "o",
     connectionstyle: str | Iterable[str] = "arc3",
@@ -252,7 +252,7 @@ def draw_networkx_edges(
     style: str | Collection[str] = "solid",
     alpha: FloatInt | Collection[FloatInt] | None = None,
     arrowstyle: str | Collection[str] | None = None,
-    arrowsize: FloatInt | list[int] | list[FloatInt] = 10,  # documented as int, mpl accepts float
+    arrowsize: float | int | list[int] | list[FloatInt] = 10,  # documented as int, mpl accepts float
     edge_cmap: Colormap | None = None,
     edge_vmin: FloatInt | None = None,
     edge_vmax: FloatInt | None = None,
@@ -260,7 +260,7 @@ def draw_networkx_edges(
     *,
     arrows: Literal[True],
     label: str | None = None,  # documented as str, mpl accepts any object as it calls str on it
-    node_size: FloatInt | Collection[FloatInt] = 300,
+    node_size: float | int | Collection[FloatInt] = 300,
     nodelist: Sequence[_Node] | None = None,
     node_shape: str = "o",
     connectionstyle: str | Iterable[str] = "arc3",
@@ -284,7 +284,7 @@ def draw_networkx_edges(
     ax: Axes | None = None,
     arrows: Literal[False],
     label: str | None = None,  # documented as str, mpl accepts any object as it calls str on it
-    node_size: FloatInt | Collection[FloatInt] = 300,
+    node_size: float | int | Collection[FloatInt] = 300,
     nodelist: Sequence[_Node] | None = None,
     node_shape: str = "o",
     hide_ticks: bool = True,
@@ -329,7 +329,7 @@ def draw_networkx_edge_labels(
     ax: Axes | None = None,
     rotate: bool | list[bool] = True,
     clip_on: bool = True,
-    node_size: FloatInt | Collection[FloatInt] = 300,
+    node_size: float | int | Collection[FloatInt] = 300,
     nodelist: Sequence[_Node] | None = None,
     connectionstyle: str | Iterable[str] = "arc3",
     hide_ticks: bool = True,

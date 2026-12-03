@@ -30,7 +30,7 @@ class KafkaProducer:
         enable_idempotence: bool = True,
         transactional_id: str | None = None,
         transaction_timeout_ms: int = 60000,
-        delivery_timeout_ms: FloatInt = 120000,
+        delivery_timeout_ms: float | int = 120000,
         acks: int | Literal["all"] = -1,
         compression_type: Literal["gzip", "snappy", "lz4", "zstd"] | None = None,
         retries: int | float = ...,

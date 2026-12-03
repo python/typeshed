@@ -24,7 +24,7 @@ def scale_free_graph(
     beta: FloatInt = 0.54,
     gamma: FloatInt = 0.05,
     delta_in: FloatInt = 0.2,
-    delta_out: FloatInt = 0,
+    delta_out: float | int = 0,
     create_using=None,
     seed=None,
     initial_graph: MultiDiGraph[Incomplete] | None = None,

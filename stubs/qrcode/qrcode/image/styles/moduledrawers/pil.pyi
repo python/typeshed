@@ -32,7 +32,7 @@ class CircleModuleDrawer(StyledPilQRModuleDrawer):
 class RoundedModuleDrawer(StyledPilQRModuleDrawer):
     needs_neighbors: Literal[True]
     radius_ratio: FloatInt
-    def __init__(self, radius_ratio: FloatInt = 1) -> None: ...
+    def __init__(self, radius_ratio: float | int = 1) -> None: ...
     corner_width: int
     SQUARE: Image.Image
     NW_ROUND: Image.Image

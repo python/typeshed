@@ -17,7 +17,7 @@ class Color:
     green: FloatInt
     blue: FloatInt
     alpha: FloatInt
-    def __init__(self, red: FloatInt = 0, green: FloatInt = 0, blue: FloatInt = 0, alpha: FloatInt = 1) -> None: ...
+    def __init__(self, red: float | int = 0, green: float | int = 0, blue: float | int = 0, alpha: float | int = 1) -> None: ...
     @property
     def __key__(self) -> tuple[float, ...]: ...
     def __hash__(self) -> int: ...
@@ -57,14 +57,14 @@ class CMYKColor(Color):
     alpha: FloatInt
     def __init__(
         self,
-        cyan: FloatInt = 0,
-        magenta: FloatInt = 0,
-        yellow: FloatInt = 0,
-        black: FloatInt = 0,
+        cyan: float | int = 0,
+        magenta: float | int = 0,
+        yellow: float | int = 0,
+        black: float | int = 0,
         spotName: str | None = None,
-        density: FloatInt = 1,
+        density: float | int = 1,
         knockout: bool | None = None,
-        alpha: FloatInt = 1,
+        alpha: float | int = 1,
     ) -> None: ...
     def fader(self, n: int, reverse: bool = False) -> list[Self]: ...
     def cmyk(self) -> tuple[float, float, float, float]: ...
@@ -77,37 +77,37 @@ class PCMYKColor(CMYKColor):
         magenta: FloatInt,
         yellow: FloatInt,
         black: FloatInt,
-        density: FloatInt = 100,
+        density: float | int = 100,
         spotName: str | None = None,
         knockout: bool | None = None,
-        alpha: FloatInt = 100,
+        alpha: float | int = 100,
     ) -> None: ...
 
 class CMYKColorSep(CMYKColor):
     def __init__(
         self,
-        cyan: FloatInt = 0,
-        magenta: FloatInt = 0,
-        yellow: FloatInt = 0,
-        black: FloatInt = 0,
+        cyan: float | int = 0,
+        magenta: float | int = 0,
+        yellow: float | int = 0,
+        black: float | int = 0,
         spotName: str | None = None,
-        density: FloatInt = 1,
-        alpha: FloatInt = 1,
+        density: float | int = 1,
+        alpha: float | int = 1,
     ) -> None: ...
 
 class PCMYKColorSep(PCMYKColor, CMYKColorSep):
     def __init__(
         self,
-        cyan: FloatInt = 0,
-        magenta: FloatInt = 0,
-        yellow: FloatInt = 0,
-        black: FloatInt = 0,
+        cyan: float | int = 0,
+        magenta: float | int = 0,
+        yellow: float | int = 0,
+        black: float | int = 0,
         spotName: str | None = None,
-        density: FloatInt = 100,
-        alpha: FloatInt = 100,
+        density: float | int = 100,
+        alpha: float | int = 100,
     ) -> None: ...
 
-def cmyk2rgb(cmyk: tuple[FloatInt, FloatInt, FloatInt, FloatInt], density: FloatInt = 1) -> tuple[float, float, float]: ...
+def cmyk2rgb(cmyk: tuple[FloatInt, FloatInt, FloatInt, FloatInt], density: float | int = 1) -> tuple[float, float, float]: ...
 def rgb2cmyk(r: FloatInt, g: FloatInt, b: FloatInt) -> tuple[float, float, float, float]: ...
 def color2bw(colorRGB: Color) -> Color: ...
 def HexColor(val: str | int, htmlOnly: bool = False, hasAlpha: bool = False) -> Color: ...
@@ -302,7 +302,7 @@ class _cssParse:
     def rgbVal(self, v: str) -> float: ...
     def floatVal(self, v: str) -> float: ...
     def hueVal(self, v: str) -> float: ...
-    def alphaVal(self, v: str, c: FloatInt = 1, n: str = "alpha") -> float: ...
+    def alphaVal(self, v: str, c: float | int = 1, n: str = "alpha") -> float: ...
     s: str
     def __call__(self, s: str) -> Color: ...
 

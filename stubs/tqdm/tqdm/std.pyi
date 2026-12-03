@@ -37,7 +37,7 @@ class tqdm(Comparable, Generic[_T]):
     monitor: ClassVar[TMonitor | None]
 
     @staticmethod
-    def format_sizeof(num: FloatInt, suffix: str = "", divisor: FloatInt = 1000) -> str: ...
+    def format_sizeof(num: FloatInt, suffix: str = "", divisor: float | int = 1000) -> str: ...
     @staticmethod
     def format_interval(t: FloatInt) -> str: ...
     @staticmethod
@@ -57,8 +57,8 @@ class tqdm(Comparable, Generic[_T]):
         rate: FloatInt | None = None,
         bar_format: str | None = None,
         postfix: str | Mapping[str, object] | None = None,
-        unit_divisor: FloatInt | None = 1000,
-        initial: FloatInt | None = 0,
+        unit_divisor: float | int | None = 1000,
+        initial: float | int | None = 0,
         colour: str | None = None,
     ) -> str: ...
 
@@ -81,15 +81,15 @@ class tqdm(Comparable, Generic[_T]):
         dynamic_ncols: bool = False,
         smoothing: FloatInt = 0.3,
         bar_format: str | None = None,
-        initial: FloatInt = 0,
+        initial: float | int = 0,
         position: int | None = None,
         postfix: Mapping[str, object] | str | None = None,
-        unit_divisor: FloatInt = 1000,
+        unit_divisor: float | int = 1000,
         write_bytes: bool = False,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = None,
         nrows: int | None = None,
         colour: str | None = None,
-        delay: FloatInt | None = 0,
+        delay: float | int | None = 0,
         gui: bool = False,
         **kwargs,
     ) -> None: ...
@@ -112,15 +112,15 @@ class tqdm(Comparable, Generic[_T]):
         dynamic_ncols: bool = False,
         smoothing: FloatInt = 0.3,
         bar_format: str | None = None,
-        initial: FloatInt = 0,
+        initial: float | int = 0,
         position: int | None = None,
         postfix: Mapping[str, object] | str | None = None,
-        unit_divisor: FloatInt = 1000,
+        unit_divisor: float | int = 1000,
         write_bytes: bool | None = False,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = None,
         nrows: int | None = None,
         colour: str | None = None,
-        delay: FloatInt | None = 0,
+        delay: float | int | None = 0,
         gui: bool = False,
         **kwargs,
     ) -> None: ...
@@ -209,7 +209,7 @@ class tqdm(Comparable, Generic[_T]):
     def __del__(self) -> None: ...
     def __hash__(self) -> int: ...
     def __iter__(self) -> Iterator[_T]: ...
-    def update(self, n: FloatInt | None = 1) -> bool | None: ...
+    def update(self, n: float | int | None = 1) -> bool | None: ...
     def close(self) -> None: ...
     def clear(self, nolock: bool = False) -> None: ...
     def refresh(

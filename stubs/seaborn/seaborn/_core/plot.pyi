@@ -112,7 +112,7 @@ class Plot:
         loc: str | os.PathLike[Any] | IO[Any],
         *,
         transparent: bool | None = None,
-        dpi: FloatInt | None = 96,
+        dpi: float | int | None = 96,
         facecolor: ColorType | Literal["auto"] | None = ...,
         edgecolor: ColorType | Literal["auto"] | None = ...,
         orientation: Literal["landscape", "portrait"] = "portrait",
@@ -137,7 +137,7 @@ class Plotter:
         transparent: bool | None = None,
         # keyword-only arguments below are the same as matplotlib.backend_bases.FigureCanvasBase.print_figure
         # but with different defaults
-        dpi: FloatInt | None = 96,
+        dpi: float | int | None = 96,
         facecolor: ColorType | Literal["auto"] | None = ...,
         edgecolor: ColorType | Literal["auto"] | None = ...,
         orientation: Literal["landscape", "portrait"] = "portrait",

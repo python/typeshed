@@ -14,13 +14,13 @@ def mean_obliquity(
     a: Epoch | list[FloatInt] | tuple[FloatInt, ...] | datetime.date,
     /,
     *,
-    leap_seconds: FloatInt = 0,
+    leap_seconds: float | int = 0,
     local: bool = False,
     utc: bool = False,
 ) -> Angle: ...
 @overload
 def mean_obliquity(
-    year: int, month: int, day: int, /, *, leap_seconds: FloatInt = 0, local: bool = False, utc: bool = False
+    year: int, month: int, day: int, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
 ) -> Angle: ...
 
 @overload
@@ -28,13 +28,13 @@ def true_obliquity(
     a: Epoch | list[FloatInt] | tuple[FloatInt, ...] | datetime.date,
     /,
     *,
-    leap_seconds: FloatInt = 0,
+    leap_seconds: float | int = 0,
     local: bool = False,
     utc: bool = False,
 ) -> Angle: ...
 @overload
 def true_obliquity(
-    year: int, month: int, day: int, /, *, leap_seconds: FloatInt = 0, local: bool = False, utc: bool = False
+    year: int, month: int, day: int, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
 ) -> Angle: ...
 
 @overload
@@ -42,13 +42,13 @@ def nutation_longitude(
     a: Epoch | list[FloatInt] | tuple[FloatInt, ...] | datetime.date,
     /,
     *,
-    leap_seconds: FloatInt = 0,
+    leap_seconds: float | int = 0,
     local: bool = False,
     utc: bool = False,
 ) -> Angle: ...
 @overload
 def nutation_longitude(
-    year: int, month: int, day: int, /, *, leap_seconds: FloatInt = 0, local: bool = False, utc: bool = False
+    year: int, month: int, day: int, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
 ) -> Angle: ...
 
 @overload
@@ -56,13 +56,13 @@ def nutation_obliquity(
     a: Epoch | list[FloatInt] | tuple[FloatInt, ...] | datetime.date,
     /,
     *,
-    leap_seconds: FloatInt = 0,
+    leap_seconds: float | int = 0,
     local: bool = False,
     utc: bool = False,
 ) -> Angle: ...
 @overload
 def nutation_obliquity(
-    year: int, month: int, day: int, /, *, leap_seconds: FloatInt = 0, local: bool = False, utc: bool = False
+    year: int, month: int, day: int, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
 ) -> Angle: ...
 
 def precession_equatorial(

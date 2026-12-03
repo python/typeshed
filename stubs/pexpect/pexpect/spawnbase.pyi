@@ -71,7 +71,7 @@ class SpawnBase(Generic[AnyStr]):
     async_pw_transport: tuple[PatternWaiter[AnyStr], ReadTransport] | None
     def __init__(
         self,
-        timeout: FloatInt | None = 30,
+        timeout: float | int | None = 30,
         maxread: int = 2000,
         searchwindowsize: int | None = None,
         logfile: _Logfile | None = None,
@@ -91,7 +91,7 @@ class SpawnBase(Generic[AnyStr]):
     def expect(
         self,
         pattern: _InputRePattern | list[_InputRePattern],
-        timeout: FloatInt | None = -1,
+        timeout: float | int | None = -1,
         searchwindowsize: int | None = -1,
         async_: Literal[False] = False,
     ) -> int: ...
@@ -99,7 +99,7 @@ class SpawnBase(Generic[AnyStr]):
     def expect(
         self,
         pattern: _InputRePattern | list[_InputRePattern],
-        timeout: FloatInt | None = -1,
+        timeout: float | int | None = -1,
         searchwindowsize: int | None = -1,
         *,
         async_: Literal[True],
@@ -109,7 +109,7 @@ class SpawnBase(Generic[AnyStr]):
     def expect_list(
         self,
         pattern_list: list[_CompiledRePattern[AnyStr]],
-        timeout: FloatInt | None = -1,
+        timeout: float | int | None = -1,
         searchwindowsize: int | None = -1,
         async_: Literal[False] = False,
     ) -> int: ...
@@ -117,7 +117,7 @@ class SpawnBase(Generic[AnyStr]):
     def expect_list(
         self,
         pattern_list: list[_CompiledRePattern[AnyStr]],
-        timeout: FloatInt | None = -1,
+        timeout: float | int | None = -1,
         searchwindowsize: int | None = -1,
         *,
         async_: Literal[True],
@@ -127,7 +127,7 @@ class SpawnBase(Generic[AnyStr]):
     def expect_exact(
         self,
         pattern_list: _InputStringPattern | Iterable[_InputStringPattern],
-        timeout: FloatInt | None = -1,
+        timeout: float | int | None = -1,
         searchwindowsize: int | None = -1,
         async_: Literal[False] = False,
     ) -> int: ...
@@ -135,14 +135,14 @@ class SpawnBase(Generic[AnyStr]):
     def expect_exact(
         self,
         pattern_list: _InputStringPattern | Iterable[_InputStringPattern],
-        timeout: FloatInt | None = -1,
+        timeout: float | int | None = -1,
         searchwindowsize: int | None = -1,
         *,
         async_: Literal[True],
     ) -> Awaitable[int]: ...
 
     def expect_loop(
-        self, searcher: _Searcher[AnyStr], timeout: FloatInt | None = -1, searchwindowsize: int | None = -1
+        self, searcher: _Searcher[AnyStr], timeout: float | int | None = -1, searchwindowsize: int | None = -1
     ) -> int: ...
     def read(self, size: int = -1) -> AnyStr: ...
     def readline(self, size: int = -1) -> AnyStr: ...

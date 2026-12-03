@@ -16,5 +16,5 @@ def eigenvector_centrality(
 ) -> dict[Incomplete, float]: ...
 @_dispatchable
 def eigenvector_centrality_numpy(
-    G: Graph[_Node], weight: str | None = None, max_iter: int | None = 50, tol: FloatInt | None = 0
+    G: Graph[_Node], weight: str | None = None, max_iter: int | None = 50, tol: float | int | None = 0
 ) -> dict[Incomplete, Incomplete]: ...

@@ -72,7 +72,7 @@ class EarlyStopping(Callback):
     def __init__(
         self,
         monitor: str = "val_loss",
-        min_delta: FloatInt = 0,
+        min_delta: float | int = 0,
         patience: int = 0,
         verbose: Literal[0, 1] = 0,
         mode: Literal["auto", "min", "max"] = "auto",

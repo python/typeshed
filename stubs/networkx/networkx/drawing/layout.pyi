@@ -38,7 +38,7 @@ def random_layout(
 ) -> dict[_Node, Array1D[np.float32]]: ...
 def circular_layout(
     G: Graph[_Node, _NodeData, _EdgeData],
-    scale: FloatInt = 1,
+    scale: float | int = 1,
     center: _FloatArrayLike1D | None = None,
     dim: int = 2,
     store_pos_as: str | None = None,
@@ -47,7 +47,7 @@ def shell_layout(
     G: Graph[_Node, _NodeData, _EdgeData],
     nlist: Collection[Collection[_Node]] | None = None,
     rotate: FloatInt | None = None,
-    scale: FloatInt = 1,
+    scale: float | int = 1,
     center: _FloatArrayLike1D | None = None,
     dim: int = 2,
     store_pos_as: str | None = None,
@@ -56,7 +56,7 @@ def bipartite_layout(
     G: Graph[_Node, _NodeData, _EdgeData],
     nodes: Collection[_Node] | None = None,
     align: Literal["vertical", "horizontal"] = "vertical",
-    scale: FloatInt = 1,
+    scale: float | int = 1,
     center: _FloatArrayLike1D | None = None,
     aspect_ratio: FloatInt = ...,
     store_pos_as: str | None = None,
@@ -69,7 +69,7 @@ def spring_layout(
     iterations: int = 50,
     threshold: FloatInt = 0.0001,
     weight: str | None = "weight",
-    scale: FloatInt | None = 1,
+    scale: float | int | None = 1,
     center: _FloatArrayLike1D | None = None,
     dim: int = 2,
     seed: Seed | None = None,
@@ -86,7 +86,7 @@ def kamada_kawai_layout(
     dist: Mapping[_Node, Mapping[_Node, FloatInt]] | None = None,
     pos: Mapping[_Node, Collection[FloatInt]] | None = None,
     weight: str | None = "weight",
-    scale: FloatInt = 1,
+    scale: float | int = 1,
     center: _FloatArrayLike1D | None = None,
     dim: int = 2,
     store_pos_as: str | None = None,
@@ -94,21 +94,21 @@ def kamada_kawai_layout(
 def spectral_layout(
     G: Graph[_Node, _NodeData, _EdgeData],
     weight: str | None = "weight",
-    scale: FloatInt = 1,
+    scale: float | int = 1,
     center: _FloatArrayLike1D | None = None,
     dim: int = 2,
     store_pos_as: str | None = None,
 ) -> dict[_Node, Array1D[np.float64]]: ...
 def planar_layout(
     G: Graph[_Node, _NodeData, _EdgeData],
-    scale: FloatInt = 1,
+    scale: float | int = 1,
     center: _FloatArrayLike1D | None = None,
     dim: int = 2,
     store_pos_as: str | None = None,
 ) -> dict[_Node, Array1D[np.float64]]: ...
 def spiral_layout(
     G: Graph[_Node, _NodeData, _EdgeData],
-    scale: FloatInt = 1,
+    scale: float | int = 1,
     center: _FloatArrayLike1D | None = None,
     dim: int = 2,
     resolution: FloatInt = 0.35,
@@ -119,14 +119,14 @@ def multipartite_layout(
     G: Graph[_Node, _NodeData, _EdgeData],
     subset_key: str | Mapping[Any, Collection[_Node]] = "subset",  # layers can be "any" hashable
     align: Literal["vertical", "horizontal"] = "vertical",
-    scale: FloatInt = 1,
+    scale: float | int = 1,
     center: _FloatArrayLike1D | None = None,
     store_pos_as: str | None = None,
 ) -> dict[_Node, Array1D[np.float64]]: ...
 def arf_layout(
     G: Graph[_Node, _NodeData, _EdgeData],
     pos: Mapping[_Node, Collection[FloatInt]] | None = None,
-    scaling: FloatInt = 1,
+    scaling: float | int = 1,
     a: FloatInt = 1.1,
     etol: FloatInt = 1e-06,
     dt: FloatInt = 0.001,
@@ -154,14 +154,16 @@ def forceatlas2_layout(
     dim: int = 2,
     store_pos_as: str | None = None,
 ) -> dict[_Node, Array1D[np.float32]]: ...
-def rescale_layout(pos: NDArray[np.number[Any]], scale: FloatInt = 1) -> Array2D[np.float64]: ...  # ignore the bit base
-def rescale_layout_dict(pos: Mapping[_Node, Collection[FloatInt]], scale: FloatInt = 1) -> dict[_Node, Array1D[np.float64]]: ...
+def rescale_layout(pos: NDArray[np.number[Any]], scale: float | int = 1) -> Array2D[np.float64]: ...  # ignore the bit base
+def rescale_layout_dict(
+    pos: Mapping[_Node, Collection[FloatInt]], scale: float | int = 1
+) -> dict[_Node, Array1D[np.float64]]: ...
 def bfs_layout(
     G: Graph[_Node, _NodeData, _EdgeData],
     start: _Node,
     *,
     align: Literal["vertical", "horizontal"] = "vertical",
-    scale: FloatInt = 1,
+    scale: float | int = 1,
     center: _FloatArrayLike1D | None = None,
     store_pos_as: str | None = None,
 ) -> dict[_Node, Array1D[np.float64]]: ...

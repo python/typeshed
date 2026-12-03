@@ -96,8 +96,8 @@ def relplot(
     style_order: Iterable[ColumnName] | None = None,
     legend: _Legend = "auto",
     kind: Literal["scatter", "line"] = "scatter",
-    height: FloatInt = 5,
-    aspect: FloatInt = 1,
+    height: float | int = 5,
+    aspect: float | int = 1,
     facet_kws: dict[str, Any] | None = None,
     **kwargs: Any,
 ) -> FacetGrid: ...
