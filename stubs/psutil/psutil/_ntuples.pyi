@@ -1,5 +1,5 @@
 import sys
-from _typeshed import FloatInt, Incomplete
+from _typeshed import Incomplete
 from socket import AddressFamily, SocketKind
 from typing import Any, NamedTuple
 
@@ -50,7 +50,7 @@ class suser(NamedTuple):
     name: str
     terminal: str | None
     host: str | None
-    started: FloatInt
+    started: float
     pid: str
 
 class sconn(NamedTuple):
@@ -83,15 +83,15 @@ class scpustats(NamedTuple):
     syscalls: int
 
 class scpufreq(NamedTuple):
-    current: FloatInt
-    min: FloatInt
-    max: FloatInt
+    current: float | int
+    min: float | int
+    max: float | int
 
 class shwtemp(NamedTuple):
     label: str
-    current: FloatInt
-    high: FloatInt | None
-    critical: FloatInt | None
+    current: float | int
+    high: float | int | None
+    critical: float | int | None
 
 class sbattery(NamedTuple):
     percent: int
@@ -117,10 +117,10 @@ else:
 # redefine for linux:
 if sys.platform != "linux":
     class pcputimes(NamedTuple):
-        user: FloatInt
-        system: FloatInt
-        children_user: FloatInt
-        children_system: FloatInt
+        user: float
+        system: float
+        children_user: float
+        children_system: float
 
     class popenfile(NamedTuple):
         path: str
@@ -128,8 +128,8 @@ if sys.platform != "linux":
 
 class pthread(NamedTuple):
     id: int
-    user_time: FloatInt
-    system_time: FloatInt
+    user_time: float
+    system_time: float
 
 class puids(NamedTuple):
     real: int
@@ -173,16 +173,16 @@ if sys.platform == "linux":
     class scputimes(NamedTuple):
         # Note: scputimes has different fields depending on exactly how Linux
         # is setup, but we'll include the "complete" set of fields
-        user: FloatInt
-        nice: FloatInt
-        system: FloatInt
-        idle: FloatInt
-        iowait: FloatInt
-        irq: FloatInt
-        softirq: FloatInt
-        steal: FloatInt
-        guest: FloatInt
-        guest_nice: FloatInt
+        user: float
+        nice: float
+        system: float
+        idle: float
+        iowait: float
+        irq: float
+        softirq: float
+        steal: float
+        guest: float
+        guest_nice: float
 
     class svmem(NamedTuple):
         total: int
@@ -273,19 +273,19 @@ if sys.platform == "linux":
         write_chars: int
 
     class pcputimes(NamedTuple):
-        user: FloatInt
-        system: FloatInt
-        children_user: FloatInt
-        children_system: FloatInt
-        iowait: FloatInt
+        user: float
+        system: float
+        children_user: float
+        children_system: float
+        iowait: float
 
 elif sys.platform == "win32":
     class scputimes(NamedTuple):
-        user: FloatInt
-        system: FloatInt
-        idle: FloatInt
-        interrupt: FloatInt
-        dpc: FloatInt
+        user: float
+        system: float
+        idle: float
+        interrupt: float
+        dpc: float
 
     class svmem(NamedTuple):
         total: int
@@ -343,10 +343,10 @@ elif sys.platform == "win32":
 
 elif sys.platform == "darwin":
     class scputimes(NamedTuple):
-        user: FloatInt
-        nice: FloatInt
-        system: FloatInt
-        idle: FloatInt
+        user: float
+        nice: float
+        system: float
+        idle: float
 
     class svmem(NamedTuple):
         total: int
