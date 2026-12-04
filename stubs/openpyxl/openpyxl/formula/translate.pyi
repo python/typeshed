@@ -1,13 +1,14 @@
-from _typeshed import Incomplete
 from re import Pattern
 from typing import Final
+
+from openpyxl.formula.tokenizer import Token, Tokenizer
 
 class TranslatorError(Exception): ...
 
 class Translator:
-    tokenizer: Incomplete
+    tokenizer: Tokenizer
     def __init__(self, formula, origin) -> None: ...
-    def get_tokens(self): ...
+    def get_tokens(self) -> list[Token]: ...
     ROW_RANGE_RE: Final[Pattern[str]]
     COL_RANGE_RE: Final[Pattern[str]]
     CELL_REF_RE: Final[Pattern[str]]
