@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from collections.abc import Collection, Sequence
 from pathlib import Path
 from typing import Any, Generic, Literal, TypeAlias, TypedDict, TypeVar, overload, type_check_only
@@ -17,7 +16,7 @@ class _Image(TypedDict):
     height: int
     file_name: str
 
-_TPolygonSegmentation: TypeAlias = list[list[FloatInt]]
+_TPolygonSegmentation: TypeAlias = list[list[float | int]]
 
 @type_check_only
 class _RLE(TypedDict):
@@ -30,8 +29,8 @@ class _Annotation(TypedDict):
     image_id: int
     category_id: int
     segmentation: _TPolygonSegmentation | _RLE | _EncodedRLE
-    area: FloatInt
-    bbox: list[FloatInt]
+    area: float | int
+    bbox: list[float | int]
     iscrowd: int
 
 _TSeg = TypeVar("_TSeg", _TPolygonSegmentation, _RLE, _EncodedRLE)
@@ -42,8 +41,8 @@ class _AnnotationG(TypedDict, Generic[_TSeg]):
     image_id: int
     category_id: int
     segmentation: _TSeg
-    area: FloatInt
-    bbox: list[FloatInt]
+    area: float | int
+    bbox: list[float | int]
     iscrowd: int
 
 @type_check_only
@@ -72,7 +71,7 @@ class COCO:
         self,
         imgIds: Collection[int] | int = [],
         catIds: Collection[int] | int = [],
-        areaRng: Sequence[FloatInt] = [],
+        areaRng: Sequence[float | int] = [],
         iscrowd: bool | None = None,
     ) -> list[int]: ...
     def getCatIds(
