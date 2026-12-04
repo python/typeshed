@@ -1,6 +1,6 @@
-from _typeshed import ConvertibleToInt
+from _typeshed import ConvertibleToInt, SupportsFlush, SupportsWrite
 from collections.abc import Sequence
-from typing import Any, Generic, NamedTuple, Protocol, TypeAlias, TypeVar, overload, type_check_only
+from typing import Any, Generic, Literal, NamedTuple, Protocol, TypeAlias, TypeVar, overload, type_check_only
 
 from ._types import ErrorCorrect, MaskPattern
 from .image.base import BaseImage
@@ -55,10 +55,11 @@ GenericImage = TypeVar("GenericImage", bound=BaseImage)  # noqa: Y001
 GenericImageLocal = TypeVar("GenericImageLocal", bound=BaseImage)  # noqa: Y001
 
 @type_check_only
-class _TTYWriter(Protocol):
+class _TextWriter(SupportsWrite[str], SupportsFlush, Protocol): ...
+
+@type_check_only
+class _TTYWriter(_TextWriter, Protocol):
     def isatty(self) -> bool: ...
-    def write(self, s: str, /) -> object: ...
-    def flush(self) -> object: ...
 
 class QRCode(Generic[GenericImage]):
     modules: ModulesType
@@ -120,6 +121,10 @@ class QRCode(Generic[GenericImage]):
     def best_fit(self, start: int | None = None) -> int: ...
     def best_mask_pattern(self) -> int: ...
     def print_tty(self, out: _TTYWriter | None = None) -> None: ...
+
+    @overload
+    def print_ascii(self, out: _TextWriter | None = None, tty: Literal[False] = False, invert: bool = False) -> None: ...
+    @overload
     def print_ascii(self, out: _TTYWriter | None = None, tty: bool = False, invert: bool = False) -> None: ...
 
     # kwargs are passed on to the specific image factory used, and in turn passed through to
