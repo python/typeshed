@@ -188,8 +188,8 @@ assert_type(with_descriptors.minmax_int_none, int | None)
 assert_type(with_descriptors.bool_not_none, bool)
 assert_type(with_descriptors.bool_none, bool | None)
 
-assert_type(with_descriptors.datetime_not_none, datetime)
-assert_type(with_descriptors.datetime_none, datetime | None)
+assert_type(with_descriptors.datetime_not_none, datetime[Any])
+assert_type(with_descriptors.datetime_none, datetime[Any] | None)
 
 assert_type(with_descriptors.string_not_none, str)
 assert_type(with_descriptors.string_none, str | None)

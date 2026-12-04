@@ -208,13 +208,13 @@ vIII: "slice[date, date, str]" = slice(year, year, "1d")
 
 # region Integration tests for slices with datetimes -----------------------------------
 class TimeSeries:  # similar to pandas.Series with datetime index
-    def __getitem__(self, key: "slice[DT | str | None, DT | str | None]") -> Any:
+    def __getitem__(self, key: "slice[DT[None] | str | None, DT[None] | str | None]") -> Any:
         """Subsample the time series at the given dates."""
         ...
 
 
 class TimeSeriesInterpolator:  # similar to pandas.Series with datetime index
-    def __getitem__(self, key: "slice[DT, DT, TD | None]") -> Any:
+    def __getitem__(self, key: "slice[DT[None], DT[None], TD | None]") -> Any:
         """Subsample the time series at the given dates."""
         ...
 
@@ -241,7 +241,7 @@ _ = model[slice(start, stop, None)]
 
 
 # test slices as a return type
-def foo(flag: bool, value: DT) -> "slice[DT, None] | slice[None, DT]":
+def foo(flag: bool, value: DT[None]) -> "slice[DT[None], None] | slice[None, DT[None]]":
     if flag:
         return slice(value, None)  # slice[DT, DT|Any, Any] incompatible
     else:

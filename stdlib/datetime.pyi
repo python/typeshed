@@ -269,7 +269,11 @@ class timedelta:
     def __bool__(self) -> bool: ...
     def __hash__(self) -> int: ...
 
-_TzInfoT = TypeVar("_TzInfoT", bound=tzinfo | None, default=Any)
+# `datetime` is generic over its `tzinfo` type: `datetime[None]` is naive,
+# `datetime[tzinfo]` is aware, and a bare `datetime` defaults to
+# `datetime[tzinfo | None]` because it may be either. Defaulting to `Any`
+# made type checkers infer `Any` for operations on a bare `datetime` (see #16990).
+_TzInfoT = TypeVar("_TzInfoT", bound=tzinfo | None, default=tzinfo | None)
 
 @disjoint_base
 class datetime(date, Generic[_TzInfoT]):
@@ -536,6 +540,8 @@ class datetime(date, Generic[_TzInfoT]):
     def __eq__(self, value: object, /) -> bool: ...
     def __hash__(self) -> int: ...
 
+    # The `type: ignore` comments below are for mypy: these overloads override
+    # `date.__sub__` and intentionally overlap to reject naive/aware subtraction.
     @overload  # type: ignore[override]
     def __sub__(  # type: ignore[overload-overlap]
         self: datetime[_TzInfo] | datetime[_TzInfo | None], value: datetime[_TzInfo] | datetime[_TzInfo | None], /

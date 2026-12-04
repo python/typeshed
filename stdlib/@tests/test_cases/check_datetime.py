@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta, timezone, tzinfo
-from typing import Any, Union, cast
+from typing import Union, cast
 from typing_extensions import Never, assert_type
 
 UTC: timezone = timezone.utc
@@ -29,7 +29,7 @@ assert_type(datetime.utcnow(), datetime[None])  # pyright: ignore[reportDeprecat
 
 assert_type(datetime.fromisoformat("2000-01-01"), Union[datetime[tzinfo], datetime[None]])
 
-assert_type(datetime.strptime("", ""), datetime[Any])
+assert_type(datetime.strptime("", ""), datetime[Union[tzinfo, None]])
 
 # Comparisons
 
@@ -55,6 +55,13 @@ assert_type(dt_both - dt_none, timedelta)
 assert_type(dt_both - dt_tz, timedelta)
 assert_type(dt_none - dt_both, timedelta)
 assert_type(dt_tz - dt_both, timedelta)
+
+
+def subtract_default_datetimes(a: datetime, b: datetime) -> timedelta:
+    # A bare `datetime` now defaults to `datetime[tzinfo | None]` rather than
+    # `datetime[Any]`, so this subtraction is inferred as `timedelta` (#16990).
+    return a - b
+
 
 # Combine
 
