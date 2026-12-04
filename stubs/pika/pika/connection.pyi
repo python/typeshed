@@ -1,6 +1,6 @@
 import abc
 import ssl
-from _typeshed import FloatInt, Incomplete
+from _typeshed import Incomplete
 from collections.abc import Callable
 from logging import Logger
 from typing import Final, Literal
@@ -62,7 +62,7 @@ class Parameters:
     @property
     def blocked_connection_timeout(self) -> float | None: ...
     @blocked_connection_timeout.setter
-    def blocked_connection_timeout(self, value: FloatInt | None) -> None: ...
+    def blocked_connection_timeout(self, value: float | int | None) -> None: ...
 
     @property
     def channel_max(self) -> int: ...
@@ -112,17 +112,17 @@ class Parameters:
     @property
     def retry_delay(self) -> int | float: ...
     @retry_delay.setter
-    def retry_delay(self, value: FloatInt) -> None: ...
+    def retry_delay(self, value: float | int) -> None: ...
 
     @property
     def socket_timeout(self) -> float | None: ...
     @socket_timeout.setter
-    def socket_timeout(self, value: FloatInt | None) -> None: ...
+    def socket_timeout(self, value: float | int | None) -> None: ...
 
     @property
     def stack_timeout(self) -> float | None: ...
     @stack_timeout.setter
-    def stack_timeout(self, value: FloatInt | None) -> None: ...
+    def stack_timeout(self, value: float | int | None) -> None: ...
 
     @property
     def ssl_options(self) -> SSLOptions | None: ...
@@ -152,11 +152,11 @@ class ConnectionParameters(Parameters):
         heartbeat: int | Callable[[Connection, int], int] | None = ...,
         ssl_options: SSLOptions | None = ...,
         connection_attempts: int = ...,
-        retry_delay: FloatInt = ...,
-        socket_timeout: FloatInt | None = ...,
-        stack_timeout: FloatInt | None = ...,
+        retry_delay: float | int = ...,
+        socket_timeout: float | int | None = ...,
+        stack_timeout: float | int | None = ...,
         locale: str = ...,
-        blocked_connection_timeout: FloatInt | None = ...,
+        blocked_connection_timeout: float | int | None = ...,
         client_properties: dict[str, Incomplete] | None = ...,
         tcp_options: dict[str, Incomplete] | None = ...,
     ) -> None: ...
