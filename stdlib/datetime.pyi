@@ -273,7 +273,7 @@ class timedelta:
 # `datetime[tzinfo]` is aware, and a bare `datetime` defaults to
 # `datetime[tzinfo | None]` because it may be either. Defaulting to `Any`
 # made type checkers infer `Any` for operations on a bare `datetime` (see #16990).
-_TzInfoT = TypeVar("_TzInfoT", bound=tzinfo | None, default=tzinfo | None)
+_TzInfoT = TypeVar("_TzInfoT", bound=tzinfo | None, default=tzinfo | None, covariant=True)
 
 @disjoint_base
 class datetime(date, Generic[_TzInfoT]):
@@ -502,56 +502,62 @@ class datetime(date, Generic[_TzInfoT]):
     def dst(self) -> timedelta | None: ...
 
     @overload  # type: ignore[override]
-    def __le__(  # type: ignore[overload-overlap]
-        self: datetime[_TzInfo] | datetime[_TzInfo | None], value: datetime[_TzInfo] | datetime[_TzInfo | None], /
-    ) -> bool: ...  # type: ignore[misc]
+    def __le__(self: datetime[None], value: datetime[None], /) -> bool: ...
     @overload
-    def __le__(self: datetime[None] | datetime[_TzInfo | None], value: datetime[None] | datetime[_TzInfo | None], /) -> bool: ...  # type: ignore[misc]
+    def __le__(self: datetime[_TzInfo], value: datetime[_TzInfo], /) -> bool: ...
     @overload
-    def __le__(self: datetime[Any], value: datetime[Any], /) -> Never: ...
+    def __le__(self: datetime[None], value: datetime[_TzInfo], /) -> Never: ...  # type: ignore[misc]
+    @overload
+    def __le__(self: datetime[_TzInfo], value: datetime[None], /) -> Never: ...  # type: ignore[misc]
+    @overload
+    def __le__(self, value: datetime, /) -> bool: ...
 
     @overload  # type: ignore[override]
-    def __lt__(  # type: ignore[overload-overlap]
-        self: datetime[_TzInfo] | datetime[_TzInfo | None], value: datetime[_TzInfo] | datetime[_TzInfo | None], /
-    ) -> bool: ...  # type: ignore[misc]
+    def __lt__(self: datetime[None], value: datetime[None], /) -> bool: ...
     @overload
-    def __lt__(self: datetime[None] | datetime[_TzInfo | None], value: datetime[None] | datetime[_TzInfo | None], /) -> bool: ...  # type: ignore[misc]
+    def __lt__(self: datetime[_TzInfo], value: datetime[_TzInfo], /) -> bool: ...
     @overload
-    def __lt__(self: datetime[Any], value: datetime[Any], /) -> Never: ...
+    def __lt__(self: datetime[None], value: datetime[_TzInfo], /) -> Never: ...  # type: ignore[misc]
+    @overload
+    def __lt__(self: datetime[_TzInfo], value: datetime[None], /) -> Never: ...  # type: ignore[misc]
+    @overload
+    def __lt__(self, value: datetime, /) -> bool: ...
 
     @overload  # type: ignore[override]
-    def __ge__(  # type: ignore[overload-overlap]
-        self: datetime[_TzInfo] | datetime[_TzInfo | None], value: datetime[_TzInfo] | datetime[_TzInfo | None], /
-    ) -> bool: ...  # type: ignore[misc]
+    def __ge__(self: datetime[None], value: datetime[None], /) -> bool: ...
     @overload
-    def __ge__(self: datetime[None] | datetime[_TzInfo | None], value: datetime[None] | datetime[_TzInfo | None], /) -> bool: ...  # type: ignore[misc]
+    def __ge__(self: datetime[_TzInfo], value: datetime[_TzInfo], /) -> bool: ...
     @overload
-    def __ge__(self: datetime[Any], value: datetime[Any], /) -> Never: ...
+    def __ge__(self: datetime[None], value: datetime[_TzInfo], /) -> Never: ...  # type: ignore[misc]
+    @overload
+    def __ge__(self: datetime[_TzInfo], value: datetime[None], /) -> Never: ...  # type: ignore[misc]
+    @overload
+    def __ge__(self, value: datetime, /) -> bool: ...
 
     @overload  # type: ignore[override]
-    def __gt__(  # type: ignore[overload-overlap]
-        self: datetime[_TzInfo] | datetime[_TzInfo | None], value: datetime[_TzInfo] | datetime[_TzInfo | None], /
-    ) -> bool: ...  # type: ignore[misc]
+    def __gt__(self: datetime[None], value: datetime[None], /) -> bool: ...
     @overload
-    def __gt__(self: datetime[None] | datetime[_TzInfo | None], value: datetime[None] | datetime[_TzInfo | None], /) -> bool: ...  # type: ignore[misc]
+    def __gt__(self: datetime[_TzInfo], value: datetime[_TzInfo], /) -> bool: ...
     @overload
-    def __gt__(self: datetime[Any], value: datetime[Any], /) -> Never: ...
+    def __gt__(self: datetime[None], value: datetime[_TzInfo], /) -> Never: ...  # type: ignore[misc]
+    @overload
+    def __gt__(self: datetime[_TzInfo], value: datetime[None], /) -> Never: ...  # type: ignore[misc]
+    @overload
+    def __gt__(self, value: datetime, /) -> bool: ...
 
     def __eq__(self, value: object, /) -> bool: ...
     def __hash__(self) -> int: ...
 
-    # The `type: ignore` comments below are for mypy: these overloads override
-    # `date.__sub__` and intentionally overlap to reject naive/aware subtraction.
     @overload  # type: ignore[override]
-    def __sub__(  # type: ignore[overload-overlap]
-        self: datetime[_TzInfo] | datetime[_TzInfo | None], value: datetime[_TzInfo] | datetime[_TzInfo | None], /
-    ) -> timedelta: ...
+    def __sub__(self: datetime[None], value: datetime[None], /) -> timedelta: ...
     @overload
-    def __sub__(  # type: ignore[overload-overlap]
-        self: datetime[None] | datetime[_TzInfo | None], value: datetime[None] | datetime[_TzInfo | None], /
-    ) -> timedelta: ...
+    def __sub__(self: datetime[_TzInfo], value: datetime[_TzInfo], /) -> timedelta: ...
     @overload
-    def __sub__(self: datetime[Any], value: datetime[Any], /) -> Never: ...
+    def __sub__(self: datetime[None], value: datetime[_TzInfo], /) -> Never: ...
+    @overload
+    def __sub__(self: datetime[_TzInfo], value: datetime[None], /) -> Never: ...
+    @overload
+    def __sub__(self, value: datetime, /) -> timedelta: ...
     @overload
     def __sub__(self, value: timedelta, /) -> Self: ...
 
