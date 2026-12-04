@@ -1334,7 +1334,7 @@ class arguments(AST):
     args: list[arg]
     vararg: arg | None
     kwonlyargs: list[arg]
-    kw_defaults: list[expr | None]
+    kwonlydefaults: list[expr | None]
     kwarg: arg | None
     defaults: list[expr]
     if sys.version_info >= (3, 13):
@@ -1344,7 +1344,7 @@ class arguments(AST):
             args: list[arg] = ...,
             vararg: arg | None = None,
             kwonlyargs: list[arg] = ...,
-            kw_defaults: list[expr | None] = ...,
+            kwonlydefaults: list[expr | None] = ...,
             kwarg: arg | None = None,
             defaults: list[expr] = ...,
         ) -> None: ...
@@ -1356,7 +1356,7 @@ class arguments(AST):
             args: list[arg],
             vararg: arg | None,
             kwonlyargs: list[arg],
-            kw_defaults: list[expr | None],
+            kwonlydefaults: list[expr | None],
             kwarg: arg | None,
             defaults: list[expr],
         ) -> None: ...
@@ -1367,7 +1367,7 @@ class arguments(AST):
             args: list[arg],
             vararg: arg | None,
             kwonlyargs: list[arg],
-            kw_defaults: list[expr | None],
+            kwonlydefaults: list[expr | None],
             kwarg: arg | None = None,
             *,
             defaults: list[expr],
@@ -1380,7 +1380,7 @@ class arguments(AST):
             vararg: arg | None = None,
             *,
             kwonlyargs: list[arg],
-            kw_defaults: list[expr | None],
+            kwonlydefaults: list[expr | None],
             kwarg: arg | None = None,
             defaults: list[expr],
         ) -> None: ...
