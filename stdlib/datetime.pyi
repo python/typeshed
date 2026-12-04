@@ -269,10 +269,10 @@ class timedelta:
     def __bool__(self) -> bool: ...
     def __hash__(self) -> int: ...
 
-_TzInfoT = TypeVar("_TzInfoT", bound=tzinfo | None, default=tzinfo | None, covariant=True)
+_TzInfoT_co = TypeVar("_TzInfoT_co", bound=tzinfo | None, default=tzinfo | None, covariant=True)
 
 @disjoint_base
-class datetime(date, Generic[_TzInfoT]):
+class datetime(date, Generic[_TzInfoT_co]):
     min: ClassVar[datetime[None]]
     max: ClassVar[datetime[None]]
 
@@ -328,7 +328,7 @@ class datetime(date, Generic[_TzInfoT]):
     @property
     def microsecond(self) -> int: ...
     @property
-    def tzinfo(self) -> _TzInfoT: ...
+    def tzinfo(self) -> _TzInfoT_co: ...
     @property
     def fold(self) -> int: ...
     # On <3.12, the name of the first parameter in the pure-Python implementation
