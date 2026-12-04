@@ -40,16 +40,29 @@ def safe_load(stream: _ReadStream) -> _YAMLObject: ...
 def safe_load_all(stream: _ReadStream) -> Iterator[_YAMLObject]: ...
 def unsafe_load(stream: _ReadStream) -> _YAMLObject: ...
 def unsafe_load_all(stream: _ReadStream) -> Iterator[_YAMLObject]: ...
+
+@overload
 def emit(
-    events,
-    stream: _WriteStream[_YAMLObject] | None = None,
+    events: Iterable[Event],
+    stream: _WriteStream[_YAMLObject],
     Dumper=...,
     canonical: bool | None = None,
     indent: int | None = None,
     width: int | _Inf | None = None,
     allow_unicode: bool | None = None,
     line_break: str | None = None,
-): ...
+) -> None: ...
+@overload
+def emit(
+    events: Iterable[Event],
+    stream: None = None,
+    Dumper=...,
+    canonical: bool | None = None,
+    indent: int | None = None,
+    width: int | _Inf | None = None,
+    allow_unicode: bool | None = None,
+    line_break: str | None = None,
+) -> str: ...
 
 @overload
 def serialize_all(
