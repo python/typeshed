@@ -269,10 +269,6 @@ class timedelta:
     def __bool__(self) -> bool: ...
     def __hash__(self) -> int: ...
 
-# `datetime` is generic over its `tzinfo` type: `datetime[None]` is naive,
-# `datetime[tzinfo]` is aware, and a bare `datetime` defaults to
-# `datetime[tzinfo | None]` because it may be either. Defaulting to `Any`
-# made type checkers infer `Any` for operations on a bare `datetime` (see #16990).
 _TzInfoT = TypeVar("_TzInfoT", bound=tzinfo | None, default=tzinfo | None, covariant=True)
 
 @disjoint_base
