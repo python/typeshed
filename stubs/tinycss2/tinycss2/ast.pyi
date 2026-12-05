@@ -79,7 +79,7 @@ class UnicodeRangeToken(Node):
 
 class NumberToken(Node):
     type: Literal["number"]
-    value: float
+    value: float | int
     int_value: int | None
     is_integer: bool
     representation: str
@@ -88,7 +88,7 @@ class NumberToken(Node):
 
 class PercentageToken(Node):
     type: Literal["percentage"]
-    value: float
+    value: float | int
     int_value: int | None
     is_integer: bool
     representation: str
@@ -97,7 +97,7 @@ class PercentageToken(Node):
 
 class DimensionToken(Node):
     type: Literal["dimension"]
-    value: float
+    value: float | int
     int_value: int | None
     is_integer: bool
     representation: str
