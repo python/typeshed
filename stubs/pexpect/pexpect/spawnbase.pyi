@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from asyncio import ReadTransport
 from collections.abc import Awaitable, Callable, Iterable
 from re import Match, Pattern
@@ -47,17 +46,17 @@ class SpawnBase(Generic[AnyStr]):
     signalstatus: int | None
     status: int | None
     child_fd: int
-    timeout: FloatInt | None
+    timeout: float | int | None
     delimiter: type[EOF]
     logfile: _Logfile | None
     logfile_read: _Logfile | None
     logfile_send: _Logfile | None
     maxread: int
     searchwindowsize: int | None
-    delaybeforesend: FloatInt | None
-    delayafterclose: FloatInt
-    delayafterterminate: FloatInt
-    delayafterread: FloatInt | None
+    delaybeforesend: float | int | None
+    delayafterclose: float | int
+    delayafterterminate: float | int
+    delayafterread: float | int | None
     softspace: bool
     name: str
     closed: bool
@@ -84,7 +83,7 @@ class SpawnBase(Generic[AnyStr]):
     @buffer.setter
     def buffer(self, value: AnyStr) -> None: ...
 
-    def read_nonblocking(self, size: int = 1, timeout: FloatInt | None = None) -> AnyStr: ...
+    def read_nonblocking(self, size: int = 1, timeout: float | int | None = None) -> AnyStr: ...
     def compile_pattern_list(self, patterns: _InputRePattern | list[_InputRePattern]) -> list[_CompiledRePattern[AnyStr]]: ...
 
     @overload
