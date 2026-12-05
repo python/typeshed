@@ -1,12 +1,14 @@
 from re import Pattern
-from typing import Final
+from typing import Final, TypeAlias
 from xml.etree.ElementTree import Element
 
 from markdown.extensions import Extension
 from markdown.treeprocessors import Treeprocessor
 
-def get_attrs_and_remainder(attrs_string: str) -> tuple[list[tuple[str, str]], str]: ...
-def get_attrs(str: str) -> list[tuple[str, str]]: ...
+_Attribute: TypeAlias = tuple[str, str | None] | list[str]
+
+def get_attrs_and_remainder(attrs_string: str) -> tuple[list[_Attribute], str]: ...
+def get_attrs(str: str) -> list[_Attribute]: ...
 def isheader(elem: Element) -> bool: ...
 
 NAME_RE: Final[Pattern[str]]
