@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from collections.abc import Iterable, Sequence
 from typing import Any, Literal, Protocol, type_check_only
 
@@ -159,7 +158,7 @@ class Window(Drawable):
         property: int,
         property_type: int,
         format: int,
-        data: Sequence[FloatInt] | Sequence[str],
+        data: Sequence[float | int] | Sequence[str],
         mode: int = 0,
         onerror: ErrorHandler[object] | None = None,
     ) -> None: ...
