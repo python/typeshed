@@ -108,7 +108,7 @@ class croniter(Generic[_R_co]):
     dst_start_time: FloatInt
     cur: FloatInt
 
-    expanded: list[list[str]]
+    expanded: list[ExpandedExpression]
     nth_weekday_of_month: dict[int, set[int | Literal["l"]]]
     expressions: _Expressions
     nearest_weekday: set[int]
