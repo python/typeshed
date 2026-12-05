@@ -1,4 +1,4 @@
-from _typeshed import FloatInt, Incomplete
+from _typeshed import Incomplete
 from typing import TypedDict, type_check_only
 
 @type_check_only
@@ -17,9 +17,9 @@ class DirtyError(Exception):
     def from_dict(cls, data: dict[str, Incomplete]) -> DirtyError: ...
 
 class DirtyTimeoutError(DirtyError):
-    timeout: FloatInt | None
+    timeout: float | int | None
 
-    def __init__(self, message: str = "Operation timed out", timeout: FloatInt | None = None) -> None: ...
+    def __init__(self, message: str = "Operation timed out", timeout: float | int | None = None) -> None: ...
 
 class DirtyConnectionError(DirtyError):
     socket_path: str | None
