@@ -8,6 +8,14 @@ class ParsingInterrupted(Exception): ...
 _AttrValue: TypeAlias = str | dict[str, str]
 _AttrDict: TypeAlias = dict[str, _AttrValue]
 
+# Dictionary keys are either XML names or whatever key an earlier
+# postprocessor invocation returned. So keys are usually strings.
+# Strictly speaking, upstream allows non-string keys. But allowing them
+# in the signature would unduly burden all implementors, who would all
+# have to accept non-string keys to pass their typechecks.
+# So to keep the common case easy, annotate keys as `str`.
+_PostprocessorValue: TypeAlias = str | dict[str, Any] | None
+
 class _DictSAXHandler:
     path: list[tuple[str, _AttrDict | None]]
     stack: list[tuple[_AttrDict | None, list[str]]]
@@ -20,7 +28,7 @@ class _DictSAXHandler:
     cdata_key: str
     force_cdata: bool | Container[str] | Callable[[tuple[str, _AttrDict | None], str, str], bool]
     cdata_separator: str
-    postprocessor: Callable[[list[tuple[str, _AttrDict | None]], str, _AttrValue], tuple[str, _AttrValue]] | None
+    postprocessor: Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
     dict_constructor: type
     strip_whitespace: bool
     namespace_separator: str
@@ -37,7 +45,9 @@ class _DictSAXHandler:
         cdata_key: str = "#text",
         force_cdata: bool | Container[str] | Callable[[tuple[str, _AttrDict | None], str, str], bool] = False,
         cdata_separator: str = "",
-        postprocessor: Callable[[list[tuple[str, _AttrDict | None]], str, _AttrValue], tuple[str, _AttrValue]] | None = None,
+        postprocessor: (
+            Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
+        ) = None,
         dict_constructor: type = ...,
         strip_whitespace: bool = True,
         namespace_separator: str = ":",
@@ -68,7 +78,9 @@ def parse(
     cdata_key: str = "#text",
     force_cdata: bool | Container[str] | Callable[[tuple[str, _AttrDict | None], str, str], bool] = False,
     cdata_separator: str = "",
-    postprocessor: Callable[[list[tuple[str, _AttrDict | None]], str, _AttrValue], tuple[str, _AttrValue]] | None = None,
+    postprocessor: (
+        Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
+    ) = None,
     dict_constructor: type = ...,
     strip_whitespace: bool = True,
     namespaces: Mapping[str, str | None] | None = None,
