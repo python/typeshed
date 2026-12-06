@@ -1,4 +1,3 @@
-textblob._text
 textblob.classifiers
 textblob.decorators
 textblob.download_corpora

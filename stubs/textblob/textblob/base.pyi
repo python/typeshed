@@ -1,6 +1,6 @@
 from _typeshed import Incomplete
 from abc import ABCMeta, abstractmethod
-from typing import Any, AnyStr
+from typing import Any, AnyStr, ClassVar, Final
 
 class BaseTagger(metaclass=ABCMeta):
     @abstractmethod
@@ -15,8 +15,13 @@ class BaseTokenizer(metaclass=ABCMeta):
     def tokenize(self, text: str) -> list[str]: ...
     def itokenize(self, text: str, *args: Incomplete, **kwargs: Incomplete) -> Incomplete: ...
 
+DISCRETE: Final = "ds"
+CONTINUOUS: Final = "co"
+
 class BaseSentimentAnalyzer(metaclass=ABCMeta):
+    kind: ClassVar[str]
     def train(self) -> None: ...
+    @abstractmethod
     def analyze(self, text: str) -> Any: ...
 
 class BaseParser(metaclass=ABCMeta):
