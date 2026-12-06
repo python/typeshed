@@ -4,7 +4,7 @@ import sys
 import types
 from collections import UserDict
 from typing import Any, Literal, TypeVar
-from typing_extensions import assert_type
+from typing_extensions import Never, assert_type
 
 _T = TypeVar("_T")
 
@@ -99,3 +99,18 @@ if sys.version_info >= (3, 11):
     # Both mypy and pyright special-case this operation,
     # but in different ways, so we just check that no error is emitted:
     _ = union_type[int]
+
+
+# test: the PEP 667 proxy (public as `types.FrameLocalsProxyType` from 3.15)
+if sys.version_info >= (3, 13):
+    # The proxy cannot be resized: these two methods are not defined on it at runtime,
+    # so calling them raises AttributeError.
+    def check_proxy_clear() -> None:
+        proxy = sys._getframe().f_locals
+        if not isinstance(proxy, dict):
+            assert_type(proxy.clear(), Never)
+
+    def check_proxy_popitem() -> None:
+        proxy = sys._getframe().f_locals
+        if not isinstance(proxy, dict):
+            assert_type(proxy.popitem(), Never)
