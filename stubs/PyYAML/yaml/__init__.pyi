@@ -66,7 +66,7 @@ def emit(
 
 @overload
 def serialize_all(
-    nodes,
+    nodes: Iterable[Node],
     stream: _WriteStream[_YAMLObject],
     Dumper=...,
     *,
@@ -83,7 +83,7 @@ def serialize_all(
 ) -> None: ...
 @overload
 def serialize_all(
-    nodes,
+    nodes: Iterable[Node],
     stream: None = None,
     Dumper=...,
     *,
@@ -100,7 +100,7 @@ def serialize_all(
 ) -> str: ...
 @overload
 def serialize_all(
-    nodes,
+    nodes: Iterable[Node],
     stream: None = None,
     Dumper=...,
     *,
@@ -118,7 +118,7 @@ def serialize_all(
 
 @overload
 def serialize(
-    node,
+    node: Node,
     stream: _WriteStream[_YAMLObject],
     Dumper=...,
     *,
@@ -135,7 +135,7 @@ def serialize(
 ) -> None: ...
 @overload
 def serialize(
-    node,
+    node: Node,
     stream: None = None,
     Dumper=...,
     *,
@@ -152,7 +152,7 @@ def serialize(
 ) -> str: ...
 @overload
 def serialize(
-    node,
+    node: Node,
     stream: None = None,
     Dumper=...,
     *,
