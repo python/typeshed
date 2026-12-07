@@ -1,18 +1,20 @@
 from _typeshed import FloatInt
 from collections.abc import Iterable
-from typing import overload
+from typing import TypeVar, overload
+
+_NumberT = TypeVar("_NumberT", bound=float | int)
 
 def clamp(x: FloatInt, lower: FloatInt = ..., upper: FloatInt = ...) -> float: ...
 
 @overload
 def ceil(x: FloatInt, options: None = None) -> int: ...
 @overload
-def ceil(x: FloatInt, options: Iterable[FloatInt]) -> float: ...
+def ceil(x: float | int, options: Iterable[_NumberT]) -> _NumberT: ...
 
 @overload
 def floor(x: FloatInt, options: None = None) -> int: ...
 @overload
-def floor(x: FloatInt, options: Iterable[FloatInt]) -> float: ...
+def floor(x: float | int, options: Iterable[_NumberT]) -> _NumberT: ...
 
 class Bits:
     __slots__ = ("val", "len")
