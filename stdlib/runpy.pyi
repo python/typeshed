@@ -7,10 +7,10 @@ from typing_extensions import Self
 __all__ = ["run_module", "run_path"]
 
 # Accepts PathLike since 3.9, but fixed `__file__`/`argv[0]` in 3.12
-if sys.version_info < (3, 12):
-    _PathName = str
-else:
+if sys.version_info >= (3, 12):
     _PathName = StrPath
+else:
+    _PathName = str
 
 class _TempModule:
     mod_name: str
