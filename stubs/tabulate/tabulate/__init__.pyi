@@ -60,7 +60,7 @@ def simple_separated_format(separator: str) -> TableFormat: ...
 def tabulate(
     # The key is converted using str().
     tabular_data: Mapping[Any, Iterable[Any]] | Iterable[Iterable[Any]] | _DataFrameLike,
-    headers: str | dict[str, str] | Sequence[str] = (),
+    headers: dict[Any, Any] | Sequence[object] = (),
     tablefmt: str | TableFormat = "simple",
     floatfmt: str | Iterable[str] = "g",
     intfmt: str | Iterable[str] = "",
