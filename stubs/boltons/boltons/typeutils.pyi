@@ -1,4 +1,5 @@
-from typing import Any, Literal, Protocol, type_check_only
+from collections.abc import Callable
+from typing import Generic, Literal, Protocol, TypeVar, type_check_only
 from typing_extensions import Self
 
 @type_check_only
@@ -11,7 +12,10 @@ def make_sentinel(name: str = "_MISSING", var_name: str | None = None) -> _Senti
 def issubclass(subclass: type, baseclass: type) -> bool: ...
 def get_all_subclasses(cls: type) -> list[type]: ...
 
-class classproperty:
-    fn: Any
-    def __init__(self, fn) -> None: ...
-    def __get__(self, instance, cls): ...
+_Owner = TypeVar("_Owner")
+_Value = TypeVar("_Value")
+
+class classproperty(Generic[_Owner, _Value]):
+    fn: Callable[[type[_Owner]], _Value]
+    def __init__(self, fn: Callable[[type[_Owner]], _Value]) -> None: ...
+    def __get__(self, instance: _Owner | None, cls: type[_Owner]) -> _Value: ...
