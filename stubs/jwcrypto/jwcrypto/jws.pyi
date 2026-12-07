@@ -1,8 +1,9 @@
-from _typeshed import Incomplete
+from _typeshed import SupportsKeysAndGetItem
+from collections.abc import Iterable
 from typing import Any, Literal
 from typing_extensions import LiteralString, Self
 
-from jwcrypto.common import JWException, JWSEHeaderParameter
+from jwcrypto.common import JWException, JWSEHeaderParameter, JWSEHeaderRegistry
 from jwcrypto.jwa import JWAAlgorithm
 from jwcrypto.jwk import JWK, JWKSet
 
@@ -37,21 +38,35 @@ class JWSCore:
     def verify(self, signature: bytes) -> Literal[True]: ...
 
 class JWS:
-    objects: dict[str, Incomplete]
+    objects: dict[str, Any]
     verifylog: list[str] | None
-    header_registry: Incomplete
-    def __init__(self, payload=None, header_registry=None) -> None: ...
+    header_registry: JWSEHeaderRegistry
+    def __init__(
+        self,
+        payload: str | bytes | None = None,
+        header_registry: (
+            SupportsKeysAndGetItem[LiteralString, JWSEHeaderParameter]
+            | Iterable[tuple[LiteralString, JWSEHeaderParameter]]
+            | None
+        ) = None,
+    ) -> None: ...
 
     @property
-    def allowed_algs(self): ...
+    def allowed_algs(self) -> list[str]: ...
     @allowed_algs.setter
-    def allowed_algs(self, algs) -> None: ...
+    def allowed_algs(self, algs: list[str]) -> None: ...
 
     @property
-    def is_valid(self): ...
-    def verify(self, key, alg=None, detached_payload=None) -> None: ...
-    def deserialize(self, raw_jws, key=None, alg=None) -> None: ...
-    def add_signature(self, key, alg=None, protected=None, header=None) -> None: ...
+    def is_valid(self) -> bool: ...
+    def verify(self, key: JWK | JWKSet, alg: str | None = None, detached_payload: str | bytes | None = None) -> None: ...
+    def deserialize(self, raw_jws: str | bytes, key: JWK | JWKSet | None = None, alg: str | None = None) -> None: ...
+    def add_signature(
+        self,
+        key: JWK,
+        alg: str | None = None,
+        protected: dict[str, Any] | str | None = None,
+        header: dict[str, Any] | str | None = None,
+    ) -> None: ...
     def serialize(self, compact: bool = False) -> str: ...
     @property
     def payload(self): ...
