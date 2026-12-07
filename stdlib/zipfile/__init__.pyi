@@ -269,9 +269,14 @@ class ZipFile:
 
 class PyZipFile(ZipFile):
     def __init__(
-        self, file: str | IO[bytes], mode: _ZipFileMode = "r", compression: int = 0, allowZip64: bool = True, optimize: int = -1
+        self,
+        file: StrPath | IO[bytes],
+        mode: _ZipFileMode = "r",
+        compression: int = 0,
+        allowZip64: bool = True,
+        optimize: int = -1,
     ) -> None: ...
-    def writepy(self, pathname: str, basename: str = "", filterfunc: Callable[[str], bool] | None = None) -> None: ...
+    def writepy(self, pathname: StrPath, basename: str = "", filterfunc: Callable[[str], bool] | None = None) -> None: ...
 
 class ZipInfo:
     __slots__ = (
