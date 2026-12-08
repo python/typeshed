@@ -1,5 +1,5 @@
 from _typeshed import FloatInt, Incomplete
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Mapping
 from logging import Logger
 from threading import Thread
 from typing import Any, Literal, ParamSpec, Protocol, TypeAlias, TypedDict, TypeVar, overload, type_check_only
@@ -83,7 +83,7 @@ class SocketIO:
     def on(self, message: str, namespace: str | None = None) -> _HandlerDecorator: ...
     def on_error(self, namespace: str | None = None) -> _ExceptionHandlerDecorator: ...
     def on_error_default(self, exception_handler: _ExceptionHandler[_R_co]) -> _ExceptionHandler[_R_co]: ...
-    def on_event(self, message: str, handler: _Handler[[Incomplete], object], namespace: str | None = None) -> None: ...
+    def on_event(self, message: str, handler: Callable[..., object], namespace: str | None = None) -> None: ...
 
     @overload
     def event(self, event_handler: _Handler[_P, _R_co], /) -> _Handler[_P, _R_co]: ...
@@ -99,7 +99,7 @@ class SocketIO:
         to: str | None = None,
         include_self: bool = True,
         skip_sid: str | list[str] | None = None,
-        callback: Callable[..., Incomplete] | None = None,
+        callback: Callable[..., object] | None = None,
     ) -> None: ...
     def call(
         self,
@@ -116,7 +116,7 @@ class SocketIO:
         json: bool = False,
         namespace: str | None = None,
         to: str | None = None,
-        callback: Callable[..., Incomplete] | None = None,
+        callback: Callable[..., object] | None = None,
         include_self: bool = True,
         skip_sid: list[str] | str | None = None,
         **kwargs,
@@ -130,7 +130,7 @@ class SocketIO:
         *,
         debug: bool = True,
         use_reloader: bool = ...,
-        reloader_options: dict[str, Incomplete] = {},
+        reloader_options: dict[str, Any] = {},  # Passed as keyword arguments to Werkzeug's reloader.
         log_output: bool = ...,
         allow_unsafe_werkzeug: bool = False,
         **kwargs,
@@ -143,8 +143,8 @@ class SocketIO:
         app: Flask,
         namespace: str | None = None,
         query_string: str | None = None,
-        headers: dict[str, Incomplete] | None = None,
-        auth: dict[str, Incomplete] | None = None,
+        headers: Mapping[str, str] | Iterable[tuple[str, str]] | None = None,
+        auth: dict[str, Any] | None = None,  # Values are arbitrary user-supplied authentication data.
         flask_test_client: FlaskClient | None = None,
     ) -> SocketIOTestClient: ...
 
@@ -155,7 +155,7 @@ def emit(
     to: str | None = None,
     include_self: bool = True,
     skip_sid: str | list[str] | None = None,
-    callback: Callable[..., Incomplete] | None = None,
+    callback: Callable[..., object] | None = None,
     broadcast: bool = False,
 ) -> None: ...
 def send(message: str, **kwargs) -> None: ...
