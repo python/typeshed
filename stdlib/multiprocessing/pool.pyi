@@ -70,16 +70,19 @@ class Pool:
         callback: Callable[[list[_T]], object] | None = None,
         error_callback: Callable[[BaseException], object] | None = None,
     ) -> MapResult[_T]: ...
+
     @overload
     def imap(self, func: Callable[[_S], _T], iterable: Iterable[_S], chunksize: Literal[1] = 1) -> IMapIterator[_T]: ...
     @overload
     def imap(self, func: Callable[[_S], _T], iterable: Iterable[_S], chunksize: int) -> Iterator[_T]: ...
+
     @overload
     def imap_unordered(
         self, func: Callable[[_S], _T], iterable: Iterable[_S], chunksize: Literal[1] = 1
     ) -> IMapUnorderedIterator[_T]: ...
     @overload
     def imap_unordered(self, func: Callable[[_S], _T], iterable: Iterable[_S], chunksize: int) -> Iterator[_T]: ...
+
     def starmap(self, func: Callable[..., _T], iterable: Iterable[Iterable[Any]], chunksize: int | None = None) -> list[_T]: ...
     def starmap_async(
         self,
