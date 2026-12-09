@@ -1,5 +1,5 @@
 import sys
-from collections.abc import Iterable
+from collections.abc import Collection
 from enum import Enum
 from typing import NamedTuple, SupportsIndex, type_check_only
 
@@ -39,9 +39,9 @@ class CycleFoundException(Exception):
 
 def get_all_awaited_by(pid: SupportsIndex) -> list[_AwaitedInfo]: ...
 def build_async_tree(
-    result: Iterable[_AwaitedInfo], task_emoji: str = "(T)", cor_emoji: str = "", fut_emoji: str = "(F)"
+    result: Collection[_AwaitedInfo], task_emoji: str = "(T)", cor_emoji: str = "", fut_emoji: str = "(F)"
 ) -> list[list[str]]: ...
-def build_task_table(result: Iterable[_AwaitedInfo]) -> list[list[int | str]]: ...
+def build_task_table(result: Collection[_AwaitedInfo]) -> list[list[int | str]]: ...
 
 if sys.version_info >= (3, 14):
     def exit_with_permission_help_text() -> None: ...
