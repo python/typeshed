@@ -4,7 +4,10 @@ from datetime import datetime
 from typing_extensions import Self
 
 from ._common import tzrangebase
+from ._tzpath import reset_tzpath as reset_tzpath
 from .tz import (
+    DeprecatedTzKeyWarning as DeprecatedTzKeyWarning,
+    available_iana_timezones as available_iana_timezones,
     datetime_ambiguous as datetime_ambiguous,
     datetime_exists as datetime_exists,
     enfold as enfold,
@@ -45,6 +48,8 @@ else:
     tzwinlocal: None
 
 UTC: tzutc
+# Dynamically provided by a module-level __getattr__, tracking reset_tzpath():
+TZPATH: tuple[str, ...]
 
 __all__ = [
     "tzutc",
@@ -61,8 +66,12 @@ __all__ = [
     "datetime_ambiguous",
     "datetime_exists",
     "resolve_imaginary",
+    "available_iana_timezones",
     "UTC",
+    "TZPATH",
+    "reset_tzpath",
     "DeprecatedTzFormatWarning",
+    "DeprecatedTzKeyWarning",
 ]
 
 class DeprecatedTzFormatWarning(Warning): ...
