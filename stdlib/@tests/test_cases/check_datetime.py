@@ -27,9 +27,14 @@ assert_type(datetime.now(UTC), datetime[tzinfo])
 assert_type(datetime.today(), datetime[None])
 assert_type(datetime.utcnow(), datetime[None])  # pyright: ignore[reportDeprecated]
 
-assert_type(datetime.fromisoformat("2000-01-01"), Union[datetime[tzinfo], datetime[None]])
-
+assert_type(datetime.fromisoformat("2000-01-01"), datetime[Any])
 assert_type(datetime.strptime("", ""), datetime[Any])
+
+
+class MyDatetime(datetime): ...
+
+
+assert_type(MyDatetime.fromisoformat("2000-01-01"), MyDatetime)
 
 
 def check_bare_datetime(a: datetime, b: datetime) -> None:
