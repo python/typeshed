@@ -133,6 +133,7 @@ class time(Generic[_TimeTzInfoT]):
     min: ClassVar[time]
     max: ClassVar[time]
     resolution: ClassVar[timedelta]
+
     @overload
     def __new__(
         cls,
@@ -166,6 +167,7 @@ class time(Generic[_TimeTzInfoT]):
         *,
         fold: int = 0,
     ) -> time[_TzInfo]: ...
+
     @property
     def hour(self) -> int: ...
     @property
