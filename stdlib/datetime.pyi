@@ -126,21 +126,46 @@ class date:
     def isoweekday(self) -> int: ...
     def isocalendar(self) -> _IsoCalendarDate: ...
 
+_TimeTzInfoT = TypeVar("_TimeTzInfoT", bound=tzinfo | None, default=Any)
+
 @disjoint_base
-class time:
+class time(Generic[_TimeTzInfoT]):
     min: ClassVar[time]
     max: ClassVar[time]
     resolution: ClassVar[timedelta]
+    @overload
     def __new__(
         cls,
         hour: SupportsIndex = 0,
         minute: SupportsIndex = 0,
         second: SupportsIndex = 0,
         microsecond: SupportsIndex = 0,
-        tzinfo: _TzInfo | None = None,
+        tzinfo: None = None,
         *,
         fold: int = 0,
-    ) -> Self: ...
+    ) -> time[None]: ...
+    @overload
+    def __new__(
+        cls,
+        hour: SupportsIndex = 0,
+        minute: SupportsIndex = 0,
+        second: SupportsIndex = 0,
+        microsecond: SupportsIndex = 0,
+        *,
+        tzinfo: _TzInfo,
+        fold: int = 0,
+    ) -> time[_TzInfo]: ...
+    @overload
+    def __new__(
+        cls,
+        hour: SupportsIndex,
+        minute: SupportsIndex,
+        second: SupportsIndex,
+        microsecond: SupportsIndex,
+        tzinfo: _TzInfo,
+        *,
+        fold: int = 0,
+    ) -> time[_TzInfo]: ...
     @property
     def hour(self) -> int: ...
     @property
@@ -150,7 +175,7 @@ class time:
     @property
     def microsecond(self) -> int: ...
     @property
-    def tzinfo(self) -> _TzInfo | None: ...
+    def tzinfo(self) -> _TimeTzInfoT: ...
     @property
     def fold(self) -> int: ...
     def __le__(self, value: time, /) -> bool: ...
@@ -203,16 +228,60 @@ class time:
             fold: int = ...,
         ) -> Self: ...
 
+    @overload
     def replace(
         self,
         hour: SupportsIndex = ...,
         minute: SupportsIndex = ...,
         second: SupportsIndex = ...,
         microsecond: SupportsIndex = ...,
-        tzinfo: _TzInfo | None = ...,
         *,
         fold: int = ...,
     ) -> Self: ...
+    @overload
+    def replace(
+        self,
+        hour: SupportsIndex,
+        minute: SupportsIndex,
+        second: SupportsIndex,
+        microsecond: SupportsIndex,
+        tzinfo: _TzInfo,
+        *,
+        fold: int = ...,
+    ) -> time[_TzInfo]: ...
+    @overload
+    def replace(
+        self,
+        hour: SupportsIndex = ...,
+        minute: SupportsIndex = ...,
+        second: SupportsIndex = ...,
+        microsecond: SupportsIndex = ...,
+        *,
+        tzinfo: _TzInfo,
+        fold: int = ...,
+    ) -> time[_TzInfo]: ...
+    @overload
+    def replace(
+        self,
+        hour: SupportsIndex,
+        minute: SupportsIndex,
+        second: SupportsIndex,
+        microsecond: SupportsIndex,
+        tzinfo: None,
+        *,
+        fold: int = ...,
+    ) -> time[None]: ...
+    @overload
+    def replace(
+        self,
+        hour: SupportsIndex = ...,
+        minute: SupportsIndex = ...,
+        second: SupportsIndex = ...,
+        microsecond: SupportsIndex = ...,
+        *,
+        tzinfo: None,
+        fold: int = ...,
+    ) -> time[None]: ...
 
 _Date: TypeAlias = date
 _Time: TypeAlias = time
@@ -382,7 +451,7 @@ class datetime(date, Generic[_TzInfoT]):
 
     @overload
     @classmethod
-    def combine(cls, date: _Date, time: _Time) -> datetime[_TzInfo] | datetime[None]: ...
+    def combine(cls, date: _Date, time: time[_TimeTzInfoT]) -> datetime[_TimeTzInfoT]: ...
     @overload
     @classmethod
     def combine(cls, date: _Date, time: _Time, tzinfo: None) -> datetime[None]: ...
@@ -393,8 +462,8 @@ class datetime(date, Generic[_TzInfoT]):
     def timestamp(self) -> float: ...
     def utctimetuple(self) -> struct_time: ...
     def date(self) -> _Date: ...
-    def time(self) -> _Time: ...
-    def timetz(self) -> _Time: ...
+    def timetz(self) -> time[_TzInfoT]: ...
+    def time(self) -> time[None]: ...
     if sys.version_info >= (3, 13):
         def __replace__(
             self,
