@@ -1,2 +1,2 @@
-version = "~=0.9.10"
+version = "~=0.9.12"
 upstream-repository = "https://github.com/py-vobject/vobject"
