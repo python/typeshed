@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from typing import Any, Literal, overload
 
 from matplotlib.axes import Axes  # type: ignore[import-not-found]
@@ -19,7 +18,7 @@ def plot_polygon(
     color: ColorType | None = None,
     facecolor: ColorType | None = None,
     edgecolor: ColorType | None = None,
-    linewidth: FloatInt | None = None,
+    linewidth: float | int | None = None,
     **kwargs: Any,
 ) -> tuple[PathPatch, Line2D]: ...
 @overload
@@ -31,7 +30,7 @@ def plot_polygon(
     color: ColorType | None = None,
     facecolor: ColorType | None = None,
     edgecolor: ColorType | None = None,
-    linewidth: FloatInt | None = None,
+    linewidth: float | int | None = None,
     **kwargs: Any,
 ) -> PathPatch: ...
 @overload
@@ -42,7 +41,7 @@ def plot_polygon(
     color: ColorType | None = None,
     facecolor: ColorType | None = None,
     edgecolor: ColorType | None = None,
-    linewidth: FloatInt | None = None,
+    linewidth: float | int | None = None,
     **kwargs: Any,
 ) -> PathPatch: ...
 
