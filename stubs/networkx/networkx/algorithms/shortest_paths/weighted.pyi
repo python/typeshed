@@ -1,6 +1,6 @@
 from _typeshed import FloatInt
 from collections.abc import Callable, Collection, Generator
-from typing import Any, TypeAlias
+from typing import Any, TypeAlias, overload
 
 from networkx.classes.graph import Graph, _Node
 from networkx.utils.backends import _dispatchable
@@ -124,10 +124,26 @@ def single_source_bellman_ford_path(
 def single_source_bellman_ford_path_length(
     G: Graph[_Node], source: _Node, weight: str | _WeightFunc[_Node] | None = "weight"
 ) -> dict[_Node, float]: ...
-@_dispatchable
+@overload
 def single_source_bellman_ford(
-    G: Graph[_Node], source: _Node, target: _Node | None = None, weight: str | _WeightFunc[_Node] | None = "weight"
-) -> tuple[dict[_Node, float], dict[_Node, list[_Node]]] | tuple[float, list[_Node]]: ...  # TODO: overload on target
+    G: Graph[_Node], source: _Node, target: None = None, weight: str | _WeightFunc[_Node] | None = "weight"
+) -> tuple[dict[_Node, float], dict[_Node, list[_Node]]]: ...
+@overload
+def single_source_bellman_ford(
+    G: Graph[_Node], source: _Node, target: _Node | None, weight: str | _WeightFunc[_Node] | None = "weight"
+) -> tuple[dict[_Node, float], dict[_Node, list[_Node]]] | tuple[float, list[_Node]]: ...
+
+# Preserve dispatch keyword support without decorating the overloads.
+@overload
+def single_source_bellman_ford(
+    G: Graph[_Node],
+    source: _Node,
+    target: _Node | None = None,
+    weight: str | _WeightFunc[_Node] | None = "weight",
+    *,
+    backend: str,
+    **backend_kwargs: Any,
+) -> tuple[dict[_Node, float], dict[_Node, list[_Node]]] | tuple[float, list[_Node]]: ...
 @_dispatchable
 def all_pairs_bellman_ford_path_length(
     G: Graph[_Node], weight: str | _WeightFunc[_Node] | None = "weight"
