@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from typing import Any, Literal, TypeGuard, overload
 from typing_extensions import Unpack
 
@@ -199,13 +198,18 @@ def within(a: OptGeoArrayLike, b: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwar
 
 @overload
 def equals_exact(
-    a: Geometry | None, b: Geometry | None, tolerance: FloatInt = 0.0, *, normalize: bool = False, **kwargs: Unpack[UFuncKwargs]
+    a: Geometry | None,
+    b: Geometry | None,
+    tolerance: float | int = 0.0,
+    *,
+    normalize: bool = False,
+    **kwargs: Unpack[UFuncKwargs],
 ) -> np.bool_: ...
 @overload
 def equals_exact(
     a: OptGeoArrayLike,
     b: OptGeoArrayLike,
-    tolerance: ArrayLikeSeq[FloatInt],
+    tolerance: ArrayLikeSeq[float | int],
     *,
     normalize: bool = False,
     **kwargs: Unpack[UFuncKwargs],
@@ -214,7 +218,7 @@ def equals_exact(
 def equals_exact(
     a: OptGeoArrayLikeSeq,
     b: OptGeoArrayLike,
-    tolerance: ArrayLike[FloatInt] = 0.0,
+    tolerance: ArrayLike[float | int] = 0.0,
     *,
     normalize: bool = False,
     **kwargs: Unpack[UFuncKwargs],
@@ -223,7 +227,7 @@ def equals_exact(
 def equals_exact(
     a: OptGeoArrayLike,
     b: OptGeoArrayLikeSeq,
-    tolerance: ArrayLike[FloatInt] = 0.0,
+    tolerance: ArrayLike[float | int] = 0.0,
     *,
     normalize: bool = False,
     **kwargs: Unpack[UFuncKwargs],
@@ -259,50 +263,50 @@ def relate_pattern(
 ) -> NDArray[np.bool_]: ...
 
 @overload
-def dwithin(a: Geometry | None, b: Geometry | None, distance: FloatInt, **kwargs: Unpack[UFuncKwargs]) -> np.bool_: ...
+def dwithin(a: Geometry | None, b: Geometry | None, distance: float | int, **kwargs: Unpack[UFuncKwargs]) -> np.bool_: ...
 @overload
 def dwithin(
-    a: OptGeoArrayLikeSeq, b: OptGeoArrayLike, distance: FloatInt, **kwargs: Unpack[UFuncKwargs]
+    a: OptGeoArrayLikeSeq, b: OptGeoArrayLike, distance: float | int, **kwargs: Unpack[UFuncKwargs]
 ) -> NDArray[np.bool_]: ...
 @overload
 def dwithin(
-    a: OptGeoArrayLike, b: OptGeoArrayLikeSeq, distance: FloatInt, **kwargs: Unpack[UFuncKwargs]
+    a: OptGeoArrayLike, b: OptGeoArrayLikeSeq, distance: float | int, **kwargs: Unpack[UFuncKwargs]
 ) -> NDArray[np.bool_]: ...
 
 @overload
-def contains_xy(geom: Geometry | None, x: FloatInt, y: FloatInt, **kwargs: Unpack[UFuncKwargs]) -> np.bool_: ...
+def contains_xy(geom: Geometry | None, x: float | int, y: float | int, **kwargs: Unpack[UFuncKwargs]) -> np.bool_: ...
 @overload
 def contains_xy(
-    geom: OptGeoArrayLike, x: ArrayLikeSeq[FloatInt], y: None = None, **kwargs: Unpack[UFuncKwargs]
+    geom: OptGeoArrayLike, x: ArrayLikeSeq[float | int], y: None = None, **kwargs: Unpack[UFuncKwargs]
 ) -> NDArray[np.bool_]: ...
 @overload
 def contains_xy(
-    geom: Geometry | None, x: ArrayLike[FloatInt], y: ArrayLikeSeq[FloatInt], **kwargs: Unpack[UFuncKwargs]
+    geom: Geometry | None, x: ArrayLike[float | int], y: ArrayLikeSeq[float | int], **kwargs: Unpack[UFuncKwargs]
 ) -> NDArray[np.bool_]: ...
 @overload
 def contains_xy(
-    geom: Geometry | None, x: ArrayLikeSeq[FloatInt], y: ArrayLike[FloatInt], **kwargs: Unpack[UFuncKwargs]
+    geom: Geometry | None, x: ArrayLikeSeq[float | int], y: ArrayLike[float | int], **kwargs: Unpack[UFuncKwargs]
 ) -> NDArray[np.bool_]: ...
 @overload
 def contains_xy(
-    geom: OptGeoArrayLikeSeq, x: ArrayLike[FloatInt], y: ArrayLike[FloatInt], **kwargs: Unpack[UFuncKwargs]
+    geom: OptGeoArrayLikeSeq, x: ArrayLike[float | int], y: ArrayLike[float | int], **kwargs: Unpack[UFuncKwargs]
 ) -> NDArray[np.bool_]: ...
 
 @overload
-def intersects_xy(geom: Geometry | None, x: FloatInt, y: FloatInt, **kwargs: Unpack[UFuncKwargs]) -> np.bool_: ...
+def intersects_xy(geom: Geometry | None, x: float | int, y: float | int, **kwargs: Unpack[UFuncKwargs]) -> np.bool_: ...
 @overload
 def intersects_xy(
-    geom: OptGeoArrayLike, x: ArrayLikeSeq[FloatInt], y: None = None, **kwargs: Unpack[UFuncKwargs]
+    geom: OptGeoArrayLike, x: ArrayLikeSeq[float | int], y: None = None, **kwargs: Unpack[UFuncKwargs]
 ) -> NDArray[np.bool_]: ...
 @overload
 def intersects_xy(
-    geom: Geometry | None, x: ArrayLike[FloatInt], y: ArrayLikeSeq[FloatInt], **kwargs: Unpack[UFuncKwargs]
+    geom: Geometry | None, x: ArrayLike[float | int], y: ArrayLikeSeq[float | int], **kwargs: Unpack[UFuncKwargs]
 ) -> NDArray[np.bool_]: ...
 @overload
 def intersects_xy(
-    geom: Geometry | None, x: ArrayLikeSeq[FloatInt], y: ArrayLike[FloatInt], **kwargs: Unpack[UFuncKwargs]
+    geom: Geometry | None, x: ArrayLikeSeq[float | int], y: ArrayLike[float | int], **kwargs: Unpack[UFuncKwargs]
 ) -> NDArray[np.bool_]: ...
 @overload
 def intersects_xy(
-    geom: OptGeoArrayLikeSeq, x: ArrayLike[FloatInt], y: ArrayLike[FloatInt], **kwargs: Unpack[UFuncKwargs]
+    geom: OptGeoArrayLikeSeq, x: ArrayLike[float | int], y: ArrayLike[float | int], **kwargs: Unpack[UFuncKwargs]
 ) -> NDArray[np.bool_]: ...
