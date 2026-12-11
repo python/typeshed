@@ -51,7 +51,7 @@ class suser(NamedTuple):
     terminal: str | None
     host: str | None
     started: FloatInt
-    pid: str
+    pid: int | None
 
 class sconn(NamedTuple):
     fd: int
