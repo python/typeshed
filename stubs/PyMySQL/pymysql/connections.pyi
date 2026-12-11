@@ -1,4 +1,4 @@
-from _typeshed import FloatInt, Incomplete, Unused
+from _typeshed import Incomplete, Unused
 from collections.abc import Callable
 from socket import _Address, socket as _socket
 from ssl import SSLContext, _PasswordType
@@ -49,7 +49,7 @@ class Connection(Generic[_C]):
     use_unicode: bool
     client_flag: int
     cursorclass: type[_C]
-    connect_timeout: FloatInt | None
+    connect_timeout: float | int | None
     host_info: str
     sql_mode: str | None
     init_command: str | None
@@ -86,8 +86,8 @@ class Connection(Generic[_C]):
         max_allowed_packet: int = 16_777_216,
         defer_connect: bool = False,
         auth_plugin_map: dict[str, Callable[[Connection[Any]], Any]] | None = None,
-        read_timeout: FloatInt | None = None,
-        write_timeout: FloatInt | None = None,
+        read_timeout: float | int | None = None,
+        write_timeout: float | int | None = None,
         bind_address: str | None = None,
         binary_prefix: bool = False,
         program_name: str | None = None,
@@ -133,8 +133,8 @@ class Connection(Generic[_C]):
         max_allowed_packet: int = 16_777_216,
         defer_connect: bool = False,
         auth_plugin_map: dict[str, Callable[[Connection[Any]], Any]] | None = None,
-        read_timeout: FloatInt | None = None,
-        write_timeout: FloatInt | None = None,
+        read_timeout: float | int | None = None,
+        write_timeout: float | int | None = None,
         bind_address: str | None = None,
         binary_prefix: bool = False,
         program_name: str | None = None,
@@ -180,8 +180,8 @@ class Connection(Generic[_C]):
         max_allowed_packet: int = 16_777_216,
         defer_connect: bool = False,
         auth_plugin_map: dict[str, Callable[[Connection[Any]], Any]] | None = None,
-        read_timeout: FloatInt | None = None,
-        write_timeout: FloatInt | None = None,
+        read_timeout: float | int | None = None,
+        write_timeout: float | int | None = None,
         bind_address: str | None = None,
         binary_prefix: bool = False,
         program_name: str | None = None,
