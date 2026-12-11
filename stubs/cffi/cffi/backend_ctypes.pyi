@@ -1,10 +1,10 @@
-from _typeshed import FloatInt, Incomplete
+from _typeshed import Incomplete
 from collections.abc import Callable
 
 unicode = str
 long = int
 xrange = range
-bytechr: Callable[[FloatInt], bytes]
+bytechr: Callable[[int], bytes]
 
 class CTypesType(type): ...
 
