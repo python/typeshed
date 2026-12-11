@@ -1,4 +1,4 @@
-from _typeshed import Incomplete, SupportsKeysAndGetItem
+from _typeshed import SupportsKeysAndGetItem
 from collections.abc import Iterable
 from typing import Any
 from typing_extensions import LiteralString, Self
@@ -25,7 +25,7 @@ class JWE:
     plaintext: bytes | None
     header_registry: JWSEHeaderRegistry
     flattened: bool
-    cek: Incomplete
+    cek: bytes | None
     decryptlog: list[str] | None
     def __init__(
         self,
@@ -56,7 +56,7 @@ class JWE:
     @property
     def payload(self) -> bytes: ...
     @property
-    def jose_header(self) -> dict[Incomplete, Incomplete]: ...
+    def jose_header(self) -> dict[str, Any]: ...
     @classmethod
     def from_jose_token(cls, token: str | bytes) -> Self: ...
     def __eq__(self, other: object) -> bool: ...
