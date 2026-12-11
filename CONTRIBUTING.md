@@ -347,7 +347,11 @@ instead in typeshed stubs. This currently affects:
 - `TypeVarTuple` and `Unpack` (new in Python 3.11)
 - `Required` and `NotRequired` (new in Python 3.11)
 - `Buffer` (new in Python 3.12; in the `collections.abc` module)
+- `TypeAliasType` (new in Python 3.12)
 - `@deprecated` (new in Python 3.13; in the `warnings` module)
+- `CapsuleType` (new in Python 3.13; in the `types` module)
+- `TypeIs` (new in Python 3.13)
+- `TypeVar` defaults (new in Python 3.13)
 - `TypeForm` (new in Python 3.15)
 
 ## Submitting Changes
