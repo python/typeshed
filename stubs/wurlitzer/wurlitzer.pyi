@@ -1,5 +1,3 @@
-from _typeshed import FloatInt
-
 __all__ = ["STDOUT", "PIPE", "Wurlitzer", "pipes", "sys_pipes", "sys_pipes_forever", "stop_sys_pipes"]
 
 import contextlib
@@ -31,7 +29,7 @@ class _Stream(SupportsWrite[_T_contra], Protocol):
 _InteractiveShell: TypeAlias = Any
 
 class Wurlitzer:
-    flush_interval: FloatInt
+    flush_interval: float | int
     encoding: str | None
     thread: Thread | None
     handle: tuple[
