@@ -1,6 +1,7 @@
 from collections.abc import Callable, Mapping
 from typing import TypeAlias
 
+from networkx.algorithms.shortest_paths.weighted import _WeightFunc
 from networkx.classes.graph import Graph, _Node
 from networkx.utils.backends import _dispatchable
 
@@ -28,8 +29,8 @@ def eccentricity(
 ) -> int | dict[_Node, int]: ...  # TODO: overload on v: dict if v is None else int
 @_dispatchable
 def diameter(
-    G: Graph[_Node], e: Mapping[_Node, int] | None = None, usebounds: bool = False, weight: str | _WeightFunction | None = None
-) -> int: ...
+    G: Graph[_Node], e: Mapping[_Node, int] | None = None, usebounds: bool = False, weight: str | _WeightFunc[_Node] | None = None
+) -> float: ...
 @_dispatchable
 def harmonic_diameter(
     G: Graph[_Node], sp: Mapping[_Node, Mapping[_Node, int]] | None = None, *, weight: str | _WeightFunction | None = None
