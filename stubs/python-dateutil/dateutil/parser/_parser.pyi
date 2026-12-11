@@ -8,7 +8,7 @@ from typing_extensions import Self
 
 _FileOrStr: TypeAlias = bytes | str | IO[str] | IO[Any]
 _TzData: TypeAlias = _TzInfo | int | str | None
-_TzInfos: TypeAlias = Mapping[str, _TzData] | Callable[[str, int], _TzData]
+_TzInfos: TypeAlias = Mapping[str, _TzData] | Callable[[str | None, int | None], _TzData]
 
 __all__ = ["parse", "parserinfo", "ParserError"]
 
