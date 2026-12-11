@@ -1,6 +1,8 @@
 import datetime
+import re
 from _typeshed import FloatInt, Incomplete
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
+from contextlib import _GeneratorContextManager
 from datetime import timedelta, tzinfo
 from typing import Final, Literal, overload
 
@@ -14,6 +16,12 @@ WEEKDAYS: Final[tuple[str, ...]]
 FREQUENCIES: Final[tuple[str, ...]]
 ZERO_DELTA: Final[timedelta]
 twoHours: Final[timedelta]
+VTIMEZONE_START_YEAR: Final = 2000
+VTIMEZONE_END_YEAR: Final = 2030
+VTIMEZONE_MIN_START_YEAR: Final = 1900
+VTIMEZONE_MAX_END_YEAR: Final = 2037
+UTC_UNTIL_RE: Final[re.Pattern[str]]
+OFFSET_RE: Final[re.Pattern[str]]
 
 @overload
 def toUnicode(s: None) -> None: ...
@@ -113,6 +121,8 @@ class VCalendar2_0(VCalendarComponentBehavior):
     sortFirst: Incomplete
     @classmethod
     def generateImplicitParameters(cls, obj) -> None: ...
+    @staticmethod
+    def transformContext(obj: Component) -> _GeneratorContextManager[None]: ...
     @classmethod
     def serialize(cls, obj, buf, lineLength, validate: bool = True): ...
 
@@ -230,6 +240,9 @@ def stringToTextValues(
 def stringToDurations(s: str, strict: bool = False) -> list[datetime.timedelta]: ...
 def parseDtstart(contentline, allowSignatureMismatch: bool = False): ...
 def stringToPeriod(s: str, tzinfo=None): ...
+def datetimeYears(value: object) -> list[int]: ...
+def vtimezoneYears(years: Collection[int]) -> tuple[int, int]: ...
+def localUntil(rule: str, offsetfrom: object) -> str: ...
 def getTransition(transitionTo: Literal["daylight", "standard"], year: int, tzinfo: datetime._TzInfo): ...
 def tzinfo_eq(
     tzinfo1: datetime._TzInfo | None, tzinfo2: datetime._TzInfo | None, startYear: int = 2000, endYear: int = 2020
