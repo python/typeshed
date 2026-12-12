@@ -1939,7 +1939,9 @@ def len(obj: Sized, /) -> int: ...
 
 license: _sitebuiltins._Printer
 
-def locals() -> dict[str, Any]: ...
+# At class scope, this is the mapping returned by the metaclass's `__prepare__`,
+# which need not be a `dict`. See #14584.
+def locals() -> MutableMapping[str, Any]: ...
 
 @disjoint_base
 class map(Generic[_S]):
