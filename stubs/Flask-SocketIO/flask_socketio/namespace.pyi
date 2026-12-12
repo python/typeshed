@@ -1,4 +1,3 @@
-from _typeshed import Incomplete
 from collections.abc import Callable
 from typing import Any, Protocol, TypeVar, type_check_only
 
@@ -20,7 +19,7 @@ class _Namespace(_BaseNamespace, Protocol):
         room: str | None = None,
         skip_sid=None,
         namespace: str | None = None,
-        callback: Callable[..., Incomplete] | None = None,
+        callback: Callable[..., object] | None = None,
         ignore_queue: bool = False,
     ): ...
     def send(
@@ -30,7 +29,7 @@ class _Namespace(_BaseNamespace, Protocol):
         room: str | None = None,
         skip_sid=None,
         namespace: str | None = None,
-        callback: Callable[..., Incomplete] | None = None,
+        callback: Callable[..., object] | None = None,
         ignore_queue: bool = False,
     ) -> None: ...
     def call(
