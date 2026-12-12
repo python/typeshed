@@ -1,6 +1,6 @@
 # Stub for the pycurl C extension (imported at runtime as `pycurl._pycurl`).
 import sys
-from _typeshed import ReadableBuffer, Unused, WriteableBuffer
+from _typeshed import FloatInt, ReadableBuffer, Unused, WriteableBuffer
 from collections.abc import Callable
 from datetime import datetime
 from types import TracebackType
@@ -115,7 +115,7 @@ class CurlMulti:
     ) -> None: ...
     def perform(self) -> tuple[int, int]: ...
     def fdset(self) -> tuple[list[int], list[int], list[int]]: ...
-    def select(self, timeout: float) -> int: ...
+    def select(self, timeout: FloatInt) -> int: ...
     def info_read(self, max_objects: int = ...) -> tuple[int, list[Curl], list[tuple[Curl, int, str]]]: ...
     def socket_action(self, sockfd: int, ev_bitmask: int) -> tuple[int, int]: ...
     # `assign()` accepts literally any object, it's only passed to callbacks and not processed; `None` used to unassign
@@ -637,8 +637,11 @@ KHMATCH_OK: Final = 0
 KHSTAT_DEFER: Final = 3
 KHSTAT_FINE: Final = 1
 KHSTAT_FINE_ADD_TO_FILE: Final = 0
+KHSTAT_FINE_REPLACE: Final[int]
 KHSTAT_REJECT: Final = 2
 KHTYPE_DSS: Final = 3
+KHTYPE_ECDSA: Final[int]
+KHTYPE_ED25519: Final[int]
 KHTYPE_RSA: Final = 2
 KHTYPE_RSA1: Final = 1
 KHTYPE_UNKNOWN: Final = 0
@@ -881,13 +884,17 @@ SPEED_UPLOAD: Final = 3145738
 SSH_AUTH_AGENT: Final = 16
 SSH_AUTH_ANY: Final[int]
 SSH_AUTH_DEFAULT: Final[int]
+SSH_AUTH_GSSAPI: Final[int]
 SSH_AUTH_HOST: Final = 4
 SSH_AUTH_KEYBOARD: Final = 8
 SSH_AUTH_NONE: Final = 0
 SSH_AUTH_PASSWORD: Final = 2
 SSH_AUTH_PUBLICKEY: Final = 1
 SSH_AUTH_TYPES: Final = 151
+SSH_COMPRESSION: Final[int]
+SSH_HOSTKEYFUNCTION: Final[int]
 SSH_HOST_PUBLIC_KEY_MD5: Final = 10162
+SSH_HOST_PUBLIC_KEY_SHA256: Final[int]
 SSH_KEYFUNCTION: Final = 20184
 SSH_KNOWNHOSTS: Final = 10183
 SSH_PRIVATE_KEYFILE: Final = 10153

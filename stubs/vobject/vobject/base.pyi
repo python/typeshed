@@ -8,8 +8,6 @@ from typing_extensions import Self
 _V = TypeVar("_V", bound=VBase)
 _W = TypeVar("_W", bound=SupportsWrite[bytes])
 
-VERSION: Final[str]
-
 def to_unicode(value: str | bytes | bytearray) -> str: ...
 def to_basestring(s: str | bytes) -> bytes: ...
 
@@ -21,6 +19,7 @@ CRLF: str
 SPACE: str
 TAB: str
 SPACEORTAB: str
+DEFAULT_MAX_NESTING: Final = 100
 
 class VBase:
     group: Incomplete | None
@@ -157,10 +156,16 @@ class Stack:
     def pop(self): ...
 
 def readComponents(
-    streamOrString, validate: bool = False, transform: bool = True, ignoreUnreadable: bool = False, allowQP: bool = False
+    streamOrString,
+    validate: bool = False,
+    transform: bool = True,
+    ignoreUnreadable: bool = False,
+    allowQP: bool = False,
+    max_nesting: int = 100,
 ) -> Iterator[Component]: ...
 def readOne(stream, validate: bool = False, transform: bool = True, ignoreUnreadable: bool = False, allowQP: bool = False): ...
 def registerBehavior(behavior, name: str | None = None, default: bool = False, id=None) -> None: ...
 def getBehavior(name: str, id=None): ...
 def newFromBehavior(name: str, id=None) -> Component | ContentLine: ...
 def backslashEscape(s: str) -> str: ...
+def get_prodid() -> str: ...
