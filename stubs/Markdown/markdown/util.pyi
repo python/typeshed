@@ -1,12 +1,13 @@
 from _typeshed import FloatInt
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from importlib import metadata
 from re import Pattern
-from typing import Final, Generic, TypedDict, TypeVar, overload, type_check_only
+from typing import Final, Generic, ParamSpec, TypedDict, TypeVar, overload, type_check_only
 from xml.etree.ElementTree import Element
 
 from markdown.core import Markdown
 
+_P = ParamSpec("_P")
 _T = TypeVar("_T")
 
 BLOCK_LEVEL_ELEMENTS: Final[list[str]]
@@ -22,7 +23,7 @@ TAG_PLACEHOLDER: Final[str]
 RTL_BIDI_RANGES: Final[tuple[tuple[str, str], tuple[str, str]]]
 
 def get_installed_extensions() -> metadata.EntryPoints: ...
-def deprecated(message: str, stacklevel: int = 2): ...
+def deprecated(message: str, stacklevel: int = 2) -> Callable[[Callable[_P, _T]], Callable[_P, _T]]: ...
 
 @overload
 def parseBoolValue(value: str) -> bool: ...
