@@ -40,7 +40,7 @@ class Markdown:
     treeprocessors: Registry[_treeprocessors.Treeprocessor]
     postprocessors: Registry[_postprocessors.Postprocessor]
 
-    references: dict[str, tuple[str, str]]
+    references: dict[str, tuple[str, str | None]]
     htmlStash: HtmlStash
 
     # Set by set_output_format().
