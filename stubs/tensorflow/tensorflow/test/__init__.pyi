@@ -17,6 +17,7 @@ from tensorflow.test import experimental as experimental
 _T = TypeVar("_T")
 _E = TypeVar("_E", bound=Exception)
 _F = TypeVar("_F", bound=Callable[..., Any])
+_SB = TypeVar("_SB", str, bytes, bytearray)
 
 @type_check_only
 class _Stream(HasFileno, SupportsFlush, Protocol): ...
@@ -39,7 +40,7 @@ class TestCase(absltest.TestCase):
     def assertProtoEqualsVersion(
         self, expected: str, actual: Message, producer: int = ..., min_consumer: int = 0, msg: str | None = None
     ) -> None: ...
-    def assertStartsWith(self, actual: str, expected_start: str, msg: str | None = None) -> None: ...
+    def assertStartsWith(self, actual: _SB, expected_start: _SB | tuple[_SB, ...], msg: str | None = None) -> None: ...
     def evaluate(self, tensors: object): ...
     def session(
         self, graph: Graph | None = None, config: ConfigProto | None = None, use_gpu: bool = True, force_gpu: bool = False
