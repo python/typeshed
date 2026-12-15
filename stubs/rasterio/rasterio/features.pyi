@@ -1,6 +1,5 @@
 import logging
 import os
-from _typeshed import FloatInt
 from collections.abc import Iterable, Iterator
 from typing import Any, Final, overload
 from typing_extensions import deprecated
@@ -29,10 +28,10 @@ def sieve(
     source: NDArray[Any], size: int, out: NDArray[Any] | None = None, mask: NDArray[np.bool_] | None = None, connectivity: int = 4
 ) -> NDArray[Any]: ...
 def rasterize(
-    shapes: Iterable[tuple[Geometry, FloatInt] | Geometry],
+    shapes: Iterable[tuple[Geometry, float | int] | Geometry],
     out_shape: tuple[int, int] | None = None,
     fill: float | int = 0,
-    nodata: FloatInt | None = None,
+    nodata: float | int | None = None,
     masked: bool = False,
     out: NDArray[Any] | None = None,
     transform: Affine = ...,
@@ -45,7 +44,6 @@ def rasterize(
     dst_kwds: dict[str, Any] | None = None,
 ) -> NDArray[Any]: ...
 def bounds(geometry: Geometry, north_up: bool = True, transform: Affine | None = None) -> tuple[float, float, float, float]: ...
-
 @overload
 def geometry_window(
     dataset: DatasetReaderBase,
@@ -67,10 +65,9 @@ def geometry_window(
     pad_y: float | int = 0,
     north_up: bool | None = None,
     rotated: bool | None = None,
-    pixel_precision: FloatInt | None = None,
+    pixel_precision: float | int | None = None,
     boundless: bool = False,
 ) -> Window: ...
-
 def is_valid_geom(geom: Geometry) -> bool: ...
 def dataset_features(
     src: DatasetReaderBase,
