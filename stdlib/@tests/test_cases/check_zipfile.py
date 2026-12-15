@@ -51,6 +51,11 @@ class ReadTellableObj(ReadableObj):
         return 0
 
 
+class MemberReader(ReadTellableObj):
+    def seekable(self) -> bool:
+        return True
+
+
 class SeekTellObj:
     def seek(self, offset: int, whence: int = 0) -> int:
         return 0
@@ -87,11 +92,15 @@ def write_zip(mode: Literal["r", "w", "x", "a"]) -> None:
 
     # Reading the central directory requires tell().
     zipfile.ZipFile(ReadableObj(), "r")  # type: ignore
-    with zipfile.ZipFile(ReadTellableObj(), "r") as z:
-        z.namelist()
+    # is_zipfile only checks the central directory. Opening a member also needs seekable().
+    zipfile.is_zipfile(ReadTellableObj())
+    zipfile.ZipFile(ReadTellableObj(), "r")  # type: ignore
+    with zipfile.ZipFile(MemberReader(), "r") as z:
+        z.read("test.txt")
 
-    # Readable/tellable object should work for "a" mode.
-    with zipfile.ZipFile(ReadTellableObj(), "a") as z:
+    # Members can also be read in append mode.
+    zipfile.ZipFile(ReadTellableObj(), "a")  # type: ignore
+    with zipfile.ZipFile(MemberReader(), "a") as z:
         z.namelist()
 
     # If it doesn't have 'tell' method, it should raise an error.

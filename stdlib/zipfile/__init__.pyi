@@ -56,6 +56,11 @@ class _SupportsReadSeekTell(Protocol):
     def seek(self, offset: int, whence: Literal[0, 1, 2] = 0, /) -> object: ...
     def tell(self) -> int: ...
 
+# _SharedFile also accesses file.seekable when opening an archive member.
+@type_check_only
+class _ZipReadable(_SupportsReadSeekTell, Protocol):
+    def seekable(self) -> bool: ...
+
 @type_check_only
 class _ClosableZipStream(_ZipStream, Protocol):
     def close(self) -> object: ...
@@ -137,7 +142,7 @@ class ZipFile:
         @overload
         def __init__(
             self,
-            file: StrPath | _SupportsReadSeekTell,
+            file: StrPath | _ZipReadable,
             mode: Literal["r"] = "r",
             compression: int = 0,
             allowZip64: bool = True,
@@ -161,7 +166,7 @@ class ZipFile:
         @overload
         def __init__(
             self,
-            file: StrPath | _SupportsReadSeekTell,
+            file: StrPath | _ZipReadable,
             mode: Literal["a"],
             compression: int = 0,
             allowZip64: bool = True,
@@ -185,7 +190,7 @@ class ZipFile:
         @overload
         def __init__(
             self,
-            file: StrPath | _SupportsReadSeekTell,
+            file: StrPath | _ZipReadable,
             mode: Literal["r"] = "r",
             compression: int = 0,
             allowZip64: bool = True,
@@ -207,7 +212,7 @@ class ZipFile:
         @overload
         def __init__(
             self,
-            file: StrPath | _SupportsReadSeekTell,
+            file: StrPath | _ZipReadable,
             mode: Literal["a"],
             compression: int = 0,
             allowZip64: bool = True,
