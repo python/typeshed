@@ -577,14 +577,11 @@ class FrameType:
     @property
     def f_lineno(self) -> int | MaybeNone: ...
 
-    # In optimized scopes on Python 3.13+, this is a PEP 667 write-through proxy, which is not
-    # exposed as a public type before 3.15. See #14584.
-    if sys.version_info >= (3, 15):
-        @property
-        def f_locals(self) -> FrameLocalsProxyType | dict[str, Any]: ...
-    else:
-        @property
-        def f_locals(self) -> MutableMapping[str, Any]: ...
+    # In optimized scopes on Python 3.13+, this is a PEP 667 write-through proxy
+    # (`FrameLocalsProxyType`, public from 3.15); at class scope it is whatever the
+    # metaclass's `__prepare__` returned. See #14584.
+    @property
+    def f_locals(self) -> MutableMapping[str, Any]: ...
 
     f_trace: Callable[[FrameType, str, Any], Any] | None
     f_trace_lines: bool

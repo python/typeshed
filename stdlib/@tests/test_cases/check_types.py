@@ -67,10 +67,7 @@ class DCAtest:
 frame_locals = sys._getframe().f_locals
 assert_type(dict(frame_locals), dict[str, Any])
 frame_locals["key"] = 1
-if sys.version_info >= (3, 15):
-    assert_type(frame_locals, types.FrameLocalsProxyType | dict[str, Any])
-else:
-    assert_type(frame_locals, MutableMapping[str, Any])
+assert_type(frame_locals, MutableMapping[str, Any])
 
 
 # check that NotImplemented is treated as an "Any"
