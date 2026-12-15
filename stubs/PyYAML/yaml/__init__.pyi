@@ -22,8 +22,6 @@ from .tokens import *
 
 _T = TypeVar("_T")
 _Constructor = TypeVar("_Constructor", bound=BaseConstructor)
-_L = TypeVar("_L", bound=Loader | FullLoader | UnsafeLoader)
-_N = TypeVar("_N", bound=Node)
 _Representer = TypeVar("_Representer", bound=BaseRepresenter)
 
 __with_libyaml__: Final[bool]
@@ -423,20 +421,60 @@ def add_path_resolver(
     Dumper: type[BaseResolver] = ...,
 ) -> None: ...
 
-@overload
-def add_constructor(tag: str | None, constructor: Callable[[_L, _N], Incomplete], Loader: None = None) -> None: ...
+# A handler may take any one of the loaders and node kinds, hence a union of callables
+# rather than a callable taking a union.
 @overload
 def add_constructor(
-    tag: str | None, constructor: Callable[[_Constructor, _N], Incomplete], Loader: type[_Constructor]
+    tag: str | None,
+    constructor: (
+        Callable[[Loader, ScalarNode], Incomplete]
+        | Callable[[Loader, SequenceNode], Incomplete]
+        | Callable[[Loader, MappingNode], Incomplete]
+        | Callable[[FullLoader, ScalarNode], Incomplete]
+        | Callable[[FullLoader, SequenceNode], Incomplete]
+        | Callable[[FullLoader, MappingNode], Incomplete]
+        | Callable[[UnsafeLoader, ScalarNode], Incomplete]
+        | Callable[[UnsafeLoader, SequenceNode], Incomplete]
+        | Callable[[UnsafeLoader, MappingNode], Incomplete]
+    ),
+    Loader: None = None,
+) -> None: ...
+@overload
+def add_constructor(
+    tag: str | None,
+    constructor: (
+        Callable[[_Constructor, ScalarNode], Incomplete]
+        | Callable[[_Constructor, SequenceNode], Incomplete]
+        | Callable[[_Constructor, MappingNode], Incomplete]
+    ),
+    Loader: type[_Constructor],
 ) -> None: ...
 
 @overload
 def add_multi_constructor(
-    tag_prefix: str | None, multi_constructor: Callable[[_L, str, _N], Incomplete], Loader: None = None
+    tag_prefix: str | None,
+    multi_constructor: (
+        Callable[[Loader, str, ScalarNode], Incomplete]
+        | Callable[[Loader, str, SequenceNode], Incomplete]
+        | Callable[[Loader, str, MappingNode], Incomplete]
+        | Callable[[FullLoader, str, ScalarNode], Incomplete]
+        | Callable[[FullLoader, str, SequenceNode], Incomplete]
+        | Callable[[FullLoader, str, MappingNode], Incomplete]
+        | Callable[[UnsafeLoader, str, ScalarNode], Incomplete]
+        | Callable[[UnsafeLoader, str, SequenceNode], Incomplete]
+        | Callable[[UnsafeLoader, str, MappingNode], Incomplete]
+    ),
+    Loader: None = None,
 ) -> None: ...
 @overload
 def add_multi_constructor(
-    tag_prefix: str | None, multi_constructor: Callable[[_Constructor, str, _N], Incomplete], Loader: type[_Constructor]
+    tag_prefix: str | None,
+    multi_constructor: (
+        Callable[[_Constructor, str, ScalarNode], Incomplete]
+        | Callable[[_Constructor, str, SequenceNode], Incomplete]
+        | Callable[[_Constructor, str, MappingNode], Incomplete]
+    ),
+    Loader: type[_Constructor],
 ) -> None: ...
 
 @overload
