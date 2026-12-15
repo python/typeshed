@@ -10,7 +10,7 @@ class sswap(NamedTuple):
     total: int
     used: int
     free: int
-    percent: FloatInt
+    percent: float
     sin: int
     sout: int
 
@@ -18,7 +18,7 @@ class sdiskusage(NamedTuple):
     total: int
     used: int
     free: int
-    percent: FloatInt
+    percent: float
 
 # redefine for linux:
 if sys.platform != "linux":
@@ -187,7 +187,7 @@ if sys.platform == "linux":
     class svmem(NamedTuple):
         total: int
         available: int
-        percent: FloatInt
+        percent: float
         used: int
         free: int
         active: int
@@ -290,7 +290,7 @@ elif sys.platform == "win32":
     class svmem(NamedTuple):
         total: int
         available: int
-        percent: FloatInt
+        percent: float
         used: int
         free: int
 
@@ -351,7 +351,7 @@ elif sys.platform == "darwin":
     class svmem(NamedTuple):
         total: int
         available: int
-        percent: FloatInt
+        percent: float
         used: int
         free: int
         active: int

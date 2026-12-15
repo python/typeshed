@@ -1,10 +1,10 @@
 import logging
-from _typeshed import FloatInt, ReadableBuffer
+from _typeshed import ReadableBuffer
 
 from serial.serialutil import SerialBase
 
 LOGGER_LEVELS: dict[str, int]
-POLL_TIMEOUT: FloatInt
+POLL_TIMEOUT: int
 
 class Serial(SerialBase):
     logger: logging.Logger | None

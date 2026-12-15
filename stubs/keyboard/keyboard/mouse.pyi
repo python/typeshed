@@ -1,5 +1,4 @@
 import sys
-from _typeshed import FloatInt
 from collections.abc import Callable, Iterable
 from ctypes import c_long
 from typing import Literal, SupportsInt, TypeAlias, TypeVar
@@ -74,7 +73,7 @@ def unhook_all() -> None: ...
 def record(button: _MouseButton = "right", target_types: tuple[_MouseEventType] = ("down",)) -> _MouseEvent: ...
 def play(
     events: Iterable[_MouseEvent],
-    speed_factor: FloatInt = 1.0,
+    speed_factor: float | int = 1.0,
     include_clicks: bool = True,
     include_moves: bool = True,
     include_wheel: bool = True,

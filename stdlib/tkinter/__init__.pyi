@@ -1057,21 +1057,21 @@ class Tk(Misc, Wm):
         cnf: dict[str, Any] | None = None,
         *,
         background: str = ...,
-        bd: FloatInt | str = ...,
+        bd: float | int | str = ...,
         bg: str = ...,
-        border: FloatInt | str = ...,
-        borderwidth: FloatInt | str = ...,
+        border: float | int | str = ...,
+        borderwidth: float | int | str = ...,
         cursor: _Cursor = ...,
-        height: FloatInt | str = ...,
+        height: float | int | str = ...,
         highlightbackground: str = ...,
         highlightcolor: str = ...,
-        highlightthickness: FloatInt | str = ...,
+        highlightthickness: float | int | str = ...,
         menu: Menu = ...,
-        padx: FloatInt | str = ...,
-        pady: FloatInt | str = ...,
+        padx: float | int | str = ...,
+        pady: float | int | str = ...,
         relief: Literal["raised", "sunken", "flat", "ridge", "solid", "groove"] = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        width: FloatInt | str = ...,
+        width: float | int | str = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
     def configure(self, cnf: str) -> tuple[str, str, str, Any, Any]: ...
@@ -2132,7 +2132,7 @@ class Checkbutton(Widget):
         fg: str = ...,
         font: _FontDescription = "TkDefaultFont",
         foreground: str = ...,
-        height: float | int | str = 0,
+        height: int = 0,
         highlightbackground: str = ...,
         highlightcolor: str = ...,
         highlightthickness: float | int | str = 1,
@@ -2167,7 +2167,7 @@ class Checkbutton(Widget):
         tristatevalue: Any = "",
         underline: int = -1,
         variable: Variable | Literal[""] = ...,
-        width: float | int | str = 0,
+        width: int = 0,
         wraplength: float | int | str = 0,
     ) -> None: ...
 
@@ -2192,7 +2192,7 @@ class Checkbutton(Widget):
         fg: str = ...,
         font: _FontDescription = ...,
         foreground: str = ...,
-        height: FloatInt | str = ...,
+        height: int = ...,
         highlightbackground: str = ...,
         highlightcolor: str = ...,
         highlightthickness: FloatInt | str = ...,
@@ -2216,7 +2216,7 @@ class Checkbutton(Widget):
         tristatevalue: Any = ...,
         underline: int = ...,
         variable: Variable | Literal[""] = ...,
-        width: FloatInt | str = ...,
+        width: int = ...,
         wraplength: FloatInt | str = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload
@@ -3041,7 +3041,7 @@ class Radiobutton(Widget):
         fg: str = ...,
         font: _FontDescription = "TkDefaultFont",
         foreground: str = ...,
-        height: float | int | str = 0,
+        height: int = 0,
         highlightbackground: str = ...,
         highlightcolor: str = ...,
         highlightthickness: float | int | str = 1,
@@ -3065,7 +3065,7 @@ class Radiobutton(Widget):
         underline: int = -1,
         value: Any = "",
         variable: Variable | Literal[""] = ...,
-        width: float | int | str = 0,
+        width: int = 0,
         wraplength: float | int | str = 0,
     ) -> None: ...
 
@@ -3090,7 +3090,7 @@ class Radiobutton(Widget):
         fg: str = ...,
         font: _FontDescription = ...,
         foreground: str = ...,
-        height: FloatInt | str = ...,
+        height: int = ...,
         highlightbackground: str = ...,
         highlightcolor: str = ...,
         highlightthickness: FloatInt | str = ...,
@@ -3113,7 +3113,7 @@ class Radiobutton(Widget):
         underline: int = ...,
         value: Any = ...,
         variable: Variable | Literal[""] = ...,
-        width: FloatInt | str = ...,
+        width: int = ...,
         wraplength: FloatInt | str = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     @overload

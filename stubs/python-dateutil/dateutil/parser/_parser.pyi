@@ -104,6 +104,19 @@ class parser:
         fuzzy: bool = ...,
         fuzzy_with_tokens: Literal[True],
     ) -> tuple[datetime, tuple[str, ...]]: ...
+    @overload
+    def parse(
+        self,
+        timestr: _FileOrStr,
+        default: datetime | None = None,
+        ignoretz: bool = False,
+        tzinfos: _TzInfos | None = None,
+        *,
+        dayfirst: bool | None = ...,
+        yearfirst: bool | None = ...,
+        fuzzy: bool = ...,
+        fuzzy_with_tokens: bool,
+    ) -> datetime | tuple[datetime, tuple[str, ...]]: ...
 
 DEFAULTPARSER: parser
 
@@ -133,6 +146,19 @@ def parse(
     default: datetime | None = ...,
     tzinfos: _TzInfos | None = ...,
 ) -> tuple[datetime, tuple[str, ...]]: ...
+@overload
+def parse(
+    timestr: _FileOrStr,
+    parserinfo: parserinfo | None = None,
+    *,
+    dayfirst: bool | None = ...,
+    yearfirst: bool | None = ...,
+    ignoretz: bool = ...,
+    fuzzy: bool = ...,
+    fuzzy_with_tokens: bool,
+    default: datetime | None = ...,
+    tzinfos: _TzInfos | None = ...,
+) -> datetime | tuple[datetime, tuple[str, ...]]: ...
 
 class _tzparser:
     class _result(_resultbase):
