@@ -1,6 +1,8 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from collections.abc import Collection
 
+from networkx.classes.digraph import DiGraph
+from networkx.classes.graph import Graph
 from networkx.utils.backends import _dispatchable
 
 __all__ = [
@@ -17,43 +19,49 @@ __all__ = [
 ]
 
 @_dispatchable
-def caveman_graph(l, k): ...
+def caveman_graph(l: int, k: int) -> Graph[int]: ...
 @_dispatchable
-def connected_caveman_graph(l, k): ...
+def connected_caveman_graph(l: int, k: int) -> Graph[int]: ...
 @_dispatchable
-def relaxed_caveman_graph(l, k, p, seed=None): ...
+def relaxed_caveman_graph(l: int, k: int, p: FloatInt, seed=None) -> Graph[int]: ...
 @_dispatchable
-def random_partition_graph(sizes, p_in, p_out, seed=None, directed: bool = False): ...
+def random_partition_graph(
+    sizes: list[int], p_in: FloatInt, p_out: FloatInt, seed=None, directed: bool = False
+) -> DiGraph[Incomplete]: ...
 @_dispatchable
-def planted_partition_graph(l, k, p_in, p_out, seed=None, directed: bool = False): ...
+def planted_partition_graph(
+    l: int, k: int, p_in: FloatInt, p_out: FloatInt, seed=None, directed: bool = False
+) -> DiGraph[Incomplete]: ...
 @_dispatchable
-def gaussian_random_partition_graph(n, s, v, p_in, p_out, directed: bool = False, seed=None): ...
+def gaussian_random_partition_graph(
+    n: int, s: FloatInt, v: FloatInt, p_in: FloatInt, p_out: FloatInt, directed: bool = False, seed=None
+) -> DiGraph[Incomplete]: ...
 @_dispatchable
-def ring_of_cliques(num_cliques, clique_size): ...
+def ring_of_cliques(num_cliques: int, clique_size: int) -> Graph[int]: ...
 @_dispatchable
-def windmill_graph(n, k): ...
+def windmill_graph(n: int, k: int) -> Graph[int]: ...
 @_dispatchable
 def stochastic_block_model(
-    sizes,
-    p,
+    sizes: list[int],
+    p: list[list[FloatInt]],
     nodelist: Collection[Incomplete] | None = None,
     seed=None,
     directed: bool = False,
     selfloops: bool = False,
     sparse: bool = True,
-): ...
+) -> DiGraph[Incomplete]: ...
 @_dispatchable
 def LFR_benchmark_graph(
-    n,
-    tau1,
-    tau2,
-    mu,
-    average_degree=None,
-    min_degree=None,
-    max_degree=None,
-    min_community=None,
-    max_community=None,
-    tol: float = 1e-07,
+    n: int,
+    tau1: FloatInt,
+    tau2: FloatInt,
+    mu: FloatInt,
+    average_degree: FloatInt | None = None,
+    min_degree: int | None = None,
+    max_degree: int | None = None,
+    min_community: int | None = None,
+    max_community: int | None = None,
+    tol: FloatInt = 1e-07,
     max_iters: int = 500,
     seed=None,
-): ...
+) -> Graph[int]: ...

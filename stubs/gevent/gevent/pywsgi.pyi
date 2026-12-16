@@ -1,4 +1,4 @@
-from _typeshed import OptExcInfo, StrOrBytesPath, SupportsWrite
+from _typeshed import FloatInt, OptExcInfo, StrOrBytesPath, SupportsWrite
 from _typeshed.wsgi import WSGIApplication, WSGIEnvironment
 from collections.abc import Callable, Container, Iterable, Iterator
 from http.client import HTTPMessage
@@ -53,10 +53,12 @@ class Input:
 class OldMessage(HTTPMessage):
     status: str
     def __init__(self) -> None: ...
+
     @overload
     def getheader(self, name: str, default: None = None) -> str | None: ...
     @overload
     def getheader(self, name: str, default: _T) -> str | _T: ...
+
     @property
     def headers(self) -> Iterator[str]: ...
     @property
@@ -71,8 +73,8 @@ class WSGIHandler:
     provided_date: str | None
     provided_content_length: str | None
     close_connection: bool
-    time_start: float
-    time_finish: float
+    time_start: FloatInt
+    time_finish: FloatInt
     headers_sent: bool
     response_use_chunked: bool
     connection_upgraded: bool
@@ -144,6 +146,7 @@ class WSGIServer(StreamServer):
     secure_environ_class: type[SecureEnviron]
     base_env: WSGIEnvironment
     application: WSGIApplication
+
     @overload
     def __init__(
         self,
@@ -183,6 +186,7 @@ class WSGIServer(StreamServer):
         suppress_ragged_eofs: bool = True,
         ciphers: str = ...,
     ) -> None: ...
+
     environ: WSGIEnvironment
     def set_environ(self, environ: WSGIEnvironment | None = None) -> None: ...
     max_accept: int
