@@ -146,6 +146,7 @@ class tqdm(Comparable, Generic[_T]):
     def pandas(
         cls,
         *,
+        deprecated_t=None,
         desc: str | None = ...,
         total: FloatInt | None = ...,
         leave: bool | None = ...,
