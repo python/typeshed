@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from collections.abc import Callable
 from typing import ParamSpec, TypeVar
 
@@ -7,7 +6,7 @@ _T = TypeVar("_T")
 
 class RateLimitDecorator:
     def __init__(
-        self, calls: int = 15, period: FloatInt = 900, clock: Callable[[], float] = ..., raise_on_limit: bool = True
+        self, calls: int = 15, period: float | int = 900, clock: Callable[[], float] = ..., raise_on_limit: bool = True
     ) -> None: ...
     def __call__(self, func: Callable[_P, _T]) -> Callable[_P, _T]: ...
 

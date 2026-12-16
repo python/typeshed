@@ -1,5 +1,4 @@
 import sys
-from _typeshed import FloatInt
 from typing import Literal, NamedTuple, TypeAlias
 
 _MouseEvent: TypeAlias = ButtonEvent | WheelEvent | MoveEvent  # noqa: Y047  # Used outside
@@ -31,13 +30,13 @@ else:
 class ButtonEvent(NamedTuple):
     event_type: _MouseEventType
     button: _MouseButton
-    time: FloatInt
+    time: float
 
 class WheelEvent(NamedTuple):
     delta: int
-    time: FloatInt
+    time: float
 
 class MoveEvent(NamedTuple):
     x: int
     y: int
-    time: FloatInt
+    time: float

@@ -1,5 +1,4 @@
 import tkinter
-from _typeshed import FloatInt
 from collections.abc import Callable
 from typing import Any, Literal
 
@@ -32,21 +31,21 @@ class ThemedTk(tkinter.Tk, ThemedWidget):
         toplevel: bool | None = ...,
         theme: str | None = ...,
         background: str = ...,
-        bd: FloatInt | str = ...,
+        bd: float | int | str = ...,
         bg: str = ...,
-        border: FloatInt | str = ...,
-        borderwidth: FloatInt | str = ...,
+        border: float | int | str = ...,
+        borderwidth: float | int | str = ...,
         cursor: tkinter._Cursor = ...,
-        height: FloatInt | str = ...,
+        height: float | int | str = ...,
         highlightbackground: str = ...,
         highlightcolor: str = ...,
-        highlightthickness: FloatInt | str = ...,
+        highlightthickness: float | int | str = ...,
         menu: tkinter.Menu = ...,
-        padx: FloatInt | str = ...,
-        pady: FloatInt | str = ...,
+        padx: float | int | str = ...,
+        pady: float | int | str = ...,
         relief: Literal["raised", "sunken", "flat", "ridge", "solid", "groove"] = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        width: FloatInt | str = ...,
+        width: float | int | str = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     def cget(self, k: str) -> Any: ...
     def configure(  # type: ignore[override]
@@ -57,21 +56,21 @@ class ThemedTk(tkinter.Tk, ThemedWidget):
         toplevel: bool | None = ...,
         theme: str | None = ...,
         background: str = ...,
-        bd: FloatInt | str = ...,
+        bd: float | int | str = ...,
         bg: str = ...,
-        border: FloatInt | str = ...,
-        borderwidth: FloatInt | str = ...,
+        border: float | int | str = ...,
+        borderwidth: float | int | str = ...,
         cursor: tkinter._Cursor = ...,
-        height: FloatInt | str = ...,
+        height: float | int | str = ...,
         highlightbackground: str = ...,
         highlightcolor: str = ...,
-        highlightthickness: FloatInt | str = ...,
+        highlightthickness: float | int | str = ...,
         menu: tkinter.Menu = ...,
-        padx: FloatInt | str = ...,
-        pady: FloatInt | str = ...,
+        padx: float | int | str = ...,
+        pady: float | int | str = ...,
         relief: Literal["raised", "sunken", "flat", "ridge", "solid", "groove"] = ...,
         takefocus: bool | Literal[0, 1, ""] | Callable[[str], bool | None] = ...,
-        width: FloatInt | str = ...,
+        width: float | int | str = ...,
     ) -> dict[str, tuple[str, str, str, Any, Any]] | None: ...
     def __getitem__(self, k: str) -> Any: ...
     def __setitem__(self, k: str, v: Any) -> None: ...

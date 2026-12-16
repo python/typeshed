@@ -1,5 +1,5 @@
 import sys
-from _typeshed import FloatInt, SupportsWrite
+from _typeshed import SupportsWrite
 from collections.abc import Iterator
 from types import TracebackType
 from typing import Final, Literal
@@ -49,7 +49,7 @@ class Name(BaseObject):
     name_index: int
     name: str
     raw_formula: bytes
-    scope: Literal[-1, -2, -3, 0]
+    scope: int  # A zero-based sheet index, or -1, -2, or -3.
     result: Operand | None
     def cell(self) -> Cell: ...
     def area2d(self, clipped: bool = True) -> tuple[Sheet, int, int, int, int]: ...
@@ -70,8 +70,8 @@ class Book(BaseObject):
     style_name_map: dict[str, tuple[int, int]]
     colour_map: dict[int, tuple[int, int, int] | None]
     palette_record: list[tuple[int, int, int]]
-    load_time_stage_1: FloatInt
-    load_time_stage_2: FloatInt
+    load_time_stage_1: float
+    load_time_stage_2: float
     def sheets(self) -> list[Sheet]: ...
     def sheet_by_index(self, sheetx: int) -> Sheet: ...
     def __iter__(self) -> Iterator[Sheet]: ...
