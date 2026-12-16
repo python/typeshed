@@ -35,8 +35,8 @@ class _SocketIOServerOptions(TypedDict, total=False):
 @type_check_only
 class _EngineIOServerConfig(TypedDict, total=False):
     async_mode: Literal["threading", "eventlet", "gevent", "gevent_uwsgi"]
-    ping_interval: float | tuple[float, float]  # seconds
-    ping_timeout: float  # seconds
+    ping_interval: float | int | tuple[float | int, float | int]  # seconds
+    ping_timeout: float | int  # seconds
     max_http_buffer_size: int
     allow_upgrades: bool
     http_compression: bool
