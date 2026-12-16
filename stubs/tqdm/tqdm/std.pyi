@@ -2,8 +2,8 @@ import contextlib
 from _typeshed import FloatInt, Incomplete, SupportsRead, SupportsWrite
 from collections.abc import Callable, Iterable, Iterator, Mapping, MutableMapping
 from types import TracebackType
-from typing import Any, ClassVar, Generic, Literal, TypeVar, overload
-from typing_extensions import Never, Self
+from typing import Any, ClassVar, Generic, Literal, TypedDict, TypeVar, overload, type_check_only
+from typing_extensions import Never, Self, Unpack
 
 from ._monitor import TMonitor
 from .utils import Comparable
@@ -31,6 +31,33 @@ class TqdmMonitorWarning(TqdmWarning, RuntimeWarning): ...
 
 _T = TypeVar("_T")
 _U = TypeVar("_U")
+
+@type_check_only
+class _PandasKwargs(TypedDict, total=False):
+    desc: str | None
+    total: FloatInt | None
+    leave: bool | None
+    file: SupportsWrite[str] | None
+    ncols: int | None
+    mininterval: FloatInt
+    maxinterval: FloatInt
+    miniters: FloatInt | None
+    ascii: bool | str | None
+    disable: bool | None
+    unit: str
+    unit_scale: bool | FloatInt
+    dynamic_ncols: bool
+    smoothing: FloatInt
+    bar_format: str | None
+    initial: FloatInt
+    position: int | None
+    postfix: Mapping[str, object] | str | None
+    unit_divisor: FloatInt
+    write_bytes: bool | None
+    lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None
+    nrows: int | None
+    colour: str | None
+    delay: FloatInt | None
 
 class tqdm(Comparable, Generic[_T]):
     monitor_interval: ClassVar[int]
@@ -143,34 +170,7 @@ class tqdm(Comparable, Generic[_T]):
     @classmethod
     def get_lock(cls): ...
     @classmethod
-    def pandas(
-        cls,
-        *,
-        desc: str | None = ...,
-        total: FloatInt | None = ...,
-        leave: bool | None = ...,
-        file: SupportsWrite[str] | None = ...,
-        ncols: int | None = ...,
-        mininterval: FloatInt = ...,
-        maxinterval: FloatInt = ...,
-        miniters: FloatInt | None = ...,
-        ascii: bool | str | None = ...,
-        disable: bool | None = ...,
-        unit: str = ...,
-        unit_scale: bool | FloatInt = ...,
-        dynamic_ncols: bool = ...,
-        smoothing: FloatInt = ...,
-        bar_format: str | None = ...,
-        initial: FloatInt = ...,
-        position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
-        unit_divisor: FloatInt = ...,
-        write_bytes: bool | None = ...,
-        lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
-        nrows: int | None = ...,
-        colour: str | None = ...,
-        delay: FloatInt | None = ...,
-    ) -> None: ...
+    def pandas(cls, *, deprecated_t: tqdm[Any] | None = None, **tqdm_kwargs: Unpack[_PandasKwargs]) -> None: ...
 
     iterable: Incomplete
     disable: bool | None
