@@ -3,11 +3,10 @@
 # hide_console referenced in https://pyinstaller.org/en/stable/feature-notes.html#automatic-hiding-and-minimization-of-console-window-under-windows
 # Not to be imported during runtime, but is the type reference for spec files which are executed as python code
 import sys
-from _typeshed import FileDescriptorOrPath, StrOrBytesPath, StrPath, Unused
+from _typeshed import FileDescriptorOrPath, FloatInt, StrOrBytesPath, StrPath, Unused
 from collections.abc import Iterable, Mapping, Sequence
 from types import CodeType
-from typing import ClassVar, Final, Literal
-from typing_extensions import TypeAlias
+from typing import ClassVar, Final, Literal, TypeAlias
 
 from PyInstaller.building import _PyiBlockCipher
 from PyInstaller.building.build_main import Analysis
@@ -17,12 +16,12 @@ from PyInstaller.utils.win32.versioninfo import VSVersionInfo
 
 if sys.platform == "darwin":
     _TargetArch: TypeAlias = Literal["x86_64", "arm64", "universal2"]
-    _SuportedTargetArchParam: TypeAlias = _TargetArch | None
+    _SupportedTargetArchParam: TypeAlias = _TargetArch | None
     _CodesignIdentity: TypeAlias = str | None
     _CodesignIdentityParam: TypeAlias = str | None
 else:
     _TargetArch: TypeAlias = None
-    _SuportedTargetArchParam: TypeAlias = Unused
+    _SupportedTargetArchParam: TypeAlias = Unused
     _CodesignIdentity: TypeAlias = None
     _CodesignIdentityParam: TypeAlias = Unused
 
@@ -81,7 +80,7 @@ class PKG(Target):
         strip_binaries: bool = False,
         upx_binaries: bool = False,
         upx_exclude: Iterable[str] | None = None,
-        target_arch: _SuportedTargetArchParam = None,
+        target_arch: _SupportedTargetArchParam = None,
         codesign_identity: _CodesignIdentityParam = None,
         entitlements_file: FileDescriptorOrPath | None = None,
     ) -> None: ...
@@ -140,13 +139,13 @@ class EXE(Target):
         uac_admin: bool = False,
         uac_uiaccess: bool = False,
         argv_emulation: bool = False,
-        target_arch: _SuportedTargetArchParam = None,
+        target_arch: _SupportedTargetArchParam = None,
         codesign_identity: _CodesignIdentityParam = None,
         entitlements_file: FileDescriptorOrPath | None = None,
         upx: bool = False,
         cdict: Mapping[str, bool] | None = None,
     ) -> None: ...
-    mtm: float
+    mtm: FloatInt
     def assemble(self) -> None: ...
 
 class COLLECT(Target):

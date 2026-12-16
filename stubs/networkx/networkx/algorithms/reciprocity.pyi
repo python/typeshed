@@ -1,8 +1,9 @@
-from _typeshed import Incomplete
+from networkx.classes.graph import Graph, _NBunch, _Node
+from networkx.utils.backends import _dispatchable
 
-from networkx.utils.backends import _dispatch
+__all__ = ["reciprocity", "overall_reciprocity"]
 
-@_dispatch
-def reciprocity(G, nodes: Incomplete | None = None): ...
-@_dispatch
-def overall_reciprocity(G): ...
+@_dispatchable
+def reciprocity(G: Graph[_Node], nodes: _NBunch[_Node] = None) -> float | dict[_Node, float | None]: ...
+@_dispatchable
+def overall_reciprocity(G: Graph[_Node]) -> float: ...

@@ -1,4 +1,7 @@
-from networkx.utils.backends import _dispatch
+from networkx.classes.graph import Graph
+from networkx.utils.backends import _dispatchable
 
-@_dispatch
-def sudoku_graph(n: int = 3): ...
+__all__ = ["sudoku_graph"]
+
+@_dispatchable
+def sudoku_graph(n: int = 3) -> Graph[int]: ...

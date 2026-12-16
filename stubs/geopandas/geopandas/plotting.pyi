@@ -1,0 +1,269 @@
+import os
+from _typeshed import FloatInt, Incomplete
+from collections.abc import Collection, Hashable, Iterable, Mapping, Sequence
+from typing import Literal, TypeAlias, overload
+
+import numpy as np
+import pandas as pd
+from matplotlib.axes import Axes  # type: ignore[import-not-found]
+from matplotlib.colors import Colormap, Normalize  # type: ignore[import-not-found]
+from matplotlib.typing import ColorType  # type: ignore[import-not-found]
+from numpy.typing import ArrayLike, NDArray
+from pandas.plotting import PlotAccessor
+
+from .geodataframe import GeoDataFrame
+from .geoseries import GeoSeries
+
+_ColorOrColors: TypeAlias = ColorType | Sequence[ColorType] | ArrayLike
+ColumnLike: TypeAlias = Hashable | pd.Series | pd.Index | pd.Categorical | NDArray[Incomplete] | Sequence[Incomplete] | None
+# Also accepts xyzservices.TileProvider and rasterio.io.MemoryFile
+_Tiles: TypeAlias = bool | str | os.PathLike[str] | Incomplete
+
+def plot_series(
+    s: GeoSeries,
+    cmap: str | Colormap | None = None,
+    color: _ColorOrColors | None = None,
+    ax: Axes | None = None,
+    figsize: tuple[FloatInt, FloatInt] | None = None,
+    aspect: Literal["auto", "equal"] | FloatInt | None = "auto",
+    autolim: bool = True,
+    tiles: _Tiles = False,
+    attr: str | None = None,
+    add_labels: bool | None = None,
+    *,
+    # Extracted from `**style_kwds`
+    vmin: FloatInt = ...,
+    vmax: FloatInt = ...,
+    facecolor: _ColorOrColors | None = None,
+    norm: Normalize | None = None,
+    **style_kwds,
+) -> Axes: ...
+
+# IMPORTANT: keep roughly in sync with `GeoplotAccessor` methods below
+def plot_dataframe(
+    df: GeoDataFrame,
+    column: ColumnLike = None,
+    cmap: str | Colormap | None = None,
+    color: _ColorOrColors | None = None,
+    ax: Axes | None = None,
+    cax: Axes | None = None,
+    categorical: bool = False,
+    legend: bool = False,
+    scheme: str | None = None,
+    k: int = 5,
+    vmin: FloatInt | None = None,
+    vmax: FloatInt | None = None,
+    markersize: str | FloatInt | Iterable[FloatInt] | ArrayLike | None = None,
+    figsize: tuple[FloatInt, FloatInt] | None = None,
+    legend_kwds: dict[str, Incomplete] | None = None,
+    categories: Iterable[Hashable] | None = None,
+    classification_kwds: dict[str, Incomplete] | None = None,
+    missing_kwds: dict[str, Incomplete] | None = None,
+    aspect: Literal["auto", "equal"] | FloatInt | None = "auto",
+    autolim: bool = True,
+    tiles: _Tiles = False,
+    attr: str | None = None,
+    add_labels: bool | None = None,
+    *,
+    # Extracted from `**style_kwds`
+    norm: Normalize | None = None,
+    alpha: float | int = 1,
+    facecolor: _ColorOrColors | None = None,
+    edgecolor: _ColorOrColors | None = None,
+    linewidth: FloatInt = ...,
+    label: str = "NaN",
+    **style_kwds,
+) -> Axes: ...
+
+# IMPORTANT: keep roughly in sync with `plot_dataframe`
+class GeoplotAccessor(PlotAccessor):
+    # The first 3 overloads of calls are from pandas, the last overload is geopandas specific
+    @overload  # type: ignore[override]
+    def __call__(
+        self,
+        x: Hashable = ...,
+        y: Hashable | Sequence[Hashable] = ...,
+        *,
+        kind: Literal["line", "bar", "barh", "hist", "box", "kde", "density", "area", "pie", "scatter", "hexbin"],
+        ax: Axes | None = None,
+        subplots: Literal[False] = False,
+        sharex: bool | None = None,
+        sharey: bool | None = None,
+        layout: tuple[int, int] | None = None,
+        figsize: tuple[FloatInt, FloatInt] | None = None,
+        use_index: bool = True,
+        title: str | None = None,
+        grid: bool | None = None,
+        legend: bool | Literal["reverse"] = True,
+        style: str | Sequence[str] | Mapping[Incomplete, str] | None = None,
+        logx: bool | Literal["sym"] = False,
+        logy: bool | Literal["sym"] = False,
+        loglog: bool | Literal["sym"] = False,
+        xticks: Sequence[FloatInt] | None = None,
+        yticks: Sequence[FloatInt] | None = None,
+        xlim: tuple[FloatInt, FloatInt] | list[FloatInt] | None = None,
+        ylim: tuple[FloatInt, FloatInt] | list[FloatInt] | None = None,
+        xlabel: str | None = None,
+        ylabel: str | None = None,
+        rot: FloatInt | None = None,
+        fontsize: FloatInt | None = None,
+        cmap: str | Colormap | None = None,  # also accepts `colormap` but plot_dataframe uses `cmap`
+        colorbar: bool | None = None,
+        position: FloatInt = 0.5,
+        table: bool | pd.Series[Incomplete] | pd.DataFrame = False,
+        yerr: pd.DataFrame | pd.Series[FloatInt] | ArrayLike | Mapping[Incomplete, ArrayLike] | str = ...,
+        xerr: pd.DataFrame | pd.Series[FloatInt] | ArrayLike | Mapping[Incomplete, ArrayLike] | str = ...,
+        stacked: bool = ...,  # default value depends on kind
+        secondary_y: bool | Sequence[Hashable] = False,
+        mark_right: bool = True,
+        include_bool: bool = False,
+        backend: str | None = None,
+        **kwargs,
+    ) -> Axes: ...
+    @overload
+    def __call__(
+        self,
+        x: Hashable = ...,
+        y: Hashable | Sequence[Hashable] = ...,
+        *,
+        kind: Literal["line", "bar", "barh", "hist", "kde", "density", "area", "pie", "scatter", "hexbin"],
+        ax: Sequence[Axes] | None = None,
+        subplots: Literal[True] | Iterable[Iterable[Hashable]],
+        sharex: bool | None = None,
+        sharey: bool | None = None,
+        layout: tuple[int, int] | None = None,
+        figsize: tuple[FloatInt, FloatInt] | None = None,
+        use_index: bool = True,
+        title: str | Collection[str] | None = None,
+        grid: bool | None = None,
+        legend: bool | Literal["reverse"] = True,
+        style: str | Sequence[str] | Mapping[Incomplete, str] | None = None,
+        logx: bool | Literal["sym"] = False,
+        logy: bool | Literal["sym"] = False,
+        loglog: bool | Literal["sym"] = False,
+        xticks: Sequence[FloatInt] | None = None,
+        yticks: Sequence[FloatInt] | None = None,
+        xlim: tuple[FloatInt, FloatInt] | list[FloatInt] | None = None,
+        ylim: tuple[FloatInt, FloatInt] | list[FloatInt] | None = None,
+        xlabel: str | None = None,
+        ylabel: str | None = None,
+        rot: FloatInt | None = None,
+        fontsize: FloatInt | None = None,
+        cmap: str | Colormap | None = None,  # also accepts `colormap` but plot_dataframe uses `cmap`
+        colorbar: bool | None = None,
+        position: FloatInt = 0.5,
+        table: bool | pd.Series[Incomplete] | pd.DataFrame = False,
+        yerr: pd.DataFrame | pd.Series[FloatInt] | ArrayLike | Mapping[Incomplete, ArrayLike] | str = ...,
+        xerr: pd.DataFrame | pd.Series[FloatInt] | ArrayLike | Mapping[Incomplete, ArrayLike] | str = ...,
+        stacked: bool = ...,  # default value depends on kind
+        secondary_y: bool | Sequence[Hashable] = False,
+        mark_right: bool = True,
+        include_bool: bool = False,
+        backend: str | None = None,
+        **kwargs,
+    ) -> NDArray[np.object_]: ...  # should be NDArray[Axes] but it is not supported
+    @overload
+    def __call__(
+        self,
+        x: Hashable = ...,
+        y: Hashable | Sequence[Hashable] = ...,
+        *,
+        kind: Literal["box"],
+        ax: Sequence[Axes] | None = None,
+        subplots: Literal[True] | Iterable[Iterable[Hashable]],
+        sharex: bool | None = None,
+        sharey: bool | None = None,
+        layout: tuple[int, int] | None = None,
+        figsize: tuple[FloatInt, FloatInt] | None = None,
+        use_index: bool = True,
+        title: str | Collection[str] | None = None,
+        grid: bool | None = None,
+        legend: bool | Literal["reverse"] = True,
+        style: str | Sequence[str] | Mapping[Incomplete, str] | None = None,
+        logx: bool | Literal["sym"] = False,
+        logy: bool | Literal["sym"] = False,
+        loglog: bool | Literal["sym"] = False,
+        xticks: Sequence[FloatInt] | None = None,
+        yticks: Sequence[FloatInt] | None = None,
+        xlim: tuple[FloatInt, FloatInt] | list[FloatInt] | None = None,
+        ylim: tuple[FloatInt, FloatInt] | list[FloatInt] | None = None,
+        xlabel: str | None = None,
+        ylabel: str | None = None,
+        rot: FloatInt | None = None,
+        fontsize: FloatInt | None = None,
+        cmap: str | Colormap | None = None,  # also accepts `colormap` but plot_dataframe uses `cmap`
+        colorbar: bool | None = None,
+        position: FloatInt = 0.5,
+        table: bool | pd.Series[Incomplete] | pd.DataFrame = False,
+        yerr: pd.DataFrame | pd.Series[FloatInt] | ArrayLike | Mapping[Incomplete, ArrayLike] | str = ...,
+        xerr: pd.DataFrame | pd.Series[FloatInt] | ArrayLike | Mapping[Incomplete, ArrayLike] | str = ...,
+        stacked: bool = ...,  # default value depends on kind
+        secondary_y: bool | Sequence[Hashable] = False,
+        mark_right: bool = True,
+        include_bool: bool = False,
+        backend: str | None = None,
+        **kwargs,
+    ) -> pd.Series[Axes]: ...  # type: ignore[type-var] # pyright: ignore[reportInvalidTypeArguments]  # ty:ignore[invalid-type-arguments]  # pyrefly: ignore [bad-specialization]
+    @overload
+    def __call__(
+        self,
+        column: ColumnLike = None,
+        cmap: str | Colormap | None = None,
+        color: _ColorOrColors | None = None,
+        ax: Axes | None = None,
+        cax: Axes | None = None,
+        categorical: bool = False,
+        legend: bool = False,
+        scheme: str | None = None,
+        k: int = 5,
+        vmin: FloatInt | None = None,
+        vmax: FloatInt | None = None,
+        markersize: str | FloatInt | Iterable[FloatInt] | ArrayLike | None = None,
+        figsize: tuple[FloatInt, FloatInt] | None = None,
+        legend_kwds: dict[str, Incomplete] | None = None,
+        categories: Iterable[Hashable] | None = None,
+        classification_kwds: dict[str, Incomplete] | None = None,
+        missing_kwds: dict[str, Incomplete] | None = None,
+        aspect: Literal["auto", "equal"] | FloatInt | None = "auto",
+        *,
+        kind: Literal["geo"] = "geo",
+        # Extracted from `**style_kwds`
+        norm: Normalize | None = None,
+        alpha: float | int = 1,
+        facecolor: _ColorOrColors | None = None,
+        edgecolor: _ColorOrColors | None = None,
+        linewidth: FloatInt = ...,
+        label: str = "NaN",
+        **style_kwds,
+    ) -> Axes: ...
+
+    def geo(
+        self,
+        column: ColumnLike = None,
+        cmap: str | Colormap | None = None,
+        color: _ColorOrColors | None = None,
+        ax: Axes | None = None,
+        cax: Axes | None = None,
+        categorical: bool = False,
+        legend: bool = False,
+        scheme: str | None = None,
+        k: int = 5,
+        vmin: FloatInt | None = None,
+        vmax: FloatInt | None = None,
+        markersize: str | FloatInt | Iterable[FloatInt] | ArrayLike | None = None,
+        figsize: tuple[FloatInt, FloatInt] | None = None,
+        legend_kwds: dict[str, Incomplete] | None = None,
+        categories: Iterable[Hashable] | None = None,
+        classification_kwds: dict[str, Incomplete] | None = None,
+        missing_kwds: dict[str, Incomplete] | None = None,
+        aspect: Literal["auto", "equal"] | FloatInt | None = "auto",
+        *,
+        # Extracted from `**style_kwds`
+        norm: Normalize | None = None,
+        alpha: float | int = 1,
+        facecolor: _ColorOrColors | None = None,
+        edgecolor: _ColorOrColors | None = None,
+        linewidth: FloatInt = ...,
+        label: str = "NaN",
+        **style_kwds,
+    ) -> Axes: ...

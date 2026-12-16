@@ -1,8 +1,12 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt
 
-from networkx.utils.backends import _dispatch
+from networkx.utils.backends import _dispatchable
 
-@_dispatch
-def partial_duplication_graph(N, n, p, q, seed: Incomplete | None = None): ...
-@_dispatch
-def duplication_divergence_graph(n, p, seed: Incomplete | None = None): ...
+from ..classes.graph import Graph
+
+__all__ = ["partial_duplication_graph", "duplication_divergence_graph"]
+
+@_dispatchable
+def partial_duplication_graph(N: int, n: int, p: FloatInt, q: FloatInt, seed=None) -> Graph[int]: ...
+@_dispatchable
+def duplication_divergence_graph(n: int, p: FloatInt, seed=None) -> Graph[int]: ...
