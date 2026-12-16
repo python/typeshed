@@ -21,14 +21,22 @@ class DummyTqdmFile(ObjectWrapper):
 def tenumerate(iterable, start: int = 0, total=None, tqdm_class: type[Incomplete] = ..., **tqdm_kwargs): ...
 
 @overload
-def tzip(iter1: Iterable[_T1], *, tqdm_class: Callable[..., Iterable[Incomplete]] = ..., **tqdm_kwargs) -> Generator[tuple[_T1]]: ...
+def tzip(
+    iter1: Iterable[_T1], *, tqdm_class: Callable[..., Iterable[Incomplete]] = ..., **tqdm_kwargs
+) -> Generator[tuple[_T1]]: ...
 @overload
 def tzip(
     iter1: Iterable[_T1], iter2: Iterable[_T2], /, *, tqdm_class: Callable[..., Iterable[Incomplete]] = ..., **tqdm_kwargs
 ) -> Generator[tuple[_T1, _T2]]: ...
 @overload
 def tzip(
-    iter1: Iterable[_T1], iter2: Iterable[_T2], iter3: Iterable[_T3], /, *, tqdm_class: Callable[..., Iterable[Incomplete]] = ..., **tqdm_kwargs
+    iter1: Iterable[_T1],
+    iter2: Iterable[_T2],
+    iter3: Iterable[_T3],
+    /,
+    *,
+    tqdm_class: Callable[..., Iterable[Incomplete]] = ...,
+    **tqdm_kwargs,
 ) -> Generator[tuple[_T1, _T2, _T3]]: ...
 @overload
 def tzip(
