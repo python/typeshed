@@ -19,12 +19,12 @@ class _HasSeconds(Protocol):
 
 class Timeout(BaseException):
     seconds: FloatInt | None
-    exception: type[BaseException] | BaseException | None
+    exception: type[BaseException] | BaseException | Literal[False] | None
     timer: _TimerWatcher
     def __init__(
         self,
         seconds: FloatInt | None = None,
-        exception: type[BaseException] | BaseException | None = None,
+        exception: type[BaseException] | BaseException | Literal[False] | None = None,
         ref: bool = True,
         priority: int = -1,
     ) -> None: ...
@@ -33,7 +33,10 @@ class Timeout(BaseException):
     @overload
     @classmethod
     def start_new(
-        cls, timeout: FloatInt | None = None, exception: type[BaseException] | BaseException | None = None, ref: bool = True
+        cls,
+        timeout: FloatInt | None = None,
+        exception: type[BaseException] | BaseException | Literal[False] | None = None,
+        ref: bool = True,
     ) -> Self: ...
     @overload
     @classmethod

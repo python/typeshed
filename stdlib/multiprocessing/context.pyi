@@ -105,7 +105,11 @@ class BaseContext:
     ) -> ctypes.Array[_CT]: ...
     @overload
     def Array(
-        self, typecode_or_type: type[c_char], size_or_initializer: int | Sequence[Any], *, lock: Literal[True] | _LockLike = True
+        self,
+        typecode_or_type: type[c_char] | Literal["c"],
+        size_or_initializer: int | Sequence[Any],
+        *,
+        lock: Literal[True] | _LockLike = True,
     ) -> SynchronizedString: ...
     @overload
     def Array(

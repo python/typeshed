@@ -755,8 +755,7 @@ if sys.version_info >= (3, 14):
         def new_event_loop(self) -> AbstractEventLoop: ...
 
 else:
-    @type_check_only
-    class _AbstractEventLoopPolicy:
+    class AbstractEventLoopPolicy:
         @abstractmethod
         def get_event_loop(self) -> AbstractEventLoop: ...
         @abstractmethod
@@ -771,7 +770,7 @@ else:
         @deprecated("Deprecated; removed in Python 3.14.")
         def set_child_watcher(self, watcher: AbstractChildWatcher) -> None: ...
 
-    AbstractEventLoopPolicy = _AbstractEventLoopPolicy
+    _AbstractEventLoopPolicy = AbstractEventLoopPolicy
 
 if sys.version_info >= (3, 14):
     class _BaseDefaultEventLoopPolicy(_AbstractEventLoopPolicy, metaclass=ABCMeta):
