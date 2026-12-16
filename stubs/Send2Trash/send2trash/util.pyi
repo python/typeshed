@@ -1,5 +1,5 @@
 from _typeshed import StrOrBytesPath
-from typing import Any
+from collections.abc import Iterable
 
 # Should be consistent with `__init__.py`
-def preprocess_paths(paths: list[Any] | StrOrBytesPath) -> list[str | bytes]: ...
+def preprocess_paths(paths: StrOrBytesPath | Iterable[StrOrBytesPath]) -> list[str | bytes]: ...
