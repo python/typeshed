@@ -41,7 +41,7 @@ class LimitDecoder(DecoderProtocol):
     def __init__(
         self,
         decoder: DecoderProtocol,
-        ratio: float = 100,
+        ratio: float | int = 100,
         chunk_size: int = 65536,
         safe_limit: int = 10485760,
         hard_limit: int = ...,
