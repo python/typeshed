@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 
 from networkx.algorithms.flow.utils import _CapacityFunc
 from networkx.classes.digraph import DiGraph
@@ -15,5 +15,5 @@ def edmonds_karp(
     capacity: str | _CapacityFunc[_Node] = "capacity",
     residual: Graph[_Node] | None = None,
     value_only: bool = False,
-    cutoff: float | None = None,
+    cutoff: FloatInt | None = None,
 ) -> DiGraph[Incomplete]: ...

@@ -13,11 +13,11 @@ def leiden_communities(
     G: Graph[_Node],
     *,
     weight: str | None = "weight",
-    resolution: float = 1.0,
+    resolution: float | int = 1.0,
     max_level: int | None = None,
     seed: Seed | Random | None = None,
     metric: Literal["cpm", "modularity"] = "cpm",
-    theta: float = 0.01,
+    theta: float | int = 0.01,
 ) -> list[set[_Node]]: ...
 @_dispatchable
 def leiden_partitions(
@@ -25,7 +25,7 @@ def leiden_partitions(
     *,
     weight: str | None = "weight",
     metric: Literal["cpm", "modularity"] = "cpm",
-    resolution: float = 1.0,
+    resolution: float | int = 1.0,
     seed: Seed | Random | None = None,
-    theta: float = 0.01,
+    theta: float | int = 0.01,
 ) -> Generator[list[set[_Node]]]: ...

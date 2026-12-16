@@ -4,7 +4,7 @@ from collections.abc import Callable
 unicode = str
 long = int
 xrange = range
-bytechr: Callable[[float], bytes]
+bytechr: Callable[[int], bytes]
 
 class CTypesType(type): ...
 
