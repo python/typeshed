@@ -38,7 +38,15 @@ class _BaseFile(list[_TB]):
     header: str
     metadata: dict[str, str]
     metadata_is_fuzzy: bool
-    def __init__(self, *, pofile: StrOrBytesPath | None = None, fpath: StrOrBytesPath | None = None) -> None: ...
+    def __init__(
+        self,
+        *,
+        pofile: StrOrBytesPath | None = None,
+        fpath: StrOrBytesPath | None = None,
+        wrapwidth: int = 78,
+        encoding: str = ...,
+        check_for_duplicates: bool = False,
+    ) -> None: ...
     def __unicode__(self) -> str: ...
     def __contains__(self, entry: _TB) -> bool: ...  # type: ignore[override]  # AttributeError otherwise
     def __eq__(self, other: object) -> bool: ...
@@ -69,7 +77,15 @@ class MOFile(_BaseFile[MOEntry]):
     magic_number: int | None
     version: int
 
-    def __init__(self, *, pofile: StrOrBytesPath | None = None, fpath: StrOrBytesPath | None = None) -> None: ...
+    def __init__(
+        self,
+        *,
+        pofile: StrOrBytesPath | None = None,
+        fpath: StrOrBytesPath | None = None,
+        wrapwidth: int = 78,
+        encoding: str = ...,
+        check_for_duplicates: bool = False,
+    ) -> None: ...
     def save_as_pofile(self, fpath: str) -> None: ...
     def save(self, fpath: str | None = ...) -> None: ...  # type: ignore[override]  # binary file does not allow argument repr_method
     def percent_translated(self) -> int: ...
@@ -93,7 +109,7 @@ class _BaseEntry:
         msgstr: str = "",
         msgid_plural: str = "",
         msgstr_plural: dict[int, str] = {},
-        msgctx: str | None = None,
+        msgctxt: str | None = None,
         obsolete: bool = False,
         encoding: str = ...,
     ) -> None: ...
@@ -118,7 +134,7 @@ class POEntry(_BaseEntry):
         msgstr: str = "",
         msgid_plural: str = "",
         msgstr_plural: dict[int, str] = {},
-        msgctx: str | None = None,
+        msgctxt: str | None = None,
         obsolete: bool = False,
         encoding: str = ...,
         comment: str = ...,
@@ -161,7 +177,7 @@ class MOEntry(_BaseEntry):
         msgstr: str = "",
         msgid_plural: str = "",
         msgstr_plural: dict[int, str] = {},
-        msgctx: str | None = None,
+        msgctxt: str | None = None,
         obsolete: bool = False,
         encoding: str = ...,
     ) -> None: ...

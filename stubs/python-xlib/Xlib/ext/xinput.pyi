@@ -1,4 +1,4 @@
-from _typeshed import ConvertibleToFloat, FloatInt, SliceableBuffer, Unused
+from _typeshed import ConvertibleToFloat, SliceableBuffer, Unused
 from collections.abc import Iterable, Sequence
 from typing import Final, TypeVar
 
@@ -115,7 +115,7 @@ PROPERTY_TYPE_FLOAT: Final = "FLOAT"
 
 # ignore[override] because of Liskov substitution principle violations
 class FP1616(rq.Int32):
-    def check_value(self, value: FloatInt) -> int: ...  # type: ignore[override]
+    def check_value(self, value: float | int) -> int: ...  # type: ignore[override]
     def parse_value(self, value: ConvertibleToFloat, display: Unused) -> float: ...  # type: ignore[override]
 
 class FP3232(rq.ValueField):
@@ -187,7 +187,7 @@ def change_device_property(
     property: int,
     type: int,
     mode: int,
-    value: Sequence[FloatInt] | Sequence[str],
+    value: Sequence[float | int] | Sequence[str],
 ) -> XIChangeProperty: ...
 
 class XIDeleteProperty(rq.Request): ...

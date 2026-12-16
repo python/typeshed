@@ -1,6 +1,6 @@
 import re
 import threading
-from _typeshed import FloatInt, Incomplete, SupportsKeysAndGetItem
+from _typeshed import Incomplete, SupportsKeysAndGetItem
 from collections.abc import Callable, Generator, Iterable, Iterator
 from datetime import date, datetime, time
 from decimal import Decimal
@@ -297,7 +297,7 @@ class ColumnBase(Node):
     __pos__ = asc
     def desc(self, collation=None, nulls=None) -> Ordering: ...
     __neg__ = desc
-    def __invert__(self): ...
+    def __invert__(self) -> Negated: ...
     def __and__(self, rhs) -> Expression: ...
     def __or__(self, rhs) -> Expression: ...
     def __add__(self, rhs) -> Expression: ...
@@ -794,7 +794,7 @@ class ViewMetadata(NamedTuple):
 class QueryEvent(NamedTuple):
     sql: str
     params: Incomplete
-    duration: FloatInt
+    duration: float
     exception: BaseException | None
 
 class _ConnectionState:
@@ -1439,7 +1439,7 @@ class JSONField(FieldDatabaseHook, Field):
     def has_keys(self, key_list) -> Expression: ...
     def has_any_keys(self, key_list) -> Expression: ...
 
-class BitField(BitwiseMixin, BigIntegerField[_V]):
+class BitField(BitwiseMixin, BigIntegerField[_V]):  # type: ignore[misc]
     def __new__(cls, *args: Any, **kwargs: Unpack[_FieldKwargs]) -> BitField[int]: ...
     def flag(self, value=None): ...
 
