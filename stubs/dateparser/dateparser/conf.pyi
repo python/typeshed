@@ -1,7 +1,8 @@
 import datetime
+from _typeshed import FloatInt
 from collections.abc import Callable
-from typing import Any, Literal, TypeVar
-from typing_extensions import ParamSpec, Self
+from typing import Any, Literal, ParamSpec, TypeVar
+from typing_extensions import Self
 
 _P = ParamSpec("_P")
 _R = TypeVar("_R")
@@ -9,7 +10,7 @@ _R = TypeVar("_R")
 class Settings:
     # Next attributes are optional and may be missing.
     # Please keep in sync with _Settings TypedDict
-    DATE_ORDER: str
+    DATE_ORDER: Literal["DMY", "DYM", "MDY", "MYD", "YDM", "YMD"]
     PREFER_LOCALE_DATE_ORDER: bool
     TIMEZONE: str
     TO_TIMEZONE: str
@@ -20,6 +21,7 @@ class Settings:
     RELATIVE_BASE: datetime.datetime
     STRICT_PARSING: bool
     REQUIRE_PARTS: list[Literal["day", "month", "year"]]
+    IGNORE_SURROUNDING_TEXT: bool
     SKIP_TOKENS: list[str]
     NORMALIZE: bool
     RETURN_TIME_AS_PERIOD: bool
@@ -28,7 +30,7 @@ class Settings:
     DEFAULT_DAYS_IN_MONTH: int
     PARSERS: list[Literal["timestamp", "relative-time", "custom-formats", "absolute-time", "no-spaces-time"]]
     DEFAULT_LANGUAGES: list[str]
-    LANGUAGE_DETECTION_CONFIDENCE_THRESHOLD: float
+    LANGUAGE_DETECTION_CONFIDENCE_THRESHOLD: FloatInt
     CACHE_SIZE_LIMIT: int
 
     def __new__(cls, *args, **kwargs) -> Self: ...

@@ -1,13 +1,13 @@
-from _typeshed import SupportsItems
+from _typeshed import FloatInt, SupportsItems
 from collections.abc import Callable, Iterable, Iterator, Sequence
-from typing import Any, Literal, NamedTuple, Protocol, TypeVar, overload, type_check_only
-from typing_extensions import Self, TypeAlias
+from typing import Any, Literal, NamedTuple, Protocol, TypeAlias, TypeVar, overload, type_check_only
+from typing_extensions import Self
 
 from webob._types import AsymmetricPropertyWithDelete
 
 _T = TypeVar("_T")
 _ListOrTuple: TypeAlias = list[_T] | tuple[_T, ...]
-_ParsedAccept: TypeAlias = tuple[str, float, list[tuple[str, str]], list[str | tuple[str, str]]]
+_ParsedAccept: TypeAlias = tuple[str, FloatInt, list[tuple[str, str]], list[str | tuple[str, str]]]
 
 @type_check_only
 class _SupportsStr(Protocol):
@@ -22,8 +22,8 @@ _AcceptProperty: TypeAlias = AsymmetricPropertyWithDelete[
     _AnyAcceptHeader,
     (
         _AnyAcceptHeader
-        | SupportsItems[str, float | tuple[float, str]]
-        | _ListOrTuple[str | tuple[str, float, str] | list[Any]]
+        | SupportsItems[str, FloatInt | tuple[FloatInt, str]]
+        | _ListOrTuple[str | tuple[str, FloatInt, str] | list[Any]]
         | _SupportsStr
         | str
         | None
@@ -33,8 +33,8 @@ _AcceptCharsetProperty: TypeAlias = AsymmetricPropertyWithDelete[
     _AnyAcceptCharsetHeader,
     (
         _AnyAcceptCharsetHeader
-        | SupportsItems[str, float]
-        | _ListOrTuple[str | tuple[str, float] | list[Any]]
+        | SupportsItems[str, FloatInt]
+        | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
         | _SupportsStr
         | str
         | None
@@ -44,8 +44,8 @@ _AcceptEncodingProperty: TypeAlias = AsymmetricPropertyWithDelete[
     _AnyAcceptEncodingHeader,
     (
         _AnyAcceptEncodingHeader
-        | SupportsItems[str, float]
-        | _ListOrTuple[str | tuple[str, float] | list[Any]]
+        | SupportsItems[str, FloatInt]
+        | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
         | _SupportsStr
         | str
         | None
@@ -55,8 +55,8 @@ _AcceptLanguageProperty: TypeAlias = AsymmetricPropertyWithDelete[
     _AnyAcceptLanguageHeader,
     (
         _AnyAcceptLanguageHeader
-        | SupportsItems[str, float]
-        | _ListOrTuple[str | tuple[str, float] | list[Any]]
+        | SupportsItems[str, FloatInt]
+        | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
         | _SupportsStr
         | str
         | None
@@ -89,8 +89,8 @@ class AcceptValidHeader(Accept):
         self,
         other: (
             _AnyAcceptHeader
-            | SupportsItems[str, float | tuple[float, str]]
-            | _ListOrTuple[str | tuple[str, float, str] | list[Any]]
+            | SupportsItems[str, FloatInt | tuple[FloatInt, str]]
+            | _ListOrTuple[str | tuple[str, FloatInt, str] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -103,8 +103,8 @@ class AcceptValidHeader(Accept):
         self,
         other: (
             _AnyAcceptHeader
-            | SupportsItems[str, float | tuple[float, str]]
-            | _ListOrTuple[str | tuple[str, float, str] | list[Any]]
+            | SupportsItems[str, FloatInt | tuple[FloatInt, str]]
+            | _ListOrTuple[str | tuple[str, FloatInt, str] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -114,10 +114,12 @@ class AcceptValidHeader(Accept):
     @property
     def accepts_html(self) -> bool: ...
     def acceptable_offers(self, offers: Sequence[str]) -> list[tuple[str, float]]: ...
+
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: None = None) -> str | None: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: None = None) -> str | None: ...
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: str) -> str: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: str) -> str: ...
+
     def quality(self, offer: str) -> float | None: ...
 
 class _AcceptInvalidOrNoHeader(Accept):
@@ -128,10 +130,12 @@ class _AcceptInvalidOrNoHeader(Accept):
     @property
     def accepts_html(self) -> bool: ...
     def acceptable_offers(self, offers: Sequence[str]) -> list[tuple[str, float]]: ...
+
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: None = None) -> str | None: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: None = None) -> str | None: ...
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: str) -> str: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: str) -> str: ...
+
     def quality(self, offer: str) -> float: ...
 
 class AcceptNoHeader(_AcceptInvalidOrNoHeader):
@@ -141,6 +145,7 @@ class AcceptNoHeader(_AcceptInvalidOrNoHeader):
     def parsed(self) -> None: ...
     def __init__(self) -> None: ...
     def copy(self) -> Self: ...
+
     @overload
     def __add__(self, other: AcceptValidHeader | Literal[""]) -> AcceptValidHeader: ...
     @overload
@@ -150,13 +155,14 @@ class AcceptNoHeader(_AcceptInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptHeader
-            | SupportsItems[str, float | tuple[float, str]]
-            | _ListOrTuple[str | tuple[str, float, str] | list[Any]]
+            | SupportsItems[str, FloatInt | tuple[FloatInt, str]]
+            | _ListOrTuple[str | tuple[str, FloatInt, str] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> Self | AcceptValidHeader: ...
+
     @overload
     def __radd__(self, other: AcceptValidHeader | Literal[""]) -> AcceptValidHeader: ...
     @overload
@@ -166,8 +172,8 @@ class AcceptNoHeader(_AcceptInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptHeader
-            | SupportsItems[str, float | tuple[float, str]]
-            | _ListOrTuple[str | tuple[str, float, str] | list[Any]]
+            | SupportsItems[str, FloatInt | tuple[FloatInt, str]]
+            | _ListOrTuple[str | tuple[str, FloatInt, str] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -181,6 +187,7 @@ class AcceptInvalidHeader(_AcceptInvalidOrNoHeader):
     def parsed(self) -> None: ...
     def __init__(self, header_value: str) -> None: ...
     def copy(self) -> Self: ...
+
     @overload
     def __add__(self, other: AcceptValidHeader | Literal[""]) -> AcceptValidHeader: ...
     @overload
@@ -190,13 +197,14 @@ class AcceptInvalidHeader(_AcceptInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptHeader
-            | SupportsItems[str, float | tuple[float, str]]
-            | _ListOrTuple[str | tuple[str, float, str] | list[Any]]
+            | SupportsItems[str, FloatInt | tuple[FloatInt, str]]
+            | _ListOrTuple[str | tuple[str, FloatInt, str] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> AcceptValidHeader | AcceptNoHeader: ...
+
     @overload
     def __radd__(self, other: AcceptValidHeader | Literal[""]) -> AcceptValidHeader: ...
     @overload
@@ -206,8 +214,8 @@ class AcceptInvalidHeader(_AcceptInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptHeader
-            | SupportsItems[str, float | tuple[float, str]]
-            | _ListOrTuple[str | tuple[str, float, str] | list[Any]]
+            | SupportsItems[str, FloatInt | tuple[FloatInt, str]]
+            | _ListOrTuple[str | tuple[str, FloatInt, str] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -219,11 +227,12 @@ def create_accept_header(header_value: AcceptValidHeader | Literal[""]) -> Accep
 @overload
 def create_accept_header(header_value: AcceptInvalidHeader) -> AcceptInvalidHeader: ...
 @overload
-def create_accept_header(header_value: None | AcceptNoHeader) -> AcceptNoHeader: ...
+def create_accept_header(header_value: AcceptNoHeader | None) -> AcceptNoHeader: ...
 @overload
 def create_accept_header(header_value: str) -> AcceptValidHeader | AcceptInvalidHeader: ...
 @overload
 def create_accept_header(header_value: _AnyAcceptHeader | str | None) -> _AnyAcceptHeader: ...
+
 def accept_property() -> _AcceptProperty: ...
 
 class AcceptCharset:
@@ -241,8 +250,8 @@ class AcceptCharsetValidHeader(AcceptCharset):
         self,
         other: (
             _AnyAcceptCharsetHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -255,18 +264,20 @@ class AcceptCharsetValidHeader(AcceptCharset):
         self,
         other: (
             _AnyAcceptCharsetHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> Self: ...
     def acceptable_offers(self, offers: Sequence[str]) -> list[tuple[str, float]]: ...
+
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: None = None) -> str | None: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: None = None) -> str | None: ...
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: str) -> str: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: str) -> str: ...
+
     def quality(self, offer: str) -> float | None: ...
 
 class _AcceptCharsetInvalidOrNoHeader(AcceptCharset):
@@ -274,10 +285,12 @@ class _AcceptCharsetInvalidOrNoHeader(AcceptCharset):
     def __contains__(self, offer: str) -> Literal[True]: ...
     def __iter__(self) -> Iterator[str]: ...
     def acceptable_offers(self, offers: Iterable[str]) -> list[tuple[str, float]]: ...
+
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: None = None) -> str | None: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: None = None) -> str | None: ...
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: str) -> str: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: str) -> str: ...
+
     def quality(self, offer: str) -> float | None: ...
 
 class AcceptCharsetNoHeader(_AcceptCharsetInvalidOrNoHeader):
@@ -287,6 +300,7 @@ class AcceptCharsetNoHeader(_AcceptCharsetInvalidOrNoHeader):
     def parsed(self) -> None: ...
     def __init__(self) -> None: ...
     def copy(self) -> Self: ...
+
     @overload
     def __add__(self, other: AcceptCharsetValidHeader) -> AcceptCharsetValidHeader: ...
     @overload
@@ -296,13 +310,14 @@ class AcceptCharsetNoHeader(_AcceptCharsetInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptCharsetHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> Self | AcceptCharsetValidHeader: ...
+
     @overload
     def __radd__(self, other: AcceptCharsetValidHeader) -> AcceptCharsetValidHeader: ...
     @overload
@@ -312,8 +327,8 @@ class AcceptCharsetNoHeader(_AcceptCharsetInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptCharsetHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -327,6 +342,7 @@ class AcceptCharsetInvalidHeader(_AcceptCharsetInvalidOrNoHeader):
     def parsed(self) -> None: ...
     def __init__(self, header_value: str) -> None: ...
     def copy(self) -> Self: ...
+
     @overload
     def __add__(self, other: AcceptCharsetValidHeader) -> AcceptCharsetValidHeader: ...
     @overload
@@ -338,13 +354,14 @@ class AcceptCharsetInvalidHeader(_AcceptCharsetInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptCharsetHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> AcceptCharsetValidHeader | AcceptCharsetNoHeader: ...
+
     @overload
     def __radd__(self, other: AcceptCharsetValidHeader) -> AcceptCharsetValidHeader: ...
     @overload
@@ -356,8 +373,8 @@ class AcceptCharsetInvalidHeader(_AcceptCharsetInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptCharsetHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -374,6 +391,7 @@ def create_accept_charset_header(header_value: AcceptCharsetNoHeader | None) -> 
 def create_accept_charset_header(header_value: str) -> AcceptCharsetValidHeader | AcceptCharsetInvalidHeader: ...
 @overload
 def create_accept_charset_header(header_value: _AnyAcceptCharsetHeader | str | None) -> _AnyAcceptCharsetHeader: ...
+
 def accept_charset_property() -> _AcceptCharsetProperty: ...
 
 class AcceptEncoding:
@@ -391,8 +409,8 @@ class AcceptEncodingValidHeader(AcceptEncoding):
         self,
         other: (
             _AnyAcceptEncodingHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -405,18 +423,20 @@ class AcceptEncodingValidHeader(AcceptEncoding):
         self,
         other: (
             _AnyAcceptEncodingHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> Self: ...
     def acceptable_offers(self, offers: Sequence[str]) -> list[tuple[str, float]]: ...
+
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: None = None) -> str | None: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: None = None) -> str | None: ...
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: str) -> str: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: str) -> str: ...
+
     def quality(self, offer: str) -> float | None: ...
 
 class _AcceptEncodingInvalidOrNoHeader(AcceptEncoding):
@@ -424,10 +444,12 @@ class _AcceptEncodingInvalidOrNoHeader(AcceptEncoding):
     def __contains__(self, offer: str) -> Literal[True]: ...
     def __iter__(self) -> Iterator[str]: ...
     def acceptable_offers(self, offers: Iterable[str]) -> list[tuple[str, float]]: ...
+
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: None = None) -> str | None: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: None = None) -> str | None: ...
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: str) -> str: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: str) -> str: ...
+
     def quality(self, offer: str) -> float | None: ...
 
 class AcceptEncodingNoHeader(_AcceptEncodingInvalidOrNoHeader):
@@ -437,6 +459,7 @@ class AcceptEncodingNoHeader(_AcceptEncodingInvalidOrNoHeader):
     def parsed(self) -> None: ...
     def __init__(self) -> None: ...
     def copy(self) -> Self: ...
+
     @overload
     def __add__(self, other: AcceptEncodingValidHeader | Literal[""]) -> AcceptEncodingValidHeader: ...
     @overload
@@ -446,13 +469,14 @@ class AcceptEncodingNoHeader(_AcceptEncodingInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptEncodingHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> Self | AcceptEncodingValidHeader: ...
+
     @overload
     def __radd__(self, other: AcceptEncodingValidHeader | Literal[""]) -> AcceptEncodingValidHeader: ...
     @overload
@@ -462,8 +486,8 @@ class AcceptEncodingNoHeader(_AcceptEncodingInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptEncodingHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -477,6 +501,7 @@ class AcceptEncodingInvalidHeader(_AcceptEncodingInvalidOrNoHeader):
     def parsed(self) -> None: ...
     def __init__(self, header_value: str) -> None: ...
     def copy(self) -> Self: ...
+
     @overload
     def __add__(self, other: AcceptEncodingValidHeader | Literal[""]) -> AcceptEncodingValidHeader: ...
     @overload
@@ -486,13 +511,14 @@ class AcceptEncodingInvalidHeader(_AcceptEncodingInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptEncodingHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> AcceptEncodingValidHeader | AcceptEncodingNoHeader: ...
+
     @overload
     def __radd__(self, other: AcceptEncodingValidHeader | Literal[""]) -> AcceptEncodingValidHeader: ...
     @overload
@@ -502,8 +528,8 @@ class AcceptEncodingInvalidHeader(_AcceptEncodingInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptEncodingHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -520,6 +546,7 @@ def create_accept_encoding_header(header_value: AcceptEncodingNoHeader | None) -
 def create_accept_encoding_header(header_value: str) -> AcceptEncodingValidHeader | AcceptEncodingInvalidHeader: ...
 @overload
 def create_accept_encoding_header(header_value: _AnyAcceptEncodingHeader | str | None) -> _AnyAcceptEncodingHeader: ...
+
 def accept_encoding_property() -> _AcceptEncodingProperty: ...
 
 class AcceptLanguage:
@@ -537,8 +564,8 @@ class AcceptLanguageValidHeader(AcceptLanguage):
         self,
         other: (
             _AnyAcceptLanguageHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -551,18 +578,20 @@ class AcceptLanguageValidHeader(AcceptLanguage):
         self,
         other: (
             _AnyAcceptLanguageHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> Self: ...
     def basic_filtering(self, language_tags: Sequence[str]) -> list[tuple[str, float]]: ...
+
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: None = None) -> str | None: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: None = None) -> str | None: ...
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: str) -> str: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: str) -> str: ...
+
     @overload
     def lookup(
         self, language_tags: Sequence[str], default_range: str | None, default_tag: str, default: None = None
@@ -592,6 +621,7 @@ class AcceptLanguageValidHeader(AcceptLanguage):
     def lookup(
         self, language_tags: Sequence[str], *, default_range: str | None = None, default_tag: str, default: _T | Callable[[], _T]
     ) -> _T | str: ...
+
     def quality(self, offer: str) -> float | None: ...
 
 class _AcceptLanguageInvalidOrNoHeader(AcceptLanguage):
@@ -599,10 +629,12 @@ class _AcceptLanguageInvalidOrNoHeader(AcceptLanguage):
     def __contains__(self, offer: str) -> Literal[True]: ...
     def __iter__(self) -> Iterator[str]: ...
     def basic_filtering(self, language_tags: Iterable[str]) -> list[tuple[str, float]]: ...
+
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: None = None) -> str | None: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: None = None) -> str | None: ...
     @overload
-    def best_match(self, offers: Iterable[str | tuple[str, float] | list[Any]], default_match: str) -> str: ...
+    def best_match(self, offers: Iterable[str | tuple[str, FloatInt] | list[Any]], default_match: str) -> str: ...
+
     @overload
     def lookup(self, language_tags: object, default_range: object, default_tag: str, default: object = None) -> str: ...
     @overload
@@ -620,6 +652,7 @@ class _AcceptLanguageInvalidOrNoHeader(AcceptLanguage):
         default_tag: None = None,
         default: _T | Callable[[], _T],
     ) -> _T: ...
+
     def quality(self, offer: str) -> float | None: ...
 
 class AcceptLanguageNoHeader(_AcceptLanguageInvalidOrNoHeader):
@@ -629,6 +662,7 @@ class AcceptLanguageNoHeader(_AcceptLanguageInvalidOrNoHeader):
     def header_value(self) -> None: ...
     @property
     def parsed(self) -> None: ...
+
     @overload
     def __add__(self, other: AcceptLanguageValidHeader) -> AcceptLanguageValidHeader: ...
     @overload
@@ -638,13 +672,14 @@ class AcceptLanguageNoHeader(_AcceptLanguageInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptLanguageHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> Self | AcceptLanguageValidHeader: ...
+
     @overload
     def __radd__(self, other: AcceptLanguageValidHeader) -> AcceptLanguageValidHeader: ...
     @overload
@@ -654,8 +689,8 @@ class AcceptLanguageNoHeader(_AcceptLanguageInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptLanguageHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -669,6 +704,7 @@ class AcceptLanguageInvalidHeader(_AcceptLanguageInvalidOrNoHeader):
     def header_value(self) -> str: ...
     @property
     def parsed(self) -> None: ...
+
     @overload
     def __add__(self, other: AcceptLanguageValidHeader) -> AcceptLanguageValidHeader: ...
     @overload
@@ -680,13 +716,14 @@ class AcceptLanguageInvalidHeader(_AcceptLanguageInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptLanguageHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
         ),
     ) -> AcceptLanguageValidHeader | AcceptLanguageNoHeader: ...
+
     @overload
     def __radd__(self, other: AcceptLanguageValidHeader) -> AcceptLanguageValidHeader: ...
     @overload
@@ -698,8 +735,8 @@ class AcceptLanguageInvalidHeader(_AcceptLanguageInvalidOrNoHeader):
         self,
         other: (
             _AnyAcceptLanguageHeader
-            | SupportsItems[str, float]
-            | _ListOrTuple[str | tuple[str, float] | list[Any]]
+            | SupportsItems[str, FloatInt]
+            | _ListOrTuple[str | tuple[str, FloatInt] | list[Any]]
             | _SupportsStr
             | str
             | None
@@ -716,4 +753,5 @@ def create_accept_language_header(header_value: AcceptLanguageInvalidHeader) -> 
 def create_accept_language_header(header_value: str) -> AcceptLanguageValidHeader | AcceptLanguageInvalidHeader: ...
 @overload
 def create_accept_language_header(header_value: _AnyAcceptLanguageHeader | str | None) -> _AnyAcceptLanguageHeader: ...
+
 def accept_language_property() -> _AcceptLanguageProperty: ...
