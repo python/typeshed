@@ -11,21 +11,21 @@ from _cffi_backend import _CDataBase
 # pyright has no error code for subclassing final
 @type_check_only
 class _JackPositionT(_CDataBase):  # type: ignore[misc]  # pyright: ignore[reportGeneralTypeIssues]  # ty:ignore[subclass-of-final-class]  # pyrefly: ignore [invalid-inheritance]
-    audio_frames_per_video_frame: float
+    audio_frames_per_video_frame: float | int
     bar: int
-    bar_start_tick: float
+    bar_start_tick: float | int
     bbt_offset: int
     beat: int
-    beat_type: float
-    beats_per_bar: float
-    beats_per_minute: float
+    beat_type: float | int
+    beats_per_bar: float | int
+    beats_per_minute: float | int
     frame: int
     frame_rate: int
-    frame_time: float
-    next_time: float
+    frame_time: float | int
+    next_time: float | int
     padding: _CDataBase  # <cdata 'int32_t[7]'>
     tick: int
-    ticks_per_beat: float
+    ticks_per_beat: float | int
     unique_1: int
     unique_2: int
     usecs: int

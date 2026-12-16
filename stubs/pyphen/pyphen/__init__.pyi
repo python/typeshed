@@ -1,3 +1,4 @@
+from _typeshed import StrPath
 from collections.abc import Generator
 from pathlib import Path
 from typing import SupportsInt, TypeAlias
@@ -7,7 +8,7 @@ __all__ = ("LANGUAGES", "Pyphen", "language_fallback")
 LANGUAGES: dict[str, Path]
 _Data: TypeAlias = tuple[str, int, int]
 
-def language_fallback(language: str) -> str: ...
+def language_fallback(language: str) -> str | None: ...
 
 class AlternativeParser:
     change: str
@@ -32,9 +33,11 @@ class HyphDict:
 
 class Pyphen:
     hd: HyphDict
+    left: int
+    right: int
 
     def __init__(
-        self, filename: str | Path | None = ..., lang: str | None = ..., left: int = 2, right: int = 2, cache: bool = True
+        self, filename: StrPath | None = ..., lang: str | None = ..., left: int = 2, right: int = 2, cache: bool = True
     ) -> None: ...
     def positions(self, word: str) -> list[DataInt]: ...
     def iterate(self, word: str) -> Generator[tuple[str, str]]: ...
