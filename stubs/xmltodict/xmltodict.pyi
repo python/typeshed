@@ -1,5 +1,5 @@
 from _typeshed import ReadableBuffer, SupportsRead, SupportsWrite
-from collections.abc import Callable, Container, Generator, Mapping
+from collections.abc import Callable, Container, Iterator, Mapping
 from typing import Any, TypeAlias, overload
 
 class ParsingInterrupted(Exception): ...
@@ -67,7 +67,7 @@ class _DictSAXHandler:
     def push_data(self, item: _AttrDict | None, key: str, data: str) -> _AttrDict: ...
 
 def parse(
-    xml_input: str | ReadableBuffer | SupportsRead[bytes] | Generator[ReadableBuffer],
+    xml_input: str | ReadableBuffer | SupportsRead[bytes] | Iterator[str | ReadableBuffer],
     encoding: str | None = None,
     expat: Any = ...,
     process_namespaces: bool = False,
