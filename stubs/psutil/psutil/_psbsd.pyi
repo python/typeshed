@@ -1,5 +1,4 @@
 import sys
-from _typeshed import FloatInt
 
 # sys.platform.startswith(("freebsd", "midnightbsd", "openbsd", "netbsd")):
 if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darwin":
@@ -49,11 +48,11 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
         wired: int
 
     class scputimes(NamedTuple):
-        user: FloatInt
-        nice: FloatInt
-        system: FloatInt
-        idle: FloatInt
-        irq: FloatInt
+        user: float
+        nice: float
+        system: float
+        idle: float
+        irq: float
 
     class pmem(NamedTuple):
         rss: int
@@ -65,10 +64,10 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
     pfullmem = pmem
 
     class pcputimes(NamedTuple):
-        user: FloatInt
-        system: FloatInt
-        children_user: FloatInt
-        children_system: FloatInt
+        user: float
+        system: float
+        children_user: float
+        children_system: float
 
     class pmmap_grouped(NamedTuple):
         path: Incomplete
