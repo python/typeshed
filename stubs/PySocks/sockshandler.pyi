@@ -4,7 +4,6 @@ import sys
 import urllib.request
 from _typeshed import Incomplete, SupportsKeysAndGetItem
 from typing import Any, TypeVar
-from typing_extensions import override
 
 import socks
 
@@ -29,11 +28,10 @@ class SocksiPyConnection(http.client.HTTPConnection):  # undocumented
         password: str | None = None,
         host: str | None = None,
         port: int | None = None,
-        timeout: float | None = ...,
+        timeout: float | int | None = ...,
         source_address: tuple[str, int] | None = None,
         blocksize: int = 8192,
     ) -> None: ...
-    @override
     def connect(self) -> None: ...
 
 class SocksiPyConnectionS(http.client.HTTPSConnection):  # undocumented
@@ -51,7 +49,7 @@ class SocksiPyConnectionS(http.client.HTTPSConnection):  # undocumented
             host: str | None = None,
             port: int | None = None,
             *,
-            timeout: float | None = ...,
+            timeout: float | int | None = ...,
             source_address: tuple[str, int] | None = None,
             context: ssl.SSLContext | None = None,
             blocksize: int = 8192,
@@ -69,7 +67,7 @@ class SocksiPyConnectionS(http.client.HTTPSConnection):  # undocumented
             port: int | None = None,
             key_file: str | None = None,
             cert_file: str | None = None,
-            timeout: float | None = ...,
+            timeout: float | int | None = ...,
             source_address: tuple[str, int] | None = None,
             *,
             context: ssl.SSLContext | None = None,
@@ -77,7 +75,6 @@ class SocksiPyConnectionS(http.client.HTTPSConnection):  # undocumented
             blocksize: int = 8192,
         ) -> None: ...
 
-    @override
     def connect(self) -> None: ...
 
 class SocksiPyHandler(urllib.request.HTTPHandler, urllib.request.HTTPSHandler):
@@ -96,7 +93,5 @@ class SocksiPyHandler(urllib.request.HTTPHandler, urllib.request.HTTPSHandler):
         blocksize: int = 8192,
         **kwargs: Any,  # any additional arguments to `SocksiPyConnection` or `SocksiPyConnectionS`
     ) -> None: ...
-    @override
     def http_open(self, req: urllib.request.Request) -> http.client.HTTPResponse: ...  # undocumented
-    @override
     def https_open(self, req: urllib.request.Request) -> http.client.HTTPResponse: ...  # undocumented

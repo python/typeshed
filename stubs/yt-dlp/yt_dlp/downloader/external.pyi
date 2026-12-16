@@ -1,7 +1,7 @@
 import enum
 import functools
 from _typeshed import Unused
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from typing import Any, Literal
 
 from ..extractor.common import _InfoDict
@@ -29,6 +29,8 @@ class ExternalFD(FragmentFD):
 
 class CurlFD(ExternalFD):
     AVAILABLE_OPT: str
+    @classmethod
+    def available(cls, path: str | None = None) -> str | Literal[False]: ...
 
 class AxelFD(ExternalFD):
     AVAILABLE_OPT: str
@@ -39,9 +41,6 @@ class WgetFD(ExternalFD):
 class Aria2cFD(ExternalFD):
     AVAILABLE_OPT: str
     SUPPORTED_PROTOCOLS: tuple[str, ...]
-    @staticmethod
-    def supports_manifest(manifest: str) -> bool: ...
-    def aria2c_rpc(self, rpc_port: int, rpc_secret: str, method: str, params: Iterable[str] = ()) -> Any: ...
 
 class HttpieFD(ExternalFD):
     AVAILABLE_OPT: str
@@ -55,8 +54,6 @@ class FFmpegFD(ExternalFD):
     def on_process_started(self, proc: Unused, stdin: Unused) -> None: ...
     @classmethod
     def can_merge_formats(cls, info_dict: _InfoDict, params: Mapping[str, Any]) -> bool: ...
-
-class AVconvFD(FFmpegFD): ...
 
 def list_external_downloaders() -> list[str]: ...
 def get_external_downloader(external_downloader: str) -> type[ExternalFD]: ...

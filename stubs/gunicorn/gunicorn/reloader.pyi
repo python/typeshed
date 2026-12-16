@@ -1,13 +1,19 @@
 import sys
 import threading
 from collections.abc import Callable, Iterable
+from os import PathLike
 from re import Pattern
-from typing import NoReturn, TypedDict, type_check_only
-from typing_extensions import TypeAlias, override
+from typing import AnyStr, Final, TypeAlias, TypedDict, overload, type_check_only
+from typing_extensions import Never
 
-COMPILED_EXT_RE: Pattern[str]
+COMPILED_EXT_RE: Final[Pattern[str]]
 
-class Reloader(threading.Thread):
+@overload
+def symlink_target_dir(filename: PathLike[AnyStr]) -> AnyStr | None: ...
+@overload
+def symlink_target_dir(filename: AnyStr) -> AnyStr | None: ...
+
+class ReloaderBase(threading.Thread):
     daemon: bool
 
     def __init__(
@@ -15,27 +21,26 @@ class Reloader(threading.Thread):
     ) -> None: ...
     def add_extra_file(self, filename: str) -> None: ...
     def get_files(self) -> list[str]: ...
-    @override
+
+class Reloader(ReloaderBase):
     def run(self) -> None: ...
 
 has_inotify: bool
 
 if sys.platform == "linux":
-    class InotifyReloader(threading.Thread):
+    class InotifyReloader(ReloaderBase):
         event_mask: int
         daemon: bool
 
         def __init__(self, extra_files: Iterable[str] | None = None, callback: Callable[[str], None] | None = None) -> None: ...
         def add_extra_file(self, filename: str) -> None: ...
         def get_dirs(self) -> set[str]: ...
-        @override
+        def refresh_dirs(self) -> None: ...
         def run(self) -> None: ...
 
 else:
     class InotifyReloader:
-        def __init__(
-            self, extra_files: Iterable[str] | None = None, callback: Callable[[str], None] | None = None
-        ) -> NoReturn: ...
+        def __init__(self, extra_files: Iterable[str] | None = None, callback: Callable[[str], None] | None = None) -> Never: ...
 
 _PreferredReloaderType: TypeAlias = type[InotifyReloader | Reloader]
 _ReloaderType: TypeAlias = InotifyReloader | Reloader  # noqa: Y047

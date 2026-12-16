@@ -1,7 +1,8 @@
 import asyncio
+from _typeshed import FloatInt
 from re import Pattern
-from typing import Any, ClassVar, overload
-from typing_extensions import TypeAlias, deprecated
+from typing import Any, ClassVar, TypeAlias, overload
+from typing_extensions import deprecated
 
 class ChannelLayerManager:
     backends: dict[str, BaseChannelLayer]
@@ -31,22 +32,27 @@ class BaseChannelLayer:
     def __init__(self, expiry: int = 60, capacity: int = 100, channel_capacity: _ChannelCapacityDict | None = None) -> None: ...
     def compile_capacities(self, channel_capacity: _ChannelCapacityDict) -> _CompiledChannelCapacity: ...
     def get_capacity(self, channel: str) -> int: ...
+
     @overload
     def match_type_and_length(self, name: str) -> bool: ...
     @overload
     def match_type_and_length(self, name: object) -> bool: ...
+
     @overload
     def require_valid_channel_name(self, name: str, receive: bool = False) -> bool: ...
     @overload
     def require_valid_channel_name(self, name: object, receive: bool = False) -> bool: ...
+
     @overload
     def require_valid_group_name(self, name: str) -> bool: ...
     @overload
     def require_valid_group_name(self, name: object) -> bool: ...
+
     @overload
     def valid_channel_names(self, names: list[str], receive: bool = False) -> bool: ...
     @overload
     def valid_channel_names(self, names: list[Any], receive: bool = False) -> bool: ...
+
     def non_local_name(self, name: str) -> str: ...
     async def send(self, channel: str, message: dict[str, Any]) -> None: ...
     async def receive(self, channel: str) -> dict[str, Any]: ...
@@ -60,11 +66,11 @@ class BaseChannelLayer:
     @deprecated("Use require_valid_group_name instead.")
     def valid_group_name(self, group_name: str) -> bool: ...
 
-_InMemoryQueueData: TypeAlias = tuple[float, dict[str, Any]]
+_InMemoryQueueData: TypeAlias = tuple[FloatInt, dict[str, Any]]
 
 class InMemoryChannelLayer(BaseChannelLayer):
     channels: dict[str, asyncio.Queue[_InMemoryQueueData]]
-    groups: dict[str, dict[str, float]]
+    groups: dict[str, dict[str, FloatInt]]
     group_expiry: int
 
     def __init__(

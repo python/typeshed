@@ -1,6 +1,8 @@
 import datetime
-from _typeshed import Incomplete
-from collections.abc import Iterable
+import re
+from _typeshed import FloatInt, Incomplete
+from collections.abc import Collection, Iterable
+from contextlib import _GeneratorContextManager
 from datetime import timedelta, tzinfo
 from typing import Final, Literal, overload
 
@@ -10,16 +12,22 @@ from .behavior import Behavior
 DATENAMES: Final[tuple[str, ...]]
 RULENAMES: Final[tuple[str, ...]]
 DATESANDRULES: Final[tuple[str, ...]]
-PRODID: Final[str]
 WEEKDAYS: Final[tuple[str, ...]]
 FREQUENCIES: Final[tuple[str, ...]]
 ZERO_DELTA: Final[timedelta]
 twoHours: Final[timedelta]
+VTIMEZONE_START_YEAR: Final = 2000
+VTIMEZONE_END_YEAR: Final = 2030
+VTIMEZONE_MIN_START_YEAR: Final = 1900
+VTIMEZONE_MAX_END_YEAR: Final = 2037
+UTC_UNTIL_RE: Final[re.Pattern[str]]
+OFFSET_RE: Final[re.Pattern[str]]
 
 @overload
 def toUnicode(s: None) -> None: ...
 @overload
 def toUnicode(s: str | bytes) -> str: ...
+
 def registerTzid(tzid: str | bytes, tzinfo) -> None: ...
 def getTzid(tzid: str, smart: bool = True): ...
 
@@ -42,7 +50,7 @@ class TimezoneComponent(Component):
     normal_attributes: Incomplete
     @staticmethod
     def pickTzid(tzinfo, allowUTC: bool = False) -> str | None: ...
-    def prettyPrint(self, level: int, tabwidth: int) -> None: ...  # type: ignore[override]
+    def prettyPrint(self, level: int = 0, tabwidth: int = 3) -> None: ...
 
 class RecurringComponent(Component):
     isNative: bool
@@ -113,6 +121,8 @@ class VCalendar2_0(VCalendarComponentBehavior):
     sortFirst: Incomplete
     @classmethod
     def generateImplicitParameters(cls, obj) -> None: ...
+    @staticmethod
+    def transformContext(obj: Component) -> _GeneratorContextManager[None]: ...
     @classmethod
     def serialize(cls, obj, buf, lineLength, validate: bool = True): ...
 
@@ -211,7 +221,7 @@ utcDateTimeList: list[str]
 dateTimeOrDateList: list[str]
 textList: list[str]
 
-def numToDigits(num: float | None, places: int) -> str: ...
+def numToDigits(num: FloatInt | None, places: int) -> str: ...
 def timedeltaToString(delta: datetime.timedelta) -> str: ...
 def timeToString(dateOrDateTime: datetime.date | datetime.datetime) -> str: ...
 def dateToString(date: datetime.date) -> str: ...
@@ -230,6 +240,9 @@ def stringToTextValues(
 def stringToDurations(s: str, strict: bool = False) -> list[datetime.timedelta]: ...
 def parseDtstart(contentline, allowSignatureMismatch: bool = False): ...
 def stringToPeriod(s: str, tzinfo=None): ...
+def datetimeYears(value: object) -> list[int]: ...
+def vtimezoneYears(years: Collection[int]) -> tuple[int, int]: ...
+def localUntil(rule: str, offsetfrom: object) -> str: ...
 def getTransition(transitionTo: Literal["daylight", "standard"], year: int, tzinfo: datetime._TzInfo): ...
 def tzinfo_eq(
     tzinfo1: datetime._TzInfo | None, tzinfo2: datetime._TzInfo | None, startYear: int = 2000, endYear: int = 2020

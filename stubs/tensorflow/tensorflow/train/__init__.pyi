@@ -1,5 +1,6 @@
+from _typeshed import Incomplete
 from collections.abc import Callable
-from typing import Any, TypeVar
+from typing import Any, TypeVar, type_check_only
 from typing_extensions import Self
 
 import numpy as np
@@ -18,16 +19,26 @@ from tensorflow.python.trackable.base import Trackable
 from tensorflow.python.training.tracking.autotrackable import AutoTrackable
 
 class CheckpointOptions:
-    experimental_io_device: None | str
+    __slots__ = (
+        "experimental_io_device",
+        "experimental_enable_async_checkpoint",
+        "experimental_write_callbacks",
+        "enable_async",
+        "experimental_sharding_callback",
+        "experimental_skip_slot_variables",
+    )
+    experimental_io_device: str | None
     experimental_enable_async_checkpoint: bool
-    experimental_write_callbacks: None | list[Callable[[str], object] | Callable[[], object]]
+    experimental_write_callbacks: list[Callable[[str], object] | Callable[[], object]] | None
     enable_async: bool
+    experimental_sharding_callback: Incomplete  # should be ShardingCallback
+    experimental_skip_slot_variables: bool
 
     def __init__(
         self,
-        experimental_io_device: None | str = None,
+        experimental_io_device: str | None = None,
         experimental_enable_async_checkpoint: bool = False,
-        experimental_write_callbacks: None | list[Callable[[str], object] | Callable[[], object]] = None,
+        experimental_write_callbacks: list[Callable[[str], object] | Callable[[], object]] | None = None,
         enable_async: bool = False,
         experimental_skip_slot_variables: bool = False,
         experimental_sharding_callback=None,
@@ -40,6 +51,7 @@ class ClusterSpec:
     def as_dict(self) -> dict[str, list[str] | tuple[str] | dict[int, str]]: ...
     def num_tasks(self, job_name: str) -> int: ...
 
+@type_check_only
 class _CheckpointLoadStatus:
     def assert_consumed(self) -> Self: ...
     def assert_existing_objects_matched(self) -> Self: ...
@@ -65,6 +77,7 @@ class CheckpointManager:
         step_counter: tf.Variable | None = None,
         checkpoint_interval: int | None = None,
         init_fn: Callable[[], object] | None = None,
+        last_checkpoint_step: int | None = None,
     ) -> None: ...
     def _sweep(self) -> None: ...
 

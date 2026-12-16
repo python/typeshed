@@ -1,6 +1,5 @@
 from _typeshed import FileDescriptorOrPath
-from collections.abc import Callable
-from os import _Environ
+from collections.abc import Callable, Iterable, Mapping
 from typing import AnyStr
 
 from .spawnbase import SpawnBase, _Logfile
@@ -14,7 +13,7 @@ class spawn(SpawnBase[AnyStr]):
     STDERR_FILENO: int
     str_last_chars: int
     cwd: FileDescriptorOrPath | None
-    env: _Environ[str]
+    env: Mapping[str, str] | None
     echo: bool
     ignore_sighup: bool
     command: str
@@ -25,12 +24,12 @@ class spawn(SpawnBase[AnyStr]):
         self,
         command: str,
         args: list[str] = [],
-        timeout: float | None = 30,
+        timeout: float | int | None = 30,
         maxread: int = 2000,
         searchwindowsize: int | None = None,
         logfile: _Logfile | None = None,
         cwd: FileDescriptorOrPath | None = None,
-        env: _Environ[str] | None = None,
+        env: Mapping[str, str] | None = None,
         ignore_sighup: bool = False,
         echo: bool = True,
         preexec_fn: Callable[[], None] | None = None,
@@ -43,21 +42,23 @@ class spawn(SpawnBase[AnyStr]):
     closed: bool
     def close(self, force: bool = True) -> None: ...
     def isatty(self) -> bool: ...
-    def waitnoecho(self, timeout: float | None = -1) -> None: ...
+    def waitnoecho(self, timeout: float | int | None = -1) -> None: ...
     def getecho(self) -> bool: ...
     def setecho(self, state: bool) -> None: ...
-    def read_nonblocking(self, size: int = 1, timeout: float | None = -1) -> AnyStr: ...
+    def read_nonblocking(self, size: int = 1, timeout: float | int | None = -1) -> AnyStr: ...
     def write(self, s: str | bytes) -> None: ...
-    def writelines(self, sequence: list[str | bytes]) -> None: ...
+    def writelines(self, sequence: Iterable[str | bytes]) -> None: ...
     def send(self, s: str | bytes) -> int: ...
     def sendline(self, s: str | bytes = "") -> int: ...
     def sendcontrol(self, char: str) -> int: ...
     def sendeof(self) -> None: ...
     def sendintr(self) -> None: ...
+
     @property
     def flag_eof(self) -> bool: ...
     @flag_eof.setter
     def flag_eof(self, value: bool) -> None: ...
+
     def eof(self) -> bool: ...
     def terminate(self, force: bool = False) -> bool: ...
     status: int | None
@@ -79,12 +80,12 @@ class spawn(SpawnBase[AnyStr]):
 def spawnu(
     command: str,
     args: list[str] = [],
-    timeout: float | None = 30,
+    timeout: float | int | None = 30,
     maxread: int = 2000,
     searchwindowsize: int | None = None,
     logfile: _Logfile | None = None,
     cwd: FileDescriptorOrPath | None = None,
-    env: _Environ[str] | None = None,
+    env: Mapping[str, str] | None = None,
     ignore_sighup: bool = False,
     echo: bool = True,
     preexec_fn: Callable[[], None] | None = None,

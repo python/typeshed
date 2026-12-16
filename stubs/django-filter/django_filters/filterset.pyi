@@ -42,8 +42,8 @@ class BaseFilterSet:
     is_bound: bool
     base_filters: OrderedDict[str, Filter]
     declared_filters: OrderedDict[str, Filter]
-    data: QueryDict | dict[str, Any] | None  # Filter input data values vary
-    queryset: QuerySet[Any] | None  # Base queryset for any model type
+    data: QueryDict | dict[str, Any]  # Filter input data values vary
+    queryset: QuerySet[Any]  # Base queryset for any model type
     request: HttpRequest | None
     form_prefix: str | None
     filters: OrderedDict[str, Filter]
@@ -77,7 +77,9 @@ class BaseFilterSet:
         cls, field: models.Field[Any, Any], field_name: str, lookup_expr: str | None = None
     ) -> Filter: ...  # Accepts any Django field type
     @classmethod
-    def filter_for_lookup(cls, field: models.Field[Any, Any], lookup_type: str) -> type[Filter]: ...  # Field type varies by model
+    def filter_for_lookup(
+        cls, field: models.Field[Any, Any], lookup_type: str  # Field type varies by model
+    ) -> tuple[type[Filter], dict[str, Any]]: ...
 
 class FilterSet(BaseFilterSet, metaclass=FilterSetMetaclass): ...
 
