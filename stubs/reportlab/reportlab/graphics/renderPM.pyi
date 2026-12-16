@@ -86,7 +86,7 @@ class PMCanvas:
 
 def drawToPMCanvas(
     d: Drawing,
-    dpi: FloatInt = 72,
+    dpi: float | int = 72,
     bg: int = 0xFFFFFF,
     configPIL=None,
     showBoundary=...,
@@ -95,7 +95,7 @@ def drawToPMCanvas(
 ): ...
 def drawToPIL(
     d: Drawing,
-    dpi: FloatInt = 72,
+    dpi: float | int = 72,
     bg: int = 0xFFFFFF,
     configPIL=None,
     showBoundary=...,
@@ -104,7 +104,7 @@ def drawToPIL(
 ): ...
 def drawToPILP(
     d: Drawing,
-    dpi: FloatInt = 72,
+    dpi: float | int = 72,
     bg: int = 0xFFFFFF,
     configPIL=None,
     showBoundary=...,
@@ -115,7 +115,7 @@ def drawToFile(
     d: Drawing,
     fn: str | IO[bytes],
     fmt: str = "GIF",
-    dpi: FloatInt = 72,
+    dpi: float | int = 72,
     bg: int = 0xFFFFFF,
     configPIL=None,
     showBoundary=...,
@@ -125,7 +125,7 @@ def drawToFile(
 def drawToString(
     d: Drawing,
     fmt: str = "GIF",
-    dpi: FloatInt = 72,
+    dpi: float | int = 72,
     bg: int = 0xFFFFFF,
     configPIL=None,
     showBoundary=...,

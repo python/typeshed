@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from typing import Final, Protocol
 
 class DecodeRatioError(Exception): ...
@@ -42,7 +41,7 @@ class LimitDecoder(DecoderProtocol):
     def __init__(
         self,
         decoder: DecoderProtocol,
-        ratio: FloatInt = 100,
+        ratio: float | int = 100,
         chunk_size: int = 65536,
         safe_limit: int = 10485760,
         hard_limit: int = ...,

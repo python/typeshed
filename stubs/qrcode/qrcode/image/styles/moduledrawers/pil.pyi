@@ -1,5 +1,4 @@
 import abc
-from _typeshed import FloatInt
 from typing import Literal
 
 from PIL import Image, ImageDraw
@@ -19,10 +18,10 @@ class SquareModuleDrawer(StyledPilQRModuleDrawer):
     def drawrect(self, box: Box, is_active: bool) -> None: ...  # type: ignore[override]
 
 class GappedSquareModuleDrawer(StyledPilQRModuleDrawer):
-    size_ratio: FloatInt
-    def __init__(self, size_ratio: FloatInt = 0.8) -> None: ...
+    size_ratio: float | int
+    def __init__(self, size_ratio: float | int = 0.8) -> None: ...
     imgDraw: ImageDraw.ImageDraw
-    delta: FloatInt
+    delta: float
     def drawrect(self, box: Box, is_active: bool) -> None: ...  # type: ignore[override]
 
 class CircleModuleDrawer(StyledPilQRModuleDrawer):
@@ -31,8 +30,8 @@ class CircleModuleDrawer(StyledPilQRModuleDrawer):
 
 class RoundedModuleDrawer(StyledPilQRModuleDrawer):
     needs_neighbors: Literal[True]
-    radius_ratio: FloatInt
-    def __init__(self, radius_ratio: FloatInt = 1) -> None: ...
+    radius_ratio: float | int
+    def __init__(self, radius_ratio: float | int = 1) -> None: ...
     corner_width: int
     SQUARE: Image.Image
     NW_ROUND: Image.Image
@@ -44,8 +43,8 @@ class RoundedModuleDrawer(StyledPilQRModuleDrawer):
 
 class VerticalBarsDrawer(StyledPilQRModuleDrawer):
     needs_neighbors: Literal[True]
-    horizontal_shrink: FloatInt
-    def __init__(self, horizontal_shrink: FloatInt = 0.8) -> None: ...
+    horizontal_shrink: float | int
+    def __init__(self, horizontal_shrink: float | int = 0.8) -> None: ...
     half_height: int
     delta: int
     SQUARE: Image.Image
@@ -56,8 +55,8 @@ class VerticalBarsDrawer(StyledPilQRModuleDrawer):
 
 class HorizontalBarsDrawer(StyledPilQRModuleDrawer):
     needs_neighbors: Literal[True]
-    vertical_shrink: FloatInt
-    def __init__(self, vertical_shrink: FloatInt = 0.8) -> None: ...
+    vertical_shrink: float | int
+    def __init__(self, vertical_shrink: float | int = 0.8) -> None: ...
     half_width: int
     delta: int
     SQUARE: Image.Image

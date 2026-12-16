@@ -31,14 +31,14 @@ def sieve(
 def rasterize(
     shapes: Iterable[tuple[Geometry, FloatInt] | Geometry],
     out_shape: tuple[int, int] | None = None,
-    fill: FloatInt = 0,
+    fill: float | int = 0,
     nodata: FloatInt | None = None,
     masked: bool = False,
     out: NDArray[Any] | None = None,
     transform: Affine = ...,
     all_touched: bool = False,
     merge_alg: MergeAlg = ...,
-    default_value: FloatInt = 1,
+    default_value: float | int = 1,
     dtype: DTypeLike | None = None,
     skip_invalid: bool = True,
     dst_path: str | os.PathLike[str] | None = None,
@@ -48,7 +48,12 @@ def bounds(geometry: Geometry, north_up: bool = True, transform: Affine | None =
 
 @overload
 def geometry_window(
-    dataset: DatasetReaderBase, shapes: Iterable[Geometry], pad_x: FloatInt = 0, pad_y: FloatInt = 0, *, boundless: bool = False
+    dataset: DatasetReaderBase,
+    shapes: Iterable[Geometry],
+    pad_x: float | int = 0,
+    pad_y: float | int = 0,
+    *,
+    boundless: bool = False,
 ) -> Window: ...
 @overload
 @deprecated(
@@ -58,8 +63,8 @@ def geometry_window(
 def geometry_window(
     dataset: DatasetReaderBase,
     shapes: Iterable[Geometry],
-    pad_x: FloatInt = 0,
-    pad_y: FloatInt = 0,
+    pad_x: float | int = 0,
+    pad_y: float | int = 0,
     north_up: bool | None = None,
     rotated: bool | None = None,
     pixel_precision: FloatInt | None = None,

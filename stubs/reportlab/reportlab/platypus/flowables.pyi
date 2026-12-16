@@ -216,7 +216,7 @@ class ParagraphAndImage(Flowable):
     I: Image
     xpad: FloatInt
     ypad: FloatInt
-    def __init__(self, P: Paragraph, I: Image, xpad: FloatInt = 3, ypad: FloatInt = 3, side: str = "right") -> None: ...
+    def __init__(self, P: Paragraph, I: Image, xpad: float | int = 3, ypad: float | int = 3, side: str = "right") -> None: ...
     def draw(self) -> None: ...
 
 class FailOnWrap(NullDraw):
@@ -234,11 +234,11 @@ class HRFlowable(Flowable):
     def __init__(
         self,
         width: FloatInt | str = "80%",
-        thickness: FloatInt = 1,
+        thickness: float | int = 1,
         lineCap: str = "round",
         color: _Color = ...,
-        spaceBefore: FloatInt = 1,
-        spaceAfter: FloatInt = 1,
+        spaceBefore: float | int = 1,
+        spaceAfter: float | int = 1,
         hAlign: _HAlignment = "CENTER",
         vAlign: _VAlignment = "BOTTOM",
         dash=None,
@@ -303,10 +303,10 @@ class ImageAndFlowables(_Container, _FindSplitterMixin, Flowable):  # pyrefly: i
         self,
         I: Image,
         F: _FlowableSublist | None,
-        imageLeftPadding: FloatInt = 0,
-        imageRightPadding: FloatInt = 3,
-        imageTopPadding: FloatInt = 0,
-        imageBottomPadding: FloatInt = 3,
+        imageLeftPadding: float | int = 0,
+        imageRightPadding: float | int = 3,
+        imageTopPadding: float | int = 0,
+        imageBottomPadding: float | int = 3,
         imageSide: str = "right",
         imageHref: str | None = None,
     ) -> None: ...
@@ -320,9 +320,9 @@ class BalancedColumns(_FindSplitterMixin, NullDraw):
         self,
         F: _FlowableSublist | None,
         nCols: int = 2,
-        needed: FloatInt = 72,
-        spaceBefore: FloatInt = 0,
-        spaceAfter: FloatInt = 0,
+        needed: float | int = 72,
+        spaceBefore: float | int = 0,
+        spaceAfter: float | int = 0,
         showBoundary=None,
         leftPadding: FloatInt | None = None,
         innerPadding: FloatInt | None = None,
@@ -332,7 +332,7 @@ class BalancedColumns(_FindSplitterMixin, NullDraw):
         name: str = "",
         endSlack: FloatInt = 0.1,
         boxStrokeColor: Color | None = None,
-        boxStrokeWidth: FloatInt = 0,
+        boxStrokeWidth: float | int = 0,
         boxFillColor: Color | None = None,
         boxMargin: tuple[int, int, int, int] | tuple[int, int, int] | tuple[int, int] | tuple[int] | None = None,
         vLinesStrokeColor: Color | None = None,
@@ -353,8 +353,8 @@ class FrameBG(AnchorFlowable):
     def __init__(
         self,
         color: Color | None = None,
-        left: FloatInt | str = 0,
-        right: FloatInt | str = 0,
+        left: float | int | str = 0,
+        right: float | int | str = 0,
         start: bool = True,
         strokeWidth: FloatInt | None = None,
         strokeColor: Color | None = None,
@@ -371,8 +371,8 @@ class FrameSplitter(NullDraw):
         self,
         nextTemplate: str,
         nextFrames: list[str] | None = [],
-        gap: FloatInt = 10,
-        required: FloatInt = 72,
+        gap: float | int = 10,
+        required: float | int = 72,
         adjustHeight: bool = True,
     ) -> None: ...
 
@@ -394,14 +394,14 @@ class BulletDrawer:
     def drawOn(self, indenter: DDIndenter, canv: Canvas, x: FloatInt, y: FloatInt) -> None: ...
 
 class DDIndenter(Flowable):
-    def __init__(self, flowable: Flowable, leftIndent: FloatInt = 0, rightIndent: FloatInt = 0) -> None: ...
+    def __init__(self, flowable: Flowable, leftIndent: float | int = 0, rightIndent: float | int = 0) -> None: ...
 
 class LIIndenter(DDIndenter):
     def __init__(
         self,
         flowable: Flowable,
-        leftIndent: FloatInt = 0,
-        rightIndent: FloatInt = 0,
+        leftIndent: float | int = 0,
+        rightIndent: float | int = 0,
         bullet=None,
         spaceBefore: FloatInt | None = None,
         spaceAfter: FloatInt | None = None,

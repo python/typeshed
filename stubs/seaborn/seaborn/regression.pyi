@@ -24,8 +24,8 @@ def lmplot(
     row: str | None = None,
     palette: _Palette | None = None,
     col_wrap: int | None = None,
-    height: FloatInt = 5,
-    aspect: FloatInt = 1,
+    height: float | int = 5,
+    aspect: float | int = 1,
     markers: str = "o",
     sharex: bool | Literal["col", "row"] | None = None,  # deprecated
     sharey: bool | Literal["col", "row"] | None = None,  # deprecated

@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from collections.abc import Sequence
 from socket import _RetAddress, socket
 from threading import Condition, Lock
@@ -19,7 +18,7 @@ class HTTPChannel(wasyncore.dispatcher):
     error_task_class: type[ErrorTask]
     parser_class: type[HTTPRequestParser]
     request: HTTPRequestParser | None
-    last_activity: FloatInt
+    last_activity: float
     will_close: bool
     close_when_flushed: bool
     requests: Sequence[HTTPRequestParser]
@@ -29,7 +28,7 @@ class HTTPChannel(wasyncore.dispatcher):
     server: BaseWSGIServer
     adj: Adjustments
     outbufs: Sequence[OverflowableBuffer]
-    creation_time: FloatInt
+    creation_time: float
     sendbuf_len: int
     task_lock: Lock
     outbuf_lock: Condition

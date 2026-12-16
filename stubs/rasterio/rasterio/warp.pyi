@@ -22,7 +22,7 @@ def transform(
 
 @overload
 def transform_geom(
-    src_crs: CRSInput, dst_crs: CRSInput, geom: Geometry | Sequence[Geometry], *, precision: FloatInt = -1
+    src_crs: CRSInput, dst_crs: CRSInput, geom: Geometry | Sequence[Geometry], *, precision: float | int = -1
 ) -> dict[str, Any] | list[dict[str, Any]]: ...
 @overload
 @deprecated(
@@ -36,7 +36,7 @@ def transform_geom(
     geom: Geometry | Sequence[Geometry],
     antimeridian_cutting: bool | None = None,
     antimeridian_offset: FloatInt | None = None,
-    precision: FloatInt = -1,
+    precision: float | int = -1,
 ) -> dict[str, Any] | list[dict[str, Any]]: ...
 
 def transform_bounds(

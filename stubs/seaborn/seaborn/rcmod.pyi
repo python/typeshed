@@ -26,7 +26,7 @@ def set_theme(
     style: Literal["white", "dark", "whitegrid", "darkgrid", "ticks"] | dict[str, Any] = "darkgrid",
     palette: str | Sequence[ColorType] | None = "deep",
     font: str = "sans-serif",
-    font_scale: FloatInt = 1,
+    font_scale: float | int = 1,
     color_codes: bool = True,
     rc: dict[str, Any] | None = None,
 ) -> None: ...
@@ -36,7 +36,7 @@ def set(
     style: Literal["white", "dark", "whitegrid", "darkgrid", "ticks"] | dict[str, Any] = "darkgrid",
     palette: str | Sequence[ColorType] | None = "deep",
     font: str = "sans-serif",
-    font_scale: FloatInt = 1,
+    font_scale: float | int = 1,
     color_codes: bool = True,
     rc: dict[str, Any] | None = None,
 ) -> None: ...
@@ -52,12 +52,12 @@ def set_style(
 ) -> None: ...
 def plotting_context(
     context: Literal["paper", "notebook", "talk", "poster"] | dict[str, Any] | None = None,
-    font_scale: FloatInt = 1,
+    font_scale: float | int = 1,
     rc: dict[str, Any] | None = None,
 ) -> _PlottingContext[str, Any]: ...
 def set_context(
     context: Literal["paper", "notebook", "talk", "poster"] | dict[str, Any] | None = None,
-    font_scale: FloatInt = 1,
+    font_scale: float | int = 1,
     rc: dict[str, Any] | None = None,
 ) -> None: ...
 

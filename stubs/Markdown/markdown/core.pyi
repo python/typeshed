@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from codecs import _ReadableStream, _WritableStream
 from collections.abc import Callable, Mapping, Sequence
 from logging import Logger
@@ -25,7 +24,7 @@ class Markdown:
     doc_tag: ClassVar[str]
     output_formats: ClassVar[dict[Literal["xhtml", "html"], Callable[[Element], str]]]
 
-    last_run: FloatInt
+    last_run: float
     tab_length: int
     ESCAPED_CHARS: list[str]
     block_level_elements: list[str]
@@ -40,7 +39,7 @@ class Markdown:
     treeprocessors: Registry[_treeprocessors.Treeprocessor]
     postprocessors: Registry[_postprocessors.Postprocessor]
 
-    references: dict[str, tuple[str, str]]
+    references: dict[str, tuple[str, str | None]]
     htmlStash: HtmlStash
 
     # Set by set_output_format().
@@ -56,7 +55,7 @@ class Markdown:
         tab_length: int | None = ...,
     ) -> None: ...
     def build_parser(self) -> Self: ...
-    def registerExtensions(self, extensions: Sequence[Extension | str], configs: Mapping[str, dict[str, Any]]) -> Self: ...
+    def registerExtensions(self, extensions: Sequence[Extension | str], configs: Mapping[str, Mapping[str, Any]]) -> Self: ...
     def build_extension(self, ext_name: str, configs: Mapping[str, Any]) -> Extension: ...
     def registerExtension(self, extension: Extension) -> Self: ...
     def reset(self) -> Self: ...
