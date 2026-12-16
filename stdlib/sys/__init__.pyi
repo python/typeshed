@@ -9,7 +9,7 @@ from typing import Any, Final, Literal, Protocol, TextIO, TypeAlias, TypeVar, fi
 from typing_extensions import LiteralString, Never, deprecated
 
 _T = TypeVar("_T")
-_LazyImportMode: TypeAlias = Literal["normal", "all", "none"]
+_LazyImportMode: TypeAlias = Literal["normal", "all"]  # "none" mode removed per cpython/pull/149389
 _LazyImportFilter: TypeAlias = Callable[[str | None, str, tuple[str, ...] | None], bool]
 
 # see https://github.com/python/typeshed/issues/8513#issue-1333671093 for the rationale behind this alias
