@@ -19,6 +19,11 @@ def test_constructor(posix: bool) -> None:
     assert_type(shlex.shlex(stream, posix=True).read_token(), Optional[str])
     assert_type(shlex.shlex(stream, posix=posix).get_token(), Optional[str])
 
+    # infile mirrors the type of the infile argument
+    assert_type(shlex.shlex(stream).infile, Optional[str])
+    assert_type(shlex.shlex(stream, "spam").infile, str)
+    assert_type(shlex.shlex(stream, None).infile, None)
+
 
 # The end of file token is never yielded when iterating
 for token in shlex.shlex(stream, posix=True):

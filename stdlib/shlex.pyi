@@ -26,11 +26,11 @@ else:
 def join(split_command: Iterable[str]) -> str: ...
 def quote(s: str) -> str: ...
 
-# The type returned by get_token(): at end of file, it's "" by default, and None in POSIX mode.
+_InfileT = TypeVar("_InfileT", bound=str | None, default=str | None)
+# Type returned by get_token/read_token: EOF is "" by default, and None in POSIX mode.
 _TokenT_co = TypeVar("_TokenT_co", bound=str | None, default=str | None, covariant=True)
 
-# TODO: Make generic over infile once PEP 696 is implemented.
-class shlex(Generic[_TokenT_co]):
+class shlex(Generic[_InfileT, _TokenT_co]):
     commenters: str
     wordchars: str
     whitespace: str
@@ -38,33 +38,34 @@ class shlex(Generic[_TokenT_co]):
     quotes: str
     escapedquotes: str
     whitespace_split: bool
-    infile: str | None
+    infile: _InfileT
     instream: _ShlexInstream
     source: str
     debug: int
     lineno: int
     token: str
-    filestack: deque[tuple[str | None, _ShlexInstream, int]]
+    filestack: deque[tuple[_InfileT, _ShlexInstream, int]]
     eof: _TokenT_co
     @property
     def punctuation_chars(self) -> str: ...
+
     @overload
     def __init__(
-        self: shlex[str],
+        self: shlex[_InfileT, str],  # pyright: ignore[reportInvalidTypeVarUse]  # python/typeshed#11780
         instream: str | _ShlexInstream | None = None,
-        infile: str | None = None,
+        infile: _InfileT = None,  # type: ignore[assignment]  # python/mypy#3737
         posix: Literal[False] = False,
         punctuation_chars: bool | str = False,
     ) -> None: ...
-    # posix keeps its default here so that subclasses using the default type argument can omit it.
     @overload
     def __init__(
-        self: shlex[str | None],
+        self: shlex[_InfileT, str | None],  # pyright: ignore[reportInvalidTypeVarUse]  # python/typeshed#11780
         instream: str | _ShlexInstream | None = None,
-        infile: str | None = None,
+        infile: _InfileT = None,  # type: ignore[assignment]  # python/mypy#3737
         posix: bool = False,
         punctuation_chars: bool | str = False,
     ) -> None: ...
+
     def get_token(self) -> _TokenT_co: ...
     def push_token(self, tok: str) -> None: ...
     def read_token(self) -> _TokenT_co: ...
