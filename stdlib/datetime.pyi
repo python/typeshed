@@ -355,14 +355,6 @@ class datetime(date, Generic[_TzInfoT]):
         @classmethod
         def fromtimestamp(cls, timestamp: FloatInt, /, tz: _TzInfo | None) -> datetime[_TzInfo] | datetime[None]: ...
 
-    # fromisoformat returns Self, but we can't specialize "Self"
-    if sys.version_info >= (3, 15):
-        @classmethod
-        def fromisoformat(cls, string: str, /) -> datetime[_TzInfo] | datetime[None]: ...  # type: ignore[override]
-    else:
-        @classmethod
-        def fromisoformat(cls, date_string: str, /) -> datetime[_TzInfo] | datetime[None]: ...  # type: ignore[override]
-
     @classmethod
     @deprecated("Use timezone-aware objects to represent datetimes in UTC; e.g. by calling .fromtimestamp(datetime.UTC)")
     def utcfromtimestamp(cls, t: FloatInt, /) -> datetime[None]: ...
@@ -382,7 +374,7 @@ class datetime(date, Generic[_TzInfoT]):
 
     @overload
     @classmethod
-    def combine(cls, date: _Date, time: _Time) -> datetime[_TzInfo] | datetime[None]: ...
+    def combine(cls, date: _Date, time: _Time) -> Self: ...
     @overload
     @classmethod
     def combine(cls, date: _Date, time: _Time, tzinfo: None) -> datetime[None]: ...
