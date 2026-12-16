@@ -21,14 +21,14 @@ class DummyTqdmFile(ObjectWrapper):
 def tenumerate(iterable, start: int = 0, total=None, tqdm_class: type[Incomplete] = ..., **tqdm_kwargs): ...
 
 @overload
-def tzip(iter1: Iterable[_T1], *, tqdm_class: type[Incomplete] = ..., **tqdm_kwargs) -> Generator[tuple[_T1]]: ...
+def tzip(iter1: Iterable[_T1], *, tqdm_class: Callable[..., Iterable[Incomplete]] = ..., **tqdm_kwargs) -> Generator[tuple[_T1]]: ...
 @overload
 def tzip(
-    iter1: Iterable[_T1], iter2: Iterable[_T2], /, *, tqdm_class: type[Incomplete] = ..., **tqdm_kwargs
+    iter1: Iterable[_T1], iter2: Iterable[_T2], /, *, tqdm_class: Callable[..., Iterable[Incomplete]] = ..., **tqdm_kwargs
 ) -> Generator[tuple[_T1, _T2]]: ...
 @overload
 def tzip(
-    iter1: Iterable[_T1], iter2: Iterable[_T2], iter3: Iterable[_T3], /, *, tqdm_class: type[Incomplete] = ..., **tqdm_kwargs
+    iter1: Iterable[_T1], iter2: Iterable[_T2], iter3: Iterable[_T3], /, *, tqdm_class: Callable[..., Iterable[Incomplete]] = ..., **tqdm_kwargs
 ) -> Generator[tuple[_T1, _T2, _T3]]: ...
 @overload
 def tzip(
@@ -38,7 +38,7 @@ def tzip(
     iter4: Iterable[_T4],
     /,
     *,
-    tqdm_class: type[Incomplete] = ...,
+    tqdm_class: Callable[..., Iterable[Incomplete]] = ...,
     **tqdm_kwargs,
 ) -> Generator[tuple[_T1, _T2, _T3, _T4]]: ...
 @overload
@@ -50,12 +50,12 @@ def tzip(
     iter5: Iterable[_T5],
     /,
     *,
-    tqdm_class: type[Incomplete] = ...,
+    tqdm_class: Callable[..., Iterable[Incomplete]] = ...,
     **tqdm_kwargs,
 ) -> Generator[tuple[_T1, _T2, _T3, _T4, _T5]]: ...
 @overload
 def tzip(
-    iter1: Iterable[Any], *iter2plus: Iterable[Any], tqdm_class: type[Incomplete] = ..., **tqdm_kwargs
-) -> Generator[tuple[Any, ...]]: ...
+    iter1: Iterable[Any], *iter2plus: Iterable[Any], tqdm_class: Callable[..., Iterable[Incomplete]] = ..., **tqdm_kwargs
+) -> Generator[tuple[Any, ...]]: ...  # See previous overloads for meaning of Any
 
 def tmap(function: Callable[..., _T], *sequences, **tqdm_kwargs) -> Generator[_T]: ...
