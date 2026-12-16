@@ -1,12 +1,12 @@
 from _typeshed import Incomplete, ReadableBuffer, SupportsRead
 from collections.abc import Callable, Generator, Iterable, MutableMapping
 from decimal import Decimal
-from typing_extensions import TypeGuard
+from typing import TypeGuard
 
 class JSONError(Exception): ...
 class IncompleteJSONError(JSONError): ...
 
-def parse_basecoro(target: Generator[Incomplete, tuple[str, str, Incomplete]]) -> Generator[None, None, None]: ...
+def parse_basecoro(target: Generator[Incomplete, tuple[str, str, Incomplete]]) -> Generator[None]: ...
 
 class ObjectBuilder:
     value: Incomplete

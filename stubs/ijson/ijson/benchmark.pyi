@@ -1,6 +1,6 @@
 from collections import OrderedDict
 from collections.abc import Callable, Iterable
-from typing_extensions import TypeAlias
+from typing import TypeAlias
 
 from ijson._abstract_backend import _BackendModule
 

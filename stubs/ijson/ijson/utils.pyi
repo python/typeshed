@@ -1,7 +1,7 @@
 from _typeshed import Incomplete
-from collections.abc import Callable, Generator
-from typing import Iterable, TypeVar
-from typing_extensions import ParamSpec, TypeAlias
+from collections.abc import Callable, Generator, Iterable
+from typing import TypeAlias, TypeVar
+from typing_extensions import ParamSpec
 
 _P = ParamSpec("_P")
 _T = TypeVar("_T")
@@ -16,4 +16,4 @@ class sendable_list(list[_T]):
     # send = list.append
     def send(self, object: _T, /) -> None: ...
 
-def coros2gen(source: Iterable[_T], *coro_pipeline: _CoroPipelineArgs) -> Generator[_T, Incomplete, None]: ...
+def coros2gen(source: Iterable[_T], *coro_pipeline: _CoroPipelineArgs) -> Generator[_T, Incomplete]: ...
