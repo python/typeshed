@@ -61,7 +61,7 @@ def read_bounds(
     skip_features: int = 0,
     max_features: int | None = None,
     where: str | None = None,
-    bbox: tuple[float, float, float, float] | None = None,
+    bbox: tuple[float | int, float | int, float | int, float | int] | None = None,
     mask: shp.Geometry | None = None,
 ) -> tuple[Array1D[np.int64], Array2D[np.float64]]: ...
 def read_info(
