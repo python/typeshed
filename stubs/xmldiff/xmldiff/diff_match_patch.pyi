@@ -1,3 +1,4 @@
+from _typeshed import FloatInt
 from collections.abc import Iterable, Sequence
 from re import Pattern
 from typing import TypeAlias, overload
@@ -5,11 +6,11 @@ from typing import TypeAlias, overload
 _Diff: TypeAlias = tuple[int, str]
 
 class diff_match_patch:
-    Diff_Timeout: float
+    Diff_Timeout: FloatInt
     Diff_EditCost: int
-    Match_Threshold: float
+    Match_Threshold: FloatInt
     Match_Distance: int
-    Patch_DeleteThreshold: float
+    Patch_DeleteThreshold: FloatInt
     Patch_Margin: int
     Match_MaxBits: int
     def __init__(self) -> None: ...

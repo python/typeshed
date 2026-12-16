@@ -1,3 +1,4 @@
+from _typeshed import FloatInt
 from collections.abc import Generator, Iterable, Sequence
 from typing import Any, Literal, TypeAlias
 
@@ -7,14 +8,14 @@ _Element: TypeAlias = Any  # lxml.etree._Element
 _ElementTree: TypeAlias = Any  # lxml.etree._ElementTree
 
 class Differ:
-    F: float
+    F: FloatInt
     uniqueattrs: Iterable[str | Sequence[str]]
     fast_match: bool
     best_match: bool
     ignored_attrs: Iterable[str]
     def __init__(
         self,
-        F: float | None = None,
+        F: FloatInt | None = None,
         uniqueattrs: Iterable[str | Sequence[str]] | None = None,
         ratio_mode: Literal["accurate", "fast", "faster"] = "fast",
         fast_match: bool = False,
