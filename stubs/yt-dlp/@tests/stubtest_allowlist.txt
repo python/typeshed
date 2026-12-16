@@ -17,13 +17,8 @@ yt_dlp.networking.(common.)?Response.(code|info|get(code|url|header))
 yt_dlp.utils._legacy.decode_png
 # ``except IndexError`` is sufficient.
 yt_dlp.utils.(_utils.)?(PlaylistEntries|(Lazy|Paged)List).IndexError
-# Reports 'not a function'.
-yt_dlp.networking.(common.)?(HEAD|PATCH|PUT)Request
 # This is partially typed.
 yt_dlp.utils.(_utils.)?is_iterable_like
-# Generated with functools.partial.
-yt_dlp.utils.(_utils.)?prepend_extension
-yt_dlp.utils.(_utils.)?replace_extension
 # Unsure why this is here.
 yt_dlp.utils.jslib.devalue.TYPE_CHECKING
 
