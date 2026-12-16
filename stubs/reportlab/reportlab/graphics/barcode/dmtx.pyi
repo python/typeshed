@@ -3,6 +3,8 @@ from _typeshed import Incomplete
 from reportlab.graphics.barcode.common import Barcode
 from reportlab.graphics.widgetbase import Widget
 
+__all__ = ()
+
 class _DMTXCheck:
     @classmethod
     def pylibdmtx_check(cls) -> None: ...
