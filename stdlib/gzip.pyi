@@ -1,10 +1,14 @@
-import _compression
 import sys
 import zlib
-from _typeshed import ReadableBuffer, SizedBuffer, StrOrBytesPath
+from _typeshed import FloatInt, ReadableBuffer, SizedBuffer, StrOrBytesPath, WriteableBuffer
 from io import FileIO, TextIOWrapper
-from typing import Final, Literal, Protocol, overload
-from typing_extensions import TypeAlias
+from typing import Final, Literal, Protocol, TypeAlias, overload, type_check_only
+from typing_extensions import deprecated
+
+if sys.version_info >= (3, 14):
+    from compression._common._streams import BaseStream, DecompressReader
+else:
+    from _compression import BaseStream, DecompressReader
 
 __all__ = ["BadGzipFile", "GzipFile", "open", "compress", "decompress"]
 
@@ -21,6 +25,7 @@ FEXTRA: Final[int]  # actually Literal[4] # undocumented
 FNAME: Final[int]  # actually Literal[8] # undocumented
 FCOMMENT: Final[int]  # actually Literal[16] # undocumented
 
+@type_check_only
 class _ReadableFileobj(Protocol):
     def read(self, n: int, /) -> bytes: ...
     def seek(self, n: int, /) -> object: ...
@@ -29,6 +34,7 @@ class _ReadableFileobj(Protocol):
     # mode: str
     # def fileno() -> int: ...
 
+@type_check_only
 class _WritableFileobj(Protocol):
     def write(self, b: bytes, /) -> object: ...
     def flush(self) -> object: ...
@@ -84,12 +90,13 @@ class _PaddedFile:
 
 class BadGzipFile(OSError): ...
 
-class GzipFile(_compression.BaseStream):
+class GzipFile(BaseStream):
     myfileobj: FileIO | None
     mode: object
     name: str
     compress: zlib._Compress
     fileobj: _ReadableFileobj | _WritableFileobj
+
     @overload
     def __init__(
         self,
@@ -97,7 +104,7 @@ class GzipFile(_compression.BaseStream):
         mode: _ReadBinaryMode,
         compresslevel: int = 9,
         fileobj: _ReadableFileobj | None = None,
-        mtime: float | None = None,
+        mtime: FloatInt | None = None,
     ) -> None: ...
     @overload
     def __init__(
@@ -106,7 +113,7 @@ class GzipFile(_compression.BaseStream):
         mode: _ReadBinaryMode,
         compresslevel: int = 9,
         fileobj: _ReadableFileobj | None = None,
-        mtime: float | None = None,
+        mtime: FloatInt | None = None,
     ) -> None: ...
     @overload
     def __init__(
@@ -115,7 +122,7 @@ class GzipFile(_compression.BaseStream):
         mode: _WriteBinaryMode,
         compresslevel: int = 9,
         fileobj: _WritableFileobj | None = None,
-        mtime: float | None = None,
+        mtime: FloatInt | None = None,
     ) -> None: ...
     @overload
     def __init__(
@@ -124,7 +131,7 @@ class GzipFile(_compression.BaseStream):
         mode: _WriteBinaryMode,
         compresslevel: int = 9,
         fileobj: _WritableFileobj | None = None,
-        mtime: float | None = None,
+        mtime: FloatInt | None = None,
     ) -> None: ...
     @overload
     def __init__(
@@ -133,10 +140,12 @@ class GzipFile(_compression.BaseStream):
         mode: str | None = None,
         compresslevel: int = 9,
         fileobj: _ReadableFileobj | _WritableFileobj | None = None,
-        mtime: float | None = None,
+        mtime: FloatInt | None = None,
     ) -> None: ...
+
     if sys.version_info < (3, 12):
         @property
+        @deprecated("Deprecated since Python 2.6; removed in Python 3.12. Use `name` attribute instead.")
         def filename(self) -> str: ...
 
     @property
@@ -153,8 +162,20 @@ class GzipFile(_compression.BaseStream):
     def seek(self, offset: int, whence: int = 0) -> int: ...
     def readline(self, size: int | None = -1) -> bytes: ...
 
-class _GzipReader(_compression.DecompressReader):
+    if sys.version_info >= (3, 14):
+        def readinto(self, b: WriteableBuffer) -> int: ...
+        def readinto1(self, b: WriteableBuffer) -> int: ...
+
+class _GzipReader(DecompressReader):
     def __init__(self, fp: _ReadableFileobj) -> None: ...
 
-def compress(data: SizedBuffer, compresslevel: int = 9, *, mtime: float | None = None) -> bytes: ...
+if sys.version_info >= (3, 15):
+    def compress(data: SizedBuffer, compresslevel: int = 6, *, mtime: float | int = 0) -> bytes: ...
+
+elif sys.version_info >= (3, 14):
+    def compress(data: SizedBuffer, compresslevel: int = 9, *, mtime: float | int = 0) -> bytes: ...
+
+else:
+    def compress(data: SizedBuffer, compresslevel: int = 9, *, mtime: FloatInt | None = None) -> bytes: ...
+
 def decompress(data: ReadableBuffer) -> bytes: ...

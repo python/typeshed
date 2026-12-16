@@ -1,17 +1,19 @@
 import re
-import typing as t
+from typing import Any, ClassVar, TypeVar
 
 import click
 
-class EmailParamType(click.ParamType):
-    EMAIL_REGEX: re.Pattern[str]
-    def convert(self, value: t.Any, param: click.Parameter | None, ctx: click.Context | None) -> t.Any: ...
+_T = TypeVar("_T")
 
-class PasswordParamType(click.ParamType):
-    def convert(self, value: t.Any, param: click.Parameter | None, ctx: click.Context | None) -> t.Any: ...
+class EmailParamType(click.ParamType[str]):
+    EMAIL_REGEX: ClassVar[re.Pattern[str]]
+    def convert(self, value: str, param: click.Parameter | None, ctx: click.Context | None) -> str: ...
 
-class TextAreaParamType(click.ParamType):
-    def convert(self, value: t.Any, param: click.Parameter | None, ctx: click.Context | None) -> t.Any: ...
+class PasswordParamType(click.ParamType[Any]):
+    def convert(self, value: _T, param: click.Parameter | None, ctx: click.Context | None) -> _T: ...
+
+class TextAreaParamType(click.ParamType[Any]):
+    def convert(self, value: _T, param: click.Parameter | None, ctx: click.Context | None) -> _T: ...
 
 EMAIL_TYPE: EmailParamType
 PASSWORD_TYPE: PasswordParamType

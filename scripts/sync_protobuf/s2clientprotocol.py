@@ -31,7 +31,7 @@ VERSION_PATTERN = re.compile(r'def game_version\(\):\n    return "(.+?)"')
 
 def extract_python_version(file_path: Path) -> str:
     """Extract Python version from s2clientprotocol's build file."""
-    match = re.search(VERSION_PATTERN, file_path.read_text())
+    match = re.search(VERSION_PATTERN, file_path.read_text(encoding="utf-8"))
     assert match
     return match.group(1)
 
@@ -69,7 +69,7 @@ and {protoc_version} on \
     print("Updated s2clientprotocol/METADATA.toml")
 
     # Run pre-commit to cleanup the stubs
-    subprocess.run((sys.executable, "-m", "pre_commit", "run", "--files", *STUBS_FOLDER.rglob("*_pb2.pyi")))
+    subprocess.run((sys.executable, "-m", "pre_commit", "run", "--files", *STUBS_FOLDER.rglob("*_pb2.pyi")), check=False)
 
 
 if __name__ == "__main__":

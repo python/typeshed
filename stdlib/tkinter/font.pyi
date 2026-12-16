@@ -2,11 +2,10 @@ import _tkinter
 import itertools
 import sys
 import tkinter
-from typing import Any, ClassVar, Final, Literal, TypedDict, overload
-from typing_extensions import TypeAlias, Unpack
+from typing import Any, ClassVar, Final, Literal, TypeAlias, TypedDict, overload, type_check_only
+from typing_extensions import Unpack
 
-if sys.version_info >= (3, 9):
-    __all__ = ["NORMAL", "ROMAN", "BOLD", "ITALIC", "nametofont", "Font", "families", "names"]
+__all__ = ["NORMAL", "ROMAN", "BOLD", "ITALIC", "nametofont", "Font", "families", "names"]
 
 NORMAL: Final = "normal"
 ROMAN: Final = "roman"
@@ -24,6 +23,7 @@ _FontDescription: TypeAlias = (
     | _tkinter.Tcl_Obj  # A font object constructed in Tcl
 )
 
+@type_check_only
 class _FontDict(TypedDict):
     family: str
     size: int
@@ -32,6 +32,7 @@ class _FontDict(TypedDict):
     underline: bool
     overstrike: bool
 
+@type_check_only
 class _MetricsDict(TypedDict):
     ascent: int
     descent: int
@@ -41,6 +42,8 @@ class _MetricsDict(TypedDict):
 class Font:
     name: str
     delete_font: bool
+    if sys.version_info >= (3, 15):
+        __iter__: ClassVar[None]  # prevent using __getitem__ for iteration
     counter: ClassVar[itertools.count[int]]  # undocumented
     def __init__(
         self,
@@ -60,6 +63,7 @@ class Font:
     ) -> None: ...
     __hash__: ClassVar[None]  # type: ignore[assignment]
     def __setitem__(self, key: str, value: Any) -> None: ...
+
     @overload
     def cget(self, option: Literal["family"]) -> str: ...
     @overload
@@ -72,7 +76,9 @@ class Font:
     def cget(self, option: Literal["underline", "overstrike"]) -> bool: ...
     @overload
     def cget(self, option: str) -> Any: ...
+
     __getitem__ = cget
+
     @overload
     def actual(self, option: Literal["family"], displayof: tkinter.Misc | None = None) -> str: ...
     @overload
@@ -87,6 +93,7 @@ class Font:
     def actual(self, option: None, displayof: tkinter.Misc | None = None) -> _FontDict: ...
     @overload
     def actual(self, *, displayof: tkinter.Misc | None = None) -> _FontDict: ...
+
     def config(
         self,
         *,
@@ -99,21 +106,18 @@ class Font:
     ) -> _FontDict | None: ...
     configure = config
     def copy(self) -> Font: ...
+
     @overload
     def metrics(self, option: Literal["ascent", "descent", "linespace"], /, *, displayof: tkinter.Misc | None = ...) -> int: ...
     @overload
     def metrics(self, option: Literal["fixed"], /, *, displayof: tkinter.Misc | None = ...) -> bool: ...
     @overload
     def metrics(self, *, displayof: tkinter.Misc | None = ...) -> _MetricsDict: ...
+
     def measure(self, text: str, displayof: tkinter.Misc | None = None) -> int: ...
     def __eq__(self, other: object) -> bool: ...
     def __del__(self) -> None: ...
 
 def families(root: tkinter.Misc | None = None, displayof: tkinter.Misc | None = None) -> tuple[str, ...]: ...
 def names(root: tkinter.Misc | None = None) -> tuple[str, ...]: ...
-
-if sys.version_info >= (3, 10):
-    def nametofont(name: str, root: tkinter.Misc | None = None) -> Font: ...
-
-else:
-    def nametofont(name: str) -> Font: ...
+def nametofont(name: str, root: tkinter.Misc | None = None) -> Font: ...
