@@ -70,6 +70,29 @@ class _ActionsContainer:
     def _registry_get(self, registry_name: str, value: Any, default: Any = None) -> Any: ...
     def set_defaults(self, **kwargs: Any) -> None: ...
     def get_default(self, dest: str) -> Any: ...
+
+    @overload
+    @deprecated(
+        "`type=bool` converts every non-empty string to `True`. "
+        "Use `action='store_true'` or `action=BooleanOptionalAction` instead."
+    )
+    def add_argument(
+        self,
+        *name_or_flags: str,
+        action: str | type[Action] = ...,
+        nargs: int | str | None = None,
+        const: Any = ...,
+        default: Any = ...,
+        type: type[bool],
+        choices: Iterable[Any] | None = ...,
+        required: bool = ...,
+        help: str | None = ...,
+        metavar: str | tuple[str, ...] | None = ...,
+        dest: str | None = ...,
+        version: str = ...,
+        **kwargs: Any,
+    ) -> Action: ...
+    @overload
     def add_argument(
         self,
         *name_or_flags: str,
