@@ -8,5 +8,5 @@ __all__ = ["rich_club_coefficient"]
 
 @_dispatchable
 def rich_club_coefficient(
-    G: Graph[_Node], normalized: bool = True, Q: float = 100, seed: int | RandomState | None = None
+    G: Graph[_Node], normalized: bool = True, Q: float | int = 100, seed: int | RandomState | None = None
 ) -> dict[Incomplete, Incomplete]: ...
