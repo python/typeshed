@@ -1,5 +1,5 @@
 import datetime
-from _typeshed import Unused
+from _typeshed import FloatInt, Unused
 from collections.abc import Callable, Iterable, Sequence
 from typing import Any, Literal, TypeAlias
 from typing_extensions import Never, Self
@@ -233,7 +233,9 @@ class TimeProperty(DateTimeProperty): ...
 class StructuredProperty(Property):
     def __init__(self, model_class: type, name: str | None = None, **kwargs) -> None: ...
     def __getattr__(self, attrname: str): ...
-    def IN(self, value: Iterable[object]) -> query_module.DisjunctionNode | query_module.FalseNode: ...  # type: ignore[override]
+    def IN(
+        self, value: Iterable[object], server_op: bool | None = None
+    ) -> query_module.DisjunctionNode | query_module.FalseNode: ...
 
 class LocalStructuredProperty(BlobProperty):
     def __init__(self, model_class: type[Model], **kwargs) -> None: ...
@@ -272,8 +274,8 @@ class Model(_NotEqualMixin, metaclass=MetaModel):
         max: int | None = None,
         parent: key_module.Key | None = None,
         retries: int | None = None,
-        timeout: float | None = None,
-        deadline: float | None = None,
+        timeout: FloatInt | None = None,
+        deadline: FloatInt | None = None,
         use_cache: bool | None = None,
         use_global_cache: bool | None = None,
         global_cache_timeout: int | None = None,
@@ -291,8 +293,8 @@ class Model(_NotEqualMixin, metaclass=MetaModel):
         max: int | None = None,
         parent: key_module.Key | None = None,
         retries: int | None = None,
-        timeout: float | None = None,
-        deadline: float | None = None,
+        timeout: FloatInt | None = None,
+        deadline: FloatInt | None = None,
         use_cache: bool | None = None,
         use_global_cache: bool | None = None,
         global_cache_timeout: int | None = None,
@@ -315,8 +317,8 @@ class Model(_NotEqualMixin, metaclass=MetaModel):
         read_policy: Literal["EVENTUAL"] | None = None,
         transaction: bytes | None = None,
         retries: int | None = None,
-        timeout: float | None = None,
-        deadline: float | None = None,
+        timeout: FloatInt | None = None,
+        deadline: FloatInt | None = None,
         use_cache: bool | None = None,
         use_global_cache: bool | None = None,
         global_cache_timeout: int | None = None,
@@ -340,8 +342,8 @@ class Model(_NotEqualMixin, metaclass=MetaModel):
         read_policy: Literal["EVENTUAL"] | None = None,
         transaction: bytes | None = None,
         retries: int | None = None,
-        timeout: float | None = None,
-        deadline: float | None = None,
+        timeout: FloatInt | None = None,
+        deadline: FloatInt | None = None,
         use_cache: bool | None = None,
         use_global_cache: bool | None = None,
         global_cache_timeout: int | None = None,
@@ -365,8 +367,8 @@ class Model(_NotEqualMixin, metaclass=MetaModel):
         read_policy: Literal["EVENTUAL"] | None = None,
         transaction: bytes | None = None,
         retries: int | None = None,
-        timeout: float | None = None,
-        deadline: float | None = None,
+        timeout: FloatInt | None = None,
+        deadline: FloatInt | None = None,
         use_cache: bool | None = None,
         use_global_cache: bool | None = None,
         global_cache_timeout: int | None = None,
@@ -390,8 +392,8 @@ class Model(_NotEqualMixin, metaclass=MetaModel):
         read_policy: Literal["EVENTUAL"] | None = None,
         transaction: bytes | None = None,
         retries: int | None = None,
-        timeout: float | None = None,
-        deadline: float | None = None,
+        timeout: FloatInt | None = None,
+        deadline: FloatInt | None = None,
         use_cache: bool | None = None,
         use_global_cache: bool | None = None,
         global_cache_timeout: int | None = None,
@@ -422,8 +424,8 @@ def get_multi_async(
     read_policy: Literal["EVENTUAL"] | None = None,
     transaction: bytes | None = None,
     retries: int | None = None,
-    timeout: float | None = None,
-    deadline: float | None = None,
+    timeout: FloatInt | None = None,
+    deadline: FloatInt | None = None,
     use_cache: bool | None = None,
     use_global_cache: bool | None = None,
     global_cache_timeout: int | None = None,
@@ -440,8 +442,8 @@ def get_multi(
     read_policy: Literal["EVENTUAL"] | None = None,
     transaction: bytes | None = None,
     retries: int | None = None,
-    timeout: float | None = None,
-    deadline: float | None = None,
+    timeout: FloatInt | None = None,
+    deadline: FloatInt | None = None,
     use_cache: bool | None = None,
     use_global_cache: bool | None = None,
     global_cache_timeout: int | None = None,
@@ -455,8 +457,8 @@ def get_multi(
 def put_multi_async(
     entities: list[Model],
     retries: int | None = None,
-    timeout: float | None = None,
-    deadline: float | None = None,
+    timeout: FloatInt | None = None,
+    deadline: FloatInt | None = None,
     use_cache: bool | None = None,
     use_global_cache: bool | None = None,
     global_cache_timeout: int | None = None,
@@ -470,8 +472,8 @@ def put_multi_async(
 def put_multi(
     entities: list[Model],
     retries: int | None = None,
-    timeout: float | None = None,
-    deadline: float | None = None,
+    timeout: FloatInt | None = None,
+    deadline: FloatInt | None = None,
     use_cache: bool | None = None,
     use_global_cache: bool | None = None,
     global_cache_timeout: int | None = None,
@@ -485,8 +487,8 @@ def put_multi(
 def delete_multi_async(
     keys: Sequence[key_module.Key],
     retries: int | None = None,
-    timeout: float | None = None,
-    deadline: float | None = None,
+    timeout: FloatInt | None = None,
+    deadline: FloatInt | None = None,
     use_cache: bool | None = None,
     use_global_cache: bool | None = None,
     global_cache_timeout: int | None = None,
@@ -500,8 +502,8 @@ def delete_multi_async(
 def delete_multi(
     keys: Sequence[key_module.Key],
     retries: int | None = None,
-    timeout: float | None = None,
-    deadline: float | None = None,
+    timeout: FloatInt | None = None,
+    deadline: FloatInt | None = None,
     use_cache: bool | None = None,
     use_global_cache: bool | None = None,
     global_cache_timeout: int | None = None,
