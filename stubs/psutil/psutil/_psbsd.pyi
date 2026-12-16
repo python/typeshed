@@ -1,4 +1,5 @@
 import sys
+from _typeshed import FloatInt
 
 # sys.platform.startswith(("freebsd", "midnightbsd", "openbsd", "netbsd")):
 if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darwin":
@@ -46,11 +47,11 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
         wired: int
 
     class scputimes(NamedTuple):
-        user: float
-        system: float
-        idle: float
-        nice: float
-        irq: float
+        user: FloatInt
+        system: FloatInt
+        idle: FloatInt
+        nice: FloatInt
+        irq: FloatInt
 
     class pmem(NamedTuple):
         rss: int
@@ -63,10 +64,10 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
     pfullmem = pmem
 
     class pcputimes(NamedTuple):
-        user: float
-        system: float
-        children_user: float
-        children_system: float
+        user: FloatInt
+        system: FloatInt
+        children_user: FloatInt
+        children_system: FloatInt
 
     class pmmap_grouped(NamedTuple):
         path: Incomplete
@@ -117,9 +118,9 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
     def boot_time() -> float: ...
     def users() -> list[ntp.suser]: ...
 
-    INIT_BOOT_TIME: Final[float]  # only NetBSD
+    INIT_BOOT_TIME: Final[float | int]  # only NetBSD
 
-    def adjust_proc_create_time(ctime: float) -> float: ...  # only NetBSD
+    def adjust_proc_create_time(ctime: float | int) -> float: ...  # only NetBSD
     def pids() -> list[int]: ...
     def pid_exists(pid: int) -> bool: ...
     def wrap_exceptions(fun: Callable[_P, _R]) -> Callable[_P, _R]: ...
@@ -177,7 +178,7 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
         def num_threads(self) -> int: ...
         def threads(self) -> list[ntp.pthread]: ...
         def net_connections(self, kind: str = "inet") -> list[ntp.pconn]: ...
-        def wait(self, timeout: float | None = None) -> int | None: ...
+        def wait(self, timeout: float | int | None = None) -> int | None: ...
         def nice_get(self) -> int: ...
         def nice_set(self, value: int) -> None: ...
         def status(self) -> str: ...
