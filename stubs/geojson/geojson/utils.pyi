@@ -1,3 +1,4 @@
+from _typeshed import FloatInt
 from collections.abc import Callable, Generator, Iterable, Sequence
 from typing import Any, Literal
 
@@ -13,5 +14,5 @@ def map_geometries(
 def generate_random(
     featureType: Literal["Point", "LineString", "Polygon"],
     numberVertices: int = 3,
-    boundingBox: list[float] = [-180.0, -90.0, 180.0, 90.0],
+    boundingBox: list[FloatInt] = [-180.0, -90.0, 180.0, 90.0],
 ) -> Point | LineString | Polygon: ...
