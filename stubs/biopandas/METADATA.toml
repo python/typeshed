@@ -1,9 +1,8 @@
-version = "0.4.*"
-upstream_repository = "https://github.com/rasbt/biopandas"
+version = "0.5.*"
+upstream-repository = "https://github.com/rasbt/biopandas"
 # requires a version of numpy with a `py.typed` file
-# TODO: Lots of stubtest errors when using numpy 2
-requires = ["numpy>=1.20,<2", "pandas-stubs"]
-partial_stub = true
+dependencies = ["numpy>=1.20", "pandas-stubs"]
+partial-stub = true
 
 [tool.stubtest]
-ignore_missing_stub = true
+ignore-missing-stub = true
