@@ -42,6 +42,7 @@ UNIX_FIELDS: Final[tuple[int, int, int, int, int]]
 SECOND_FIELDS: Final[tuple[int, int, int, int, int, int]]
 YEAR_FIELDS: Final[tuple[int, int, int, int, int, int, int]]
 
+field_re: Final[Pattern[str]]
 step_search_re: Final[Pattern[str]]
 only_int_re: Final[Pattern[str]]
 
@@ -253,6 +254,7 @@ class croniter(Generic[_R_co]):
         hash_id: bytes | None = None,
         second_at_beginning: bool = False,
         from_timestamp: FloatInt | None = None,
+        from_timestamp_tz: datetime.tzinfo | None = None,
         strict: bool = False,
         strict_year: int | Iterable[int] | None = None,
     ) -> tuple[list[ExpandedExpression], dict[int, set[int | Literal["l"]]]]: ...
