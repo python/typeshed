@@ -13,6 +13,7 @@ from . import (
     treeprocessors as _treeprocessors,
 )
 from .extensions import Extension
+from .extensions.toc import _TocToken
 from .inlinepatterns import DelimiterProcessor
 from .util import HtmlStash, Registry
 
@@ -41,6 +42,10 @@ class Markdown:
 
     references: dict[str, tuple[str, str | None]]
     htmlStash: HtmlStash
+
+    # Set when the toc extension is enabled.
+    toc: str
+    toc_tokens: list[_TocToken]
 
     # Set by set_output_format().
     output_format: Literal["xhtml", "html"]
