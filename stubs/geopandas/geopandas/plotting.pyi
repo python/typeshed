@@ -29,7 +29,7 @@ def plot_series(
     autolim: bool = True,
     tiles: _Tiles = False,
     attr: str | None = None,
-    add_labels: bool = True,
+    add_labels: bool | None = None,
     *,
     # Extracted from `**style_kwds`
     vmin: FloatInt = ...,
@@ -63,7 +63,7 @@ def plot_dataframe(
     autolim: bool = True,
     tiles: _Tiles = False,
     attr: str | None = None,
-    add_labels: bool = True,
+    add_labels: bool | None = None,
     *,
     # Extracted from `**style_kwds`
     norm: Normalize | None = None,

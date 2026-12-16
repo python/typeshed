@@ -421,24 +421,48 @@ def add_path_resolver(
     Dumper: type[BaseResolver] = ...,
 ) -> None: ...
 
+# A handler may take any one of the node kinds, hence a union of callables rather than a callable
+# taking a union. Without an explicit Loader it is registered on all three loaders.
 @overload
 def add_constructor(
-    tag: str | None, constructor: Callable[[Loader | FullLoader | UnsafeLoader, Node], Incomplete], Loader: None = None
+    tag: str | None,
+    constructor: (
+        Callable[[Loader | FullLoader | UnsafeLoader, ScalarNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, SequenceNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, MappingNode], Incomplete]
+    ),
+    Loader: None = None,
 ) -> None: ...
 @overload
 def add_constructor(
-    tag: str | None, constructor: Callable[[_Constructor, Node], Incomplete], Loader: type[_Constructor]
+    tag: str | None,
+    constructor: (
+        Callable[[_Constructor, ScalarNode], Incomplete]
+        | Callable[[_Constructor, SequenceNode], Incomplete]
+        | Callable[[_Constructor, MappingNode], Incomplete]
+    ),
+    Loader: type[_Constructor],
 ) -> None: ...
 
 @overload
 def add_multi_constructor(
     tag_prefix: str | None,
-    multi_constructor: Callable[[Loader | FullLoader | UnsafeLoader, str, Node], Incomplete],
+    multi_constructor: (
+        Callable[[Loader | FullLoader | UnsafeLoader, str, ScalarNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, str, SequenceNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, str, MappingNode], Incomplete]
+    ),
     Loader: None = None,
 ) -> None: ...
 @overload
 def add_multi_constructor(
-    tag_prefix: str | None, multi_constructor: Callable[[_Constructor, str, Node], Incomplete], Loader: type[_Constructor]
+    tag_prefix: str | None,
+    multi_constructor: (
+        Callable[[_Constructor, str, ScalarNode], Incomplete]
+        | Callable[[_Constructor, str, SequenceNode], Incomplete]
+        | Callable[[_Constructor, str, MappingNode], Incomplete]
+    ),
+    Loader: type[_Constructor],
 ) -> None: ...
 
 @overload
