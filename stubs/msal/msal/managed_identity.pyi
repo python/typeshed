@@ -1,7 +1,7 @@
 from collections import UserDict
 from collections.abc import MutableMapping
 from logging import Logger
-from typing import Any, Final, overload
+from typing import Any, Final, TypedDict, overload
 
 from .oauth2cli.http import _HttpClientLike
 from .throttled_http_client import ThrottledHttpClientBase
@@ -40,6 +40,13 @@ class UserAssignedManagedIdentity(ManagedIdentity):
 class _ThrottledHttpClient(ThrottledHttpClientBase):
     def __init__(self, *args, **kwargs) -> None: ...
 
+class ServiceFabricHttpOptions(TypedDict, total=False):
+    headers: dict[str, str]
+    proxies: dict[str, str]
+    trust_env: bool
+    timeout: float | tuple[float, float]
+    max_retries: int
+
 class ManagedIdentityClient:
     def __init__(
         self,
@@ -49,6 +56,7 @@ class ManagedIdentityClient:
         token_cache: TokenCache | None = None,
         http_cache: MutableMapping[str, Any] | None = None,
         client_capabilities: list[str] | None = None,
+        service_fabric_http_options: ServiceFabricHttpOptions | None = None,
     ) -> None: ...
     def acquire_token_for_client(self, *, resource: str, claims_challenge: str | None = None) -> dict[str, Any]: ...
 
