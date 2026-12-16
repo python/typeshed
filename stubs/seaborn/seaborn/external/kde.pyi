@@ -1,6 +1,6 @@
+from _typeshed import FloatInt
 from collections.abc import Callable
-from typing import Any, Literal, Protocol
-from typing_extensions import TypeAlias
+from typing import Any, Literal, Protocol, TypeAlias, type_check_only
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
@@ -9,6 +9,7 @@ __all__ = ["gaussian_kde"]
 
 # define a "Gaussian KDE" protocol so that we can also pass `scipy.stats.gaussian_kde` to
 # functions that expect it without adding a dependency on scipy
+@type_check_only
 class _GaussianKDELike(Protocol):
     dataset: NDArray[np.float64]
     def __init__(self, dataset: ArrayLike, bw_method: Any | None = ..., weights: ArrayLike | None = ...) -> None: ...
@@ -24,7 +25,7 @@ class _GaussianKDELike(Protocol):
     @property
     def neff(self) -> NDArray[Any]: ...
 
-_Scalar: TypeAlias = float | np.number[Any]
+_Scalar: TypeAlias = FloatInt | np.number[Any]
 _BwMethodType: TypeAlias = Literal["scott", "silverman"] | Callable[[_GaussianKDELike], _Scalar] | _Scalar | None
 
 class gaussian_kde:

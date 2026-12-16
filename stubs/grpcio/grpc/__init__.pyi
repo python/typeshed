@@ -1,11 +1,12 @@
 import abc
 import enum
 import threading
+from _typeshed import FloatInt
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from concurrent import futures
 from types import ModuleType, TracebackType
-from typing import Any, Generic, NoReturn, Protocol, TypeVar, type_check_only
-from typing_extensions import Self, TypeAlias
+from typing import Any, Generic, Protocol, TypeAlias, TypeVar, runtime_checkable, type_check_only
+from typing_extensions import Never, Self
 
 from . import aio as aio
 
@@ -58,15 +59,15 @@ class Future(abc.ABC, Generic[_TFutureValue]):
     @abc.abstractmethod
     def done(self) -> bool: ...
     @abc.abstractmethod
-    def exception(self, timeout: float | None = None) -> Exception | None: ...
+    def exception(self, timeout: FloatInt | None = None) -> Exception | None: ...
     @abc.abstractmethod
-    def result(self, timeout: float | None = None) -> _TFutureValue: ...
+    def result(self, timeout: FloatInt | None = None) -> _TFutureValue: ...
     @abc.abstractmethod
     def running(self) -> bool: ...
 
     # FIXME: unsure of the exact return type here. Is it a traceback.StackSummary?
     @abc.abstractmethod
-    def traceback(self, timeout: float | None = None): ...
+    def traceback(self, timeout: FloatInt | None = None): ...
 
 # Create Client:
 
@@ -76,13 +77,10 @@ def secure_channel(
 ) -> Channel: ...
 
 _Interceptor: TypeAlias = (
-    UnaryUnaryClientInterceptor[_TRequest, _TResponse]
-    | UnaryStreamClientInterceptor[_TRequest, _TResponse]
-    | StreamUnaryClientInterceptor[_TRequest, _TResponse]
-    | StreamStreamClientInterceptor[_TRequest, _TResponse]
+    UnaryUnaryClientInterceptor | UnaryStreamClientInterceptor | StreamUnaryClientInterceptor | StreamStreamClientInterceptor
 )
 
-def intercept_channel(channel: Channel, *interceptors: _Interceptor[_TRequest, _TResponse]) -> Channel: ...
+def intercept_channel(channel: Channel, *interceptors: _Interceptor) -> Channel: ...
 
 # Create Client Credentials:
 
@@ -108,8 +106,8 @@ def composite_channel_credentials(
 
 def server(
     thread_pool: futures.ThreadPoolExecutor,
-    handlers: list[GenericRpcHandler[Any, Any]] | None = None,
-    interceptors: list[ServerInterceptor[Any, Any]] | None = None,
+    handlers: list[GenericRpcHandler] | None = None,
+    interceptors: list[ServerInterceptor] | None = None,
     options: _Options | None = None,
     maximum_concurrent_rpcs: int | None = None,
     compression: Compression | None = None,
@@ -173,7 +171,7 @@ def stream_stream_rpc_method_handler(
 ) -> RpcMethodHandler[_TRequest, _TResponse]: ...
 def method_handlers_generic_handler(
     service: str, method_handlers: dict[str, RpcMethodHandler[Any, Any]]
-) -> GenericRpcHandler[Any, Any]: ...
+) -> GenericRpcHandler: ...
 
 # Channel Ready Future:
 
@@ -264,7 +262,10 @@ class Channel(abc.ABC):
 
 class Server(abc.ABC):
     @abc.abstractmethod
-    def add_generic_rpc_handlers(self, generic_rpc_handlers: Iterable[GenericRpcHandler[Any, Any]]) -> None: ...
+    def add_generic_rpc_handlers(self, generic_rpc_handlers: Iterable[GenericRpcHandler]) -> None: ...
+    def add_registered_method_handlers(
+        self, service_name: str, method_handlers: Mapping[str, RpcMethodHandler[Any, Any]]
+    ) -> None: ...
 
     # Returns an integer port on which server will accept RPC requests.
     @abc.abstractmethod
@@ -278,11 +279,11 @@ class Server(abc.ABC):
 
     # Grace period is in seconds.
     @abc.abstractmethod
-    def stop(self, grace: float | None) -> threading.Event: ...
+    def stop(self, grace: FloatInt | None) -> threading.Event: ...
 
     # Block current thread until the server stops. Returns a bool
     # indicates if the operation times out. Timeout is in seconds.
-    def wait_for_termination(self, timeout: float | None = None) -> bool: ...
+    def wait_for_termination(self, timeout: FloatInt | None = None) -> bool: ...
 
 # Authentication & Authorization Objects:
 
@@ -378,25 +379,13 @@ class ClientCallDetails(abc.ABC):
 @type_check_only
 class _CallFuture(Call, Future[_TResponse], metaclass=abc.ABCMeta): ...
 
-class UnaryUnaryClientInterceptor(abc.ABC, Generic[_TRequest, _TResponse]):
+class UnaryUnaryClientInterceptor(abc.ABC):
+    # This method (not the class) is generic over _TRequest and _TResponse
+    # and the types must satisfy the no-op implementation of
+    # `return continuation(client_call_details, request)`.
     @abc.abstractmethod
     def intercept_unary_unary(
         self,
-        # FIXME: decode these cryptic runes to confirm the typing mystery of
-        # this callable's signature that was left for us by past civilisations:
-        #
-        #     continuation - A function that proceeds with the invocation by
-        #     executing the next interceptor in chain or invoking the actual RPC
-        #     on the underlying Channel. It is the interceptor's responsibility
-        #     to call it if it decides to move the RPC forward. The interceptor
-        #     can use response_future = continuation(client_call_details,
-        #     request) to continue with the RPC. continuation returns an object
-        #     that is both a Call for the RPC and a Future. In the event of RPC
-        #     completion, the return Call-Future's result value will be the
-        #     response message of the RPC. Should the event terminate with non-OK
-        #     status, the returned Call-Future's exception value will be an
-        #     RpcError.
-        #
         continuation: Callable[[ClientCallDetails, _TRequest], _CallFuture[_TResponse]],
         client_call_details: ClientCallDetails,
         request: _TRequest,
@@ -407,7 +396,10 @@ class _CallIterator(Call, Generic[_TResponse], metaclass=abc.ABCMeta):
     def __iter__(self) -> Iterator[_TResponse]: ...
     def __next__(self) -> _TResponse: ...
 
-class UnaryStreamClientInterceptor(abc.ABC, Generic[_TRequest, _TResponse]):
+class UnaryStreamClientInterceptor(abc.ABC):
+    # This method (not the class) is generic over _TRequest and _TResponse
+    # and the types must satisfy the no-op implementation of
+    # `return continuation(client_call_details, request)`.
     @abc.abstractmethod
     def intercept_unary_stream(
         self,
@@ -416,20 +408,26 @@ class UnaryStreamClientInterceptor(abc.ABC, Generic[_TRequest, _TResponse]):
         request: _TRequest,
     ) -> _CallIterator[_TResponse]: ...
 
-class StreamUnaryClientInterceptor(abc.ABC, Generic[_TRequest, _TResponse]):
+class StreamUnaryClientInterceptor(abc.ABC):
+    # This method (not the class) is generic over _TRequest and _TResponse
+    # and the types must satisfy the no-op implementation of
+    # `return continuation(client_call_details, request_iterator)`.
     @abc.abstractmethod
     def intercept_stream_unary(
         self,
-        continuation: Callable[[ClientCallDetails, _TRequest], _CallFuture[_TResponse]],
+        continuation: Callable[[ClientCallDetails, Iterator[_TRequest]], _CallFuture[_TResponse]],
         client_call_details: ClientCallDetails,
         request_iterator: Iterator[_TRequest],
     ) -> _CallFuture[_TResponse]: ...
 
-class StreamStreamClientInterceptor(abc.ABC, Generic[_TRequest, _TResponse]):
+class StreamStreamClientInterceptor(abc.ABC):
+    # This method (not the class) is generic over _TRequest and _TResponse
+    # and the types must satisfy the no-op implementation of
+    # `return continuation(client_call_details, request_iterator)`.
     @abc.abstractmethod
     def intercept_stream_stream(
         self,
-        continuation: Callable[[ClientCallDetails, _TRequest], _CallIterator[_TResponse]],
+        continuation: Callable[[ClientCallDetails, Iterator[_TRequest]], _CallIterator[_TResponse]],
         client_call_details: ClientCallDetails,
         request_iterator: Iterator[_TRequest],
     ) -> _CallIterator[_TResponse]: ...
@@ -439,9 +437,9 @@ class StreamStreamClientInterceptor(abc.ABC, Generic[_TRequest, _TResponse]):
 class ServicerContext(RpcContext, metaclass=abc.ABCMeta):
     # misnamed parameter 'details', does not align with status.proto, where it is called 'message':
     @abc.abstractmethod
-    def abort(self, code: StatusCode, details: str) -> NoReturn: ...
+    def abort(self, code: StatusCode, details: str) -> Never: ...
     @abc.abstractmethod
-    def abort_with_status(self, status: Status) -> NoReturn: ...
+    def abort_with_status(self, status: Status) -> Never: ...
 
     # FIXME: The docs say "A map of strings to an iterable of bytes for each auth property".
     # Does that mean 'bytes' (which is iterable), or 'Iterable[bytes]'?
@@ -489,21 +487,26 @@ class RpcMethodHandler(abc.ABC, Generic[_TRequest, _TResponse]):
 
     stream_stream: Callable[[Iterator[_TRequest], ServicerContext], Iterator[_TResponse]] | None
 
-class HandlerCallDetails(abc.ABC):
+@runtime_checkable
+class HandlerCallDetails(Protocol):
     method: str
     invocation_metadata: _Metadata
 
-class GenericRpcHandler(abc.ABC, Generic[_TRequest, _TResponse]):
+class GenericRpcHandler(abc.ABC):
+    # The return type depends on the handler call details.
     @abc.abstractmethod
-    def service(self, handler_call_details: HandlerCallDetails) -> RpcMethodHandler[_TRequest, _TResponse] | None: ...
+    def service(self, handler_call_details: HandlerCallDetails) -> RpcMethodHandler[Any, Any] | None: ...
 
-class ServiceRpcHandler(GenericRpcHandler[_TRequest, _TResponse], metaclass=abc.ABCMeta):
+class ServiceRpcHandler(GenericRpcHandler, metaclass=abc.ABCMeta):
     @abc.abstractmethod
     def service_name(self) -> str: ...
 
 # Service-Side Interceptor:
 
-class ServerInterceptor(abc.ABC, Generic[_TRequest, _TResponse]):
+class ServerInterceptor(abc.ABC):
+    # This method (not the class) is generic over _TRequest and _TResponse
+    # and the types must satisfy the no-op implementation of
+    # `return continuation(handler_call_details)`.
     @abc.abstractmethod
     def intercept_service(
         self,
@@ -518,7 +521,7 @@ class UnaryUnaryMultiCallable(abc.ABC, Generic[_TRequest, _TResponse]):
     def __call__(
         self,
         request: _TRequest,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         metadata: _Metadata | None = None,
         credentials: CallCredentials | None = None,
         wait_for_ready: bool | None = None,
@@ -528,7 +531,7 @@ class UnaryUnaryMultiCallable(abc.ABC, Generic[_TRequest, _TResponse]):
     def future(
         self,
         request: _TRequest,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         metadata: _Metadata | None = None,
         credentials: CallCredentials | None = None,
         wait_for_ready: bool | None = None,
@@ -538,7 +541,7 @@ class UnaryUnaryMultiCallable(abc.ABC, Generic[_TRequest, _TResponse]):
     def with_call(
         self,
         request: _TRequest,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         metadata: _Metadata | None = None,
         credentials: CallCredentials | None = None,
         wait_for_ready: bool | None = None,
@@ -552,7 +555,7 @@ class UnaryStreamMultiCallable(abc.ABC, Generic[_TRequest, _TResponse]):
     def __call__(
         self,
         request: _TRequest,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         metadata: _Metadata | None = None,
         credentials: CallCredentials | None = None,
         wait_for_ready: bool | None = None,
@@ -564,7 +567,7 @@ class StreamUnaryMultiCallable(abc.ABC, Generic[_TRequest, _TResponse]):
     def __call__(
         self,
         request_iterator: Iterator[_TRequest],
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         metadata: _Metadata | None = None,
         credentials: CallCredentials | None = None,
         wait_for_ready: bool | None = None,
@@ -574,7 +577,7 @@ class StreamUnaryMultiCallable(abc.ABC, Generic[_TRequest, _TResponse]):
     def future(
         self,
         request_iterator: Iterator[_TRequest],
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         metadata: _Metadata | None = None,
         credentials: CallCredentials | None = None,
         wait_for_ready: bool | None = None,
@@ -584,7 +587,7 @@ class StreamUnaryMultiCallable(abc.ABC, Generic[_TRequest, _TResponse]):
     def with_call(
         self,
         request_iterator: Iterator[_TRequest],
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         metadata: _Metadata | None = None,
         credentials: CallCredentials | None = None,
         wait_for_ready: bool | None = None,
@@ -598,7 +601,7 @@ class StreamStreamMultiCallable(abc.ABC, Generic[_TRequest, _TResponse]):
     def __call__(
         self,
         request_iterator: Iterator[_TRequest],
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         metadata: _Metadata | None = None,
         credentials: CallCredentials | None = None,
         wait_for_ready: bool | None = None,

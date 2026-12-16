@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from typing import Final
 
 from reportlab.graphics import shapes
@@ -15,9 +15,8 @@ class PropHolder:
     def dumpProperties(self, prefix: str = "") -> None: ...
 
 class Widget(PropHolder, shapes.UserNode):
-    # TODO: draw should probably be marked abstract
-    def draw(self) -> None: ...
-    def demo(self) -> None: ...
+    def draw(self): ...  # abstract, but not marked as @abstractmethod
+    def demo(self): ...  # abstract, but not marked as @abstractmethod
     def provideNode(self) -> shapes.Shape: ...
     def getBounds(self) -> tuple[float, float, float, float]: ...
 
@@ -26,7 +25,7 @@ class ScaleWidget(Widget):
     y: Incomplete
     contents: Incomplete
     scale: Incomplete
-    def __init__(self, x: int = 0, y: int = 0, scale: float = 1.0, contents=None) -> None: ...
+    def __init__(self, x: int = 0, y: int = 0, scale: FloatInt = 1.0, contents=None) -> None: ...
     def draw(self): ...
 
 class CloneMixin:

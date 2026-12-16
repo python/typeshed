@@ -1,6 +1,9 @@
-from .base import VERSION as VERSION, Component
+from typing import Final
 
-__version__ = VERSION
+from . import icalendar as icalendar, vcard as vcard
+from .base import Component, readComponents as readComponents, readOne as readOne
+
+VERSION: Final[str]
 
 def iCalendar() -> Component: ...
 def vCard() -> Component: ...

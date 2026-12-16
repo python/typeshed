@@ -1,11 +1,12 @@
-from typing import Any, ClassVar, NamedTuple
+from typing import Any, ClassVar, Final, NamedTuple, type_check_only
 from typing_extensions import Self
 
 from docutils.transforms import Transform
 
-__docformat__: str
-__version__: str
+__docformat__: Final = "reStructuredText"
+__version__: Final[str]
 
+@type_check_only
 class _VersionInfo(NamedTuple):
     major: int
     minor: int
@@ -15,12 +16,13 @@ class _VersionInfo(NamedTuple):
     release: bool
 
 class VersionInfo(_VersionInfo):
+    __slots__ = ()
     def __new__(
         cls, major: int = 0, minor: int = 0, micro: int = 0, releaselevel: str = "final", serial: int = 0, release: bool = True
     ) -> Self: ...
 
-__version_info__: VersionInfo
-__version_details__: str
+__version_info__: Final[VersionInfo]
+__version_details__: Final[str]
 
 class ApplicationError(Exception): ...
 class DataError(ApplicationError): ...

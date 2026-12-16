@@ -1,3 +1,4 @@
+from .authorization_request import OpenIDJWTAuthenticationRequest as OpenIDJWTAuthenticationRequest
 from .claims import (
     CodeIDToken as CodeIDToken,
     HybridIDToken as HybridIDToken,
@@ -13,14 +14,17 @@ from .grants import (
     OpenIDToken as OpenIDToken,
 )
 from .models import AuthorizationCodeMixin as AuthorizationCodeMixin
+from .userinfo import UserInfoEndpoint as UserInfoEndpoint
 
 __all__ = [
+    "OpenIDJWTAuthenticationRequest",
     "AuthorizationCodeMixin",
     "IDToken",
     "CodeIDToken",
     "ImplicitIDToken",
     "HybridIDToken",
     "UserInfo",
+    "UserInfoEndpoint",
     "get_claim_cls_by_response_type",
     "OpenIDToken",
     "OpenIDCode",
