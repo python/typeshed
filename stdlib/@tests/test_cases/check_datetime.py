@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta, timezone, tzinfo
 from typing import Any, Union, cast
-from typing_extensions import Never, assert_type
+from typing_extensions import assert_type
 
 UTC: timezone = timezone.utc
 
@@ -31,17 +31,27 @@ assert_type(datetime.fromisoformat("2000-01-01"), Union[datetime[tzinfo], dateti
 
 assert_type(datetime.strptime("", ""), datetime[Any])
 
+
+def check_bare_datetime(a: datetime, b: datetime) -> None:
+    assert_type(a < b, bool)
+    assert_type(a <= b, bool)
+    assert_type(a > b, bool)
+    assert_type(a >= b, bool)
+    assert_type(a - b, timedelta)
+
+
 # Comparisons
 
 assert_type(dt_none < dt_none, bool)
 assert_type(dt_tz < dt_tz, bool)
 assert_type(dt_both < dt_both, bool)
 
-assert_type(dt_none < dt_tz, Never)
-assert_type(dt_tz < dt_none, Never)
 assert_type(dt_both < dt_none, bool)
 assert_type(dt_both < dt_tz, bool)
 assert_type(dt_none < dt_both, bool)
+
+_ = dt_none < dt_tz  # type: ignore
+_ = dt_tz < dt_none  # type: ignore
 
 # Sub
 
@@ -49,12 +59,13 @@ assert_type(dt_none - dt_none, timedelta)
 assert_type(dt_tz - dt_tz, timedelta)
 assert_type(dt_both - dt_both, timedelta)
 
-assert_type(dt_none - dt_tz, Never)
-assert_type(dt_tz - dt_none, Never)
 assert_type(dt_both - dt_none, timedelta)
 assert_type(dt_both - dt_tz, timedelta)
 assert_type(dt_none - dt_both, timedelta)
 assert_type(dt_tz - dt_both, timedelta)
+
+_ = dt_none - dt_tz  # type: ignore
+_ = dt_tz - dt_none  # type: ignore
 
 # Combine
 
