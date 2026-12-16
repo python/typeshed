@@ -19,8 +19,10 @@ def test_constructor(posix: bool) -> None:
     assert_type(shlex.shlex(stream, posix=True).read_token(), Optional[str])
     assert_type(shlex.shlex(stream, posix=posix).get_token(), Optional[str])
 
-    # infile mirrors the type of the infile argument
-    assert_type(shlex.shlex(stream).infile, Optional[str])
+    # infile mirrors the type of the infile argument.
+    # When infile is omitted, it falls back to the type argument's default, str | None.
+    # pyright instead narrows it to None (the runtime default value).
+    assert_type(shlex.shlex(stream).infile, Optional[str])  # pyright: ignore[reportAssertTypeFailure]
     assert_type(shlex.shlex(stream, "spam").infile, str)
     assert_type(shlex.shlex(stream, None).infile, None)
 

@@ -53,7 +53,7 @@ class shlex(Generic[_InfileT, _TokenT_co]):
     def __init__(
         self: shlex[_InfileT, str],  # pyright: ignore[reportInvalidTypeVarUse]  # python/typeshed#11780
         instream: str | _ShlexInstream | None = None,
-        infile: _InfileT = None,  # type: ignore[assignment]  # python/mypy#3737
+        infile: _InfileT = None,  # type: ignore[assignment]  # ty: ignore[invalid-parameter-default]  # python/mypy#3737, astral-sh/ty#592
         posix: Literal[False] = False,
         punctuation_chars: bool | str = False,
     ) -> None: ...
@@ -61,7 +61,7 @@ class shlex(Generic[_InfileT, _TokenT_co]):
     def __init__(
         self: shlex[_InfileT, str | None],  # pyright: ignore[reportInvalidTypeVarUse]  # python/typeshed#11780
         instream: str | _ShlexInstream | None = None,
-        infile: _InfileT = None,  # type: ignore[assignment]  # python/mypy#3737
+        infile: _InfileT = None,  # type: ignore[assignment]  # ty: ignore[invalid-parameter-default]  # python/mypy#3737, astral-sh/ty#592
         posix: bool = False,
         punctuation_chars: bool | str = False,
     ) -> None: ...
