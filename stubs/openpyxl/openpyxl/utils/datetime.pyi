@@ -1,4 +1,4 @@
-from datetime import datetime, time, timedelta as _timedelta
+from datetime import date, datetime, time, timedelta as _timedelta
 from re import Pattern
 from typing import Final, Literal, overload
 
@@ -12,8 +12,13 @@ ISO_FORMAT: Final = "%Y-%m-%dT%H:%M:%SZ"
 ISO_REGEX: Final[Pattern[str]]
 ISO_DURATION: Final[Pattern[str]]
 
-def to_ISO8601(dt): ...
-def from_ISO8601(formatted_string): ...
+def to_ISO8601(dt: date | time) -> str: ...
+
+@overload
+def from_ISO8601(formatted_string: Literal[""] | None) -> None: ...
+@overload
+def from_ISO8601(formatted_string: str) -> date | time | _timedelta | None: ...
+
 def to_excel(dt, epoch=...): ...
 
 @overload
