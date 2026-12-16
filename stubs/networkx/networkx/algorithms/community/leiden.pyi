@@ -10,11 +10,11 @@ __all__ = ["leiden_communities", "leiden_partitions"]
 def leiden_communities(
     G: Graph[_Node],
     weight: str | None = "weight",
-    resolution: float = 1,
+    resolution: float | int = 1,
     max_level: int | None = None,
     seed: int | RandomState | None = None,
 ) -> list[Incomplete]: ...
 @_dispatchable
 def leiden_partitions(
-    G: Graph[_Node], weight: str | None = "weight", resolution: float = 1, seed: int | RandomState | None = None
+    G: Graph[_Node], weight: str | None = "weight", resolution: float | int = 1, seed: int | RandomState | None = None
 ): ...
