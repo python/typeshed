@@ -18,7 +18,7 @@ class Tokenizer:
     ERROR_CODES: Final[tuple[str, ...]]
     TOKEN_ENDERS: Final = ",;}) +-*/^&=><%"
     formula: Incomplete
-    items: Incomplete
+    items: list[Token]
     token_stack: Incomplete
     offset: int
     token: Incomplete
