@@ -421,21 +421,15 @@ def add_path_resolver(
     Dumper: type[BaseResolver] = ...,
 ) -> None: ...
 
-# A handler may take any one of the loaders and node kinds, hence a union of callables
-# rather than a callable taking a union.
+# A handler may take any one of the node kinds, hence a union of callables rather than a callable
+# taking a union. Without an explicit Loader it is registered on all three loaders.
 @overload
 def add_constructor(
     tag: str | None,
     constructor: (
-        Callable[[Loader, ScalarNode], Incomplete]
-        | Callable[[Loader, SequenceNode], Incomplete]
-        | Callable[[Loader, MappingNode], Incomplete]
-        | Callable[[FullLoader, ScalarNode], Incomplete]
-        | Callable[[FullLoader, SequenceNode], Incomplete]
-        | Callable[[FullLoader, MappingNode], Incomplete]
-        | Callable[[UnsafeLoader, ScalarNode], Incomplete]
-        | Callable[[UnsafeLoader, SequenceNode], Incomplete]
-        | Callable[[UnsafeLoader, MappingNode], Incomplete]
+        Callable[[Loader | FullLoader | UnsafeLoader, ScalarNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, SequenceNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, MappingNode], Incomplete]
     ),
     Loader: None = None,
 ) -> None: ...
@@ -454,15 +448,9 @@ def add_constructor(
 def add_multi_constructor(
     tag_prefix: str | None,
     multi_constructor: (
-        Callable[[Loader, str, ScalarNode], Incomplete]
-        | Callable[[Loader, str, SequenceNode], Incomplete]
-        | Callable[[Loader, str, MappingNode], Incomplete]
-        | Callable[[FullLoader, str, ScalarNode], Incomplete]
-        | Callable[[FullLoader, str, SequenceNode], Incomplete]
-        | Callable[[FullLoader, str, MappingNode], Incomplete]
-        | Callable[[UnsafeLoader, str, ScalarNode], Incomplete]
-        | Callable[[UnsafeLoader, str, SequenceNode], Incomplete]
-        | Callable[[UnsafeLoader, str, MappingNode], Incomplete]
+        Callable[[Loader | FullLoader | UnsafeLoader, str, ScalarNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, str, SequenceNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, str, MappingNode], Incomplete]
     ),
     Loader: None = None,
 ) -> None: ...
