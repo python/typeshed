@@ -1,10 +1,10 @@
 import ssl
 import sys
+from _typeshed import FloatInt
 from collections import deque
 from collections.abc import Callable
 from enum import Enum
-from typing import Any, ClassVar, Final, Literal
-from typing_extensions import TypeAlias
+from typing import Any, ClassVar, Final, Literal, TypeAlias
 
 from . import constants, events, futures, protocols, transports
 
@@ -76,7 +76,7 @@ class _SSLProtocolTransport(transports._FlowControlMixin, transports.Transport):
     def get_extra_info(self, name: str, default: Any | None = None) -> dict[str, Any]: ...
     @property
     def _protocol_paused(self) -> bool: ...
-    def write(self, data: bytes | bytearray | memoryview) -> None: ...
+    def write(self, data: bytes | bytearray | memoryview[Any]) -> None: ...  # any memoryview format or shape
     def can_write_eof(self) -> Literal[False]: ...
     if sys.version_info >= (3, 11):
         def get_write_buffer_limits(self) -> tuple[int, int]: ...
@@ -126,7 +126,7 @@ class SSLProtocol(_SSLProtocolBase):
             server_hostname: str | None = None,
             call_connection_made: bool = True,
             ssl_handshake_timeout: int | None = None,
-            ssl_shutdown_timeout: float | None = None,
+            ssl_shutdown_timeout: FloatInt | None = None,
         ) -> None: ...
     else:
         def __init__(

@@ -1,44 +1,48 @@
 from _typeshed import Incomplete
-from collections.abc import Callable, Collection
-from typing_extensions import TypeAlias
+from collections.abc import Collection
+from typing import ClassVar, TypeAlias
 
 from authlib.oauth2 import OAuth2Request
-from authlib.oauth2.rfc6749 import ClientMixin
+from authlib.oauth2.rfc6749.authorization_server import AuthorizationServer
+from authlib.oauth2.rfc6749.hooks import Hookable
+from authlib.oauth2.rfc6749.models import ClientMixin
+from authlib.oauth2.rfc6750.token import _Token
 
 _ServerResponse: TypeAlias = tuple[int, str, list[tuple[str, str]]]
 
-class BaseGrant:
-    TOKEN_ENDPOINT_AUTH_METHODS: Collection[str]
-    GRANT_TYPE: str | None
-    TOKEN_RESPONSE_HEADER: Collection[tuple[str, str]]
-    prompt: Incomplete
+class BaseGrant(Hookable):
+    TOKEN_ENDPOINT_AUTH_METHODS: ClassVar[list[str]]
+    GRANT_TYPE: ClassVar[str | None]
+    TOKEN_RESPONSE_HEADER: ClassVar[list[tuple[str, str]]]
+
+    prompt: str
     redirect_uri: Incomplete
     request: OAuth2Request
-    server: Incomplete
-    def __init__(self, request: OAuth2Request, server) -> None: ...
+    server: AuthorizationServer
+
+    def __init__(self, request: OAuth2Request, server: AuthorizationServer) -> None: ...
     @property
     def client(self): ...
     def generate_token(
         self,
-        user: Incomplete | None = None,
+        user=None,
         scope: str | None = None,
         grant_type: str | None = None,
         expires_in: int | None = None,
         include_refresh_token: bool = True,
-    ) -> dict[str, str | int]: ...
+    ) -> _Token: ...
     def authenticate_token_endpoint_client(self) -> ClientMixin: ...
     def save_token(self, token): ...
     def validate_requested_scope(self) -> None: ...
-    def register_hook(self, hook_type: str, hook: Callable[..., Incomplete]) -> None: ...
-    def execute_hook(self, hook_type: str, *args: object, **kwargs: object) -> None: ...
 
 class TokenEndpointMixin:
-    TOKEN_ENDPOINT_HTTP_METHODS: Incomplete
-    GRANT_TYPE: Incomplete
+    TOKEN_ENDPOINT_HTTP_METHODS: ClassVar[list[str]]
+    GRANT_TYPE: ClassVar[str | None]
+
     @classmethod
-    def check_token_endpoint(cls, request: OAuth2Request): ...
+    def check_token_endpoint(cls, request: OAuth2Request) -> bool: ...
     def validate_token_request(self) -> None: ...
-    def create_token_response(self) -> _ServerResponse: ...
+    def create_token_response(self) -> tuple[int, _Token, list[tuple[str, str]]]: ...
 
 class AuthorizationEndpointMixin:
     RESPONSE_TYPES: Collection[str]
@@ -49,7 +53,7 @@ class AuthorizationEndpointMixin:
     def validate_authorization_redirect_uri(request: OAuth2Request, client: ClientMixin) -> str: ...
     @staticmethod
     def validate_no_multiple_request_parameter(request: OAuth2Request): ...
-    redirect_uri: Incomplete
-    def validate_consent_request(self) -> None: ...
+    redirect_uri: str
+    def validate_consent_request(self) -> str: ...
     def validate_authorization_request(self) -> str: ...
     def create_authorization_response(self, redirect_uri: str, grant_user) -> _ServerResponse: ...

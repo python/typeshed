@@ -1,21 +1,19 @@
 import sys
-from _typeshed import ReadableBuffer
+from _typeshed import FloatInt, ReadableBuffer
 from collections.abc import Mapping, MutableMapping
 from datetime import datetime
 from enum import Enum
-from typing import IO, Any, ClassVar
+from typing import IO, Any, Final
 from typing_extensions import Self
 
 __all__ = ["InvalidFileException", "FMT_XML", "FMT_BINARY", "load", "dump", "loads", "dumps", "UID"]
-if sys.version_info < (3, 9):
-    __all__ += ["readPlist", "writePlist", "readPlistFromBytes", "writePlistToBytes", "Data"]
 
 class PlistFormat(Enum):
     FMT_XML = 1
     FMT_BINARY = 2
 
-FMT_XML = PlistFormat.FMT_XML
-FMT_BINARY = PlistFormat.FMT_BINARY
+FMT_XML: Final = PlistFormat.FMT_XML
+FMT_BINARY: Final = PlistFormat.FMT_BINARY
 if sys.version_info >= (3, 13):
     def load(
         fp: IO[bytes],
@@ -32,31 +30,15 @@ if sys.version_info >= (3, 13):
         aware_datetime: bool = False,
     ) -> Any: ...
 
-elif sys.version_info >= (3, 9):
+else:
     def load(fp: IO[bytes], *, fmt: PlistFormat | None = None, dict_type: type[MutableMapping[str, Any]] = ...) -> Any: ...
     def loads(
         value: ReadableBuffer, *, fmt: PlistFormat | None = None, dict_type: type[MutableMapping[str, Any]] = ...
     ) -> Any: ...
 
-else:
-    def load(
-        fp: IO[bytes],
-        *,
-        fmt: PlistFormat | None = None,
-        use_builtin_types: bool = True,
-        dict_type: type[MutableMapping[str, Any]] = ...,
-    ) -> Any: ...
-    def loads(
-        value: ReadableBuffer,
-        *,
-        fmt: PlistFormat | None = None,
-        use_builtin_types: bool = True,
-        dict_type: type[MutableMapping[str, Any]] = ...,
-    ) -> Any: ...
-
 if sys.version_info >= (3, 13):
     def dump(
-        value: Mapping[str, Any] | list[Any] | tuple[Any, ...] | str | bool | float | bytes | bytearray | datetime,
+        value: Mapping[str, Any] | list[Any] | tuple[Any, ...] | str | bool | FloatInt | bytes | bytearray | datetime,
         fp: IO[bytes],
         *,
         fmt: PlistFormat = ...,
@@ -65,7 +47,7 @@ if sys.version_info >= (3, 13):
         aware_datetime: bool = False,
     ) -> None: ...
     def dumps(
-        value: Mapping[str, Any] | list[Any] | tuple[Any, ...] | str | bool | float | bytes | bytearray | datetime,
+        value: Mapping[str, Any] | list[Any] | tuple[Any, ...] | str | bool | FloatInt | bytes | bytearray | datetime,
         *,
         fmt: PlistFormat = ...,
         skipkeys: bool = False,
@@ -75,7 +57,7 @@ if sys.version_info >= (3, 13):
 
 else:
     def dump(
-        value: Mapping[str, Any] | list[Any] | tuple[Any, ...] | str | bool | float | bytes | bytearray | datetime,
+        value: Mapping[str, Any] | list[Any] | tuple[Any, ...] | str | bool | FloatInt | bytes | bytearray | datetime,
         fp: IO[bytes],
         *,
         fmt: PlistFormat = ...,
@@ -83,24 +65,12 @@ else:
         skipkeys: bool = False,
     ) -> None: ...
     def dumps(
-        value: Mapping[str, Any] | list[Any] | tuple[Any, ...] | str | bool | float | bytes | bytearray | datetime,
+        value: Mapping[str, Any] | list[Any] | tuple[Any, ...] | str | bool | FloatInt | bytes | bytearray | datetime,
         *,
         fmt: PlistFormat = ...,
         skipkeys: bool = False,
         sort_keys: bool = True,
     ) -> bytes: ...
-
-if sys.version_info < (3, 9):
-    def readPlist(pathOrFile: str | IO[bytes]) -> Any: ...
-    def writePlist(value: Mapping[str, Any], pathOrFile: str | IO[bytes]) -> None: ...
-    def readPlistFromBytes(data: ReadableBuffer) -> Any: ...
-    def writePlistToBytes(value: Mapping[str, Any]) -> bytes: ...
-
-if sys.version_info < (3, 9):
-    class Data:
-        data: bytes
-        def __init__(self, data: bytes) -> None: ...
-        __hash__: ClassVar[None]  # type: ignore[assignment]
 
 class UID:
     data: int

@@ -1,5 +1,10 @@
+from _typeshed import FloatInt, Incomplete
+
+from networkx.classes.digraph import DiGraph
 from networkx.classes.graph import Graph, _Node
 from networkx.utils.backends import _dispatchable
+
+__all__ = ["dinitz"]
 
 @_dispatchable
 def dinitz(
@@ -9,5 +14,5 @@ def dinitz(
     capacity: str = "capacity",
     residual: Graph[_Node] | None = None,
     value_only: bool = False,
-    cutoff: float | None = None,
-): ...
+    cutoff: FloatInt | None = None,
+) -> DiGraph[Incomplete]: ...

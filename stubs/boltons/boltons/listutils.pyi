@@ -1,6 +1,6 @@
 from collections.abc import Iterable
-from typing import SupportsIndex, TypeVar
-from typing_extensions import Self, TypeAlias
+from typing import SupportsIndex, TypeAlias, TypeVar
+from typing_extensions import Self
 
 _T = TypeVar("_T")
 
@@ -28,3 +28,5 @@ BList: TypeAlias = BarrelList[_T]
 class SplayList(list[_T]):
     def shift(self, item_index: int, dest_index: int = 0) -> None: ...
     def swap(self, item_index: SupportsIndex, dest_index: SupportsIndex) -> None: ...
+
+__all__ = ["BList", "BarrelList"]
