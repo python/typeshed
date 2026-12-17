@@ -20,8 +20,9 @@ def method_decorator_metaclass(function): ...
 
 class HTMLParser:
     strict: bool
-    tree: Incomplete
-    errors: list[Incomplete]
+    tree: TreeBuilder
+    # (line, column), error code, format values
+    errors: list[tuple[tuple[int, int], str, dict[str, Any]]]
     phases: Incomplete
     def __init__(
         self,
@@ -31,10 +32,11 @@ class HTMLParser:
         debug: bool = False,
     ) -> None: ...
     firstStartTag: bool
-    log: Incomplete
+    # Only filled in debug mode: tokenizer state, phase, processing phase, method, token info
+    log: list[tuple[str, str, str, str, dict[str, Any]]]
     compatMode: str
     container: str
-    innerHTML: Incomplete
+    innerHTML: str | Literal[False]  # the lowercased container name when parsing a fragment
     phase: Incomplete
     lastPhase: Incomplete
     beforeRCDataPhase: Incomplete
@@ -48,7 +50,7 @@ class HTMLParser:
     def mainLoop(self) -> None: ...
     def parse(self, stream: _InputStream, scripting: bool = ..., **kwargs): ...
     def parseFragment(self, stream: _InputStream, *args, **kwargs): ...
-    def parseError(self, errorcode: str = "XXX-undefined-error", datavars=None) -> None: ...
+    def parseError(self, errorcode: str = "XXX-undefined-error", datavars: dict[str, Any] | None = None) -> None: ...
     def adjustMathMLAttributes(self, token: dict[str, Any]) -> None: ...
     def adjustSVGAttributes(self, token: dict[str, Any]) -> None: ...
     def adjustForeignAttributes(self, token: dict[str, Any]) -> None: ...
