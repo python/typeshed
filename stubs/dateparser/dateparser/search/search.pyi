@@ -62,6 +62,7 @@ class _ExactLanguageSearch:
         settings: Settings,
         language: Locale,
         relative_base: datetime.datetime | None = None,
+        quantity_splits_left: int = 8,
     ) -> tuple[list[tuple[DateData, bool]], list[str]]: ...
     def search_parse(
         self, shortname: str, text: str, settings: Settings
