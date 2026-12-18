@@ -351,6 +351,7 @@ class ConfigParser(RawConfigParser):
     def get(
         self, section: _SectionName, option: str, *, raw: bool = False, vars: _Section | None = None, fallback: _T
     ) -> str | _T: ...
+
     # RawConfigParser accepts any value, but ConfigParser raises TypeError for non-strings
     def set(self, section: _SectionName, option: str, value: str | None = None) -> None: ...  # type: ignore[override]
 
