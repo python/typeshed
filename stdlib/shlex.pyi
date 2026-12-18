@@ -2,8 +2,8 @@ import sys
 from collections import deque
 from collections.abc import Iterable
 from io import TextIOWrapper
-from typing import Literal, Protocol, overload, type_check_only
-from typing_extensions import Self, deprecated
+from typing import Generic, Literal, Protocol, overload, type_check_only
+from typing_extensions import Self, TypeVar, deprecated
 
 __all__ = ["shlex", "split", "quote", "join"]
 
@@ -26,8 +26,11 @@ else:
 def join(split_command: Iterable[str]) -> str: ...
 def quote(s: str) -> str: ...
 
-# TODO: Make generic over infile once PEP 696 is implemented.
-class shlex:
+_InfileT = TypeVar("_InfileT", bound=str | None, default=str | None)
+# Type returned by get_token/read_token: EOF is "" by default, and None in POSIX mode.
+_TokenT_co = TypeVar("_TokenT_co", bound=str | None, default=str | None, covariant=True)
+
+class shlex(Generic[_InfileT, _TokenT_co]):
     commenters: str
     wordchars: str
     whitespace: str
@@ -35,26 +38,37 @@ class shlex:
     quotes: str
     escapedquotes: str
     whitespace_split: bool
-    infile: str | None
+    infile: _InfileT
     instream: _ShlexInstream
     source: str
     debug: int
     lineno: int
     token: str
-    filestack: deque[tuple[str | None, _ShlexInstream, int]]
-    eof: str | None
+    filestack: deque[tuple[_InfileT, _ShlexInstream, int]]
+    eof: _TokenT_co
     @property
     def punctuation_chars(self) -> str: ...
+
+    @overload
     def __init__(
-        self,
+        self: shlex[_InfileT, str],  # pyright: ignore[reportInvalidTypeVarUse]  # python/typeshed#11780
         instream: str | _ShlexInstream | None = None,
-        infile: str | None = None,
+        infile: _InfileT = None,  # type: ignore[assignment]  # ty: ignore[invalid-parameter-default]  # python/mypy#3737, astral-sh/ty#592
+        posix: Literal[False] = False,
+        punctuation_chars: bool | str = False,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self: shlex[_InfileT, str | None],  # pyright: ignore[reportInvalidTypeVarUse]  # python/typeshed#11780
+        instream: str | _ShlexInstream | None = None,
+        infile: _InfileT = None,  # type: ignore[assignment]  # ty: ignore[invalid-parameter-default]  # python/mypy#3737, astral-sh/ty#592
         posix: bool = False,
         punctuation_chars: bool | str = False,
     ) -> None: ...
-    def get_token(self) -> str | None: ...
+
+    def get_token(self) -> _TokenT_co: ...
     def push_token(self, tok: str) -> None: ...
-    def read_token(self) -> str | None: ...
+    def read_token(self) -> _TokenT_co: ...
     def sourcehook(self, newfile: str) -> tuple[str, TextIOWrapper] | None: ...
     def push_source(self, newstream: str | _ShlexInstream, newfile: str | None = None) -> None: ...
     def pop_source(self) -> None: ...
