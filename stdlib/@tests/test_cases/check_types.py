@@ -4,7 +4,7 @@ import sys
 import types
 from collections import UserDict
 from typing import Any, Literal, TypeVar
-from typing_extensions import assert_type
+from typing_extensions import Never, assert_type
 
 _T = TypeVar("_T")
 
@@ -85,3 +85,19 @@ if sys.version_info >= (3, 11):
     # Both mypy and pyright special-case this operation,
     # but in different ways, so we just check that no error is emitted:
     _ = union_type[int]
+
+
+# test: `types.FrameLocalsProxyType`
+if sys.version_info >= (3, 15):
+    frame_locals_proxy = types.FrameLocalsProxyType(sys._getframe())
+
+    # The proxy cannot be resized: these two methods are not defined on it at runtime,
+    # so calling them raises AttributeError.
+    def _clear_never_returns() -> None:
+        assert_type(frame_locals_proxy.clear(), Never)
+
+    def _popitem_never_returns() -> None:
+        assert_type(frame_locals_proxy.popitem(), Never)
+
+    _clear_never_returns()
+    _popitem_never_returns()
