@@ -119,6 +119,10 @@ class TestConfig:
     version: VersionString
     platform: Platform
 
+    def should_search(self, directory: Path) -> bool:
+        """Search a directory if the filter selects it, one of its parents or a path inside it."""
+        return any(path == directory or path in directory.parents or directory in path.parents for path in self.filter)
+
 
 def log(args: TestConfig, *varargs: object) -> None:
     if args.verbose >= 2:
@@ -435,7 +439,7 @@ def test_third_party_stubs(args: TestConfig, tempdir: Path) -> TestSummary:
         if spec_matches_path(gitignore_spec, dist_path):
             continue
 
-        if dist_path in args.filter or STUBS_PATH in args.filter or any(dist_path in path.parents for path in args.filter):
+        if args.should_search(dist_path):
             metadata = read_metadata(distribution)
             if not metadata.requires_python.contains(PYTHON_VERSION):
                 msg = (
@@ -494,12 +498,12 @@ def test_typeshed(args: TestConfig, tempdir: Path) -> TestSummary:
     print(f"*** Testing Python {args.version} on {args.platform}")
     summary = TestSummary()
 
-    if STDLIB_PATH in args.filter or any(STDLIB_PATH in path.parents for path in args.filter):
+    if args.should_search(STDLIB_PATH):
         mypy_result, files_checked = test_stdlib(args)
         summary.register_result(mypy_result, files_checked)
         print()
 
-    if STUBS_PATH in args.filter or any(STUBS_PATH in path.parents for path in args.filter):
+    if args.should_search(STUBS_PATH):
         tp_results = test_third_party_stubs(args, tempdir)
         summary.merge(tp_results)
         print()
