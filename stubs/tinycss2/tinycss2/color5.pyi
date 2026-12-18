@@ -6,8 +6,8 @@ from .ast import Node
 
 COLOR_SCHEMES: set[str]
 COLOR_SPACES: set[str]
-D50: tuple[float, float, float]
-D65: tuple[float, float, float]
+D50: tuple[float, int, float]
+D65: tuple[float, int, float]
 
 class Color(color4.Color):
     COLOR_SPACES: set[str] | None

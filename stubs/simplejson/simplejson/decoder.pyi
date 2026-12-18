@@ -1,4 +1,3 @@
-from _typeshed import Incomplete
 from collections.abc import Callable
 from re import Match
 from typing import Any, Literal
@@ -14,11 +13,14 @@ class JSONDecoder:
     strict: bool
     array_hook: Callable[[list[Any]], Any] | None  # transforms a JSON value to an arbitrary value
     # They have many parameters, it might be better to use Protocol:
-    parse_object: Callable[..., tuple[Incomplete, int]]
-    parse_array: Callable[..., tuple[Incomplete, int]]
-    parse_string: Callable[..., tuple[Incomplete, int]]
+    # Any represents the decoded JSON object (dict, or custom value from hook)
+    parse_object: Callable[..., tuple[Any, int]]
+    # Any represents the decoded JSON array (list, or custom value from hook)
+    parse_array: Callable[..., tuple[Any, int]]
+    parse_string: Callable[..., tuple[str, int]]
     memo: dict[Any, Any]
-    scan_once: Callable[[str, int], tuple[bool, int]]
+    # Any represents the decoded JSON value (str, int, float, bool, list, dict, None)
+    scan_once: Callable[[str, int], tuple[Any, int]]
 
     def __init__(
         self,
@@ -32,7 +34,7 @@ class JSONDecoder:
         allow_nan: bool = False,
         array_hook: Callable[[list[Any]], Any] | None = None,  # transforms a JSON value to an arbitrary value
     ) -> None: ...
-    def decode(self, s: str, _w: Callable[[str, int], Match[str]] = ..., _PY3: Literal[True] = True) -> Any: ...
+    def decode(self, s: str | bytes, _w: Callable[[str, int], Match[str]] = ..., _PY3: Literal[True] = True) -> Any: ...
     def raw_decode(
         self, s: str, idx: int = 0, _w: Callable[[str, int], Match[str]] = ..., _PY3: Literal[True] = True
     ) -> tuple[Any, int]: ...

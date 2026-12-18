@@ -1,3 +1,4 @@
+from _typeshed import FloatInt
 from typing import AnyStr
 
 from .base import ContentLine
@@ -45,6 +46,8 @@ class Address:
     one_line: tuple[str, ...]
     def __eq__(self, other: object) -> bool: ...
 
+def isBase64Encoding(encoding: object) -> bool: ...
+
 class VCardTextBehavior(Behavior):
     allowGroup: bool
     base64string: str
@@ -70,6 +73,12 @@ class FN(VCardTextBehavior):
     name: str
     description: str
 
+class Nickname(VCardTextBehavior):
+    name: str
+    description: str
+    @classmethod
+    def encode(cls, line: ContentLine) -> None: ...
+
 class Label(VCardTextBehavior):
     name: str
     description: str
@@ -77,7 +86,7 @@ class Label(VCardTextBehavior):
 class GEO(VCardBehavior): ...
 
 wacky_apple_photo_serialize: bool
-REALLY_LARGE: float
+REALLY_LARGE: FloatInt
 
 class Photo(VCardTextBehavior):
     name: str
@@ -89,6 +98,7 @@ class Photo(VCardTextBehavior):
 
 def toListOrString(string: str) -> str | list[str]: ...
 def splitFields(string: str) -> list[str | list[str]]: ...
+def splitComponents(string: str) -> list[str]: ...
 def toList(stringOrList: AnyStr | list[AnyStr]) -> list[AnyStr]: ...
 def serializeFields(obj, order=None): ...
 

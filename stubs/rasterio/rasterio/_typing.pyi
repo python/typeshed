@@ -57,7 +57,7 @@ _OGRGeometry: TypeAlias = Any  # noqa: Y047
 
 # Scalar or arbitrarily nested list of scalars; used by helpers that
 # recurse into sequences while preserving the nesting depth.
-_NestedScalar: TypeAlias = float | list[_NestedScalar]  # noqa: Y047
+_NestedScalar: TypeAlias = float | int | list[_NestedScalar]  # noqa: Y047
 
 # fsspec-style opener forwarded to `rasterio.open(opener=...)`:
 # `(path: str, mode: str) -> file-like`.
