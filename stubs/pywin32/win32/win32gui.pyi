@@ -31,7 +31,7 @@ def CallWindowProc(wndproc, hwnd: int, msg, wparam, lparam, /): ...
 def CascadeWindows(
     hwndObject: _win32typing.PyHANDLE | int | None,
     how: int,
-    rectObject: _win32typing.PyRECT | tuple[int, int, int, int] | int | None = None,
+    rectObject: _win32typing.PyRECT | int | None = None,
     childrenObject: tuple[_win32typing.PyHANDLE | int, ...] | None = None,
     /,
 ) -> int: ...
@@ -337,7 +337,7 @@ def ExtTextOut(
     _int: int,
     _int1: int,
     _int2: int,
-    rect: _win32typing.PyRECT | tuple[int, int, int, int] | None,
+    rect: _win32typing.PyRECT | None,
     string: str,
     _tuple: tuple[int, ...] | None = None,
     /,
