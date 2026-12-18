@@ -2679,6 +2679,18 @@ class SERVICE_FAILURE_ACTIONS:
 class SERVICE_STATUS:
     def __getitem__(self, i: int, /) -> int: ...
 
+@type_check_only
+class SERVICE_STATUS_PROCESS(TypedDict):
+    ServiceType: int
+    CurrentState: int
+    ControlsAccepted: int
+    Win32ExitCode: int
+    ServiceSpecificExitCode: int
+    CheckPoint: int
+    WaitHint: int
+    ProcessId: int
+    ServiceFlags: int
+
 class TRACKMOUSEEVENT: ...
 class WIN32_FIND_DATA: ...
 
