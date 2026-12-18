@@ -57,8 +57,8 @@ class YAML:
     default_flow_style: bool | None
     comment_handling: int | None
     max_depth: int
-    Emitter: type[Emitter | CEmitter]
-    Parser: type[Parser | CParser]
+    Emitter: type[_Emitter | CEmitter]
+    Parser: type[_Parser | CParser]
     Composer: type[Composer]
     stream: None
     canonical: bool | None

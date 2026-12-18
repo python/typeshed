@@ -3,7 +3,7 @@ from collections.abc import Callable, Iterator
 from datetime import date, datetime
 from typing import Any, Final
 
-from configobj import ConfigObj as _ConfigObj  # type: ignore[import-not-found, import-untyped]  # pyright: ignore[reportMissingImports]  # ty:ignore[unresolved-import]  # pyrefly: ignore [missing-import]
+from configobj import ConfigObj as _ConfigObj  # type: ignore[import-not-found, import-untyped]  # pyright: ignore[reportMissingImports]  # ty:ignore[import-not-found]  # pyrefly: ignore [missing-import]
 
 from .compat import _ReadStream
 from .main import _YAMLObject
