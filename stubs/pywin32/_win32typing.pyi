@@ -2681,11 +2681,8 @@ class SERVICE_FAILURE_ACTIONS:
     @property
     def Actions(self): ...
 
-class SERVICE_STATUS:
-    def __getitem__(self, i: int, /) -> int: ...
-
-class TRACKMOUSEEVENT: ...
-
+SERVICE_STATUS: TypeAlias = tuple[int, int, int, int, int, int, int]
+TRACKMOUSEEVENT: TypeAlias = tuple[int, int, int]
 WIN32_FIND_DATA: TypeAlias = tuple[int, TimeType, TimeType, TimeType, int, int, int, int, str, str]
 
 class connection:
