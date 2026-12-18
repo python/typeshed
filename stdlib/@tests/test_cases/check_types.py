@@ -3,6 +3,7 @@ from __future__ import annotations
 import sys
 import types
 from collections import UserDict
+from collections.abc import MutableMapping
 from typing import Any, Literal, TypeVar
 from typing_extensions import assert_type
 
@@ -60,6 +61,13 @@ class DCAtest:
     @foo.deleter
     def foo(self) -> None:
         self._value = None
+
+
+# test: `types.FrameType.f_locals` (see #14584)
+frame_locals = sys._getframe().f_locals
+assert_type(dict(frame_locals), dict[str, Any])
+frame_locals["key"] = 1
+assert_type(frame_locals, MutableMapping[str, Any])
 
 
 # check that NotImplemented is treated as an "Any"
