@@ -1,4 +1,4 @@
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterator
 from typing import Literal
 
 from .ast import Node
@@ -12,7 +12,7 @@ class Color:
     def __eq__(self, other: object) -> bool: ...
     def to(self, space: str) -> Color: ...
 
-def parse_color(input: str | Iterable[Node]) -> Color | Literal["currentcolor"] | None: ...
+def parse_color(input: str | Node) -> Color | Literal["currentcolor"] | None: ...
 
 COLOR_SPACES: set[str]
 D50: tuple[float, int, float]
