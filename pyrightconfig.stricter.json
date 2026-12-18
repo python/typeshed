@@ -27,6 +27,7 @@
         "stubs/Authlib",
         "stubs/aws-xray-sdk",
         "stubs/behave",
+        "stubs/biopandas",
         "stubs/boltons",
         "stubs/braintree",
         "stubs/cffi",
