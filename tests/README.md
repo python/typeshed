@@ -206,12 +206,12 @@ but missing from the stub. However, this behaviour can be disabled using the
 `--ignore-missing-stub` option.
 
 If a distribution has `ignore-missing-stub = true` in the `[tool.stubtest]` section of its
-`tests/METADATA.toml` file, `stubtest_third_party.py` will test that distribution with the
+`METADATA.toml` file, `stubtest_third_party.py` will test that distribution with the
 `--ignore-missing-stub` option. This indicates that the stubs for this distribution are
 considered "incomplete".
 
 You can help make typeshed's stubs more complete by removing
-`ignore-missing-stub = true` from the `tests/METADATA.toml` file for a
+`ignore-missing-stub = true` from the `METADATA.toml` file for a
 third-party stubs distribution, running stubtest, and then adding things that
 stubtest reports to be missing to the stub. However, note that not *everything*
 that stubtest reports to be missing should necessarily be added to the stub.
@@ -234,6 +234,52 @@ mypy-plugins-config = { "django-stubs" = { "django_settings_module" = "@tests.dj
 For Django stubs specifically, you'll need to create a `django_settings.py` file in your `@tests` directory
 that contains the Django settings required by the plugin. This file will be referenced by the plugin
 configuration to properly validate Django-specific types during stubtest execution.
+
+## Debugging stubtest failures
+
+Start with the Python version and platform of the failing job. For a third-party
+package, compare the versions in the job's `pip freeze` output with yours.
+You can keep the test environment to inspect the package stubtest imported.
+For example, to investigate a failure in `toml`, run
+
+```bash
+python tests/stubtest_third_party.py --keep-tmp-dir toml
+```
+
+Start the Python interpreter in the printed virtual environment and run
+`import inspect, toml` followed by `print(inspect.signature(toml.load))`.
+If stubtest reports a different parameter name, check whether callers can pass
+it by keyword. If they can, use the runtime name in the stub. If the parameter
+is positional-only, mark it with `/` in the stub.
+
+For a standard library module, run
+[stubtest](https://mypy.readthedocs.io/en/stable/stubtest.html) directly to
+see the errors **before** typeshed's allowlists are applied.
+
+```bash
+python -m mypy.stubtest --custom-typeshed-dir . configparser
+```
+
+For example, stubtest reports that `configparser.SectionProxy.getint` is
+missing at runtime. Compare the class with an instance.
+
+```pycon
+>>> from configparser import ConfigParser, SectionProxy
+>>> hasattr(SectionProxy, "getint")
+False
+>>> ConfigParser({"port": "8000"})["DEFAULT"].getint("port")
+8000
+```
+
+`SectionProxy.__init__` adds the method to each instance. Removing it from the
+stub would break valid calls, so we list `configparser.SectionProxy.getint` in
+[the common allowlist](../stdlib/@tests/stubtest_allowlists/common.txt).
+
+When a mismatch is unavoidable, allowlist the specific name, explain why in a
+comment, and use the narrowest applicable platform or version file. Review
+each name suggested by `--generate-allowlist` first. If an entry is unused,
+check whether other Python versions or platforms still need it. Remove it or
+move it to a more specific file, then rerun the relevant typeshed script.
 
 ## typecheck\_typeshed.py
 
