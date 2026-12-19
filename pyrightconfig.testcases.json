@@ -4,6 +4,13 @@
     "include": [
         "**/@tests/test_cases",
     ],
+    "executionEnvironments": [
+        {
+            // django-stubs installs types-PyYAML, which can shadow the stubs under test.
+            "root": "stubs/PyYAML/@tests/test_cases",
+            "extraPaths": ["stubs/PyYAML"],
+        },
+    ],
     "typeCheckingMode": "strict",
     // Extra strict settings
     "reportImplicitStringConcatenation": "error",
