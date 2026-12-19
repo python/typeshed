@@ -37,7 +37,8 @@ _DataValidationOperator: TypeAlias = Literal[
 
 @type_check_only
 class _HasCoordinate(Protocol):
-    coordinate: str | CellRange
+    @property
+    def coordinate(self) -> str | CellRange: ...
 
 def collapse_cell_addresses(cells, input_ranges=()): ...
 def expand_cell_ranges(range_string): ...
