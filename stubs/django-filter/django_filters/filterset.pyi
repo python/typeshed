@@ -6,6 +6,7 @@ from typing import Any, ClassVar
 from django.db import models
 from django.db.models import Model, QuerySet
 from django.forms import Form
+from django.forms.utils import ErrorDict
 from django.http import HttpRequest, QueryDict
 
 from .filters import Filter
@@ -57,7 +58,7 @@ class BaseFilterSet:
     ) -> None: ...
     def is_valid(self) -> bool: ...
     @property
-    def errors(self) -> dict[str, list[str]]: ...
+    def errors(self) -> ErrorDict: ...
     def filter_queryset(self, queryset: QuerySet[Any]) -> QuerySet[Any]: ...  # Works with any model type
     @property
     def qs(self) -> QuerySet[Any]: ...  # Filtered queryset of any model
