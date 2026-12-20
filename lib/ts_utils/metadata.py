@@ -395,10 +395,9 @@ def update_metadata(distribution: str, **new_values: object) -> dict[str, object
             data = cast(dict[str, object], tomlkit.load(f))
     except FileNotFoundError:
         raise NoSuchStubError(f"Typeshed has no stubs for {distribution!r}!") from None
-    data.update(new_values)
-    for key in list(data.keys()):
-        new_key = key.replace("_", "-")
-        data[new_key] = data.pop(key)
+    # Re-inserting existing keys separates them from their TOML comments.
+    for key, value in new_values.items():
+        data[key.replace("_", "-")] = value
     with path.open("w", encoding="UTF-8") as f:
         tomlkit.dump(data, f)
     return data

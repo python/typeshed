@@ -258,6 +258,10 @@ class ErrorCodes:
         UnsupportedGrantType: Final = "93805"
 
     class Verification:
+        class ExternalVault:
+            StatusWithPreviousMastercardTransactionLinkIdIsInvalid: Final = "942205"
+            PreviousMastercardTransactionLinkIdIsInvalid: Final = "942206"
+
         ThreeDSecureAuthenticationIdIsInvalid: Final = "942196"
         ThreeDSecureAuthenticationIdDoesntMatchNonceThreeDSecureAuthentication: Final = "942198"
         ThreeDSecureTransactionPaymentMethodDoesntMatchThreeDSecureAuthenticationPaymentMethod: Final = "942197"
@@ -457,6 +461,7 @@ class ErrorCodes:
             IdToRemoveIsInvalid: Final = "92025"
 
     class Transaction:
+        OriginalTransactionNotSurcharged: Final = "97605"
         AmountCannotBeNegative: Final = "81501"
         AmountDoesNotMatch3DSecureAmount: Final = "91585"
         AmountIsInvalid: Final = "81503"
@@ -615,7 +620,11 @@ class ErrorCodes:
         UsBankAccountNonceMustBePlaidVerified: Final = "915171"
         UsBankAccountNotVerified: Final = "915172"
 
+        CannotReverseAtThisTime: Final = "915282"
+
         class ExternalVault:
+            StatusWithPreviousMastercardTransactionLinkIdIsInvalid: Final = "915278"
+            PreviousMastercardTransactionLinkIdIsInvalid: Final = "915279"
             StatusIsInvalid: Final = "915175"
             StatusWithPreviousNetworkTransactionIdIsInvalid: Final = "915177"
             CardTypeIsInvalid: Final = "915178"

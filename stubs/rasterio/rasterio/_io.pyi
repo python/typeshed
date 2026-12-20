@@ -21,8 +21,8 @@ def _gdal_typename(dt: DTypeLike) -> str: ...
 def _get_gdal_dtype(type_name: DTypeLike) -> int: ...
 def _boundless_vrt_doc(
     src_dataset: DatasetBase,
-    nodata: float | None = None,
-    background: float | None = None,
+    nodata: float | int | None = None,
+    background: float | int | None = None,
     hidenodata: bool = False,
     width: int | None = None,
     height: int | None = None,
@@ -31,15 +31,15 @@ def _boundless_vrt_doc(
     resampling: Resampling = ...,
 ) -> str: ...
 def sample_gen(
-    dataset: DatasetBase, xy: Sequence[tuple[float, float]], indexes: Indexes | None = None, masked: bool = False
+    dataset: DatasetBase, xy: Sequence[tuple[float | int, float | int]], indexes: Indexes | None = None, masked: bool = False
 ) -> Iterator[NDArray[Any]]: ...
 
 class Statistics:
-    min: float
-    max: float
-    mean: float
-    std: float
-    def __init__(self, min: float, max: float, mean: float, std: float) -> None: ...
+    min: float | int
+    max: float | int
+    mean: float | int
+    std: float | int
+    def __init__(self, min: float | int, max: float | int, mean: float | int, std: float | int) -> None: ...
 
 class DatasetReaderBase(DatasetBase):
     def read(
@@ -72,7 +72,7 @@ class DatasetReaderBase(DatasetBase):
         resampling: Resampling = ...,
     ) -> NDArray[Any]: ...
     def sample(
-        self, xy: Sequence[tuple[float, float]], indexes: Indexes | None = None, masked: bool = False
+        self, xy: Sequence[tuple[float | int, float | int]], indexes: Indexes | None = None, masked: bool = False
     ) -> Iterator[NDArray[Any]]: ...
     def stats(self, *, indexes: Indexes | None = None, approx: bool = False) -> list[Statistics]: ...
     @deprecated("DatasetReaderBase.statistics() will be removed in 2.0.0; please switch to stats().")
@@ -117,7 +117,7 @@ class DatasetWriterBase(DatasetReaderBase):
         crs: CRSInput | None = None,
         transform: Affine | None = None,
         dtype: DTypeLike | None = None,
-        nodata: float | None = None,
+        nodata: float | int | None = None,
         gcps: Sequence[GroundControlPoint] | None = None,
         rpcs: RPC | None = None,
         sharing: bool = False,
@@ -165,7 +165,7 @@ class BufferedDatasetWriterBase(DatasetWriterBase):
         crs: CRSInput | None = None,
         transform: Affine | None = None,
         dtype: DTypeLike | None = None,
-        nodata: float | None = None,
+        nodata: float | int | None = None,
         gcps: Sequence[GroundControlPoint] | None = None,
         rpcs: RPC | None = None,
         sharing: bool = False,
