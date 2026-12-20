@@ -1,9 +1,8 @@
-# TODO: check these entries
-authlib.jose.drafts._jwe_enc_cryptodome
-
 # Are set to `None` by default, initialized later:
 authlib.jose.drafts._jwe_algorithms.ECDH1PUAlgorithm.description
 authlib.jose.drafts._jwe_algorithms.ECDH1PUAlgorithm.name
+authlib.jose.drafts._jwe_enc_cryptodome.XC20PEncAlgorithm.description
+authlib.jose.drafts._jwe_enc_cryptodome.XC20PEncAlgorithm.name
 authlib.jose.drafts._jwe_enc_cryptography.C20PEncAlgorithm.description
 authlib.jose.drafts._jwe_enc_cryptography.C20PEncAlgorithm.name
 authlib.jose.rfc7518.jwe_algs.AESAlgorithm.description
@@ -42,8 +41,4 @@ authlib.oidc.core.grants.implicit.OpenIDImplicitGrant.validate_consent_request
 
 # Exclude integrations dirs
 # Failed to import, getting ModuleNotFoundError for third-party libs:
-authlib.integrations.django_client.*
-authlib.integrations.django_oauth1.*
-authlib.integrations.django_oauth2.*
 authlib.integrations.sqla_oauth2.*
-authlib.integrations.starlette_client.*

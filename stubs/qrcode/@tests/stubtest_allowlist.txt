@@ -16,7 +16,10 @@ qrcode\.image\.base\.BaseImage\.(drawrect|new_image|save)
 
 # The implementation sets this attribute to None on the class but instances
 # always set this to a PIL image instance.
-qrcode\.image\.styles\.moduledrawers\.(pil\.)?CircleModuleDrawer.circle
+qrcode\.image\.styles\.moduledrawers\.(pil\.)?(Gapped)?CircleModuleDrawer.circle
 
 # Leaked loop counter
 qrcode.base.i
+
+# Importing the CLI entry point calls main() and exits.
+qrcode\.__main__

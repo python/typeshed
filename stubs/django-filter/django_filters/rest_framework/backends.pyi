@@ -32,4 +32,5 @@ class DjangoFilterBackend:
     def filter_queryset(
         self, request: HttpRequest, queryset: QuerySet[_Model, _Row], view: _APIView
     ) -> QuerySet[_Model, _Row]: ...
-    def to_html(self, request: HttpRequest, queryset: QuerySet[Any], view: _APIView) -> str: ...  # Renders form for any model
+    # Renders form for any model
+    def to_html(self, request: HttpRequest, queryset: QuerySet[Any], view: _APIView) -> str | None: ...

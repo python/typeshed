@@ -1,6 +1,7 @@
 version = "26.2.*"
 upstream-repository = "https://github.com/carltongibson/django-filter/"
 dependencies = ["django-stubs>=6.0.8"]
+optional-dependencies = ["djangorestframework-stubs"]
 
 [tool.stubtest]
 mypy-plugins = ["mypy_django_plugin.main"]

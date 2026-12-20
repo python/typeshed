@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from collections.abc import Callable, Collection, Hashable, Iterable
 from typing import Literal, TypeAlias, TypeVar, overload
 
@@ -34,15 +34,15 @@ def to_pandas_adjacency(
     nodelist: _Axes[_Node] | None = None,
     dtype: numpy.dtype[Incomplete] | None = None,
     order: numpy._OrderCF = None,
-    multigraph_weight: Callable[[list[float]], float] = ...,
+    multigraph_weight: Callable[[list[FloatInt]], float] = ...,
     weight: str = "weight",
-    nonedge: float = 0.0,
+    nonedge: FloatInt = 0.0,
 ) -> _DataFrame: ...
 
 @overload
-def from_pandas_adjacency(df: _DataFrame, create_using: type[_G]) -> _G: ...
+def from_pandas_adjacency(df: _DataFrame, create_using: type[_G], *, nonedge: object = 0) -> _G: ...
 @overload
-def from_pandas_adjacency(df: _DataFrame, create_using: None = None) -> Graph[Incomplete]: ...
+def from_pandas_adjacency(df: _DataFrame, create_using: None = None, *, nonedge: object = 0) -> Graph[Incomplete]: ...
 
 @_dispatchable
 def to_pandas_edgelist(
@@ -104,16 +104,38 @@ def to_numpy_array(
     nodelist: Collection[_Node] | None = None,
     dtype: numpy.dtype[Incomplete] | None = None,
     order: numpy._OrderCF = None,
-    multigraph_weight: Callable[[list[float]], float] = ...,
+    multigraph_weight: Callable[[list[FloatInt]], float] = ...,
     weight: str = "weight",
-    nonedge: float = 0.0,
+    nonedge: FloatInt = 0.0,
 ) -> numpy.ndarray[Incomplete, numpy.dtype[Incomplete]]: ...
 
 @overload
 def from_numpy_array(
-    A: numpy.ndarray[Incomplete, Incomplete], parallel_edges: bool = False, create_using: None = None
+    A: numpy.ndarray[Incomplete, Incomplete],
+    parallel_edges: bool = False,
+    create_using: None = None,
+    edge_attr: str | None = "weight",
+    *,
+    nodelist: Iterable[Incomplete] | None = None,
+    nonedge: object = 0,
 ) -> Graph[Incomplete]: ...
 @overload
-def from_numpy_array(A: numpy.ndarray[Incomplete, Incomplete], parallel_edges: bool = False, *, create_using: type[_G]) -> _G: ...
+def from_numpy_array(
+    A: numpy.ndarray[Incomplete, Incomplete],
+    parallel_edges: bool = False,
+    *,
+    create_using: type[_G],
+    edge_attr: str | None = "weight",
+    nodelist: Iterable[Incomplete] | None = None,
+    nonedge: object = 0,
+) -> _G: ...
 @overload
-def from_numpy_array(A: numpy.ndarray[Incomplete, Incomplete], parallel_edges: bool, create_using: type[_G]) -> _G: ...
+def from_numpy_array(
+    A: numpy.ndarray[Incomplete, Incomplete],
+    parallel_edges: bool,
+    create_using: type[_G],
+    edge_attr: str | None = "weight",
+    *,
+    nodelist: Iterable[Incomplete] | None = None,
+    nonedge: object = 0,
+) -> _G: ...

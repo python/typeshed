@@ -13,6 +13,8 @@ from . import (
     treeprocessors as _treeprocessors,
 )
 from .extensions import Extension
+from .extensions.toc import _TocToken
+from .inlinepatterns import DelimiterProcessor
 from .util import HtmlStash, Registry
 
 __all__ = ["Markdown", "markdown", "markdownFromFile"]
@@ -20,35 +22,49 @@ __all__ = ["Markdown", "markdown", "markdownFromFile"]
 logger: Logger
 
 class Markdown:
+    doc_tag: ClassVar[str]
+    output_formats: ClassVar[dict[Literal["xhtml", "html"], Callable[[Element], str]]]
+
+    last_run: float
+    tab_length: int
+    ESCAPED_CHARS: list[str]
+    block_level_elements: list[str]
+    registeredExtensions: list[Extension]
+    stripTopLevelTags: bool
+    delimiters: DelimiterProcessor | None
+
+    # Set by build_parser().
     preprocessors: Registry[_preprocessors.Preprocessor]
+    parser: blockparser.BlockParser
     inlinePatterns: Registry[inlinepatterns.Pattern]
     treeprocessors: Registry[_treeprocessors.Treeprocessor]
     postprocessors: Registry[_postprocessors.Postprocessor]
-    parser: blockparser.BlockParser
+
+    references: dict[str, tuple[str, str | None]]
     htmlStash: HtmlStash
-    output_formats: ClassVar[dict[Literal["xhtml", "html"], Callable[[Element], str]]]
+
+    # Set when the toc extension is enabled.
+    toc: str
+    toc_tokens: list[_TocToken]
+
+    # Set by set_output_format().
     output_format: Literal["xhtml", "html"]
     serializer: Callable[[Element], str]
-    tab_length: int
-    block_level_elements: list[str]
-    registeredExtensions: list[Extension]
-    ESCAPED_CHARS: list[str]
-    doc_tag: ClassVar[str]
-    stripTopLevelTags: bool
+
     def __init__(
         self,
         *,
         extensions: Sequence[str | Extension] | None = ...,
         extension_configs: Mapping[str, Mapping[str, Any]] | None = ...,
-        output_format: Literal["xhtml", "html"] | None = ...,
+        output_format: str = ...,
         tab_length: int | None = ...,
     ) -> None: ...
     def build_parser(self) -> Self: ...
-    def registerExtensions(self, extensions: Sequence[Extension | str], configs: Mapping[str, dict[str, Any]]) -> Self: ...
+    def registerExtensions(self, extensions: Sequence[Extension | str], configs: Mapping[str, Mapping[str, Any]]) -> Self: ...
     def build_extension(self, ext_name: str, configs: Mapping[str, Any]) -> Extension: ...
     def registerExtension(self, extension: Extension) -> Self: ...
     def reset(self) -> Self: ...
-    def set_output_format(self, format: Literal["xhtml", "html"]) -> Self: ...
+    def set_output_format(self, format: str) -> Self: ...
     def is_block_level(self, tag: object) -> bool: ...
     def convert(self, source: str) -> str: ...
     def convertFile(
@@ -60,7 +76,7 @@ def markdown(
     *,
     extensions: Sequence[str | Extension] | None = ...,
     extension_configs: Mapping[str, Mapping[str, Any]] | None = ...,
-    output_format: Literal["xhtml", "html"] | None = ...,
+    output_format: str = ...,
     tab_length: int | None = ...,
 ) -> str: ...
 def markdownFromFile(
@@ -70,6 +86,6 @@ def markdownFromFile(
     encoding: str | None = ...,
     extensions: Sequence[str | Extension] | None = ...,
     extension_configs: Mapping[str, Mapping[str, Any]] | None = ...,
-    output_format: Literal["xhtml", "html"] | None = ...,
+    output_format: str = ...,
     tab_length: int | None = ...,
 ) -> None: ...
