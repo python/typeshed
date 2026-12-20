@@ -2,11 +2,17 @@ import asyncio
 from _typeshed import Incomplete
 from asyncio import StreamReader, StreamWriter
 from signal import Signals
-from typing import ClassVar
+from typing import ClassVar, TypedDict, type_check_only
 
 from gunicorn.config import Config
 from gunicorn.dirty.worker import DirtyWorker
 from gunicorn.glogging import Logger as GLogger
+
+@type_check_only
+class _DirtyAppSpec(TypedDict):
+    import_path: str
+    worker_count: int | None
+    original_spec: str
 
 class DirtyArbiter:
     SIGNALS: ClassVar[list[Signals]]
@@ -20,15 +26,15 @@ class DirtyArbiter:
     socket_path: str
     workers: dict[int, DirtyWorker]
     worker_sockets: dict[int, str]
-    worker_connections: dict[int, tuple[Incomplete, Incomplete]]
+    worker_connections: dict[int, tuple[StreamReader, StreamWriter]]
     worker_queues: dict[int, asyncio.Queue[Incomplete]]
     worker_consumers: dict[int, asyncio.Task[None]]
     worker_age: int
     alive: bool
     num_workers: int
-    app_specs: dict[str, dict[Incomplete, Incomplete]]
-    app_worker_map: dict[str, set[Incomplete]]
-    worker_app_map: dict[int, list[Incomplete]]
+    app_specs: dict[str, _DirtyAppSpec]
+    app_worker_map: dict[str, set[int]]
+    worker_app_map: dict[int, list[str]]
     stash_tables: dict[str, dict[Incomplete, Incomplete]]
 
     def __init__(self, cfg: Config, log: GLogger, socket_path: str | None = None, pidfile: str | None = None) -> None: ...
