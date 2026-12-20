@@ -26,6 +26,11 @@ class InvalidRequestMethod(ParseException):
 
     def __init__(self, method: str) -> None: ...
 
+class ExpectationFailed(ParseException):
+    expect: str
+
+    def __init__(self, expect: str) -> None: ...
+
 class InvalidHTTPVersion(ParseException):
     version: str | tuple[int, int]
 
@@ -47,27 +52,38 @@ class InvalidHeaderName(ParseException):
 
     def __init__(self, hdr: str) -> None: ...
 
+class InvalidResponseHeader(InvalidHeader): ...
+class InvalidResponseHeaderName(InvalidHeaderName): ...
+
 class UnsupportedTransferCoding(ParseException):
     hdr: str
     code: int
 
     def __init__(self, hdr: str) -> None: ...
 
-class InvalidChunkSize(IOError):
+class InvalidChunkSize(ParseException):
     data: bytes
+    code: int
 
     def __init__(self, data: bytes) -> None: ...
 
-class ChunkMissingTerminator(IOError):
+class ChunkMissingTerminator(ParseException):
     term: bytes
+    code: int
 
     def __init__(self, term: bytes) -> None: ...
 
+class InvalidChunkExtension(ParseException):
+    reason: str
+    code: int
+
+    def __init__(self, reason: str) -> None: ...
+
 class LimitRequestLine(ParseException):
     size: int
-    max_size: int
+    max_size: int | None
 
-    def __init__(self, size: int, max_size: int) -> None: ...
+    def __init__(self, size: int, max_size: int | None = None) -> None: ...
 
 class LimitRequestHeaders(ParseException):
     msg: str
@@ -80,6 +96,12 @@ class InvalidProxyLine(ParseException):
 
     def __init__(self, line: str) -> None: ...
 
+class InvalidProxyHeader(ParseException):
+    msg: str
+    code: int
+
+    def __init__(self, msg: str) -> None: ...
+
 class ForbiddenProxyRequest(ParseException):
     host: str
     code: int
@@ -87,3 +109,7 @@ class ForbiddenProxyRequest(ParseException):
     def __init__(self, host: str) -> None: ...
 
 class InvalidSchemeHeaders(ParseException): ...
+
+class InvalidH2CPreface(ParseException):
+    data: bytes
+    def __init__(self, data: bytes) -> None: ...
