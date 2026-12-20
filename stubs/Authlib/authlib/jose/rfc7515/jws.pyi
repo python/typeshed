@@ -7,6 +7,7 @@ from .models import JWSAlgorithm, JWSObject
 class JsonWebSignature:
     REGISTERED_HEADER_PARAMETER_NAMES: frozenset[str]
     MAX_CONTENT_LENGTH: int
+    MAX_SIGNATURES: int
     ALGORITHMS_REGISTRY: dict[str, JWSAlgorithm]
     def __init__(self, algorithms=None, private_headers=None) -> None: ...
     @classmethod
