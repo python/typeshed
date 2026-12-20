@@ -89,69 +89,77 @@ assert_type(d_str.get("key", int_value), str | int)
 # Now with context!
 result: str
 result = d_any["key"]
-result = d_any.get("key")  # type: ignore[assignment]
-result = d_any.get("key", None)  # type: ignore[assignment]
+result = d_any.get("key")  # type: ignore  # type: ignore[unused-ignore]
+result = d_any.get("key", None)  # type: ignore[arg-type]
 result = d_any.get("key", any_value)  # OK
 result = d_any.get("key", str_value)  # OK
-result = d_any.get("key", int_value)  # type: ignore[assignment]
+result = d_any.get("key", int_value)  # type: ignore[arg-type]
 
 result = d_str["key"]
-result = d_str.get("key")  # type: ignore[assignment]
-result = d_str.get("key", None)  # type: ignore[assignment]
+result = d_str.get("key")  # type: ignore  # type: ignore[unused-ignore]
+result = d_str.get("key", None)  # type: ignore[arg-type]
 result = d_str.get("key", any_value)
 result = d_str.get("key", str_value)
 result = d_str.get("key", int_value)  # type: ignore[arg-type]
 
 
-# Return values also make things weird
-
-# Pyright doesn't have a version of no-any-return,
-# and mypy doesn't have a type: ignore that pyright will ignore.
-# def test1() -> str:
-#     return d_any["key"]  # mypy: ignore[no-any-return]
+def test1() -> str:
+    # yields Any
+    return d_any["key"]  # mypy: ignore[no-any-return]
 
 
 def test2() -> str:
-    return d_any.get("key")  # type: ignore[return-value]
+    # yields Any | None
+    return d_any.get("key")  # type: ignore  # type: ignore[unused-ignore]
 
 
-# def test3() -> str:
-#     return d_any.get("key", None)  # mypy: ignore[no-any-return]
-#
-#
-# def test4() -> str:
-#     return d_any.get("key", any_value)  # mypy: ignore[no-any-return]
-#
-#
-# def test5() -> str:
-#     return d_any.get("key", str_value)  # mypy: ignore[no-any-return]
-#
-#
-# def test6() -> str:
-#     return d_any.get("key", int_value)  # mypy: ignore[no-any-return]
+def test3() -> str:
+    # yields Any | None
+    return d_any.get("key", None)  # type: ignore  # type: ignore[unused-ignore]
+
+
+def test4() -> str:
+    # yields Any
+    return d_any.get("key", any_value)  # mypy: ignore[no-any-return]
+
+
+def test5() -> str:
+    # yields Any | str
+    return d_any.get("key", str_value)
+
+
+def test6() -> str:
+    # yields Any | int
+    return d_any.get("key", int_value)  # type: ignore
 
 
 def test7() -> str:
+    # yields str
     return d_str["key"]
 
 
 def test8() -> str:
-    return d_str.get("key")  # type: ignore[return-value]
+    # yields str | None
+    return d_str.get("key")  # type: ignore  # type: ignore[unused-ignore]
 
 
 def test9() -> str:
-    return d_str.get("key", None)  # type: ignore[return-value]
+    # yields str | None
+    return d_str.get("key", None)  # type: ignore[arg-type]
 
 
 def test10() -> str:
-    return d_str.get("key", any_value)  # mypy: ignore[no-any-return]
+    # yields str | Any
+    return d_str.get("key", any_value)
 
 
 def test11() -> str:
+    # yields str
     return d_str.get("key", str_value)
 
 
 def test12() -> str:
+    # yields str | int
     return d_str.get("key", int_value)  # type: ignore[arg-type]
 
 
