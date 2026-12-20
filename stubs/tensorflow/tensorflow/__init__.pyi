@@ -1,19 +1,21 @@
 import abc
-from _typeshed import Incomplete, Unused
+from _typeshed import FloatInt, Incomplete, Unused
 from abc import ABC, ABCMeta, abstractmethod
-from builtins import bool as _bool
+from builtins import bool as _bool, slice as _slice
 from collections.abc import Callable, Generator, Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from enum import Enum
 from types import TracebackType
-from typing import Any, Generic, Literal, ParamSpec, TypeAlias, TypeVar, overload
+from typing import Any, Generic, Literal, ParamSpec, TypeAlias, TypeVar, overload, type_check_only
 from typing_extensions import Self
 
 from google.protobuf.message import Message
 from tensorflow import (
     data as data,
+    debugging as debugging,
     experimental as experimental,
     feature_column as feature_column,
+    image as image,
     initializers as initializers,
     io as io,
     keras as keras,
@@ -26,12 +28,15 @@ from tensorflow._aliases import (
     AnyArray,
     DTypeLike,
     IntArray,
+    IntTensorCompatible,
     RaggedTensorLike,
     ScalarTensorCompatible,
     ShapeLike,
+    Signature,
     Slice,
     SparseTensorCompatible,
     TensorCompatible,
+    TensorLike,
     UIntTensorCompatible,
 )
 from tensorflow.autodiff import GradientTape as GradientTape
@@ -88,7 +93,6 @@ from tensorflow.sparse import SparseTensor as SparseTensor
 # run quickly into many places where type system is not strong enough today.
 # So shape typing is probably not worth doing anytime soon.
 class Tensor:
-    def __init__(self, op: Operation, value_index: int, dtype: DType) -> None: ...
     def consumers(self) -> list[Incomplete]: ...
     @property
     def shape(self) -> TensorShape: ...
@@ -148,6 +152,7 @@ class VariableAggregation(Enum):
     MEAN = 2
     ONLY_FIRST_REPLICA = 3
 
+@type_check_only
 class _VariableMetaclass(type): ...
 
 # Variable class in intent/documentation is a Tensor. In implementation there's
@@ -184,21 +189,22 @@ class RaggedTensor(metaclass=ABCMeta):
     def from_sparse(cls, st_input: SparseTensor, name: str | None = None, row_splits_dtype: DTypeLike = ...) -> RaggedTensor: ...
     def to_sparse(self, name: str | None = None) -> SparseTensor: ...
     def to_tensor(
-        self, default_value: float | str | None = None, name: str | None = None, shape: ShapeLike | None = None
+        self, default_value: FloatInt | str | None = None, name: str | None = None, shape: ShapeLike | None = None
     ) -> Tensor: ...
-    def __add__(self, other: RaggedTensor | float, name: str | None = None) -> RaggedTensor: ...
-    def __radd__(self, other: RaggedTensor | float, name: str | None = None) -> RaggedTensor: ...
-    def __sub__(self, other: RaggedTensor | float, name: str | None = None) -> RaggedTensor: ...
-    def __mul__(self, other: RaggedTensor | float, name: str | None = None) -> RaggedTensor: ...
-    def __rmul__(self, other: RaggedTensor | float, name: str | None = None) -> RaggedTensor: ...
-    def __floordiv__(self, other: RaggedTensor | float, name: str | None = None) -> RaggedTensor: ...
-    def __truediv__(self, other: RaggedTensor | float, name: str | None = None) -> RaggedTensor: ...
+    def __add__(self, other: RaggedTensor | FloatInt, name: str | None = None) -> RaggedTensor: ...
+    def __radd__(self, other: RaggedTensor | FloatInt, name: str | None = None) -> RaggedTensor: ...
+    def __sub__(self, other: RaggedTensor | FloatInt, name: str | None = None) -> RaggedTensor: ...
+    def __mul__(self, other: RaggedTensor | FloatInt, name: str | None = None) -> RaggedTensor: ...
+    def __rmul__(self, other: RaggedTensor | FloatInt, name: str | None = None) -> RaggedTensor: ...
+    def __floordiv__(self, other: RaggedTensor | FloatInt, name: str | None = None) -> RaggedTensor: ...
+    def __truediv__(self, other: RaggedTensor | FloatInt, name: str | None = None) -> RaggedTensor: ...
     def __getitem__(self, slice_spec: Slice | tuple[Slice, ...]) -> RaggedTensor: ...
     def __getattr__(self, name: str) -> Incomplete: ...
 
 class Operation:
-    def __init__(
-        self,
+    @classmethod
+    def from_node_def(
+        cls,
         node_def,
         g: Graph,
         # isinstance is used so can not be Sequence/Iterable.
@@ -208,7 +214,7 @@ class Operation:
         input_types: Iterable[DType] | None = None,
         original_op: Operation | None = None,
         op_def=None,
-    ) -> None: ...
+    ) -> Operation: ...
     @property
     def inputs(self) -> list[Tensor]: ...
     @property
@@ -234,7 +240,7 @@ class TensorShape(metaclass=ABCMeta):
     @overload
     def __getitem__(self, key: int) -> int | None: ...
     @overload
-    def __getitem__(self, key: slice) -> TensorShape: ...
+    def __getitem__(self, key: _slice) -> TensorShape: ...
 
     def __iter__(self) -> Iterator[int | None]: ...
     def __len__(self) -> int: ...
@@ -255,13 +261,13 @@ class Graph:
     def __getattr__(self, name: str) -> Incomplete: ...
 
 class IndexedSlices(metaclass=ABCMeta):
-    def __init__(self, values: Tensor, indices: Tensor, dense_shape: None | Tensor = None) -> None: ...
+    def __init__(self, values: Tensor, indices: Tensor, dense_shape: Tensor | None = None) -> None: ...
     @property
     def values(self) -> Tensor: ...
     @property
     def indices(self) -> Tensor: ...
     @property
-    def dense_shape(self) -> None | Tensor: ...
+    def dense_shape(self) -> Tensor | None: ...
     @property
     def shape(self) -> TensorShape: ...
     @property
@@ -375,6 +381,8 @@ class RaggedTensorSpec(TypeSpec[struct_pb2.TypeSpecProto]):
     @classmethod
     def from_value(cls, value: RaggedTensor) -> Self: ...
 
+newaxis: None
+
 def convert_to_tensor(
     value: TensorCompatible | IndexedSlices,
     dtype: DTypeLike | None = None,
@@ -399,6 +407,7 @@ def squeeze(
 @overload
 def squeeze(input: RaggedTensor, axis: int | tuple[int, ...] | list[int], name: str | None = None) -> RaggedTensor: ...
 
+def slice(input_: TensorCompatible, begin: IntTensorCompatible, size: IntTensorCompatible, name: str | None = None) -> Tensor: ...
 def split(
     value: TensorCompatible,
     num_or_size_splits: int | TensorCompatible,
@@ -406,6 +415,7 @@ def split(
     num: int | None = None,
     name: str | None = "split",
 ) -> list[Tensor]: ...
+def stack(values: TensorCompatible, axis: int = 0, name: str | None = "stack") -> Tensor: ...
 def tensor_scatter_nd_update(
     tensor: TensorCompatible, indices: TensorCompatible, updates: TensorCompatible, name: str | None = None
 ) -> Tensor: ...
@@ -442,6 +452,36 @@ def ones_like(
 ) -> RaggedTensor: ...
 
 def reshape(tensor: TensorCompatible, shape: ShapeLike | Tensor, name: str | None = None) -> Tensor: ...
+def reverse(tensor: TensorCompatible, axis: IntTensorCompatible, name: str | None = None) -> Tensor: ...
+
+_ElemT = TypeVar("_ElemT", bound=TensorLike)
+_RetT = TypeVar("_RetT", bound=TensorLike)
+
+@overload
+def map_fn(
+    fn: Callable[[_ElemT], _RetT],
+    elems: _ElemT,
+    dtype: DTypeLike | None = None,
+    parallel_iterations: int | None = None,
+    back_prop: _bool = True,
+    swap_memory: _bool = False,
+    infer_shape: _bool = True,
+    name: str | None = None,
+    fn_output_signature: Signature | None = None,
+) -> _RetT: ...
+@overload
+def map_fn(
+    fn: Callable[[Tensor], _RetT],
+    elems: TensorCompatible,
+    dtype: DTypeLike | None = None,
+    parallel_iterations: int | None = None,
+    back_prop: _bool = True,
+    swap_memory: _bool = False,
+    infer_shape: _bool = True,
+    name: str | None = None,
+    fn_output_signature: Signature | None = None,
+) -> _RetT: ...
+
 def pad(
     tensor: TensorCompatible,
     paddings: Tensor | IntArray | Iterable[Iterable[int]],
@@ -467,4 +507,11 @@ def clip_by_value(
     t: Tensor | IndexedSlices, clip_value_min: TensorCompatible, clip_value_max: TensorCompatible, name: str | None = None
 ) -> Tensor: ...
 def tile(input: RaggedTensorLike, multiples: Tensor | Sequence[int], name: str | None = None) -> Tensor: ...
+def range(
+    start: int | Tensor,
+    limit: int | Tensor | None = None,
+    delta: int | Tensor = 1,
+    dtype: DTypeLike | None = None,
+    name: str | None = "range",
+) -> Tensor: ...
 def __getattr__(name: str): ...  # incomplete module
