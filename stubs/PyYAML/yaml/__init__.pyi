@@ -1,6 +1,7 @@
+from _typeshed import Incomplete
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from re import Pattern
-from typing import Any, TypeVar, overload
+from typing import Final, TypeVar, overload
 
 from . import resolver as resolver  # Help mypy a bit; this is implied by loader and dumper
 from .constructor import BaseConstructor
@@ -8,7 +9,7 @@ from .cyaml import *
 from .cyaml import _CLoader
 from .dumper import *
 from .dumper import _Inf
-from .emitter import _WriteStream
+from .emitter import _WriteStream, _YAMLObject
 from .error import *
 from .events import *
 from .loader import *
@@ -23,36 +24,50 @@ _T = TypeVar("_T")
 _Constructor = TypeVar("_Constructor", bound=BaseConstructor)
 _Representer = TypeVar("_Representer", bound=BaseRepresenter)
 
-__with_libyaml__: bool
-__version__: str
+__with_libyaml__: Final[bool]
+__version__: Final[str]
 
 def warnings(settings=None): ...
-def scan(stream, Loader: type[_Loader | _CLoader] = ...): ...
-def parse(stream, Loader: type[_Loader | _CLoader] = ...): ...
-def compose(stream, Loader: type[_Loader | _CLoader] = ...): ...
-def compose_all(stream, Loader: type[_Loader | _CLoader] = ...): ...
-def load(stream: _ReadStream, Loader: type[_Loader | _CLoader]) -> Any: ...
-def load_all(stream: _ReadStream, Loader: type[_Loader | _CLoader]) -> Iterator[Any]: ...
-def full_load(stream: _ReadStream) -> Any: ...
-def full_load_all(stream: _ReadStream) -> Iterator[Any]: ...
-def safe_load(stream: _ReadStream) -> Any: ...
-def safe_load_all(stream: _ReadStream) -> Iterator[Any]: ...
-def unsafe_load(stream: _ReadStream) -> Any: ...
-def unsafe_load_all(stream: _ReadStream) -> Iterator[Any]: ...
+def scan(stream: _ReadStream, Loader: type[_Loader | _CLoader] = ...) -> Iterator[Token]: ...
+def parse(stream: _ReadStream, Loader: type[_Loader | _CLoader] = ...) -> Iterator[Event]: ...
+def compose(stream: _ReadStream, Loader: type[_Loader | _CLoader] = ...) -> Node | None: ...
+def compose_all(stream: _ReadStream, Loader: type[_Loader | _CLoader] = ...) -> Iterator[Node]: ...
+def load(stream: _ReadStream, Loader: type[_Loader | _CLoader]) -> _YAMLObject: ...
+def load_all(stream: _ReadStream, Loader: type[_Loader | _CLoader]) -> Iterator[_YAMLObject]: ...
+def full_load(stream: _ReadStream) -> _YAMLObject: ...
+def full_load_all(stream: _ReadStream) -> Iterator[_YAMLObject]: ...
+def safe_load(stream: _ReadStream) -> _YAMLObject: ...
+def safe_load_all(stream: _ReadStream) -> Iterator[_YAMLObject]: ...
+def unsafe_load(stream: _ReadStream) -> _YAMLObject: ...
+def unsafe_load_all(stream: _ReadStream) -> Iterator[_YAMLObject]: ...
+
+@overload
 def emit(
-    events,
-    stream: _WriteStream[Any] | None = None,
+    events: Iterable[Event],
+    stream: _WriteStream[_YAMLObject],
     Dumper=...,
     canonical: bool | None = None,
     indent: int | None = None,
     width: int | _Inf | None = None,
     allow_unicode: bool | None = None,
     line_break: str | None = None,
-): ...
+) -> None: ...
+@overload
+def emit(
+    events: Iterable[Event],
+    stream: None = None,
+    Dumper=...,
+    canonical: bool | None = None,
+    indent: int | None = None,
+    width: int | _Inf | None = None,
+    allow_unicode: bool | None = None,
+    line_break: str | None = None,
+) -> str: ...
+
 @overload
 def serialize_all(
-    nodes,
-    stream: _WriteStream[Any],
+    nodes: Iterable[Node],
+    stream: _WriteStream[_YAMLObject],
     Dumper=...,
     *,
     canonical: bool | None = None,
@@ -68,7 +83,7 @@ def serialize_all(
 ) -> None: ...
 @overload
 def serialize_all(
-    nodes,
+    nodes: Iterable[Node],
     stream: None = None,
     Dumper=...,
     *,
@@ -85,7 +100,7 @@ def serialize_all(
 ) -> str: ...
 @overload
 def serialize_all(
-    nodes,
+    nodes: Iterable[Node],
     stream: None = None,
     Dumper=...,
     *,
@@ -100,10 +115,11 @@ def serialize_all(
     version: tuple[int, int] | None = None,
     tags: Mapping[str, str] | None = None,
 ) -> bytes: ...
+
 @overload
 def serialize(
-    node,
-    stream: _WriteStream[Any],
+    node: Node,
+    stream: _WriteStream[_YAMLObject],
     Dumper=...,
     *,
     canonical: bool | None = None,
@@ -119,7 +135,7 @@ def serialize(
 ) -> None: ...
 @overload
 def serialize(
-    node,
+    node: Node,
     stream: None = None,
     Dumper=...,
     *,
@@ -136,7 +152,7 @@ def serialize(
 ) -> str: ...
 @overload
 def serialize(
-    node,
+    node: Node,
     stream: None = None,
     Dumper=...,
     *,
@@ -151,10 +167,11 @@ def serialize(
     version: tuple[int, int] | None = None,
     tags: Mapping[str, str] | None = None,
 ) -> bytes: ...
+
 @overload
 def dump_all(
-    documents: Iterable[Any],
-    stream: _WriteStream[Any],
+    documents: Iterable[_YAMLObject],
+    stream: _WriteStream[_YAMLObject],
     Dumper=...,
     *,
     default_style: str | None = None,
@@ -173,7 +190,7 @@ def dump_all(
 ) -> None: ...
 @overload
 def dump_all(
-    documents: Iterable[Any],
+    documents: Iterable[_YAMLObject],
     stream: None = None,
     Dumper=...,
     *,
@@ -193,7 +210,7 @@ def dump_all(
 ) -> str: ...
 @overload
 def dump_all(
-    documents: Iterable[Any],
+    documents: Iterable[_YAMLObject],
     stream: None = None,
     Dumper=...,
     *,
@@ -211,10 +228,11 @@ def dump_all(
     tags: Mapping[str, str] | None = None,
     sort_keys: bool = True,
 ) -> bytes: ...
+
 @overload
 def dump(
-    data: Any,
-    stream: _WriteStream[Any],
+    data: _YAMLObject,
+    stream: _WriteStream[_YAMLObject],
     Dumper=...,
     *,
     default_style: str | None = None,
@@ -233,7 +251,7 @@ def dump(
 ) -> None: ...
 @overload
 def dump(
-    data: Any,
+    data: _YAMLObject,
     stream: None = None,
     Dumper=...,
     *,
@@ -253,7 +271,7 @@ def dump(
 ) -> str: ...
 @overload
 def dump(
-    data: Any,
+    data: _YAMLObject,
     stream: None = None,
     Dumper=...,
     *,
@@ -271,10 +289,11 @@ def dump(
     tags: Mapping[str, str] | None = None,
     sort_keys: bool = True,
 ) -> bytes: ...
+
 @overload
 def safe_dump_all(
-    documents: Iterable[Any],
-    stream: _WriteStream[Any],
+    documents: Iterable[_YAMLObject],
+    stream: _WriteStream[_YAMLObject],
     *,
     default_style: str | None = None,
     default_flow_style: bool | None = False,
@@ -292,7 +311,7 @@ def safe_dump_all(
 ) -> None: ...
 @overload
 def safe_dump_all(
-    documents: Iterable[Any],
+    documents: Iterable[_YAMLObject],
     stream: None = None,
     *,
     default_style: str | None = None,
@@ -311,7 +330,7 @@ def safe_dump_all(
 ) -> str: ...
 @overload
 def safe_dump_all(
-    documents: Iterable[Any],
+    documents: Iterable[_YAMLObject],
     stream: None = None,
     *,
     default_style: str | None = None,
@@ -328,10 +347,11 @@ def safe_dump_all(
     tags: Mapping[str, str] | None = None,
     sort_keys: bool = True,
 ) -> bytes: ...
+
 @overload
 def safe_dump(
-    data: Any,
-    stream: _WriteStream[Any],
+    data: _YAMLObject,
+    stream: _WriteStream[_YAMLObject],
     *,
     default_style: str | None = None,
     default_flow_style: bool | None = False,
@@ -349,7 +369,7 @@ def safe_dump(
 ) -> None: ...
 @overload
 def safe_dump(
-    data: Any,
+    data: _YAMLObject,
     stream: None = None,
     *,
     default_style: str | None = None,
@@ -368,7 +388,7 @@ def safe_dump(
 ) -> str: ...
 @overload
 def safe_dump(
-    data: Any,
+    data: _YAMLObject,
     stream: None = None,
     *,
     default_style: str | None = None,
@@ -385,38 +405,71 @@ def safe_dump(
     tags: Mapping[str, str] | None = None,
     sort_keys: bool = True,
 ) -> bytes: ...
+
 def add_implicit_resolver(
     tag: str,
     regexp: Pattern[str],
-    first: Iterable[Any] | None = None,
+    first: Iterable[Incomplete] | None = None,
     Loader: type[BaseResolver] | None = None,
     Dumper: type[BaseResolver] = ...,
 ) -> None: ...
 def add_path_resolver(
     tag: str,
-    path: Iterable[Any],
-    kind: type[Any] | None = None,
+    path: Iterable[Incomplete],
+    kind: type | None = None,
     Loader: type[BaseResolver] | None = None,
     Dumper: type[BaseResolver] = ...,
 ) -> None: ...
+
+# A handler may take any one of the node kinds, hence a union of callables rather than a callable
+# taking a union. Without an explicit Loader it is registered on all three loaders.
 @overload
 def add_constructor(
-    tag: str, constructor: Callable[[Loader | FullLoader | UnsafeLoader, Node], Any], Loader: None = None
+    tag: str | None,
+    constructor: (
+        Callable[[Loader | FullLoader | UnsafeLoader, ScalarNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, SequenceNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, MappingNode], Incomplete]
+    ),
+    Loader: None = None,
 ) -> None: ...
 @overload
-def add_constructor(tag: str, constructor: Callable[[_Constructor, Node], Any], Loader: type[_Constructor]) -> None: ...
+def add_constructor(
+    tag: str | None,
+    constructor: (
+        Callable[[_Constructor, ScalarNode], Incomplete]
+        | Callable[[_Constructor, SequenceNode], Incomplete]
+        | Callable[[_Constructor, MappingNode], Incomplete]
+    ),
+    Loader: type[_Constructor],
+) -> None: ...
+
 @overload
 def add_multi_constructor(
-    tag_prefix: str, multi_constructor: Callable[[Loader | FullLoader | UnsafeLoader, str, Node], Any], Loader: None = None
+    tag_prefix: str | None,
+    multi_constructor: (
+        Callable[[Loader | FullLoader | UnsafeLoader, str, ScalarNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, str, SequenceNode], Incomplete]
+        | Callable[[Loader | FullLoader | UnsafeLoader, str, MappingNode], Incomplete]
+    ),
+    Loader: None = None,
 ) -> None: ...
 @overload
 def add_multi_constructor(
-    tag_prefix: str, multi_constructor: Callable[[_Constructor, str, Node], Any], Loader: type[_Constructor]
+    tag_prefix: str | None,
+    multi_constructor: (
+        Callable[[_Constructor, str, ScalarNode], Incomplete]
+        | Callable[[_Constructor, str, SequenceNode], Incomplete]
+        | Callable[[_Constructor, str, MappingNode], Incomplete]
+    ),
+    Loader: type[_Constructor],
 ) -> None: ...
+
 @overload
 def add_representer(data_type: type[_T], representer: Callable[[Dumper, _T], Node]) -> None: ...
 @overload
 def add_representer(data_type: type[_T], representer: Callable[[_Representer, _T], Node], Dumper: type[_Representer]) -> None: ...
+
 @overload
 def add_multi_representer(data_type: type[_T], multi_representer: Callable[[Dumper, _T], Node]) -> None: ...
 @overload
@@ -428,10 +481,11 @@ class YAMLObjectMetaclass(type):
     def __init__(cls, name, bases, kwds) -> None: ...
 
 class YAMLObject(metaclass=YAMLObjectMetaclass):
-    yaml_loader: Any
-    yaml_dumper: Any
-    yaml_tag: Any
-    yaml_flow_style: Any
+    __slots__ = ()
+    yaml_loader: Incomplete
+    yaml_dumper: Incomplete
+    yaml_tag: Incomplete
+    yaml_flow_style: Incomplete
     @classmethod
     def from_yaml(cls, loader, node): ...
     @classmethod

@@ -1,6 +1,5 @@
-from _typeshed import ConvertibleToFloat, ConvertibleToInt, Incomplete, Unused
-from typing import ClassVar, Literal
-from typing_extensions import TypeAlias
+from _typeshed import ConvertibleToFloat, ConvertibleToInt, Unused
+from typing import ClassVar, Literal, TypeAlias
 
 from openpyxl.descriptors.base import Bool, Float, Integer, NoneSet, Set, String, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
@@ -61,7 +60,7 @@ class SheetView(Serialisable):
     zoomScalePageLayoutView: Integer[Literal[True]]
     zoomToFit: Bool[Literal[True]]
     workbookViewId: Integer[Literal[True]]
-    selection: Incomplete
+    selection: Sequence[list[Selection]]
     pane: Typed[Pane, Literal[True]]
     def __init__(
         self,
@@ -85,7 +84,7 @@ class SheetView(Serialisable):
         zoomScalePageLayoutView: ConvertibleToInt | None = None,
         zoomToFit: _ConvertibleToBool | None = None,
         workbookViewId: ConvertibleToInt | None = 0,
-        selection: Incomplete | None = None,
+        selection: list[Selection] | tuple[Selection, ...] | None = None,
         pane: Pane | None = None,
     ) -> None: ...
 

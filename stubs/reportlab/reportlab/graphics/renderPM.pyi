@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from typing import IO, Final
 
 from reportlab.graphics.renderbase import Renderer
@@ -9,7 +9,7 @@ __version__: Final[str]
 
 def Color2Hex(c): ...
 def CairoColor(c): ...
-def draw(drawing: Drawing, canvas: Canvas, x: float, y: float, showBoundary=...) -> None: ...
+def draw(drawing: Drawing, canvas: Canvas, x: FloatInt, y: FloatInt, showBoundary=...) -> None: ...
 
 class _PMRenderer(Renderer):
     def pop(self) -> None: ...
@@ -27,39 +27,38 @@ class _PMRenderer(Renderer):
     def drawString(self, stringObj) -> None: ...
     def drawPath(self, path): ...
 
-BEZIER_ARC_MAGIC: float
+BEZIER_ARC_MAGIC: FloatInt
 
 class PMCanvas:
     ctm: Incomplete
     def __init__(
-        self,
-        w,
-        h,
-        dpi: int = 72,
-        bg: int = 16777215,
-        configPIL: Incomplete | None = None,
-        backend: Incomplete | None = None,
-        backendFmt: str = "RGB",
+        self, w, h, dpi: int = 72, bg: int = 16777215, configPIL=None, backend=None, backendFmt: str = "RGB"
     ) -> None: ...
     def toPIL(self): ...
-    def saveToFile(self, fn, fmt: Incomplete | None = None): ...
+    def saveToFile(self, fn, fmt=None): ...
     def saveToString(self, fmt: str = "GIF"): ...
-    def setFont(self, fontName, fontSize, leading: Incomplete | None = None) -> None: ...
+    def setFont(self, fontName, fontSize, leading=None) -> None: ...
     def __setattr__(self, name, value) -> None: ...
     def __getattr__(self, name): ...
     def fillstrokepath(self, stroke: int = 1, fill: int = 1) -> None: ...
     def bezierArcCCW(self, cx, cy, rx, ry, theta0, theta1): ...
     def addEllipsoidalArc(self, cx, cy, rx, ry, ang1, ang2) -> None: ...
     def drawCentredString(
-        self, x: float, y: float, text: str, text_anchor: str = "middle", direction: str | None = None, shaping: bool = False
+        self,
+        x: FloatInt,
+        y: FloatInt,
+        text: str,
+        text_anchor: str = "middle",
+        direction: str | None = None,
+        shaping: bool = False,
     ) -> None: ...
-    def drawRightString(self, text: str, x: float, y: float, direction: str | None = None) -> None: ...
+    def drawRightString(self, text: str, x: FloatInt, y: FloatInt, direction: str | None = None) -> None: ...
     def drawString(
         self,
-        x: float,
-        y: float,
+        x: FloatInt,
+        y: FloatInt,
         text: str,
-        _fontInfo: Incomplete | None = None,
+        _fontInfo=None,
         text_anchor: str = "left",
         direction: str | None = None,
         shaping: bool = False,
@@ -83,31 +82,31 @@ class PMCanvas:
     def setLineJoin(self, join) -> None: ...
     strokeWidth: Incomplete
     def setLineWidth(self, width) -> None: ...
-    def stringWidth(self, text, fontName: Incomplete | None = None, fontSize: Incomplete | None = None): ...
+    def stringWidth(self, text, fontName=None, fontSize=None): ...
 
 def drawToPMCanvas(
     d: Drawing,
-    dpi: float = 72,
+    dpi: float | int = 72,
     bg: int = 0xFFFFFF,
-    configPIL: Incomplete | None = None,
+    configPIL=None,
     showBoundary=...,
     backend="rlPyCairo",
     backendFmt: str = "RGB",
 ): ...
 def drawToPIL(
     d: Drawing,
-    dpi: float = 72,
+    dpi: float | int = 72,
     bg: int = 0xFFFFFF,
-    configPIL: Incomplete | None = None,
+    configPIL=None,
     showBoundary=...,
     backend="rlPyCairo",
     backendFmt: str = "RGB",
 ): ...
 def drawToPILP(
     d: Drawing,
-    dpi: float = 72,
+    dpi: float | int = 72,
     bg: int = 0xFFFFFF,
-    configPIL: Incomplete | None = None,
+    configPIL=None,
     showBoundary=...,
     backend="rlPyCairo",
     backendFmt: str = "RGB",
@@ -116,9 +115,9 @@ def drawToFile(
     d: Drawing,
     fn: str | IO[bytes],
     fmt: str = "GIF",
-    dpi: float = 72,
+    dpi: float | int = 72,
     bg: int = 0xFFFFFF,
-    configPIL: Incomplete | None = None,
+    configPIL=None,
     showBoundary=...,
     backend="rlPyCairo",
     backendFmt: str = "RGB",
@@ -126,9 +125,9 @@ def drawToFile(
 def drawToString(
     d: Drawing,
     fmt: str = "GIF",
-    dpi: float = 72,
+    dpi: float | int = 72,
     bg: int = 0xFFFFFF,
-    configPIL: Incomplete | None = None,
+    configPIL=None,
     showBoundary=...,
     backend="rlPyCairo",
     backendFmt: str = "RGB",

@@ -1,13 +1,15 @@
 from collections.abc import Sequence
-from typing import TypedDict
+from typing import TypedDict, type_check_only
 from typing_extensions import NotRequired
 
+@type_check_only
 class _ProxyConfigDict(TypedDict):
     http: NotRequired[str]
     https: NotRequired[str]
     ftpProxy: NotRequired[str]
     noProxy: NotRequired[str]
 
+@type_check_only
 class _Environment(TypedDict):
     http_proxy: NotRequired[str]
     HTTP_PROXY: NotRequired[str]
@@ -30,4 +32,4 @@ class ProxyConfig(dict[str, str]):
     @staticmethod
     def from_dict(config: _ProxyConfigDict) -> ProxyConfig: ...
     def get_environment(self) -> _Environment: ...
-    def inject_proxy_environment(self, environment: None | Sequence[str]) -> None | Sequence[str]: ...
+    def inject_proxy_environment(self, environment: Sequence[str] | None) -> Sequence[str] | None: ...

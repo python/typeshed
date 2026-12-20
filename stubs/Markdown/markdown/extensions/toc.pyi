@@ -1,6 +1,6 @@
 from collections.abc import Iterator, MutableSet
 from re import Pattern
-from typing import Any, TypedDict
+from typing import Any, Protocol, TypedDict, type_check_only
 from typing_extensions import deprecated
 from xml.etree.ElementTree import Element
 
@@ -10,17 +10,26 @@ from markdown.treeprocessors import Treeprocessor
 
 IDCOUNT_RE: Pattern[str]
 
-class _FlatTocToken(TypedDict):
+_TocLabelFields = TypedDict("_TocLabelFields", {"html": str, "data-toc-label": str}, total=False)
+
+@type_check_only
+class _FlatTocToken(_TocLabelFields):
     level: int
     id: str
     name: str
 
+@type_check_only
 class _TocToken(_FlatTocToken):
     children: list[_TocToken]
 
+@type_check_only
+class _IdCounters(Protocol):
+    def get(self, key: str, default: int, /) -> int: ...
+    def __setitem__(self, key: str, value: int, /) -> None: ...
+
 def slugify(value: str, separator: str, unicode: bool = False) -> str: ...
 def slugify_unicode(value: str, separator: str) -> str: ...
-def unique(id: str, ids: MutableSet[str]) -> str: ...
+def unique(id: str, ids: MutableSet[str], counters: _IdCounters | None = None) -> str: ...
 @deprecated("Use `render_inner_html` and `striptags` instead.")
 def get_name(el: Element) -> str: ...
 @deprecated("Use `run_postprocessors`, `render_inner_html` and/or `striptags` instead.")

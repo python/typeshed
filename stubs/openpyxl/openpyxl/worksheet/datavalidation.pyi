@@ -1,6 +1,5 @@
-from _typeshed import ConvertibleToInt, Incomplete
-from typing import ClassVar, Literal, Protocol
-from typing_extensions import TypeAlias
+from _typeshed import ConvertibleToInt
+from typing import ClassVar, Literal, Protocol, TypeAlias, type_check_only
 
 from openpyxl.descriptors.base import (
     Alias,
@@ -13,6 +12,7 @@ from openpyxl.descriptors.base import (
     _ConvertibleToMultiCellRange,
 )
 from openpyxl.descriptors.nested import NestedText
+from openpyxl.descriptors.sequence import Sequence
 from openpyxl.descriptors.serialisable import Serialisable
 from openpyxl.worksheet.cell_range import CellRange, MultiCellRange
 from openpyxl.xml.functions import Element
@@ -36,8 +36,10 @@ _DataValidationOperator: TypeAlias = Literal[
     "between", "notBetween", "equal", "notEqual", "lessThan", "lessThanOrEqual", "greaterThan", "greaterThanOrEqual"
 ]
 
+@type_check_only
 class _HasCoordinate(Protocol):
-    coordinate: str | CellRange
+    @property
+    def coordinate(self) -> str | CellRange: ...
 
 def collapse_cell_addresses(cells, input_ranges=()): ...
 def expand_cell_ranges(range_string): ...
@@ -91,7 +93,7 @@ class DataValidationList(Serialisable):
     disablePrompts: Bool[Literal[True]]
     xWindow: Integer[Literal[True]]
     yWindow: Integer[Literal[True]]
-    dataValidation: Incomplete
+    dataValidation: Sequence[list[DataValidation]]
     __elements__: ClassVar[tuple[str, ...]]
     __attrs__: ClassVar[tuple[str, ...]]
     def __init__(
@@ -99,8 +101,8 @@ class DataValidationList(Serialisable):
         disablePrompts: _ConvertibleToBool | None = None,
         xWindow: ConvertibleToInt | None = None,
         yWindow: ConvertibleToInt | None = None,
-        count: Incomplete | None = None,
-        dataValidation=(),
+        count=None,
+        dataValidation: list[DataValidation] | tuple[DataValidation, ...] = (),
     ) -> None: ...
     @property
     def count(self) -> int: ...

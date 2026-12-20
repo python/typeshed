@@ -18,7 +18,7 @@ class DefaultGroup(click.Group):
         commands: MutableMapping[str, click.Command] | Sequence[click.Command] | None = None,
         *,
         ignore_unknown_options: Literal[True] | None = True,
-        default_cmd_name: str | None = None,
+        default: str | None = None,
         default_if_no_args: bool = False,
         invoke_without_command: bool = False,
         no_args_is_help: bool | None = None,
@@ -41,6 +41,7 @@ class DefaultGroup(click.Group):
     def get_command(self, ctx: click.Context, cmd_name: str) -> click.Command | None: ...
     def resolve_command(self, ctx: click.Context, args: list[str]) -> tuple[str | None, click.Command | None, list[str]]: ...
     def format_commands(self, ctx: click.Context, formatter: click.HelpFormatter) -> None: ...
+
     @overload
     def command(
         self,
