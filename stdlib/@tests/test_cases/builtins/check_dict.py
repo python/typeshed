@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterable, Mapping
-from typing import Any, Generic, TypeVar
-from typing_extensions import Self, assert_type
+from typing import Any, Generic, TypeVar, overload
+from typing_extensions import NotRequired, Self, TypedDict, assert_type
 
 ###################################################################
 # Note: tests for `dict.update()` are in `check_MutableMapping.py`.
@@ -22,6 +22,7 @@ assert_type(dict(arg=1), dict[str, int])
 
 _KT = TypeVar("_KT")
 _VT = TypeVar("_VT")
+_T = TypeVar("_T")
 
 
 class KeysAndGetItem(Generic[_KT, _VT]):
@@ -161,6 +162,36 @@ def test11() -> str:
 def test12() -> str:
     # yields str | int
     return d_str.get("key", int_value)  # type: ignore[arg-type]
+
+
+class DictSubclassGetOverload(dict[_KT, _VT]):
+    # this common overload pattern should be compatible with the dict.get signature
+
+    @overload  # mypy: ignore[override]
+    def get(self, key: _KT, /) -> _VT | None: ...
+    @overload
+    def get(self, key: _KT, default: _T, /) -> _VT | _T: ...
+    def get(self, key: _KT, default: _T = None, /) -> _VT | _T:  # mypy: ignore[assignment]
+        return super().get(key, default)
+
+
+class SubConfig(TypedDict):
+    name: NotRequired[str]
+    value: NotRequired[int]
+
+
+class Config(TypedDict):
+    optional: NotRequired[SubConfig]
+
+
+def check_match(d: Config) -> int:
+    # pattern d.get(key, {}) is common.
+    return d.get("optional", {}).get("value", 0)
+
+
+def check_mismatch(d: Config) -> str:
+    # pattern d.get(key, {}) is common.
+    return d.get("optional", {}).get("name", 0)  # type: ignore
 
 
 # Tests for `dict.__(r)or__`.
