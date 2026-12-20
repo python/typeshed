@@ -1,9 +1,10 @@
-from _typeshed import Incomplete
-from typing import Any, TypedDict
+from collections.abc import Iterable, Mapping
+from typing import Any, TypedDict, type_check_only
 
 from flask import Flask
 from flask.testing import FlaskClient
 
+@type_check_only
 class _Packet(TypedDict):
     name: str
     args: Any
@@ -16,8 +17,8 @@ class SocketIOTestClient:
         socketio,
         namespace: str | None = None,
         query_string: str | None = None,
-        headers: dict[str, Incomplete] | None = None,
-        auth: dict[str, Incomplete] | None = None,
+        headers: Mapping[str, str] | Iterable[tuple[str, str]] | None = None,
+        auth: dict[str, Any] | None = None,  # Values are arbitrary user-supplied authentication data.
         flask_test_client: FlaskClient | None = None,
     ) -> None: ...
     def is_connected(self, namespace: str | None = None) -> bool: ...
@@ -25,16 +26,11 @@ class SocketIOTestClient:
         self,
         namespace: str | None = None,
         query_string: str | None = None,
-        headers: dict[str, Incomplete] | None = None,
-        auth: dict[str, Incomplete] | None = None,
+        headers: Mapping[str, str] | Iterable[tuple[str, str]] | None = None,
+        auth: dict[str, Any] | None = None,  # Values are arbitrary user-supplied authentication data.
     ) -> None: ...
     def disconnect(self, namespace: str | None = None) -> None: ...
-    def emit(self, event: str, *args, callback: bool = False, namespace: str | None = None) -> Incomplete | None: ...
-    def send(
-        self,
-        data: str | dict[str, Incomplete] | list[Incomplete],
-        json: bool = False,
-        callback: bool = False,
-        namespace: str | None = None,
-    ): ...
+    # Acknowledgements contain arbitrary user-supplied payloads.
+    def emit(self, event: str, *args, callback: bool = False, namespace: str | None = None) -> Any | None: ...
+    def send(self, data: object, json: bool = False, callback: bool = False, namespace: str | None = None): ...
     def get_received(self, namespace: str | None = None) -> list[_Packet]: ...

@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 
 from reportlab.graphics.widgetbase import Widget
 from reportlab.lib.attrmap import *
@@ -17,12 +17,12 @@ class SlideBox(Widget):
     triangleWidth: Incomplete
     triangleFillColor: Incomplete
     triangleStrokeColor: Incomplete
-    triangleStrokeWidth: float
+    triangleStrokeWidth: FloatInt
     boxHeight: Incomplete
     boxWidth: Incomplete
     boxSpacing: Incomplete
     boxOutlineColor: Incomplete
-    boxOutlineWidth: float
+    boxOutlineWidth: FloatInt
     leftPadding: int
     rightPadding: int
     topPadding: int
@@ -34,5 +34,5 @@ class SlideBox(Widget):
     sourceLabelFontSize: int
     sourceLabelFillColor: Incomplete
     def __init__(self) -> None: ...
-    def demo(self, drawing: Incomplete | None = None): ...
+    def demo(self, drawing=None): ...
     def draw(self): ...

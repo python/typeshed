@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt
 from typing import Literal
 
 from reportlab.pdfgen.canvas import Canvas
@@ -6,29 +6,29 @@ from reportlab.platypus.flowables import Flowable
 
 class Frame:
     id: str | None
-    x1: float
-    y1: float
-    width: float
-    height: float
-    leftPadding: float
-    bottomPadding: float
-    rightPadding: float
-    topPadding: float
+    x1: FloatInt
+    y1: FloatInt
+    width: FloatInt
+    height: FloatInt
+    leftPadding: FloatInt
+    bottomPadding: FloatInt
+    rightPadding: FloatInt
+    topPadding: FloatInt
     showBoundary: int
     def __init__(
         self,
-        x1: float,
-        y1: float,
-        width: float,
-        height: float,
-        leftPadding: float = 6,
-        bottomPadding: float = 6,
-        rightPadding: float = 6,
-        topPadding: float = 6,
+        x1: FloatInt,
+        y1: FloatInt,
+        width: FloatInt,
+        height: FloatInt,
+        leftPadding: float | int = 6,
+        bottomPadding: float | int = 6,
+        rightPadding: float | int = 6,
+        topPadding: float | int = 6,
         id: str | None = None,
         showBoundary: int = 0,
-        overlapAttachedSpace: Incomplete | None = None,
-        _debug: Incomplete | None = None,
+        overlapAttachedSpace=None,
+        _debug=None,
     ) -> None: ...
     def add(self, flowable: Flowable, canv: Canvas, trySplit: int = 0) -> Literal[0, 1]: ...
     def split(self, flowable: Flowable, canv: Canvas) -> list[Flowable]: ...

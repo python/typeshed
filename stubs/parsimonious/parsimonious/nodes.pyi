@@ -1,4 +1,3 @@
-from _typeshed import Incomplete
 from collections.abc import Callable, Iterator, Sequence
 from re import Match
 from typing import Any, Generic, TypeVar
@@ -8,6 +7,7 @@ from parsimonious.expressions import Expression
 from parsimonious.grammar import Grammar
 
 class Node:
+    __slots__ = ["expr", "full_text", "start", "end", "children"]
     expr: Expression
     full_text: str
     start: int
@@ -25,6 +25,7 @@ class Node:
     def __repr__(self, top_level: bool = True) -> str: ...
 
 class RegexNode(Node):
+    __slots__ = ["match"]
     match: Match[str]
 
 class RuleDecoratorMeta(type): ...
@@ -33,10 +34,10 @@ _VisitResultT = TypeVar("_VisitResultT")
 _ChildT = TypeVar("_ChildT")
 
 class NodeVisitor(Generic[_VisitResultT], metaclass=RuleDecoratorMeta):
-    grammar: Grammar | Incomplete
+    grammar: Grammar | None
     unwrapped_exceptions: tuple[type[BaseException], ...]
     def visit(self, node: Node) -> _VisitResultT: ...
-    def generic_visit(self, node: Node, visited_children: Sequence[Any]): ...
+    def generic_visit(self, node: Node, visited_children: Sequence[Any]) -> Any: ...
     def parse(self, text: str, pos: int = 0) -> _VisitResultT: ...
     def match(self, text: str, pos: int = 0) -> _VisitResultT: ...
     def lift_child(self, node: Node, children: Sequence[_ChildT]) -> _ChildT: ...

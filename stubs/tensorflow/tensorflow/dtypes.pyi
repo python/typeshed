@@ -1,15 +1,17 @@
 from _typeshed import Incomplete
 from abc import ABCMeta
 from builtins import bool as _bool
-from typing import Any
+from typing import Any, type_check_only
 
 import numpy as np
 from tensorflow._aliases import DTypeLike
 from tensorflow.python.framework.dtypes import HandleData
 
+@type_check_only
 class _DTypeMeta(ABCMeta): ...
 
 class DType(metaclass=_DTypeMeta):
+    __slots__ = ["_handle_data"]
     def __init__(self, type_enum: int, handle_data: HandleData | None = None) -> None: ...
     @property
     def name(self) -> str: ...
@@ -54,4 +56,4 @@ quint16: DType
 string: DType
 
 def as_dtype(type_value: DTypeLike) -> DType: ...
-def __getattr__(name: str) -> Incomplete: ...
+def __getattr__(name: str): ...  # incomplete module

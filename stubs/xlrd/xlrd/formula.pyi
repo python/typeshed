@@ -1,5 +1,4 @@
 from typing import Final
-from typing_extensions import Self
 
 from .book import Book, Name
 from .timemachine import *
@@ -49,11 +48,13 @@ okind_dict: Final[dict[int, str]]
 class FormulaError(Exception): ...
 
 class Operand:
-    value: float | str | None
+    value: float | int | str | None
     kind: int
     text: str
     rank: int
-    def __init__(self, akind: int | None = None, avalue: float | str | None = None, arank: int = 0, atext: str = "?") -> None: ...
+    def __init__(
+        self, akind: int | None = None, avalue: float | int | str | None = None, arank: int = 0, atext: str = "?"
+    ) -> None: ...
 
 class Ref3D(tuple[int, int, int, int, int, int, int, int, int, int, int, int]):
     coords: tuple[int, int, int, int, int, int]
@@ -64,8 +65,9 @@ class Ref3D(tuple[int, int, int, int, int, int, int, int, int, int, int, int]):
     rowxhi: int
     colxlo: int
     colxhi: int
-    def __new__(cls, atuple: tuple[int, int, int, int, int, int, int, int, int, int, int, int]) -> Self: ...
-    def __init__(self, atuple: tuple[int, int, int, int, int, int, int, int, int, int, int, int]) -> None: ...
+    def __init__(  # pyright: ignore[reportInconsistentConstructor]
+        self, atuple: tuple[int, int, int, int, int, int, int, int, int, int, int, int]
+    ) -> None: ...
 
 def evaluate_name_formula(bk: Book, nobj: Name, namex: str, blah: int = 0, level: int = 0) -> None: ...
 def decompile_formula(

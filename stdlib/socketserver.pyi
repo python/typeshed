@@ -1,12 +1,12 @@
 import sys
 import types
 from _socket import _Address, _RetAddress
-from _typeshed import ReadableBuffer
+from _typeshed import FloatInt, ReadableBuffer
 from collections.abc import Callable
 from io import BufferedIOBase
 from socket import socket as _socket
-from typing import Any, ClassVar
-from typing_extensions import Self, TypeAlias
+from typing import Any, ClassVar, TypeAlias
+from typing_extensions import Self
 
 __all__ = [
     "BaseServer",
@@ -35,17 +35,18 @@ if sys.platform != "win32":
 _RequestType: TypeAlias = _socket | tuple[bytes, _socket]
 _AfUnixAddress: TypeAlias = str | ReadableBuffer  # address acceptable for an AF_UNIX socket
 _AfInetAddress: TypeAlias = tuple[str | bytes | bytearray, int]  # address acceptable for an AF_INET socket
+_AfInet6Address: TypeAlias = tuple[str | bytes | bytearray, int, int, int]  # address acceptable for an AF_INET6 socket
 
 # This can possibly be generic at some point:
 class BaseServer:
     server_address: _Address
-    timeout: float | None
+    timeout: FloatInt | None
     RequestHandlerClass: Callable[[Any, _RetAddress, Self], BaseRequestHandler]
     def __init__(
         self, server_address: _Address, RequestHandlerClass: Callable[[Any, _RetAddress, Self], BaseRequestHandler]
     ) -> None: ...
     def handle_request(self) -> None: ...
-    def serve_forever(self, poll_interval: float = 0.5) -> None: ...
+    def serve_forever(self, poll_interval: FloatInt = 0.5) -> None: ...
     def shutdown(self) -> None: ...
     def server_close(self) -> None: ...
     def finish_request(self, request: _RequestType, client_address: _RetAddress) -> None: ...
@@ -71,10 +72,10 @@ class TCPServer(BaseServer):
     socket_type: int
     if sys.version_info >= (3, 11):
         allow_reuse_port: bool
-    server_address: _AfInetAddress
+    server_address: _AfInetAddress | _AfInet6Address
     def __init__(
         self,
-        server_address: _AfInetAddress,
+        server_address: _AfInetAddress | _AfInet6Address,
         RequestHandlerClass: Callable[[Any, _RetAddress, Self], BaseRequestHandler],
         bind_and_activate: bool = True,
     ) -> None: ...
@@ -107,7 +108,7 @@ if sys.platform != "win32":
 
 if sys.platform != "win32":
     class ForkingMixIn:
-        timeout: float | None  # undocumented
+        timeout: FloatInt | None  # undocumented
         active_children: set[int] | None  # undocumented
         max_children: int  # undocumented
         block_on_close: bool
@@ -156,7 +157,7 @@ class BaseRequestHandler:
 class StreamRequestHandler(BaseRequestHandler):
     rbufsize: ClassVar[int]  # undocumented
     wbufsize: ClassVar[int]  # undocumented
-    timeout: ClassVar[float | None]  # undocumented
+    timeout: ClassVar[FloatInt | None]  # undocumented
     disable_nagle_algorithm: ClassVar[bool]  # undocumented
     connection: Any  # undocumented
     rfile: BufferedIOBase

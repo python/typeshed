@@ -1,5 +1,3 @@
-from _typeshed import Incomplete
-
 class RenderPMError(Exception): ...
 
 def setFont(gs, fontName, fontSize) -> None: ...
@@ -8,12 +6,12 @@ def text2Path(
     text,
     x: int = 0,
     y: int = 0,
-    fontName="Times-Roman",
+    fontName: str | None = None,
     fontSize: int = 1000,
     anchor: str = "start",
     truncate: int = 1,
     pathReverse: int = 0,
-    gs: Incomplete | None = None,
+    gs=None,
     **kwds,
 ): ...
 

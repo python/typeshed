@@ -1,7 +1,6 @@
-from _typeshed import ConvertibleToInt
+from _typeshed import ConvertibleToInt, SupportsFlush, SupportsWrite
 from collections.abc import Sequence
-from typing import Any, Generic, NamedTuple, Protocol, TypeVar, overload, type_check_only
-from typing_extensions import TypeAlias
+from typing import Any, Generic, Literal, NamedTuple, Protocol, TypeAlias, TypeVar, overload, type_check_only
 
 from ._types import ErrorCorrect, MaskPattern
 from .image.base import BaseImage
@@ -37,6 +36,7 @@ def make(
     image_factory: type[GenericImage],
     mask_pattern: MaskPattern | None = None,
 ) -> GenericImage: ...
+
 def copy_2d_array(x: Sequence[_AnySeq]) -> list[_AnySeq]: ...
 
 class ActiveWithNeighbors(NamedTuple):
@@ -55,10 +55,11 @@ GenericImage = TypeVar("GenericImage", bound=BaseImage)  # noqa: Y001
 GenericImageLocal = TypeVar("GenericImageLocal", bound=BaseImage)  # noqa: Y001
 
 @type_check_only
-class _TTYWriter(Protocol):
+class _TextWriter(SupportsWrite[str], SupportsFlush, Protocol): ...
+
+@type_check_only
+class _TTYWriter(_TextWriter, Protocol):
     def isatty(self) -> bool: ...
-    def write(self, s: str, /) -> object: ...
-    def flush(self) -> object: ...
 
 class QRCode(Generic[GenericImage]):
     modules: ModulesType
@@ -66,6 +67,7 @@ class QRCode(Generic[GenericImage]):
     box_size: int
     border: int
     image_factory: type[GenericImage] | None
+
     @overload
     def __init__(
         self,
@@ -97,16 +99,19 @@ class QRCode(Generic[GenericImage]):
         image_factory: None = None,
         mask_pattern: MaskPattern | None = None,
     ) -> None: ...
+
     @property
     def version(self) -> int: ...
     @version.setter
     def version(self, value: ConvertibleToInt | None) -> None: ...
+
     @property
     def mask_pattern(self) -> MaskPattern | None: ...
     @mask_pattern.setter
     def mask_pattern(self, pattern: MaskPattern | None) -> None: ...
+
     modules_count: int
-    data_cache: list[int]
+    data_cache: list[int] | None
     data_list: list[QRData]
     def clear(self) -> None: ...
     def add_data(self, data: QRData | bytes | str, optimize: int = 20) -> None: ...
@@ -116,13 +121,20 @@ class QRCode(Generic[GenericImage]):
     def best_fit(self, start: int | None = None) -> int: ...
     def best_mask_pattern(self) -> int: ...
     def print_tty(self, out: _TTYWriter | None = None) -> None: ...
+    def get_ascii(self, tty: bool = False, invert: bool = False) -> str: ...
+
+    @overload
+    def print_ascii(self, out: _TextWriter | None = None, tty: Literal[False] = False, invert: bool = False) -> None: ...
+    @overload
     def print_ascii(self, out: _TTYWriter | None = None, tty: bool = False, invert: bool = False) -> None: ...
+
     # kwargs are passed on to the specific image factory used, and in turn passed through to
     # their make_image method.
     @overload
     def make_image(self, image_factory: None = None, **kwargs: Any) -> GenericImage: ...
     @overload
     def make_image(self, image_factory: type[GenericImageLocal], **kwargs: Any) -> GenericImageLocal: ...
+
     def is_constrained(self, row: int, col: int) -> bool: ...
     def setup_timing_pattern(self) -> None: ...
     def setup_position_adjust_pattern(self) -> None: ...
