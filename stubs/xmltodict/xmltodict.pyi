@@ -1,6 +1,6 @@
 from _typeshed import ReadableBuffer, SupportsRead, SupportsWrite
 from collections.abc import Callable, Container, Iterator, Mapping
-from typing import Any, TypeAlias, overload
+from typing import Any, Literal, TypeAlias, overload
 
 class ParsingInterrupted(Exception): ...
 
@@ -66,6 +66,7 @@ class _DictSAXHandler:
     def comments(self, data: str) -> None: ...
     def push_data(self, item: _AttrDict | None, key: str, data: str) -> _AttrDict: ...
 
+@overload
 def parse(
     xml_input: str | ReadableBuffer | SupportsRead[bytes] | Iterator[str | ReadableBuffer],
     encoding: str | None = None,
@@ -75,7 +76,7 @@ def parse(
     disable_entities: bool = True,
     process_comments: bool = False,
     *,
-    item_depth: int = 0,
+    item_depth: Literal[0] = 0,
     item_callback: Callable[[list[tuple[str, _AttrDict | None]], str | _AttrDict | None], bool] = ...,
     xml_attribs: bool = True,
     attr_prefix: str = "@",
@@ -91,6 +92,32 @@ def parse(
     force_list: bool | Container[str] | _ForceListCallback | None = None,
     comment_key: str = "#comment",
 ) -> dict[str, Any]: ...
+@overload
+def parse(
+    xml_input: str | ReadableBuffer | SupportsRead[bytes] | Iterator[str | ReadableBuffer],
+    encoding: str | None = None,
+    expat: Any = ...,
+    process_namespaces: bool = False,
+    namespace_separator: str = ":",
+    disable_entities: bool = True,
+    process_comments: bool = False,
+    *,
+    item_depth: int,
+    item_callback: Callable[[list[tuple[str, _AttrDict | None]], str | _AttrDict | None], bool] = ...,
+    xml_attribs: bool = True,
+    attr_prefix: str = "@",
+    cdata_key: str = "#text",
+    force_cdata: bool | Container[str] | _ForceCDataCallback = False,
+    cdata_separator: str = "",
+    postprocessor: (
+        Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
+    ) = None,
+    dict_constructor: type = ...,
+    strip_whitespace: bool = True,
+    namespaces: Mapping[str, str | None] | None = None,
+    force_list: bool | Container[str] | _ForceListCallback | None = None,
+    comment_key: str = "#comment",
+) -> dict[str, Any] | None: ...
 
 @overload
 def unparse(
