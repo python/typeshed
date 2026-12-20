@@ -1,3 +1,4 @@
+from _typeshed import FloatInt
 from collections.abc import Collection
 from typing import Literal
 
@@ -9,6 +10,7 @@ from networkx.utils.backends import _dispatchable
 from scipy.sparse import csr_array  # type: ignore[import-untyped]  # pyright: ignore[reportMissingImports]
 
 __all__ = [
+    "magnetic_laplacian_matrix",
     "laplacian_matrix",
     "normalized_laplacian_matrix",
     "directed_laplacian_matrix",
@@ -27,7 +29,7 @@ def directed_laplacian_matrix(
     nodelist: Collection[_Node] | None = None,
     weight: str | None = "weight",
     walk_type: Literal["random", "lazy", "pagerank"] | None = None,
-    alpha: float = 0.95,
+    alpha: FloatInt = 0.95,
 ) -> Array2D[np.float64]: ...
 @_dispatchable
 def directed_combinatorial_laplacian_matrix(
@@ -35,5 +37,14 @@ def directed_combinatorial_laplacian_matrix(
     nodelist: Collection[_Node] | None = None,
     weight: str | None = "weight",
     walk_type: Literal["random", "lazy", "pagerank"] | None = None,
-    alpha: float = 0.95,
+    alpha: FloatInt = 0.95,
 ) -> Array2D[np.float64]: ...
+@_dispatchable
+def magnetic_laplacian_matrix(
+    G: DiGraph[_Node],
+    *,
+    nodelist: Collection[_Node] | None = None,
+    normalized: bool = False,
+    q: float = 0.25,
+    weight: str | None = "weight",
+) -> csr_array: ...
