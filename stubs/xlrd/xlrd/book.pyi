@@ -49,7 +49,7 @@ class Name(BaseObject):
     name_index: int
     name: str
     raw_formula: bytes
-    scope: Literal[-1, -2, -3, 0]
+    scope: int  # A zero-based sheet index, or -1, -2, or -3.
     result: Operand | None
     def cell(self) -> Cell: ...
     def area2d(self, clipped: bool = True) -> tuple[Sheet, int, int, int, int]: ...

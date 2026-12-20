@@ -18,8 +18,8 @@ class SquareModuleDrawer(StyledPilQRModuleDrawer):
     def drawrect(self, box: Box, is_active: bool) -> None: ...  # type: ignore[override]
 
 class GappedSquareModuleDrawer(StyledPilQRModuleDrawer):
-    size_ratio: float
-    def __init__(self, size_ratio: float = 0.8) -> None: ...
+    size_ratio: float | int
+    def __init__(self, size_ratio: float | int = 0.8) -> None: ...
     imgDraw: ImageDraw.ImageDraw
     delta: float
     def drawrect(self, box: Box, is_active: bool) -> None: ...  # type: ignore[override]
@@ -30,8 +30,8 @@ class CircleModuleDrawer(StyledPilQRModuleDrawer):
 
 class RoundedModuleDrawer(StyledPilQRModuleDrawer):
     needs_neighbors: Literal[True]
-    radius_ratio: float
-    def __init__(self, radius_ratio: float = 1) -> None: ...
+    radius_ratio: float | int
+    def __init__(self, radius_ratio: float | int = 1) -> None: ...
     corner_width: int
     SQUARE: Image.Image
     NW_ROUND: Image.Image
@@ -43,8 +43,8 @@ class RoundedModuleDrawer(StyledPilQRModuleDrawer):
 
 class VerticalBarsDrawer(StyledPilQRModuleDrawer):
     needs_neighbors: Literal[True]
-    horizontal_shrink: float
-    def __init__(self, horizontal_shrink: float = 0.8) -> None: ...
+    horizontal_shrink: float | int
+    def __init__(self, horizontal_shrink: float | int = 0.8) -> None: ...
     half_height: int
     delta: int
     SQUARE: Image.Image
@@ -55,8 +55,8 @@ class VerticalBarsDrawer(StyledPilQRModuleDrawer):
 
 class HorizontalBarsDrawer(StyledPilQRModuleDrawer):
     needs_neighbors: Literal[True]
-    vertical_shrink: float
-    def __init__(self, vertical_shrink: float = 0.8) -> None: ...
+    vertical_shrink: float | int
+    def __init__(self, vertical_shrink: float | int = 0.8) -> None: ...
     half_width: int
     delta: int
     SQUARE: Image.Image
@@ -64,3 +64,9 @@ class HorizontalBarsDrawer(StyledPilQRModuleDrawer):
     ROUND_RIGHT: Image.Image
     def setup_edges(self) -> None: ...
     def drawrect(self, box: Box, is_active: ActiveWithNeighbors) -> None: ...  # type: ignore[override]
+
+class GappedCircleModuleDrawer(StyledPilQRModuleDrawer):
+    size_ratio: float
+    circle: Image.Image
+    def __init__(self, size_ratio: float = 0.9) -> None: ...
+    def drawrect(self, box: Box, is_active: bool) -> None: ...  # type: ignore[override]

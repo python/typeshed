@@ -51,7 +51,7 @@ class suser(NamedTuple):
     terminal: str | None
     host: str | None
     started: float
-    pid: str
+    pid: int | None
 
 class sconn(NamedTuple):
     fd: int
@@ -83,15 +83,15 @@ class scpustats(NamedTuple):
     syscalls: int
 
 class scpufreq(NamedTuple):
-    current: float
-    min: float
-    max: float
+    current: float | int
+    min: float | int
+    max: float | int
 
 class shwtemp(NamedTuple):
     label: str
-    current: float
-    high: float | None
-    critical: float | None
+    current: float | int
+    high: float | int | None
+    critical: float | int | None
 
 class sbattery(NamedTuple):
     percent: int
