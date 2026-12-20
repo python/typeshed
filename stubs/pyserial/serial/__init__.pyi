@@ -1,5 +1,4 @@
 import sys
-from _typeshed import FloatInt
 
 from serial.serialutil import *
 
@@ -18,14 +17,14 @@ def serial_for_url(
     baudrate: int = ...,
     bytesize: int = ...,
     parity: str = ...,
-    stopbits: FloatInt = ...,
-    timeout: FloatInt | None = ...,
+    stopbits: float | int = ...,
+    timeout: float | int | None = ...,
     xonxoff: bool = ...,
     rtscts: bool = ...,
-    write_timeout: FloatInt | None = ...,
+    write_timeout: float | int | None = ...,
     dsrdtr: bool = ...,
-    inter_byte_timeout: FloatInt | None = ...,
-    exclusive: FloatInt | None = ...,
+    inter_byte_timeout: float | int | None = ...,
+    exclusive: bool | None = ...,
     *,
     do_not_open: bool = ...,
 ) -> Serial: ...

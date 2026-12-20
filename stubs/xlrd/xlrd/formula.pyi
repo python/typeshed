@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from typing import Final
 
 from .book import Book, Name
@@ -49,12 +48,12 @@ okind_dict: Final[dict[int, str]]
 class FormulaError(Exception): ...
 
 class Operand:
-    value: FloatInt | str | None
+    value: float | int | str | None
     kind: int
     text: str
     rank: int
     def __init__(
-        self, akind: int | None = None, avalue: FloatInt | str | None = None, arank: int = 0, atext: str = "?"
+        self, akind: int | None = None, avalue: float | int | str | None = None, arank: int = 0, atext: str = "?"
     ) -> None: ...
 
 class Ref3D(tuple[int, int, int, int, int, int, int, int, int, int, int, int]):

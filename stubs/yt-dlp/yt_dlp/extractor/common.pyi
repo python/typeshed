@@ -454,7 +454,7 @@ class InfoExtractor:
         name: str,
         default: _StrNoDefaultOrNone = ...,
         fatal: bool = True,
-        flags: int = 0,
+        flags: int = ...,
         group: tuple[int, ...] | list[int] | None = None,
     ) -> str: ...
     def _search_json(
@@ -482,7 +482,7 @@ class InfoExtractor:
         name: str,
         default: _StrNoDefaultOrNone = ...,
         fatal: bool = True,
-        flags: int = 0,
+        flags: int = ...,
         group: int | None = None,
     ) -> str | tuple[str, ...]: ...
     def _get_netrc_login_info(self, netrc_machine: str | None = None) -> tuple[str | None, str | None]: ...

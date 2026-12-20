@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from typing import Literal, TypeAlias, TypedDict, type_check_only
 
 import numpy as np
@@ -19,7 +18,7 @@ class _ImageEvaluationResult(TypedDict):
     gtIds: list[int]
     dtMatches: _NDFloatArray
     gtMatches: _NDFloatArray
-    dtScores: list[FloatInt]
+    dtScores: list[float | int]
     gtIgnore: _NDFloatArray
     dtIgnore: _NDFloatArray
 
@@ -39,7 +38,7 @@ class COCOeval:
     eval: _EvaluationResult
     params: Params
     stats: _NDFloatArray
-    ious: dict[tuple[int, int], list[FloatInt]]
+    ious: dict[tuple[int, int], list[float | int]]
     def __init__(self, cocoGt: COCO | None = None, cocoDt: COCO | None = None, iouType: _TIOU = "segm") -> None: ...
     def evaluate(self) -> None: ...
     def computeIoU(self, imgId: int, catId: int) -> list[float]: ...
@@ -54,7 +53,7 @@ class Params:
     iouThrs: _NDFloatArray
     recThrs: _NDFloatArray
     maxDets: list[int]
-    areaRng: list[list[FloatInt]]
+    areaRng: list[list[float | int]]
     areaRngLbl: list[str]
     useCats: int
     kpt_oks_sigmas: _NDFloatArray

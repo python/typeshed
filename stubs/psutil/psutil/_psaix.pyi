@@ -1,5 +1,4 @@
 import sys
-from _typeshed import FloatInt
 
 # sys.platform.startswith("aix"):
 if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darwin":
@@ -38,15 +37,15 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
     pfullmem = pmem
 
     class scputimes(NamedTuple):
-        user: FloatInt
-        system: FloatInt
-        idle: FloatInt
-        iowait: FloatInt
+        user: float
+        system: float
+        idle: float
+        iowait: float
 
     class svmem(NamedTuple):
         total: int
         available: int
-        percent: FloatInt
+        percent: float
         used: int
         free: int
 
@@ -109,5 +108,5 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
         def open_files(self) -> list[ntp.popenfile]: ...
         def num_fds(self) -> int: ...
         def num_ctx_switches(self) -> ntp.pctxsw: ...
-        def wait(self, timeout: FloatInt | None = None) -> int | None: ...
+        def wait(self, timeout: float | int | None = None) -> int | None: ...
         def io_counters(self) -> ntp.pio: ...

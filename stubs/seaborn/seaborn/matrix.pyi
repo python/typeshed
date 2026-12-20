@@ -45,7 +45,7 @@ def heatmap(
     annot: bool | ArrayLike | None = None,
     fmt: str = ".2g",
     annot_kws: dict[str, Incomplete] | None = None,
-    linewidths: FloatInt = 0,
+    linewidths: float | int = 0,
     linecolor: ColorType = "white",
     cbar: bool = True,
     cbar_kws: dict[str, Incomplete] | None = None,

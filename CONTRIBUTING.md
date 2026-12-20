@@ -110,7 +110,9 @@ hard-linked extension modules, and the builtins. The `VERSIONS` file lists
 the versions of Python where the module is available.
 
 We accept changes for future versions of Python after the first beta for that
-version was released. We drop support for a Python version three months
+version was released. Exceptions can be made for cases when adding stubs early
+can help the ecosystem adapt new features more easily.
+We drop support for a Python version three months
 after it reaches [end-of-life](https://devguide.python.org/versions/). This
 means that we will no longer actively test the stubs against that version.
 After six months, we will remove the stubs for that version and start
@@ -434,6 +436,24 @@ To keep the number of open PRs manageable, we may close PRs when they have been
 open for too long. Specifically, we close open PRs that either have failures in CI,
 serious merge conflicts or unaddressed feedback, and that have not seen any
 activity in three months.
+
+## Type-checker bugs
+
+In general we don't work around type checker bugs or missing features in
+typeshed, with a few exceptions:
+
+- To make typeshed CI pass (and an ignore statement won't work)
+- If not working around the bug would negatively affect a significant
+  number of users
+- If the workaround is more complicated, but equally correct, and will
+  positively affect a significant number of users
+
+In all cases where a workaround is needed, add a comment to the workaround
+with a link to the issue in the type checker's bug tracker, if possible.
+
+We also track when we can start to use new typing features using the
+[feature tracker label](https://github.com/python/typeshed/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22project%3A%20feature%20tracker%22)
+for our GitHub issues.
 
 ## Further Documentation
 

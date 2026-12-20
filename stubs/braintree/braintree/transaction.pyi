@@ -15,6 +15,7 @@ from braintree.descriptor import Descriptor
 from braintree.disbursement_detail import DisbursementDetail
 from braintree.discount import Discount
 from braintree.dispute import Dispute
+from braintree.error_result import ErrorResult
 from braintree.europe_bank_account import EuropeBankAccount
 from braintree.facilitated_details import FacilitatedDetails
 from braintree.facilitator_details import FacilitatorDetails
@@ -33,6 +34,7 @@ from braintree.samsung_pay_card import SamsungPayCard
 from braintree.sepa_direct_debit_account import SepaDirectDebitAccount
 from braintree.status_event import StatusEvent
 from braintree.subscription_details import SubscriptionDetails
+from braintree.successful_result import SuccessfulResult
 from braintree.three_d_secure_info import ThreeDSecureInfo
 from braintree.transfer import Transfer
 from braintree.us_bank_account import UsBankAccount
@@ -120,6 +122,8 @@ class Transaction(Resource):
     @staticmethod
     def update_details(transaction_id, params=None): ...
     @staticmethod
+    def reverse(transaction_id: str, params: dict[str, str] | None = None) -> SuccessfulResult | ErrorResult | None: ...
+    @staticmethod
     def void(transaction_id, params=None): ...
     @staticmethod
     def create(params): ...
@@ -137,6 +141,8 @@ class Transaction(Resource):
     def package_tracking(transaction_id, params=None): ...
     @staticmethod
     def update_details_signature(): ...
+    @staticmethod
+    def reverse_signature() -> list[str]: ...
     @staticmethod
     def refund_signature(): ...
     @staticmethod

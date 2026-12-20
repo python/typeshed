@@ -11,7 +11,7 @@ class MultiCol(_Container, _FindSplitterMixin, Flowable):  # pyrefly: ignore [in
         self,
         contents: Sequence[Flowable],
         widths: Sequence[FloatInt | str],
-        minHeightNeeded: FloatInt = 36,
+        minHeightNeeded: float | int = 36,
         spaceBefore: FloatInt | None = None,
         spaceAfter: FloatInt | None = None,
     ) -> None: ...

@@ -70,6 +70,9 @@ class tqdm_rich(std_tqdm[_T]):
         colour: str | None = ...,
         delay: FloatInt | None = ...,
         gui: bool = ...,
+        *,
+        progress: Iterable[Incomplete] | None = None,
+        options: dict[str, Incomplete] | None = None,
         **kwargs,
     ) -> None: ...
     @overload
@@ -101,6 +104,9 @@ class tqdm_rich(std_tqdm[_T]):
         colour: str | None = ...,
         delay: FloatInt | None = ...,
         gui: bool = ...,
+        *,
+        progress: Iterable[Incomplete] | None = None,
+        options: dict[str, Incomplete] | None = None,
         **kwargs,
     ) -> None: ...
 

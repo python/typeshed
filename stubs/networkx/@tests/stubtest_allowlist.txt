@@ -2,7 +2,6 @@
 # - mypy: https://github.com/python/mypy/issues/16840
 # - pyright: https://github.com/microsoft/pyright/issues/7167
 networkx\.(algorithms\.)?(boundary\.)?edge_boundary
-networkx\.(algorithms\.)?(bridges\.)?local_bridges
 networkx\.(algorithms\.)?(clique\.)?node_clique_number
 networkx\.(convert_matrix\.)?from_numpy_array
 networkx\.(convert_matrix\.)?from_pandas_adjacency
