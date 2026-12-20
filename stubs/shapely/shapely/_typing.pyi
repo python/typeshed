@@ -13,6 +13,7 @@ if sys.version_info >= (3, 12):
 
 _T = TypeVar("_T")
 _T_co = TypeVar("_T_co", covariant=True)
+_ScalarT = TypeVar("_ScalarT", bound=np.generic)
 _DType = TypeVar("_DType", bound=np.dtype[Any])
 _DType_co = TypeVar("_DType_co", covariant=True, bound=np.dtype[Any])
 
@@ -45,6 +46,11 @@ OptGeoArrayLike: TypeAlias = ArrayLike[Geometry | None]
 # NDArray type variable to np.dtype and because np.object_ is not generic.
 # Note the use of `BaseGeometry` instead of `Geometry` as the alias is used in return types.
 GeoArray: TypeAlias = npt.NDArray[np.object_]
+
+# Fixed-rank arrays. Can be imported from numpy.typing in 2.6
+Array1D: TypeAlias = np.ndarray[tuple[int], np.dtype[_ScalarT]]
+Array2D: TypeAlias = np.ndarray[tuple[int, int], np.dtype[_ScalarT]]
+Array3D: TypeAlias = np.ndarray[tuple[int, int, int], np.dtype[_ScalarT]]
 
 @type_check_only
 class SupportsGeoInterface(Protocol):
