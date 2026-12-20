@@ -1,7 +1,7 @@
-from _typeshed import Incomplete
 from typing import ClassVar, Literal
 
 from openpyxl.descriptors.base import String
+from openpyxl.descriptors.sequence import Sequence
 from openpyxl.descriptors.serialisable import Serialisable
 
 class CustomProperty(Serialisable):
@@ -11,6 +11,6 @@ class CustomProperty(Serialisable):
 
 class CustomProperties(Serialisable):
     tagname: ClassVar[str]
-    customPr: Incomplete
+    customPr: Sequence[list[CustomProperty]]
     __elements__: ClassVar[tuple[str, ...]]
-    def __init__(self, customPr=()) -> None: ...
+    def __init__(self, customPr: list[CustomProperty] | tuple[CustomProperty, ...] = ()) -> None: ...
