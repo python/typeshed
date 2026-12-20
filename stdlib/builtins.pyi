@@ -1323,6 +1323,7 @@ class list(MutableSequence[_T]):
 @disjoint_base
 class dict(MutableMapping[_KT, _VT]):
     _KTN = _KT | None
+
     # __init__ should be kept roughly in line with `collections.UserDict.__init__`, which has similar semantics
     # Also multiprocessing.managers.SyncManager.dict()
     @overload
