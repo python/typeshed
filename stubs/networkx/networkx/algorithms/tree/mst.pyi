@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from collections.abc import Callable, Generator, Iterator
 from dataclasses import dataclass
 from enum import Enum
@@ -29,7 +29,7 @@ class EdgePartition(Enum):
 
 @_dispatchable
 def boruvka_mst_edges(
-    G: Graph[_Node], minimum: bool = True, weight: str = "weight", keys: bool = False, data: bool = True, ignore_nan: bool = False
+    G: Graph[_Node], minimum: bool = True, weight: str = "weight", keys: bool = True, data: bool = True, ignore_nan: bool = False
 ): ...
 @_dispatchable
 def kruskal_mst_edges(
@@ -86,7 +86,7 @@ def random_spanning_tree(
 class SpanningTreeIterator:
     @dataclass(order=True)
     class Partition:
-        mst_weight: float
+        mst_weight: FloatInt
         partition_dict: dict[Incomplete, Incomplete]
         def __copy__(self) -> SpanningTreeIterator.Partition: ...
 
