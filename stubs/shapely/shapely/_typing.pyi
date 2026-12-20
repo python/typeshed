@@ -55,6 +55,14 @@ Array3D: TypeAlias = np.ndarray[tuple[int, int, int], np.dtype[_ScalarT]]
 
 # 1-D array-like: a 1-D array (or a pandas series), or a sequence of scalars
 ArrayLike1D: TypeAlias = np.ndarray[tuple[int], np.dtype[Any]] | SupportsArray[tuple[int], np.dtype[Any]] | Sequence[_T]
+ArrayLike2D: TypeAlias = (
+    np.ndarray[tuple[int, int], np.dtype[Any]] | SupportsArray[tuple[int, int], np.dtype[Any]] | Sequence[Sequence[_T]]
+)
+ArrayLike3D: TypeAlias = (
+    np.ndarray[tuple[int, int, int], np.dtype[Any]]
+    | SupportsArray[tuple[int, int, int], np.dtype[Any]]
+    | Sequence[Sequence[Sequence[_T]]]
+)
 # Integer scalar: unlike `SupportsIndex`, it excludes arrays (they implement `__index__`).
 IntLike: TypeAlias = int | np.integer[Any]
 
