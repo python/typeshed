@@ -1,4 +1,5 @@
 import enum
+from _typeshed import FloatInt
 from collections.abc import Callable
 from typing import Any, AnyStr, Generic, TypeAlias
 
@@ -126,5 +127,5 @@ class Scanner(Generic[AnyStr]):
     lexicon: _Lexicon[AnyStr]
     scanner: Pattern[AnyStr]
 
-    def __init__(self, lexicon: _Lexicon[AnyStr], flags: int = 0) -> None: ...
+    def __init__(self, lexicon: _Lexicon[AnyStr], flags: int = 0, timeout: FloatInt | None = None) -> None: ...
     def scan(self, string: AnyStr) -> tuple[list[Any], AnyStr]: ...
