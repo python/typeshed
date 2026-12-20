@@ -1370,7 +1370,9 @@ class dict(MutableMapping[_KT, _VT]):
     @classmethod
     @overload
     def fromkeys(cls, iterable: Iterable[_T], value: _S, /) -> dict[_T, _S]: ...
+
     def get(self, key: _KT, default: _NoneDefaultT = None, /) -> _VT | _NoneDefaultT: ...  # type: ignore[assignment]
+
     @overload
     def pop(self, key: _KT, /) -> _VT: ...
     @overload
