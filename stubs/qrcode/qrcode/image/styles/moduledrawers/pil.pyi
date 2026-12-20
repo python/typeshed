@@ -64,3 +64,9 @@ class HorizontalBarsDrawer(StyledPilQRModuleDrawer):
     ROUND_RIGHT: Image.Image
     def setup_edges(self) -> None: ...
     def drawrect(self, box: Box, is_active: ActiveWithNeighbors) -> None: ...  # type: ignore[override]
+
+class GappedCircleModuleDrawer(StyledPilQRModuleDrawer):
+    size_ratio: float
+    circle: Image.Image
+    def __init__(self, size_ratio: float = 0.9) -> None: ...
+    def drawrect(self, box: Box, is_active: bool) -> None: ...  # type: ignore[override]

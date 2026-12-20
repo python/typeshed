@@ -71,8 +71,8 @@ class tqdm_rich(std_tqdm[_T]):
         delay: FloatInt | None = ...,
         gui: bool = ...,
         *,
-        progress: tuple[Incomplete, ...] | None = None,
-        options: Mapping[str, Incomplete] | None = None,
+        progress: Iterable[Incomplete] | None = None,
+        options: dict[str, Incomplete] | None = None,
         **kwargs,
     ) -> None: ...
     @overload
@@ -105,8 +105,8 @@ class tqdm_rich(std_tqdm[_T]):
         delay: FloatInt | None = ...,
         gui: bool = ...,
         *,
-        progress: tuple[Incomplete, ...] | None = None,
-        options: Mapping[str, Incomplete] | None = None,
+        progress: Iterable[Incomplete] | None = None,
+        options: dict[str, Incomplete] | None = None,
         **kwargs,
     ) -> None: ...
 

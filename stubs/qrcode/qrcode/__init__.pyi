@@ -20,3 +20,5 @@ def run_example(
     image_factory: type[GenericImage] | None = None,
     mask_pattern: MaskPattern | None = None,
 ) -> None: ...
+
+__all__ = ["ERROR_CORRECT_H", "ERROR_CORRECT_L", "ERROR_CORRECT_M", "ERROR_CORRECT_Q", "QRCode", "image", "make", "run_example"]

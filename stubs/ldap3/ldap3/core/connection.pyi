@@ -1,11 +1,13 @@
 from _collections_abc import Generator, dict_keys
 from _typeshed import Incomplete, ReadableBuffer
+from collections.abc import Collection
 from types import TracebackType
-from typing import Literal, TypeAlias
+from typing import Any, Literal, TypeAlias
 from typing_extensions import Self
 
 from pyasn1.type.base import Asn1Item
 
+from ..abstract.entry import Entry
 from ..protocol.convert import _ControlSequence
 from .pooling import ServerPool
 from .server import Server
@@ -21,6 +23,10 @@ _ServerSequence: TypeAlias = (
 _Request: TypeAlias = Incomplete
 _Response: TypeAlias = Incomplete
 _Result: TypeAlias = Incomplete
+# The return type depends on the client strategy: a bool status for synchronous strategies, a message id for
+# asynchronous strategies, the LDIF text for the LDIF strategy, and a (status, result, response, request) tuple
+# for thread safe strategies.
+_OperationReturn: TypeAlias = Any
 
 class Connection:
     connection_lock: Incomplete
@@ -149,21 +155,27 @@ class Connection:
         search_filter: str,
         search_scope: Literal["BASE", "LEVEL", "SUBTREE"] = "SUBTREE",
         dereference_aliases: Literal["NEVER", "SEARCH", "FINDING_BASE", "ALWAYS"] = "ALWAYS",
-        attributes=None,
+        attributes: str | Collection[str] | None = None,
         size_limit: int = 0,
         time_limit: int = 0,
         types_only: bool = False,
         get_operational_attributes: bool = False,
-        controls=None,
+        controls: _ControlSequence | None = None,
         paged_size: int | None = None,
         paged_criticality: bool = False,
         paged_cookie: str | bytes | None = None,
         auto_escape: bool | None = None,
-    ): ...
+    ) -> _OperationReturn: ...
     def compare(self, dn, attribute, value, controls=None): ...
-    def add(self, dn, object_class=None, attributes=None, controls=None): ...
-    def delete(self, dn, controls=None): ...
-    def modify(self, dn, changes, controls=None): ...
+    def add(
+        self,
+        dn: str,
+        object_class=None,
+        attributes: dict[str, Incomplete] | None = None,
+        controls: _ControlSequence | None = None,
+    ) -> _OperationReturn: ...
+    def delete(self, dn: str, controls: _ControlSequence | None = None) -> _OperationReturn: ...
+    def modify(self, dn: str, changes: dict[str, Incomplete], controls: _ControlSequence | None = None) -> _OperationReturn: ...
     def modify_dn(self, dn, relative_dn, delete_old_dn: bool = True, new_superior=None, controls=None): ...
     def abandon(self, message_id, controls=None): ...
     def extended(
@@ -188,4 +200,4 @@ class Connection:
     ): ...
     def response_to_file(self, target, raw: bool = False, indent: int = 4, sort: bool = True) -> None: ...
     @property
-    def entries(self): ...
+    def entries(self) -> list[Entry]: ...

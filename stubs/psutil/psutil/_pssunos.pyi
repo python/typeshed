@@ -1,5 +1,4 @@
 import sys
-from _typeshed import FloatInt
 
 # sys.platform.startswith(("sunos", "solaris")):
 if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darwin":
@@ -38,16 +37,16 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
     proc_info_map: Final[dict[str, int]]
 
     class scputimes(NamedTuple):
-        user: FloatInt
-        system: FloatInt
-        idle: FloatInt
-        iowait: FloatInt
+        user: float
+        system: float
+        idle: float
+        iowait: float
 
     class pcputimes(NamedTuple):
-        user: FloatInt
-        system: FloatInt
-        children_user: FloatInt
-        children_system: FloatInt
+        user: float
+        system: float
+        children_user: float
+        children_system: float
 
     class svmem(NamedTuple):
         total: int

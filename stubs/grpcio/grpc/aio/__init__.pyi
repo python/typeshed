@@ -36,6 +36,8 @@ from grpc import (
     _Options,
 )
 
+ChannelArgumentType: TypeAlias = Sequence[tuple[str, Any]]
+
 __all__ = (
     "EOF",
     "AbortError",
@@ -43,6 +45,7 @@ __all__ = (
     "BaseError",
     "Call",
     "Channel",
+    "ChannelArgumentType",
     "ClientCallDetails",
     "ClientInterceptor",
     "InterceptedUnaryUnaryCall",
