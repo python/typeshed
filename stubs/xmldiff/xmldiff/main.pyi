@@ -1,3 +1,4 @@
+from _typeshed import FloatInt
 from argparse import ArgumentParser
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any, TypeAlias, overload
@@ -45,6 +46,7 @@ def diff_trees(left: _ET, right: _ET, *, diff_options: dict[str, Any] | None = N
 def diff_trees(
     left: _ET, right: _ET, diff_options: dict[str, Any] | None = None, formatter: None = None
 ) -> Iterable[_ACTIONS]: ...
+
 @overload
 def diff_texts(
     left: str | bytes, right: str | bytes, *, diff_options: dict[str, Any] | None = None, formatter: BaseFormatter
@@ -53,13 +55,15 @@ def diff_texts(
 def diff_texts(
     left: str | bytes, right: str | bytes, diff_options: dict[str, Any] | None = None, formatter: None = None
 ) -> Iterable[_ACTIONS]: ...
+
 @overload
 def diff_files(left: str, right: str, *, diff_options: dict[str, Any] | None = None, formatter: BaseFormatter) -> str: ...
 @overload
 def diff_files(
     left: str, right: str, diff_options: dict[str, Any] | None = None, formatter: None = None
 ) -> Iterable[_ACTIONS]: ...
-def validate_F(arg: float | str) -> float: ...
+
+def validate_F(arg: FloatInt | str) -> float: ...
 def make_diff_parser() -> ArgumentParser: ...
 def diff_command(args: Sequence[str] | None = None) -> int | None: ...
 def patch_tree(actions, tree): ...

@@ -1,9 +1,9 @@
 import sys
-from _typeshed import MaybeNone
+from _typeshed import FloatInt, MaybeNone
 from collections.abc import Awaitable, Callable, Coroutine, Iterable, Mapping, Sequence
 from contextlib import _GeneratorContextManager
 from types import TracebackType
-from typing import Any, ClassVar, Final, Generic, Literal, ParamSpec, TypeAlias, TypeVar, overload, type_check_only
+from typing import Any, ClassVar, Generic, Literal, ParamSpec, TypeAlias, TypeVar, overload, type_check_only
 from typing_extensions import Self, disjoint_base
 
 _T = TypeVar("_T")
@@ -259,12 +259,14 @@ class _patch(Generic[_T]):
         unsafe: bool = False,
     ) -> None: ...
     def copy(self) -> _patch[_T]: ...
+
     @overload
     def __call__(self, func: _TT) -> _TT: ...
     # If new==DEFAULT, this should add a MagicMock parameter to the function
     # arguments. See the _patch_default_new class below for this functionality.
     @overload
     def __call__(self, func: Callable[_P, _R]) -> Callable[_P, _R]: ...
+
     def decoration_helper(
         self, patched: _patch[Any], args: Sequence[Any], keywargs: Any
     ) -> _GeneratorContextManager[tuple[Sequence[Any], Any]]: ...
@@ -299,7 +301,7 @@ class _patch_dict:
     values: Any
     clear: Any
     def __init__(self, in_dict: Any, values: Any = (), clear: Any = False, **kwargs: Any) -> None: ...
-    def __call__(self, f: Any) -> Any: ...
+    def __call__(self, f: _F) -> _F: ...
     def __enter__(self) -> Any: ...
     def __exit__(self, *args: object) -> Any: ...
     def decorate_callable(self, f: _F) -> _F: ...
@@ -314,6 +316,7 @@ class _patch_dict:
 class _patcher:
     TEST_PREFIX: str
     dict: type[_patch_dict]
+
     # This overload also covers the case, where new==DEFAULT. In this case, the return type is _patch[Any].
     # Ideally we'd be able to add an overload for it so that the return type is _patch[MagicMock],
     # but that's impossible with the current type system.
@@ -360,6 +363,7 @@ class _patcher:
         # kwargs are passed to the MagicMock/AsyncMock constructor
         **kwargs: Any,
     ) -> _patch_pass_arg[MagicMock | AsyncMock]: ...
+
     # This overload also covers the case, where new==DEFAULT. In this case, the return type is _patch[Any].
     # Ideally we'd be able to add an overload for it so that the return type is _patch[MagicMock],
     # but that's impossible with the current type system.
@@ -409,6 +413,7 @@ class _patcher:
         # kwargs are passed to the MagicMock/AsyncMock constructor
         **kwargs: Any,
     ) -> _patch_pass_arg[MagicMock | AsyncMock]: ...
+
     @overload
     @staticmethod
     def multiple(
@@ -450,6 +455,7 @@ class _patcher:
         # The kwargs are the mock objects or DEFAULT
         **kwargs: Any,
     ) -> _patch[Any]: ...
+
     @staticmethod
     def stopall() -> None: ...
 
@@ -536,12 +542,12 @@ class PropertyMock(Mock):
 
 if sys.version_info >= (3, 13):
     class ThreadingMixin(Base):
-        DEFAULT_TIMEOUT: Final[float | None] = None
+        DEFAULT_TIMEOUT: ClassVar[float | int | None] = None
 
-        def __init__(self, /, *args: Any, timeout: float | None | _SentinelObject = ..., **kwargs: Any) -> None: ...
+        def __init__(self, /, *args: Any, timeout: FloatInt | _SentinelObject | None = ..., **kwargs: Any) -> None: ...
         # Same as `NonCallableMock.reset_mock.`
         def reset_mock(self, visited: Any = None, *, return_value: bool = False, side_effect: bool = False) -> None: ...
-        def wait_until_called(self, *, timeout: float | None | _SentinelObject = ...) -> None: ...
+        def wait_until_called(self, *, timeout: FloatInt | _SentinelObject | None = ...) -> None: ...
         def wait_until_any_call_with(self, *args: Any, **kwargs: Any) -> None: ...
 
     class ThreadingMock(ThreadingMixin, MagicMixin, Mock): ...

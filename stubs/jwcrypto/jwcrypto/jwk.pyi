@@ -11,6 +11,14 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey as Ed25519PrivateKey,
     Ed25519PublicKey as Ed25519PublicKey,
 )
+from cryptography.hazmat.primitives.asymmetric.mldsa import (
+    MLDSA44PrivateKey as MLDSA44PrivateKey,
+    MLDSA44PublicKey as MLDSA44PublicKey,
+    MLDSA65PrivateKey as MLDSA65PrivateKey,
+    MLDSA65PublicKey as MLDSA65PublicKey,
+    MLDSA87PrivateKey as MLDSA87PrivateKey,
+    MLDSA87PublicKey as MLDSA87PublicKey,
+)
 from cryptography.hazmat.primitives.asymmetric.x448 import X448PrivateKey as X448PrivateKey, X448PublicKey as X448PublicKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import (
     X25519PrivateKey as X25519PrivateKey,
@@ -22,11 +30,11 @@ _T = TypeVar("_T")
 
 class UnimplementedOKPCurveKey:
     @classmethod
-    def generate(cls) -> None: ...
+    def generate(cls): ...
     @classmethod
-    def from_public_bytes(cls, *args) -> None: ...
+    def from_public_bytes(cls, *args): ...
     @classmethod
-    def from_private_bytes(cls, *args) -> None: ...
+    def from_private_bytes(cls, *args): ...
 
 ImplementedOkpCurves: Sequence[str]
 priv_bytes: Callable[[bytes], X25519PrivateKey] | None
@@ -46,6 +54,20 @@ class _X25519_CURVE(NamedTuple):
 class _X448_CURVE(NamedTuple):
     pubkey: UnimplementedOKPCurveKey
     privkey: UnimplementedOKPCurveKey
+
+class UnimplementedAKPAlgorithm:
+    @classmethod
+    def generate(cls): ...
+    @classmethod
+    def from_public_bytes(cls, *args): ...
+    @classmethod
+    def from_seed_bytes(cls, *args): ...
+
+ImplementedAKPAlgorithms: Sequence[str]
+
+class _AKPAlg(NamedTuple):
+    pubkey: UnimplementedAKPAlgorithm
+    privkey: UnimplementedAKPAlgorithm
 
 _JWKKeyTypeSupported: TypeAlias = Literal["oct", "RSA", "EC", "OKP"]
 JWKTypesRegistry: dict[_JWKKeyTypeSupported, str]
@@ -71,6 +93,7 @@ _JWKOperationSupported: TypeAlias = Literal[
     "sign", "verify", "encrypt", "decrypt", "wrapKey", "unwrapKey", "deriveKey", "deriveBits"
 ]
 JWKOperationsRegistry: dict[_JWKOperationSupported, str]
+JWKOpAndUsePairs: dict[_JWKOperationSupported, _JWKUseSupported]
 JWKpycaCurveMap: dict[LiteralString, LiteralString]
 IANANamedInformationHashAlgorithmRegistry: dict[
     LiteralString,
@@ -104,6 +127,7 @@ class InvalidJWKValue(JWException): ...
 
 class JWK(dict[str, Any]):
     unsafe_skip_rsa_key_validation: bool
+
     @overload
     def __init__(
         self,
@@ -120,6 +144,7 @@ class JWK(dict[str, Any]):
     def __init__(self, *, generate: Literal["oct", "EC", "OKP"], **kwargs) -> None: ...
     @overload
     def __init__(self, **kwargs) -> None: ...
+
     # TODO: __init__ may not be typed adequately because keyword arguments depend on the value of generate
     @classmethod
     @overload
@@ -137,34 +162,40 @@ class JWK(dict[str, Any]):
     @classmethod
     @overload
     def generate(cls, *, kty: _JWKKeyTypeSupported, **kwargs) -> Self: ...
+
     def generate_key(self, *, kty: _JWKKeyTypeSupported, **kwargs) -> None: ...
     def import_key(self, **kwargs) -> None: ...
     @classmethod
     def from_json(cls, key) -> Self: ...
+
     @overload
     def export(self, private_key: bool = True, as_dict: Literal[False] = False) -> str: ...
     @overload
     def export(self, private_key: bool, as_dict: Literal[True]) -> dict[str, Any]: ...
     @overload
     def export(self, *, as_dict: Literal[True]) -> dict[str, Any]: ...
+
     @overload
     def export_public(self, as_dict: Literal[False] = False) -> str: ...
     @overload
     def export_public(self, as_dict: Literal[True]) -> dict[str, Any]: ...
     @overload
     def export_public(self, as_dict: bool = False) -> str | dict[str, Any]: ...
+
     @overload
     def export_private(self, as_dict: Literal[False] = False) -> str: ...
     @overload
     def export_private(self, as_dict: Literal[True]) -> dict[str, Any]: ...
     @overload
     def export_private(self, as_dict: bool = False) -> str | dict[str, Any]: ...
+
     @overload
     def export_symmetric(self, as_dict: Literal[False] = False) -> str: ...
     @overload
     def export_symmetric(self, as_dict: Literal[True]) -> dict[str, Any]: ...
     @overload
     def export_symmetric(self, as_dict: bool = False) -> str | dict[str, Any]: ...
+
     def public(self) -> Self: ...
     @property
     def has_public(self) -> bool: ...
@@ -200,6 +231,9 @@ class JWK(dict[str, Any]):
     def get_op_key(
         self, operation: str | None = None, arg: str | None = None
     ) -> str | rsa.RSAPrivateKey | rsa.RSAPublicKey | ec.EllipticCurvePrivateKey | ec.EllipticCurvePublicKey | None: ...
+    @classmethod
+    def generate_similar(cls, key: JWK) -> Self: ...
+    def get_generate_params(self) -> dict[str, Any]: ...
     def import_from_pyca(
         self,
         key: (
@@ -214,12 +248,15 @@ class JWK(dict[str, Any]):
             | Ed448PublicKey
             | X25519PublicKey
         ),
+        kid: str | None = None,
     ) -> None: ...
     def import_from_pem(self, data: bytes, password: bytes | None = None, kid: str | None = None) -> None: ...
+
     @overload
     def export_to_pem(self, private_key: Literal[False] = False, password: Unused = False) -> bytes: ...
     @overload
     def export_to_pem(self, private_key: Literal[True], password: bytes | None) -> bytes: ...
+
     @classmethod
     def from_pyca(
         cls,
@@ -250,16 +287,25 @@ class JWKSet(dict[Literal["keys"], set[JWK]]):
     def __setitem__(self, key: Literal["keys"], val: JWK) -> None: ...
     @overload
     def __setitem__(self, key: str, val: Any) -> None: ...
+
     def add(self, elem: JWK) -> None: ...
+
     @overload
     def export(self, private_keys: bool = True, as_dict: Literal[False] = False) -> str: ...
     @overload
     def export(self, private_keys: bool, as_dict: Literal[True]) -> dict[str, Any]: ...
     @overload
     def export(self, *, as_dict: Literal[True]) -> dict[str, Any]: ...
+
     def import_keyset(self, keyset: str | bytes) -> None: ...
     @classmethod
     def from_json(cls, keyset: str | bytes) -> Self: ...
     def get_key(self, kid: str) -> JWK | None: ...
     def get_keys(self, kid: str) -> set[JWK]: ...
     def setdefault(self, key: str, default: _T | None = None) -> _T: ...
+
+class InvalidJWKAKPType(InvalidJWKType): ...
+
+InvalidJWKAKPAlgorithm = InvalidJWKAKPType
+InvalidAKPAlgorithm = InvalidJWKAKPType
+InvalidJWKAlgType = InvalidJWKAKPType

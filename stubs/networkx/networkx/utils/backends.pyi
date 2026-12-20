@@ -33,7 +33,7 @@ class _dispatchable(Generic[_P, _R]):
         func: Callable[_P, _R] | None = None,
         *,
         name: str | None = None,
-        graphs: str | None | Mapping[str, int] = "G",
+        graphs: str | Mapping[str, int] | None = "G",
         edge_attrs: str | dict[str, Any] | None = None,
         node_attrs: str | dict[str, Any] | None = None,
         preserve_edge_attrs: bool = False,
@@ -44,12 +44,15 @@ class _dispatchable(Generic[_P, _R]):
         returns_graph: bool = False,
         implemented_by_nx: bool = True,
     ) -> Self: ...
+
     @property
     def __doc__(self): ...
     @__doc__.setter
     def __doc__(self, val) -> None: ...
+
     @property
     def __signature__(self): ...
+
     # Type system limitations doesn't allow us to define this as it truly should.
     # But specifying backend with backend_kwargs isn't a common usecase anyway
     # and specifying backend as explicitly None is possible but not intended.
@@ -58,6 +61,7 @@ class _dispatchable(Generic[_P, _R]):
     def __call__(self, *args: _P.args, **kwargs: _P.kwargs) -> _R: ...
     @overload
     def __call__(self, *args: Any, backend: str, **backend_kwargs: Any) -> _R: ...
+
     # @overload
     # def __call__(self, *args: _P.args, backend: None = None, **kwargs: _P.kwargs) -> _R: ...
     # @overload

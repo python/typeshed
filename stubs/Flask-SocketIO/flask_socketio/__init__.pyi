@@ -1,5 +1,5 @@
 from _typeshed import Incomplete
-from collections.abc import Callable
+from collections.abc import Callable, Iterable, Mapping
 from logging import Logger
 from threading import Thread
 from typing import Any, Literal, ParamSpec, Protocol, TypeAlias, TypedDict, TypeVar, overload, type_check_only
@@ -35,8 +35,8 @@ class _SocketIOServerOptions(TypedDict, total=False):
 @type_check_only
 class _EngineIOServerConfig(TypedDict, total=False):
     async_mode: Literal["threading", "eventlet", "gevent", "gevent_uwsgi"]
-    ping_interval: float | tuple[float, float]  # seconds
-    ping_timeout: float  # seconds
+    ping_interval: float | int | tuple[float | int, float | int]  # seconds
+    ping_timeout: float | int  # seconds
     max_http_buffer_size: int
     allow_upgrades: bool
     http_compression: bool
@@ -83,11 +83,13 @@ class SocketIO:
     def on(self, message: str, namespace: str | None = None) -> _HandlerDecorator: ...
     def on_error(self, namespace: str | None = None) -> _ExceptionHandlerDecorator: ...
     def on_error_default(self, exception_handler: _ExceptionHandler[_R_co]) -> _ExceptionHandler[_R_co]: ...
-    def on_event(self, message: str, handler: _Handler[[Incomplete], object], namespace: str | None = None) -> None: ...
+    def on_event(self, message: str, handler: Callable[..., object], namespace: str | None = None) -> None: ...
+
     @overload
     def event(self, event_handler: _Handler[_P, _R_co], /) -> _Handler[_P, _R_co]: ...
     @overload
     def event(self, namespace: str | None = None, *args, **kwargs) -> _HandlerDecorator: ...
+
     def on_namespace(self, namespace_handler: Namespace) -> None: ...
     def emit(
         self,
@@ -97,7 +99,7 @@ class SocketIO:
         to: str | None = None,
         include_self: bool = True,
         skip_sid: str | list[str] | None = None,
-        callback: Callable[..., Incomplete] | None = None,
+        callback: Callable[..., object] | None = None,
     ) -> None: ...
     def call(
         self,
@@ -114,7 +116,7 @@ class SocketIO:
         json: bool = False,
         namespace: str | None = None,
         to: str | None = None,
-        callback: Callable[..., Incomplete] | None = None,
+        callback: Callable[..., object] | None = None,
         include_self: bool = True,
         skip_sid: list[str] | str | None = None,
         **kwargs,
@@ -128,7 +130,7 @@ class SocketIO:
         *,
         debug: bool = True,
         use_reloader: bool = ...,
-        reloader_options: dict[str, Incomplete] = {},
+        reloader_options: dict[str, Any] = {},  # Passed as keyword arguments to Werkzeug's reloader.
         log_output: bool = ...,
         allow_unsafe_werkzeug: bool = False,
         **kwargs,
@@ -141,24 +143,24 @@ class SocketIO:
         app: Flask,
         namespace: str | None = None,
         query_string: str | None = None,
-        headers: dict[str, Incomplete] | None = None,
-        auth: dict[str, Incomplete] | None = None,
+        headers: Mapping[str, str] | Iterable[tuple[str, str]] | None = None,
+        auth: dict[str, Any] | None = None,  # Values are arbitrary user-supplied authentication data.
         flask_test_client: FlaskClient | None = None,
     ) -> SocketIOTestClient: ...
 
 def emit(
-    event,
+    event: str,
     *args,
     namespace: str = "/",  # / is the default (global) namespace
     to: str | None = None,
     include_self: bool = True,
     skip_sid: str | list[str] | None = None,
-    callback: Callable[..., Incomplete] | None = None,
+    callback: Callable[..., object] | None = None,
     broadcast: bool = False,
 ) -> None: ...
 def send(message: str, **kwargs) -> None: ...
-def join_room(room, sid: str | None = None, namespace: str | None = None) -> None: ...
-def leave_room(room, sid: str | None = None, namespace: str | None = None) -> None: ...
-def close_room(room, namespace: str | None = None) -> None: ...
+def join_room(room: str, sid: str | None = None, namespace: str | None = None) -> None: ...
+def leave_room(room: str, sid: str | None = None, namespace: str | None = None) -> None: ...
+def close_room(room: str, namespace: str | None = None) -> None: ...
 def rooms(sid: str | None = None, namespace: str | None = None) -> list[str]: ...
 def disconnect(sid: str | None = None, namespace: str | None = None, silent: bool = False) -> None: ...

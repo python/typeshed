@@ -1,7 +1,7 @@
-from _typeshed import SupportsRichComparison
+from _typeshed import SupportsRichComparison, SupportsWrite
 from collections import OrderedDict
 from collections.abc import Callable
-from typing import IO, Any, TypeAlias, TypeVar, overload
+from typing import Any, Protocol, TypeAlias, TypeVar, overload, type_check_only
 
 from simplejson.decoder import JSONDecoder as JSONDecoder
 from simplejson.encoder import JSONEncoder as JSONEncoder, JSONEncoderForHTML as JSONEncoderForHTML
@@ -11,6 +11,10 @@ from simplejson.scanner import JSONDecodeError as JSONDecodeError
 _LoadsString: TypeAlias = str | bytes | bytearray
 _T = TypeVar("_T")
 
+@type_check_only
+class _Reader(Protocol):
+    def read(self) -> _LoadsString: ...
+
 @overload
 def dumps(
     obj: Any,
@@ -59,10 +63,11 @@ def dumps(
     int_as_string_bitcount: int | None = None,
     iterable_as_array: bool = False,
 ) -> str: ...
+
 @overload
 def dump(
     obj: Any,
-    fp: IO[str],
+    fp: SupportsWrite[str],
     skipkeys: bool = False,
     ensure_ascii: bool = True,
     check_circular: bool = True,
@@ -88,7 +93,7 @@ def dump(
 @overload
 def dump(
     obj: Any,
-    fp: IO[str],
+    fp: SupportsWrite[str],
     skipkeys: bool = False,
     ensure_ascii: bool = True,
     check_circular: bool = True,
@@ -109,6 +114,7 @@ def dump(
     int_as_string_bitcount: int | None = None,
     iterable_as_array: bool = False,
 ) -> None: ...
+
 @overload
 def loads(
     s: _LoadsString,
@@ -122,6 +128,7 @@ def loads(
     object_pairs_hook: Callable[[list[tuple[Any, Any]]], Any] | None = None,
     use_decimal: bool = False,
     allow_nan: bool = False,
+    array_hook: Callable[[list[Any]], Any] | None = None,  # transforms a JSON value to an arbitrary value
     **kw: Any,
 ) -> Any: ...
 @overload
@@ -136,10 +143,12 @@ def loads(
     object_pairs_hook: Callable[[list[tuple[Any, Any]]], Any] | None = None,
     use_decimal: bool = False,
     allow_nan: bool = False,
+    array_hook: Callable[[list[Any]], Any] | None = None,  # transforms a JSON value to an arbitrary value
 ) -> Any: ...
+
 @overload
 def load(
-    fp: IO[str],
+    fp: _Reader,
     encoding: str | None = None,
     *,
     cls: type[JSONDecoder],
@@ -150,11 +159,12 @@ def load(
     object_pairs_hook: Callable[[list[tuple[Any, Any]]], Any] | None = None,
     use_decimal: bool = False,
     allow_nan: bool = False,
+    array_hook: Callable[[list[Any]], Any] | None = None,  # transforms a JSON value to an arbitrary value
     **kw: Any,
 ) -> Any: ...
 @overload
 def load(
-    fp: IO[str],
+    fp: _Reader,
     encoding: str | None = None,
     cls: type[JSONDecoder] | None = None,
     object_hook: Callable[[dict[Any, Any]], Any] | None = None,
@@ -164,7 +174,9 @@ def load(
     object_pairs_hook: Callable[[list[tuple[Any, Any]]], Any] | None = None,
     use_decimal: bool = False,
     allow_nan: bool = False,
+    array_hook: Callable[[list[Any]], Any] | None = None,  # transforms a JSON value to an arbitrary value
 ) -> Any: ...
+
 def simple_first(kv: tuple[_T, object]) -> tuple[bool, _T]: ...
 
 __all__ = [

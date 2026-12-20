@@ -1,5 +1,5 @@
 import sys
-from _typeshed import ReadableBuffer, StrOrBytesPath
+from _typeshed import FloatInt, ReadableBuffer, StrOrBytesPath
 from collections.abc import Callable
 from ssl import (
     SSLCertVerificationError as SSLCertVerificationError,
@@ -47,7 +47,7 @@ class _CertInfo(TypedDict):
     caIssuers: NotRequired[tuple[str, ...] | None]
     crlDistributionPoints: NotRequired[tuple[str, ...] | None]
 
-def RAND_add(string: str | ReadableBuffer, entropy: float, /) -> None: ...
+def RAND_add(string: str | ReadableBuffer, entropy: FloatInt, /) -> None: ...
 def RAND_bytes(n: int, /) -> bytes: ...
 
 if sys.version_info < (3, 12):
@@ -67,6 +67,7 @@ if sys.platform == "win32":
 
 def txt2obj(txt: str, name: bool = False) -> tuple[int, str, str, str]: ...
 def nid2obj(nid: int, /) -> tuple[int, str, str, str]: ...
+
 @disjoint_base
 class _SSLContext:
     check_hostname: bool
@@ -78,17 +79,19 @@ class _SSLContext:
     post_handshake_auth: bool
     protocol: int
     security_level: int
-    sni_callback: Callable[[SSLObject, str, SSLContext], None | int] | None
+    sni_callback: Callable[[SSLObject, str, SSLContext], int | None] | None
     verify_flags: int
     verify_mode: int
     def __new__(cls, protocol: int, /) -> Self: ...
     def cert_store_stats(self) -> dict[str, int]: ...
+
     @overload
     def get_ca_certs(self, binary_form: Literal[False] = False) -> list[_PeerCertRetDictType]: ...
     @overload
     def get_ca_certs(self, binary_form: Literal[True]) -> list[bytes]: ...
     @overload
     def get_ca_certs(self, binary_form: bool = False) -> Any: ...
+
     def get_ciphers(self) -> list[_Cipher]: ...
     def load_cert_chain(
         self, certfile: StrOrBytesPath, keyfile: StrOrBytesPath | None = None, password: _PasswordType | None = None
@@ -152,6 +155,7 @@ class SSLSession:
 @final
 class Certificate:
     def get_info(self) -> _CertInfo: ...
+
     @overload
     def public_bytes(self) -> str: ...
     @overload

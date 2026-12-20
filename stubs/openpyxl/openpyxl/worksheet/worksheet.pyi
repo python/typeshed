@@ -1,8 +1,8 @@
 from _typeshed import ConvertibleToInt, Incomplete
 from collections.abc import Generator, Iterable, Iterator
 from types import GeneratorType
-from typing import Any, Final, Literal, NoReturn, overload
-from typing_extensions import deprecated
+from typing import Any, Final, Literal, TypeVar, overload
+from typing_extensions import Never, deprecated
 
 from openpyxl import _Decodable, _VisibilityType
 from openpyxl.cell import _AnyCellValue, _CellGetValue, _CellOrMergedCell, _CellSetValue
@@ -24,6 +24,8 @@ from openpyxl.worksheet.protection import SheetProtection
 from openpyxl.worksheet.scenario import ScenarioList
 from openpyxl.worksheet.table import Table, TableList
 from openpyxl.worksheet.views import SheetView, SheetViewList
+
+_ColumnKey = TypeVar("_ColumnKey", bound=int | str)
 
 class Worksheet(_WorkbookChild):
     mime_type: str
@@ -82,15 +84,18 @@ class Worksheet(_WorkbookChild):
     def array_formulae(self) -> dict[str, str]: ...
     @property
     def show_gridlines(self) -> bool | None: ...
+
     @property
     def freeze_panes(self) -> str | None: ...
     @freeze_panes.setter
     def freeze_panes(self, topLeftCell: str | Cell | None = None) -> None: ...
+
     # A MergedCell value should be kept to None
     @overload
     def cell(self, row: int, column: int, value: None = None) -> _CellOrMergedCell: ...
     @overload
     def cell(self, row: int, column: int, value: _CellSetValue = None) -> Cell: ...
+
     # An int is necessarily a row selection
     @overload
     def __getitem__(self, key: int) -> tuple[_CellOrMergedCell, ...]: ...
@@ -102,6 +107,7 @@ class Worksheet(_WorkbookChild):
     def __getitem__(
         self, key: str
     ) -> Any: ...  # AnyOf[_CellOrMergedCell, tuple[_CellOrMergedCell, ...], tuple[tuple[_CellOrMergedCell, ...], ...]]
+
     def __setitem__(self, key: str, value: _CellSetValue) -> None: ...
     def __iter__(self) -> Iterator[tuple[_CellOrMergedCell, ...]]: ...
     def __delitem__(self, key: str) -> None: ...
@@ -116,6 +122,7 @@ class Worksheet(_WorkbookChild):
     def calculate_dimension(self) -> str: ...
     @property
     def dimensions(self) -> str: ...
+
     @overload
     def iter_rows(
         self, min_row: int | None, max_row: int | None, min_col: int | None, max_col: int | None, values_only: Literal[True]
@@ -153,10 +160,12 @@ class Worksheet(_WorkbookChild):
         *,
         values_only: bool,
     ) -> Generator[tuple[_CellOrMergedCell, ...]] | Generator[tuple[_CellGetValue, ...]]: ...
+
     @property
     def rows(self) -> Generator[tuple[_CellOrMergedCell, ...]]: ...
     @property
     def values(self) -> Generator[tuple[_CellGetValue, ...]]: ...
+
     @overload
     def iter_cols(
         self, min_col: int | None, max_col: int | None, min_row: int | None, max_row: int | None, values_only: Literal[True]
@@ -194,6 +203,7 @@ class Worksheet(_WorkbookChild):
         *,
         values_only: bool,
     ) -> Generator[tuple[_CellOrMergedCell, ...]] | Generator[tuple[_CellGetValue, ...]]: ...
+
     @property
     def columns(self) -> Generator[tuple[_CellOrMergedCell, ...]]: ...
     @property
@@ -208,6 +218,7 @@ class Worksheet(_WorkbookChild):
     @property
     def tables(self) -> TableList: ...
     def add_pivot(self, pivot) -> None: ...
+
     # Same overload as CellRange.__init__
     @overload
     def merge_cells(
@@ -232,10 +243,11 @@ class Worksheet(_WorkbookChild):
         end_row: ConvertibleToInt,
         end_column: ConvertibleToInt,
     ) -> None: ...
+
     # Will always raise: TypeError: 'set' object is not subscriptable
     @property
     @deprecated("Use ws.merged_cells.ranges")
-    def merged_cell_ranges(self) -> NoReturn: ...
+    def merged_cell_ranges(self) -> Never: ...
     def unmerge_cells(
         self,
         range_string: str | None = None,
@@ -251,7 +263,7 @@ class Worksheet(_WorkbookChild):
             | tuple[_CellOrMergedCell | _CellGetValue, ...]
             | range
             | GeneratorType[_CellOrMergedCell | _CellGetValue, object, object]
-            | dict[int | str, _AnyCellValue]
+            | dict[_ColumnKey, _AnyCellValue]
         ),
     ) -> None: ...
     def insert_rows(self, idx: int, amount: int = 1) -> None: ...
@@ -259,16 +271,20 @@ class Worksheet(_WorkbookChild):
     def delete_rows(self, idx: int, amount: int = 1) -> None: ...
     def delete_cols(self, idx: int, amount: int = 1) -> None: ...
     def move_range(self, cell_range: CellRange | str, rows: int = 0, cols: int = 0, translate: bool = False) -> None: ...
+
     @property
     def print_title_rows(self) -> str | None: ...
     @print_title_rows.setter
     def print_title_rows(self, rows: str | None) -> None: ...
+
     @property
     def print_title_cols(self) -> str | None: ...
     @print_title_cols.setter
     def print_title_cols(self, cols: str | None) -> None: ...
+
     @property
     def print_titles(self) -> str: ...
+
     @property
     def print_area(self) -> str: ...
     @print_area.setter

@@ -1,7 +1,7 @@
 import bz2
 import io
 import sys
-from _typeshed import ReadableBuffer, StrOrBytesPath, StrPath, SupportsRead, WriteableBuffer
+from _typeshed import FileDescriptorOrPath, FloatInt, ReadableBuffer, StrOrBytesPath, StrPath, SupportsRead, WriteableBuffer
 from builtins import list as _list  # aliases to avoid name clashes with fields named "type" or "list"
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from gzip import _ReadableFileobj as _GzipReadableFileobj, _WritableFileobj as _GzipWritableFileobj
@@ -151,7 +151,7 @@ class TarFile:
             errorlevel: Literal[0, 1, 2] | None = None,  # default 1
             copybufsize: int | None = None,  # undocumented
             stream: bool = False,
-            mtime: float | None = None,
+            mtime: FloatInt | None = None,
         ) -> None: ...
     elif sys.version_info >= (3, 13):
         def __init__(
@@ -213,6 +213,7 @@ class TarFile:
         debug: Literal[0, 1, 2, 3] | None = None,  # default 0
         errorlevel: Literal[0, 1, 2] | None = None,  # default 1
     ) -> Self: ...
+
     if sys.version_info >= (3, 14):
         @overload
         @classmethod
@@ -333,7 +334,7 @@ class TarFile:
         pax_headers: Mapping[str, str] | None = ...,
         debug: Literal[0, 1, 2, 3] | None = None,  # default 0
         errorlevel: Literal[0, 1, 2] | None = None,  # default 1
-        preset: Literal[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | None = ...,
+        preset: int | None = ...,
     ) -> Self: ...
     @overload
     @classmethod
@@ -353,7 +354,7 @@ class TarFile:
         pax_headers: Mapping[str, str] | None = ...,
         debug: Literal[0, 1, 2, 3] | None = None,  # default 0
         errorlevel: Literal[0, 1, 2] | None = None,  # default 1
-        preset: Literal[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] | None = ...,
+        preset: int | None = ...,
     ) -> Self: ...
     if sys.version_info >= (3, 14):
         @overload
@@ -515,6 +516,7 @@ class TarFile:
         errorlevel: Literal[0, 1, 2] | None = None,  # default 1
         compresslevel: int = 9,
     ) -> Self: ...
+
     @classmethod
     def taropen(
         cls,
@@ -532,6 +534,7 @@ class TarFile:
         debug: Literal[0, 1, 2, 3] | None = None,  # default 0
         errorlevel: Literal[0, 1, 2] | None = None,  # default 1
     ) -> Self: ...
+
     @overload
     @classmethod
     def gzopen(
@@ -568,6 +571,7 @@ class TarFile:
         debug: Literal[0, 1, 2, 3] | None = None,  # default 0
         errorlevel: Literal[0, 1, 2] | None = None,  # default 1
     ) -> Self: ...
+
     @overload
     @classmethod
     def bz2open(
@@ -604,6 +608,7 @@ class TarFile:
         debug: Literal[0, 1, 2, 3] | None = None,  # default 0
         errorlevel: Literal[0, 1, 2] | None = None,  # default 1
     ) -> Self: ...
+
     @classmethod
     def xzopen(
         cls,
@@ -727,7 +732,7 @@ class TarFile:
 
 open = TarFile.open
 
-def is_tarfile(name: StrOrBytesPath | IO[bytes]) -> bool: ...
+def is_tarfile(name: FileDescriptorOrPath | IO[bytes]) -> bool: ...
 
 class TarError(Exception): ...
 class ReadError(TarError): ...
@@ -759,9 +764,9 @@ class LinkOutsideDestinationError(FilterError):
 class LinkFallbackError(FilterError):
     def __init__(self, tarinfo: TarInfo, path: str) -> None: ...
 
-def fully_trusted_filter(member: TarInfo, dest_path: str) -> TarInfo: ...
-def tar_filter(member: TarInfo, dest_path: str) -> TarInfo: ...
-def data_filter(member: TarInfo, dest_path: str) -> TarInfo: ...
+def fully_trusted_filter(member: TarInfo, dest_path: StrPath) -> TarInfo: ...
+def tar_filter(member: TarInfo, dest_path: StrPath) -> TarInfo: ...
+def data_filter(member: TarInfo, dest_path: StrPath) -> TarInfo: ...
 
 class TarInfo:
     __slots__ = (
@@ -787,9 +792,8 @@ class TarInfo:
         "_link_target",
     )
     name: str
-    path: str
     size: int
-    mtime: int | float
+    mtime: float | int
     chksum: int
     devmajor: int
     devminor: int
@@ -805,25 +809,34 @@ class TarInfo:
     gname: str
     pax_headers: Mapping[str, str]
     def __init__(self, name: str = "") -> None: ...
+
     @property
-    @deprecated("Deprecated since Python 3.13; will be removed in Python 3.16.")
+    @deprecated("Deprecated; will be removed in Python 3.16.")
     def tarfile(self) -> TarFile | None: ...
     @tarfile.setter
-    @deprecated("Deprecated since Python 3.13; will be removed in Python 3.16.")
+    @deprecated("Deprecated; will be removed in Python 3.16.")
     def tarfile(self, tarfile: TarFile | None) -> None: ...
+
     @classmethod
     def frombuf(cls, buf: bytes | bytearray, encoding: str, errors: str) -> Self: ...
     @classmethod
     def fromtarfile(cls, tarfile: TarFile) -> Self: ...
+
+    @property
+    def path(self) -> str: ...
+    @path.setter
+    def path(self, name: str) -> None: ...
+
     @property
     def linkpath(self) -> str: ...
     @linkpath.setter
     def linkpath(self, linkname: str) -> None: ...
+
     def replace(
         self,
         *,
         name: str = ...,
-        mtime: float = ...,
+        mtime: FloatInt = ...,
         mode: int = ...,
         linkname: str = ...,
         uid: int = ...,
