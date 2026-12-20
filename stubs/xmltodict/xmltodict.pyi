@@ -1,6 +1,6 @@
 from _typeshed import ReadableBuffer, SupportsRead, SupportsWrite
-from collections.abc import Callable, Container, Generator, Mapping
-from typing import Any, TypeAlias, overload
+from collections.abc import Callable, Container, Iterator, Mapping
+from typing import Any, Literal, TypeAlias, overload
 
 class ParsingInterrupted(Exception): ...
 
@@ -15,6 +15,10 @@ _AttrDict: TypeAlias = dict[str, _AttrValue]
 # have to accept non-string keys to pass their typechecks.
 # So to keep the common case easy, annotate keys as `str`.
 _PostprocessorValue: TypeAlias = str | dict[str, Any] | None
+_CallbackPath: TypeAlias = list[tuple[str, _AttrDict | None]]
+_ForceCDataCallback: TypeAlias = Callable[[_CallbackPath, str, str], bool]
+# force_list runs after the postprocessor, which may return any object.
+_ForceListCallback: TypeAlias = Callable[[_CallbackPath, str, object], bool]
 
 class _DictSAXHandler:
     path: list[tuple[str, _AttrDict | None]]
@@ -26,7 +30,7 @@ class _DictSAXHandler:
     item_callback: Callable[[list[tuple[str, _AttrDict | None]], str | _AttrDict | None], bool]
     attr_prefix: str
     cdata_key: str
-    force_cdata: bool | Container[str] | Callable[[tuple[str, _AttrDict | None], str, str], bool]
+    force_cdata: bool | Container[str] | _ForceCDataCallback
     cdata_separator: str
     postprocessor: Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
     dict_constructor: type
@@ -34,7 +38,7 @@ class _DictSAXHandler:
     namespace_separator: str
     namespaces: Mapping[str, str | None] | None
     namespace_declarations: dict[str, str]
-    force_list: bool | Container[str] | Callable[[tuple[str, _AttrDict | None], str, str], bool] | None
+    force_list: bool | Container[str] | _ForceListCallback | None
     comment_key: str
     def __init__(
         self,
@@ -43,7 +47,7 @@ class _DictSAXHandler:
         xml_attribs: bool = True,
         attr_prefix: str = "@",
         cdata_key: str = "#text",
-        force_cdata: bool | Container[str] | Callable[[tuple[str, _AttrDict | None], str, str], bool] = False,
+        force_cdata: bool | Container[str] | _ForceCDataCallback = False,
         cdata_separator: str = "",
         postprocessor: (
             Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
@@ -52,7 +56,7 @@ class _DictSAXHandler:
         strip_whitespace: bool = True,
         namespace_separator: str = ":",
         namespaces: Mapping[str, str | None] | None = None,
-        force_list: bool | Container[str] | Callable[[tuple[str, _AttrDict | None], str, str], bool] | None = None,
+        force_list: bool | Container[str] | _ForceListCallback | None = None,
         comment_key: str = "#comment",
     ) -> None: ...
     def startNamespaceDecl(self, prefix: str, uri: str) -> None: ...
@@ -62,8 +66,9 @@ class _DictSAXHandler:
     def comments(self, data: str) -> None: ...
     def push_data(self, item: _AttrDict | None, key: str, data: str) -> _AttrDict: ...
 
+@overload
 def parse(
-    xml_input: str | ReadableBuffer | SupportsRead[bytes] | Generator[ReadableBuffer],
+    xml_input: str | ReadableBuffer | SupportsRead[bytes] | Iterator[str | ReadableBuffer],
     encoding: str | None = None,
     expat: Any = ...,
     process_namespaces: bool = False,
@@ -71,12 +76,12 @@ def parse(
     disable_entities: bool = True,
     process_comments: bool = False,
     *,
-    item_depth: int = 0,
+    item_depth: Literal[0] = 0,
     item_callback: Callable[[list[tuple[str, _AttrDict | None]], str | _AttrDict | None], bool] = ...,
     xml_attribs: bool = True,
     attr_prefix: str = "@",
     cdata_key: str = "#text",
-    force_cdata: bool | Container[str] | Callable[[tuple[str, _AttrDict | None], str, str], bool] = False,
+    force_cdata: bool | Container[str] | _ForceCDataCallback = False,
     cdata_separator: str = "",
     postprocessor: (
         Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
@@ -84,9 +89,35 @@ def parse(
     dict_constructor: type = ...,
     strip_whitespace: bool = True,
     namespaces: Mapping[str, str | None] | None = None,
-    force_list: bool | Container[str] | Callable[[tuple[str, _AttrDict | None], str, str], bool] | None = None,
+    force_list: bool | Container[str] | _ForceListCallback | None = None,
     comment_key: str = "#comment",
 ) -> dict[str, Any]: ...
+@overload
+def parse(
+    xml_input: str | ReadableBuffer | SupportsRead[bytes] | Iterator[str | ReadableBuffer],
+    encoding: str | None = None,
+    expat: Any = ...,
+    process_namespaces: bool = False,
+    namespace_separator: str = ":",
+    disable_entities: bool = True,
+    process_comments: bool = False,
+    *,
+    item_depth: int,
+    item_callback: Callable[[list[tuple[str, _AttrDict | None]], str | _AttrDict | None], bool] = ...,
+    xml_attribs: bool = True,
+    attr_prefix: str = "@",
+    cdata_key: str = "#text",
+    force_cdata: bool | Container[str] | _ForceCDataCallback = False,
+    cdata_separator: str = "",
+    postprocessor: (
+        Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
+    ) = None,
+    dict_constructor: type = ...,
+    strip_whitespace: bool = True,
+    namespaces: Mapping[str, str | None] | None = None,
+    force_list: bool | Container[str] | _ForceListCallback | None = None,
+    comment_key: str = "#comment",
+) -> dict[str, Any] | None: ...
 
 @overload
 def unparse(

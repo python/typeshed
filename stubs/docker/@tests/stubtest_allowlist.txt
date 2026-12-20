@@ -1,6 +1,3 @@
-# requires paramiko, which is only installed with the ssh extra
-docker.transport.sshconn
-
 # model is always set by child classes
 docker.models.resource.Collection.model
 

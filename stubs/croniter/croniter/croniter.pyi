@@ -42,6 +42,9 @@ UNIX_FIELDS: Final[tuple[int, int, int, int, int]]
 SECOND_FIELDS: Final[tuple[int, int, int, int, int, int]]
 YEAR_FIELDS: Final[tuple[int, int, int, int, int, int, int]]
 
+field_re: Final[Pattern[str]]
+star_step_re: Final[Pattern[str]]
+start_step_re: Final[Pattern[str]]
 step_search_re: Final[Pattern[str]]
 only_int_re: Final[Pattern[str]]
 
@@ -108,7 +111,7 @@ class croniter(Generic[_R_co]):
     dst_start_time: FloatInt
     cur: FloatInt
 
-    expanded: list[list[str]]
+    expanded: list[ExpandedExpression]
     nth_weekday_of_month: dict[int, set[int | Literal["l"]]]
     expressions: _Expressions
     nearest_weekday: set[int]
@@ -253,6 +256,7 @@ class croniter(Generic[_R_co]):
         hash_id: bytes | None = None,
         second_at_beginning: bool = False,
         from_timestamp: FloatInt | None = None,
+        from_timestamp_tz: datetime.tzinfo | None = None,
         strict: bool = False,
         strict_year: int | Iterable[int] | None = None,
     ) -> tuple[list[ExpandedExpression], dict[int, set[int | Literal["l"]]]]: ...
@@ -274,6 +278,7 @@ class croniter(Generic[_R_co]):
         day_or: bool = True,
         second_at_beginning: bool = False,
         precision_in_seconds: int | None = None,
+        hash_id: str | bytes | None = None,
     ) -> bool: ...
     @classmethod
     def match_range(
@@ -284,6 +289,7 @@ class croniter(Generic[_R_co]):
         day_or: bool = True,
         second_at_beginning: bool = False,
         precision_in_seconds: int | None = None,
+        hash_id: str | bytes | None = None,
     ) -> bool: ...
 
 @overload
@@ -297,6 +303,7 @@ def croniter_range(
     _croniter: type[croniter] | None = None,
     second_at_beginning: bool = False,
     expand_from_start_time: bool = False,
+    hash_id: str | bytes | None = None,
 ) -> Generator[_R2_co]: ...
 @overload
 def croniter_range(
@@ -309,6 +316,7 @@ def croniter_range(
     _croniter: type[croniter] | None = None,
     second_at_beginning: bool = False,
     expand_from_start_time: bool = False,
+    hash_id: str | bytes | None = None,
 ) -> Generator[float]: ...
 @overload
 def croniter_range(
@@ -321,6 +329,7 @@ def croniter_range(
     _croniter: type[croniter] | None = None,
     second_at_beginning: bool = False,
     expand_from_start_time: bool = False,
+    hash_id: str | bytes | None = None,
 ) -> Generator[datetime.datetime]: ...
 
 class HashExpander:

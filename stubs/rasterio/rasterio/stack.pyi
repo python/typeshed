@@ -1,6 +1,5 @@
 import logging
 import os
-from _typeshed import FloatInt
 from collections.abc import Sequence
 from typing import Any, Final
 
@@ -13,9 +12,9 @@ logger: Final[logging.Logger]
 
 def stack(
     sources: Sequence[DatasetReaderBase | str | os.PathLike[str]],
-    bounds: tuple[FloatInt, FloatInt, FloatInt, FloatInt] | None = None,
-    res: FloatInt | tuple[FloatInt, FloatInt] | None = None,
-    nodata: FloatInt | None = None,
+    bounds: tuple[float | int, float | int, float | int, float | int] | None = None,
+    res: float | int | tuple[float | int, float | int] | None = None,
+    nodata: float | int | None = None,
     dtype: DTypeLike | None = None,
     indexes: int | Sequence[int] | None = None,
     output_count: int | None = None,

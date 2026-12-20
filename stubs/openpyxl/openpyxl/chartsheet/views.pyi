@@ -1,8 +1,9 @@
-from _typeshed import ConvertibleToInt, Incomplete, Unused
+from _typeshed import ConvertibleToInt, Unused
 from typing import ClassVar, Literal
 
 from openpyxl.descriptors.base import Bool, Integer, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
+from openpyxl.descriptors.sequence import Sequence
 from openpyxl.descriptors.serialisable import Serialisable
 
 class ChartsheetView(Serialisable):
@@ -24,7 +25,9 @@ class ChartsheetView(Serialisable):
 
 class ChartsheetViewList(Serialisable):
     tagname: ClassVar[str]
-    sheetView: Incomplete
+    sheetView: Sequence[list[ChartsheetView]]
     extLst: Typed[ExtensionList, Literal[True]]
     __elements__: ClassVar[tuple[str, ...]]
-    def __init__(self, sheetView=None, extLst: Unused = None) -> None: ...
+    def __init__(
+        self, sheetView: list[ChartsheetView] | tuple[ChartsheetView, ...] | None = None, extLst: Unused = None
+    ) -> None: ...

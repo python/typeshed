@@ -1,8 +1,9 @@
-from _typeshed import FloatInt, Incomplete
-from collections.abc import Callable
+from _typeshed import FloatInt, Incomplete, StrOrBytesPath
+from collections.abc import Callable, Iterable, Sequence
 from typing import IO, Literal
 
 from reportlab.lib.colors import Color, _ConvertibleToColor
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase.acroform import AcroForm
 from reportlab.pdfbase.pdfdoc import Destination
 from reportlab.pdfgen.pathobject import PDFPathObject
@@ -36,7 +37,7 @@ class Canvas(_PDFColorSetter):
         cropMarks=None,
         pdfVersion=None,
         enforceColorSpace=None,
-        initialFontName: FloatInt | None = None,
+        initialFontName: str | None = None,
         initialFontSize: FloatInt | None = None,
         initialLeading: FloatInt | None = None,
         cropBox=None,
@@ -86,12 +87,12 @@ class Canvas(_PDFColorSetter):
     ) -> tuple[Incomplete, Incomplete]: ...
     def drawImage(
         self,
-        image,
+        image: ImageReader | StrOrBytesPath,
         x: FloatInt,
         y: FloatInt,
         width: FloatInt | None = None,
         height: FloatInt | None = None,
-        mask=None,
+        mask: Literal["auto"] | Sequence[float | int] | Color | None = None,
         preserveAspectRatio: bool = False,
         anchor: str = "c",
         anchorAtXY: bool = False,
@@ -187,7 +188,7 @@ class Canvas(_PDFColorSetter):
     def saveState(self) -> None: ...
     def restoreState(self) -> None: ...
     def line(self, x1: FloatInt, y1: FloatInt, x2: FloatInt, y2: FloatInt) -> None: ...
-    def lines(self, linelist) -> None: ...
+    def lines(self, linelist: Iterable[Iterable[float | int]]) -> None: ...
     def cross(
         self,
         x: FloatInt,
@@ -295,8 +296,8 @@ class Canvas(_PDFColorSetter):
     def setMiterLimit(self, limit) -> None: ...
     def setDash(self, array: list[FloatInt] | tuple[FloatInt, ...] | FloatInt = [], phase: float | int = 0) -> None: ...
     def beginPath(self) -> PDFPathObject: ...
-    def drawPath(self, aPath, stroke: int = 1, fill: int = 0, fillMode=None) -> None: ...
-    def clipPath(self, aPath, stroke: int = 1, fill: int = 0, fillMode=None) -> None: ...
+    def drawPath(self, aPath: PDFPathObject, stroke: int = 1, fill: int = 0, fillMode: int | None = None) -> None: ...
+    def clipPath(self, aPath: PDFPathObject, stroke: int = 1, fill: int = 0, fillMode: int | None = None) -> None: ...
     def beginText(
         self, x: float | int = 0, y: float | int = 0, direction: Literal["LTR", "RTL"] | None = None
     ) -> PDFTextObject: ...

@@ -1,5 +1,4 @@
 import sys
-from _typeshed import FloatInt
 
 # sys.platform.startswith("aix"):
 if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darwin":
@@ -38,10 +37,10 @@ if sys.platform != "linux" and sys.platform != "win32" and sys.platform != "darw
     pfullmem = pmem
 
     class scputimes(NamedTuple):
-        user: FloatInt
-        system: FloatInt
-        idle: FloatInt
-        iowait: FloatInt
+        user: float
+        system: float
+        idle: float
+        iowait: float
 
     class svmem(NamedTuple):
         total: int
