@@ -1,6 +1,6 @@
 from _typeshed import SupportsKeysAndGetItem, SupportsRichComparison
 from collections.abc import Callable, Generator, ItemsView, Iterable, Iterator, KeysView, ValuesView
-from typing import Any, Generic, TypeAlias, TypeVar, overload
+from typing import Any, Generic, Literal, TypeAlias, TypeVar, overload
 from typing_extensions import Never, Self
 
 _KT = TypeVar("_KT")
@@ -63,7 +63,14 @@ class OrderedMultiDict(dict[_KT, _VT]):
 
     def sorted(self, key: Callable[[tuple[_KT, _VT]], SupportsRichComparison] | None = None, reverse: bool = False) -> Self: ...
     def sortedvalues(self, key: Callable[[_VT], SupportsRichComparison] | None = None, reverse: bool = False) -> Self: ...
-    def todict(self, multi: bool = False) -> dict[_KT, _VT]: ...
+
+    @overload
+    def todict(self, multi: Literal[False] = False) -> dict[_KT, _VT]: ...
+    @overload
+    def todict(self, multi: Literal[True]) -> dict[_KT, list[_VT]]: ...
+    @overload
+    def todict(self, multi: bool) -> dict[_KT, _VT] | dict[_KT, list[_VT]]: ...
+
     def update(self, E: SupportsKeysAndGetItem[_KT, _VT] | Iterable[tuple[_KT, _VT]], **F) -> None: ...  # type: ignore[override]
     def update_extend(self, E: SupportsKeysAndGetItem[_KT, _VT] | Iterable[tuple[_KT, _VT]], **F) -> None: ...
     def values(self, multi: bool = False) -> list[_VT]: ...  # type: ignore[override]

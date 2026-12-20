@@ -1,4 +1,3 @@
-from _typeshed import Incomplete
 from collections.abc import Generator
 from typing import Literal, overload
 
@@ -63,7 +62,7 @@ class HTMLSerializer:
     strip_whitespace: bool
     sanitize: bool
     options: tuple[str, ...]
-    errors: list[Incomplete]
+    errors: list[str]
     strict: bool
     def __init__(
         self,
@@ -97,6 +96,6 @@ class HTMLSerializer:
     @overload
     def render(self, treewalker, encoding: str = ...) -> bytes: ...
 
-    def serializeError(self, data="XXX ERROR MESSAGE NEEDED") -> None: ...
+    def serializeError(self, data: str = "XXX ERROR MESSAGE NEEDED") -> None: ...
 
 class SerializeError(Exception): ...

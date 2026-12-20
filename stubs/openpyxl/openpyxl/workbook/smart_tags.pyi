@@ -1,7 +1,7 @@
-from _typeshed import Incomplete
 from typing import ClassVar, Literal, TypeAlias
 
 from openpyxl.descriptors.base import Bool, NoneSet, String, _ConvertibleToBool
+from openpyxl.descriptors.sequence import Sequence
 from openpyxl.descriptors.serialisable import Serialisable
 
 _SmartTagPropertiesShow: TypeAlias = Literal["all", "noIndicator"]
@@ -15,9 +15,9 @@ class SmartTag(Serialisable):
 
 class SmartTagList(Serialisable):
     tagname: ClassVar[str]
-    smartTagType: Incomplete
+    smartTagType: Sequence[list[SmartTag]]
     __elements__: ClassVar[tuple[str, ...]]
-    def __init__(self, smartTagType=()) -> None: ...
+    def __init__(self, smartTagType: list[SmartTag] | tuple[SmartTag, ...] = ()) -> None: ...
 
 class SmartTagProperties(Serialisable):
     tagname: ClassVar[str]

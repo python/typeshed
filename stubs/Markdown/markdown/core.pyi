@@ -13,6 +13,7 @@ from . import (
     treeprocessors as _treeprocessors,
 )
 from .extensions import Extension
+from .extensions.toc import _TocToken
 from .inlinepatterns import DelimiterProcessor
 from .util import HtmlStash, Registry
 
@@ -42,6 +43,10 @@ class Markdown:
     references: dict[str, tuple[str, str | None]]
     htmlStash: HtmlStash
 
+    # Set when the toc extension is enabled.
+    toc: str
+    toc_tokens: list[_TocToken]
+
     # Set by set_output_format().
     output_format: Literal["xhtml", "html"]
     serializer: Callable[[Element], str]
@@ -51,7 +56,7 @@ class Markdown:
         *,
         extensions: Sequence[str | Extension] | None = ...,
         extension_configs: Mapping[str, Mapping[str, Any]] | None = ...,
-        output_format: Literal["xhtml", "html"] | None = ...,
+        output_format: str = ...,
         tab_length: int | None = ...,
     ) -> None: ...
     def build_parser(self) -> Self: ...
@@ -59,7 +64,7 @@ class Markdown:
     def build_extension(self, ext_name: str, configs: Mapping[str, Any]) -> Extension: ...
     def registerExtension(self, extension: Extension) -> Self: ...
     def reset(self) -> Self: ...
-    def set_output_format(self, format: Literal["xhtml", "html"]) -> Self: ...
+    def set_output_format(self, format: str) -> Self: ...
     def is_block_level(self, tag: object) -> bool: ...
     def convert(self, source: str) -> str: ...
     def convertFile(
@@ -71,7 +76,7 @@ def markdown(
     *,
     extensions: Sequence[str | Extension] | None = ...,
     extension_configs: Mapping[str, Mapping[str, Any]] | None = ...,
-    output_format: Literal["xhtml", "html"] | None = ...,
+    output_format: str = ...,
     tab_length: int | None = ...,
 ) -> str: ...
 def markdownFromFile(
@@ -81,6 +86,6 @@ def markdownFromFile(
     encoding: str | None = ...,
     extensions: Sequence[str | Extension] | None = ...,
     extension_configs: Mapping[str, Mapping[str, Any]] | None = ...,
-    output_format: Literal["xhtml", "html"] | None = ...,
+    output_format: str = ...,
     tab_length: int | None = ...,
 ) -> None: ...

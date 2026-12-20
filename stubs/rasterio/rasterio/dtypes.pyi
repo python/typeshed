@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from collections.abc import Sequence
 from typing import Any, Final
 
@@ -36,7 +35,7 @@ f16i: Final[np.finfo[np.float16]]
 f32i: Final[np.finfo[np.float32]]
 f64i: Final[np.finfo[np.float64]]
 
-def in_dtype_range(value: FloatInt, dtype: DTypeLike) -> bool: ...
+def in_dtype_range(value: float | int, dtype: DTypeLike) -> bool: ...
 def check_dtype(dt: DTypeLike) -> bool: ...
 def get_minimum_dtype(values: ArrayLike) -> str: ...
 
