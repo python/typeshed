@@ -1,4 +1,4 @@
-from _typeshed import FloatInt, Incomplete
+from _typeshed import Incomplete
 from enum import IntEnum
 
 from kafka.producer.future import FutureProduceResult
@@ -10,15 +10,15 @@ class FinalState(IntEnum):
 
 class ProducerBatch:
     max_record_size: int
-    created: FloatInt
+    created: float | int
     drained: Incomplete | None
     attempts: int
-    last_attempt: FloatInt
-    last_append: FloatInt
+    last_attempt: float | int
+    last_append: float | int
     records: Incomplete
     topic_partition: Incomplete
     produce_future: FutureProduceResult
-    def __init__(self, tp, records, now: FloatInt | None = None) -> None: ...
+    def __init__(self, tp, records, now: float | int | None = None) -> None: ...
     @property
     def final_state(self): ...
     @property
