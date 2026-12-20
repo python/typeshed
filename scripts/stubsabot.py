@@ -36,7 +36,14 @@ import tomlkit
 from packaging.specifiers import Specifier
 from termcolor import colored
 
-from ts_utils.metadata import ObsoleteMetadata, StubMetadata, read_metadata, update_metadata
+from ts_utils.metadata import (
+    ObsoleteMetadata,
+    StubMetadata,
+    StubtestSettings,
+    read_metadata,
+    read_stubtest_settings,
+    update_metadata,
+)
 from ts_utils.paths import PYRIGHT_CONFIG, STUBS_PATH, distribution_path
 from ts_utils.stubs import third_party_stubs
 
@@ -136,6 +143,7 @@ class Update:
     new_version_spec: Specifier
     links: dict[str, str]
     diff_analysis: DiffAnalysis | None
+    diff_analysis_error: str | None = None
 
     def __str__(self) -> str:
         return f"{colored('updating', 'yellow')} from '{self.old_version_spec}' to '{self.new_version_spec}'"
@@ -172,10 +180,14 @@ class Remove:
 @dataclass
 class NoUpdate:
     distribution: str
-    reason: Literal["obsolete", "no longer updated", "up to date"]
+    reason: Literal["obsolete", "no longer updated", "up to date", "pr open"]
+    pr_number: int = 0
 
     def __str__(self) -> str:
-        return f"{colored('skipping', 'green')} ({self.reason})"
+        if self.reason == "pr open":
+            return f"{colored('skipping', 'green')} ({self.reason} {self.pr_number})"
+        else:
+            return f"{colored('skipping', 'green')} ({self.reason})"
 
 
 @dataclass
@@ -327,6 +339,44 @@ def get_github_api_headers() -> Mapping[str, str]:
     return headers
 
 
+_GITHUB_RATE_LIMIT_HEADERS = (
+    "x-ratelimit-resource",
+    "x-ratelimit-limit",
+    "x-ratelimit-remaining",
+    "x-ratelimit-used",
+    "x-ratelimit-reset",
+    "retry-after",
+)
+
+
+def _describe_github_rate_limit(headers: Mapping[str, str]) -> str:
+    parts: list[str] = []
+    for name in _GITHUB_RATE_LIMIT_HEADERS:
+        value = headers.get(name)
+        if value is None:
+            continue
+        if name == "x-ratelimit-reset" and value.isdigit():
+            value = datetime.datetime.fromtimestamp(int(value), tz=datetime.timezone.utc).isoformat()
+        parts.append(f"{name.removeprefix('x-ratelimit-')}={value}")
+    return ", ".join(parts)
+
+
+async def raise_for_github_status(response: aiohttp.ClientResponse) -> None:
+    """Like response.raise_for_status(), but include GitHub's error and rate limit details."""
+    if response.ok:
+        return
+    message = response.reason or ""
+    with contextlib.suppress(Exception):
+        github_message = (await response.json(content_type=None)).get("message")
+        if github_message:
+            message += f": {github_message}"
+    if rate_limit_info := _describe_github_rate_limit(response.headers):
+        message += f" [{rate_limit_info}]"
+    raise aiohttp.ClientResponseError(
+        response.request_info, response.history, status=response.status, message=message, headers=response.headers
+    )
+
+
 GitHost: TypeAlias = Literal["github", "gitlab"]
 
 
@@ -350,7 +400,7 @@ async def get_host_repo_info(session: aiohttp.ClientSession, stub_info: StubMeta
     # so no need to repeat all of them here
     split_url = urllib.parse.urlsplit(stub_info.upstream_repository)
     host = split_url.netloc.removesuffix(".com")
-    if host not in ("github", "gitlab"):
+    if host not in {"github", "gitlab"}:
         return None
     url_path = split_url.path.strip("/")
     assert len(Path(url_path).parts) == 2
@@ -529,7 +579,7 @@ async def analyze_github_diff(
 ) -> DiffAnalysis | None:
     url = f"https://api.github.com/repos/{repo_path}/compare/{old_tag}...{new_tag}"
     async with session.get(url, headers=get_github_api_headers()) as response:
-        response.raise_for_status()
+        await raise_for_github_status(response)
         json_resp: dict[str, list[FileInfo]] = await response.json()
         assert isinstance(json_resp, dict)
     # https://docs.github.com/en/rest/commits/commits#compare-two-commits
@@ -690,17 +740,22 @@ async def determine_action_no_error_handling(
             links=links,
         )
 
-    if diff_info is None:
-        diff_analysis: DiffAnalysis | None = None
-    else:
+    diff_analysis: DiffAnalysis | None = None
+    diff_analysis_error: str | None = None
+    if diff_info is not None:
         analyze_diff = {"github": analyze_github_diff, "gitlab": analyze_gitlab_diff}[diff_info.host]
-        diff_analysis = await analyze_diff(
-            repo_path=diff_info.repo_path,
-            distribution=distribution,
-            old_tag=diff_info.old_tag,
-            new_tag=diff_info.new_tag,
-            session=session,
-        )
+        # The diff analysis is only informational, so don't let failures
+        # (e.g. hitting GitHub rate limits) prevent the update.
+        try:
+            diff_analysis = await analyze_diff(
+                repo_path=diff_info.repo_path,
+                distribution=distribution,
+                old_tag=diff_info.old_tag,
+                new_tag=diff_info.new_tag,
+                session=session,
+            )
+        except aiohttp.ClientError as exc:
+            diff_analysis_error = str(exc)
 
     return Update(
         distribution=stub_info.distribution,
@@ -708,6 +763,7 @@ async def determine_action_no_error_handling(
         new_version_spec=get_updated_version_spec(stub_info.version_spec, latest_version),
         links=links,
         diff_analysis=diff_analysis,
+        diff_analysis_error=diff_analysis_error,
     )
 
 
@@ -737,30 +793,36 @@ async def create_or_update_pull_request(*, title: str, body: str, branch_name: s
         ):
             pr_number = await update_existing_pull_request(title=title, body=body, branch_name=branch_name, session=session)
         else:
-            response.raise_for_status()
+            await raise_for_github_status(response)
             raise AssertionError(f"Unexpected response: {response.status}")
     await update_pull_request_label(pr_number=pr_number, session=session)
 
 
-async def update_existing_pull_request(*, title: str, body: str, branch_name: str, session: aiohttp.ClientSession) -> int:
+async def find_existing_pr(*, branch_name: str, session: aiohttp.ClientSession) -> int:
     fork_owner = get_origin_owner()
 
-    # Find the existing PR
     async with session.get(
         f"{TYPESHED_API_URL}/pulls",
         params={"state": "open", "head": f"{fork_owner}:{branch_name}", "base": "main"},
         headers=get_github_api_headers(),
     ) as response:
-        response.raise_for_status()
+        await raise_for_github_status(response)
         resp_json = await response.json()
         assert len(resp_json) >= 1
         pr_number = resp_json[0]["number"]
         assert isinstance(pr_number, int)
+
+    return pr_number
+
+
+async def update_existing_pull_request(*, title: str, body: str, branch_name: str, session: aiohttp.ClientSession) -> int:
+    # Find the existing PR
+    pr_number = await find_existing_pr(branch_name=branch_name, session=session)
     # Update the PR's title and body
     async with session.patch(
         f"{TYPESHED_API_URL}/pulls/{pr_number}", json={"title": title, "body": body}, headers=get_github_api_headers()
     ) as response:
-        response.raise_for_status()
+        await raise_for_github_status(response)
     return pr_number
 
 
@@ -769,50 +831,43 @@ async def update_pull_request_label(*, pr_number: int, session: aiohttp.ClientSe
     async with session.post(
         f"{TYPESHED_API_URL}/issues/{pr_number}/labels", json={"labels": [STUBSABOT_LABEL]}, headers=get_github_api_headers()
     ) as response:
-        response.raise_for_status()
+        await raise_for_github_status(response)
+
+
+def remote_branch_exists(branch: str) -> bool:
+    return (
+        subprocess.run(["git", "show-ref", "--verify", "--quiet", f"refs/remotes/origin/{branch}"], check=False).returncode == 0
+    )
 
 
 def has_non_stubsabot_commits(branch: str) -> bool:
     assert not branch.startswith("origin/")
-    try:
-        # commits on origin/branch that are not on branch or are
-        # patch equivalent to a commit on branch
-        print(
-            "[debugprint]",
-            subprocess.check_output(
-                ["git", "log", "--right-only", "--pretty=%an %s", "--cherry-pick", f"{branch}...origin/{branch}"]
-            ),
-        )
-        print(
-            "[debugprint]",
-            subprocess.check_output(
-                ["git", "log", "--right-only", "--pretty=%an", "--cherry-pick", f"{branch}...origin/{branch}"]
-            ),
-        )
-        output = subprocess.check_output(
-            ["git", "log", "--right-only", "--pretty=%an", "--cherry-pick", f"{branch}...origin/{branch}"],
-            stderr=subprocess.DEVNULL,
-        )
-        return bool(set(output.splitlines()) - {b"stubsabot"})
-    except subprocess.CalledProcessError:
-        # origin/branch does not exist
+
+    if not remote_branch_exists(branch):
         return False
+
+    # commits on origin/branch that are not on branch or are
+    # patch equivalent to a commit on branch
+    output = subprocess.check_output(
+        ["git", "log", "--right-only", "--pretty=%an", "--cherry-pick", f"{branch}...origin/{branch}"], stderr=subprocess.DEVNULL
+    )
+    return bool(set(output.splitlines()) - {b"stubsabot"})
 
 
 def latest_commit_is_different_to_last_commit_on_origin(branch: str) -> bool:
     assert not branch.startswith("origin/")
-    try:
-        # https://www.git-scm.com/docs/git-range-diff
-        # If the number of lines is >1,
-        # it indicates that something about our commit is different to the last commit
-        # (Could be the commit "content", or the commit message).
-        commit_comparison = subprocess.run(
-            ["git", "range-diff", f"origin/{branch}~1..origin/{branch}", "HEAD~1..HEAD"], check=True, capture_output=True
-        )
-        return len(commit_comparison.stdout.splitlines()) > 1
-    except subprocess.CalledProcessError:
-        # origin/branch does not exist
+
+    if not remote_branch_exists(branch):
         return True
+
+    # https://www.git-scm.com/docs/git-range-diff
+    # If the number of lines is >1,
+    # it indicates that something about our commit is different to the last commit
+    # (Could be the commit "content", or the commit message).
+    commit_comparison = subprocess.run(
+        ["git", "range-diff", f"origin/{branch}~1..origin/{branch}", "HEAD~1..HEAD"], check=True, capture_output=True
+    )
+    return len(commit_comparison.stdout.splitlines()) > 1
 
 
 class RemoteConflictError(Exception):
@@ -822,7 +877,12 @@ class RemoteConflictError(Exception):
 def somewhat_safe_force_push(branch: str) -> None:
     if has_non_stubsabot_commits(branch):
         raise RemoteConflictError(f"origin/{branch} has non-stubsabot changes that are not on {branch}!")
-    subprocess.check_call(["git", "push", "origin", branch, "--force"])
+    result = subprocess.run(["git", "push", "--quiet", "origin", branch, "--force"], text=True, capture_output=True, check=False)
+    if result.returncode:
+        # Capture both streams to suppress stderr on success without losing it on failure
+        sys.stdout.write(result.stdout)
+        sys.stderr.write(result.stderr)
+        result.check_returncode()
 
 
 def normalize(name: str) -> str:
@@ -836,22 +896,18 @@ _repo_lock = asyncio.Lock()
 BRANCH_PREFIX = "stubsabot"
 
 
-def get_update_pr_body(update: Update, metadata: Mapping[str, Any]) -> str:
+def get_update_pr_body(update: Update, settings: StubtestSettings) -> str:
     body = "\n".join(f"{k}: {v}" for k, v in update.links.items())
 
     if update.diff_analysis is not None:
         body += f"\n\n{update.diff_analysis}"
 
-    stubtest_settings: dict[str, Any] = metadata.get("tool", {}).get("stubtest", {})
-    stubtest_will_run = not stubtest_settings.get("skip", False)
-    if stubtest_will_run:
+    if not settings.skip:
         body += textwrap.dedent("""
 
             If stubtest fails for this PR:
             - Leave this PR open (as a reminder, and to prevent stubsabot from opening another PR)
             - Fix stubtest failures in another PR, then close this PR
-
-            Note that you will need to close and re-open the PR in order to trigger CI
             """)
     else:
         body += textwrap.dedent(f"""
@@ -864,7 +920,8 @@ def get_update_pr_body(update: Update, metadata: Mapping[str, Any]) -> str:
 
 def remove_stubs(distribution: str) -> None:
     stub_path = distribution_path(distribution)
-    target_path_prefix = f'"stubs/{distribution}'
+    target_path = f'"stubs/{distribution}"'
+    target_path_prefix = f'"stubs/{distribution}/'
 
     if stub_path.exists() and stub_path.is_dir():
         shutil.rmtree(stub_path)
@@ -872,78 +929,69 @@ def remove_stubs(distribution: str) -> None:
     with PYRIGHT_CONFIG.open("r", encoding="UTF-8") as f:
         lines = f.readlines()
 
-    lines = [line for line in lines if not line.lstrip().startswith(target_path_prefix)]
+    lines = [line for line in lines if line.strip() != target_path and not line.lstrip().startswith(target_path_prefix)]
 
     with PYRIGHT_CONFIG.open("w", encoding="UTF-8") as f:
         f.writelines(lines)
 
 
-async def suggest_typeshed_update(update: Update, session: aiohttp.ClientSession, action_level: ActionLevel) -> None:
+def get_commit_message(action: Update | Obsolete | Remove) -> tuple[str, str]:
+    """Return git commit message title and body."""
+    match action:
+        case Update():
+            stubtest_settings = read_stubtest_settings(action.distribution)
+            return (
+                f"[stubsabot] Bump {action.distribution} to {action.new_version}",
+                get_update_pr_body(action, stubtest_settings),
+            )
+        case Obsolete():
+            return (
+                f"[stubsabot] Mark {action.distribution} as obsolete since {action.obsolete_since_version}",
+                "\n".join(f"{k}: {v}" for k, v in action.links.items()),
+            )
+        case Remove():
+            return (
+                f"[stubsabot] Remove {action.distribution} as {action.reason}",
+                "\n".join(f"{k}: {v}" for k, v in action.links.items()),
+            )
+
+
+def run_action(action: Update | Obsolete | Remove) -> None:
+    match action:
+        case Update():
+            update_metadata(action.distribution, version=action.new_version)
+        case Obsolete():
+            obsolete_t = cast(dict[str, object], tomlkit.inline_table())
+            obsolete_t.update({"version": action.obsolete_since_version, "date": action.obsolete_since_date.date().isoformat()})
+            update_metadata(action.distribution, obsolete_since=obsolete_t)
+        case Remove():
+            remove_stubs(action.distribution)
+
+
+_A = TypeVar("_A", bound=Update | Obsolete | Remove)
+
+
+async def process_typeshed_change(action: _A, session: aiohttp.ClientSession, action_level: ActionLevel) -> _A | NoUpdate:
     if action_level <= ActionLevel.nothing:
-        return
-    title = f"[stubsabot] Bump {update.distribution} to {update.new_version}"
+        return action
+
     async with _repo_lock:
-        branch_name = f"{BRANCH_PREFIX}/{normalize(update.distribution)}"
-        subprocess.check_call(["git", "checkout", "-B", branch_name, "origin/main"])
-        meta = update_metadata(update.distribution, version=update.new_version)
-        body = get_update_pr_body(update, meta)
-        subprocess.check_call(["git", "commit", "--all", "-m", f"{title}\n\n{body}"])
+        branch_name = f"{BRANCH_PREFIX}/{normalize(action.distribution)}"
+        subprocess.check_call(["git", "checkout", "--quiet", "-B", branch_name, "origin/main"])
+        run_action(action)
+        title, body = get_commit_message(action)
+        subprocess.check_call(["git", "commit", "--quiet", "--all", "-m", f"{title}\n\n{body}"])
         if action_level <= ActionLevel.local:
-            return
+            return action
         if not latest_commit_is_different_to_last_commit_on_origin(branch_name):
-            print(f"No pushing to origin required: origin/{branch_name} exists and requires no changes!")
-            return
+            pr_number = await find_existing_pr(branch_name=branch_name, session=session)
+            return NoUpdate(action.distribution, "pr open", pr_number)
         somewhat_safe_force_push(branch_name)
         if action_level <= ActionLevel.fork:
-            return
+            return action
 
     await create_or_update_pull_request(title=title, body=body, branch_name=branch_name, session=session)
-
-
-async def suggest_typeshed_obsolete(obsolete: Obsolete, session: aiohttp.ClientSession, action_level: ActionLevel) -> None:
-    if action_level <= ActionLevel.nothing:
-        return
-    title = f"[stubsabot] Mark {obsolete.distribution} as obsolete since {obsolete.obsolete_since_version}"
-    async with _repo_lock:
-        branch_name = f"{BRANCH_PREFIX}/{normalize(obsolete.distribution)}"
-        subprocess.check_call(["git", "checkout", "-B", branch_name, "origin/main"])
-        obsolete_t = cast(dict[str, object], tomlkit.inline_table())
-        obsolete_t.update({"version": obsolete.obsolete_since_version, "date": obsolete.obsolete_since_date.date().isoformat()})
-        update_metadata(obsolete.distribution, obsolete_since=obsolete_t)
-        body = "\n".join(f"{k}: {v}" for k, v in obsolete.links.items())
-        subprocess.check_call(["git", "commit", "--all", "-m", f"{title}\n\n{body}"])
-        if action_level <= ActionLevel.local:
-            return
-        if not latest_commit_is_different_to_last_commit_on_origin(branch_name):
-            print(f"No PR required: origin/{branch_name} exists and requires no changes!")
-            return
-        somewhat_safe_force_push(branch_name)
-        if action_level <= ActionLevel.fork:
-            return
-
-    await create_or_update_pull_request(title=title, body=body, branch_name=branch_name, session=session)
-
-
-async def suggest_typeshed_remove(remove: Remove, session: aiohttp.ClientSession, action_level: ActionLevel) -> None:
-    if action_level <= ActionLevel.nothing:
-        return
-    title = f"[stubsabot] Remove {remove.distribution} as {remove.reason}"
-    async with _repo_lock:
-        branch_name = f"{BRANCH_PREFIX}/{normalize(remove.distribution)}"
-        subprocess.check_call(["git", "checkout", "-B", branch_name, "origin/main"])
-        remove_stubs(remove.distribution)
-        body = "\n".join(f"{k}: {v}" for k, v in remove.links.items())
-        subprocess.check_call(["git", "commit", "--all", "-m", f"{title}\n\n{body}"])
-        if action_level <= ActionLevel.local:
-            return
-        if not latest_commit_is_different_to_last_commit_on_origin(branch_name):
-            print(f"No pushing to origin required: origin/{branch_name} exists and requires no changes!")
-            return
-        somewhat_safe_force_push(branch_name)
-        if action_level <= ActionLevel.fork:
-            return
-
-    await create_or_update_pull_request(title=title, body=body, branch_name=branch_name, session=session)
+    return action
 
 
 async def main() -> int:
@@ -1007,32 +1055,34 @@ async def main() -> int:
 
             action_count = 0
             for task in asyncio.as_completed(tasks):
-                update = await task
-                print(f"{update.distribution}... ", end="")
-                print(update)
+                action = await task
+                if isinstance(action, Update) and action.diff_analysis_error is not None:
+                    print(
+                        colored(
+                            f"{action.distribution}: diff analysis failed, continuing without it: {action.diff_analysis_error}",
+                            "red",
+                        )
+                    )
+                print(f"{action.distribution}... ", end="")
 
-                if isinstance(update, NoUpdate):
+                if isinstance(action, NoUpdate):
+                    print(action)
                     continue
-                if isinstance(update, Error):
+                if isinstance(action, Error):
+                    print(action)
                     error = True
                     continue
 
                 if args.action_count_limit is not None and action_count >= args.action_count_limit:
+                    print(action)
                     print(colored("... but we've reached action count limit", "red"))
                     continue
                 action_count += 1
 
                 try:
-                    if isinstance(update, Update):
-                        await suggest_typeshed_update(update, session, action_level=args.action_level)
-                        continue
-                    if isinstance(update, Obsolete):
-                        await suggest_typeshed_obsolete(update, session, action_level=args.action_level)
-                        continue
-                    # Redundant, but keeping for extra runtime validation
-                    if isinstance(update, Remove):  # pyright: ignore[reportUnnecessaryIsInstance]
-                        await suggest_typeshed_remove(update, session, action_level=args.action_level)
-                        continue
+                    action_result = await process_typeshed_change(action, session, action_level=args.action_level)
+                    print(action_result)
+                    continue
                 except RemoteConflictError as e:
                     print(colored(f"... but ran into {type(e).__qualname__}: {e}", "red"))
                     continue
@@ -1041,7 +1091,7 @@ async def main() -> int:
         # if you need to cleanup, try:
         # git branch -D $(git branch --list 'stubsabot/*')
         if args.action_level >= ActionLevel.local and original_branch:
-            subprocess.check_call(["git", "checkout", original_branch])
+            subprocess.check_call(["git", "checkout", "--quiet", original_branch])
 
     return 1 if error else 0
 

@@ -1,8 +1,8 @@
 from _typeshed import ConvertibleToInt, Incomplete
 from collections.abc import Generator, Iterable, Iterator
 from types import GeneratorType
-from typing import Any, Final, Literal, NoReturn, overload
-from typing_extensions import deprecated
+from typing import Any, Final, Literal, TypeVar, overload
+from typing_extensions import Never, deprecated
 
 from openpyxl import _Decodable, _VisibilityType
 from openpyxl.cell import _AnyCellValue, _CellGetValue, _CellOrMergedCell, _CellSetValue
@@ -24,6 +24,8 @@ from openpyxl.worksheet.protection import SheetProtection
 from openpyxl.worksheet.scenario import ScenarioList
 from openpyxl.worksheet.table import Table, TableList
 from openpyxl.worksheet.views import SheetView, SheetViewList
+
+_ColumnKey = TypeVar("_ColumnKey", bound=int | str)
 
 class Worksheet(_WorkbookChild):
     mime_type: str
@@ -245,7 +247,7 @@ class Worksheet(_WorkbookChild):
     # Will always raise: TypeError: 'set' object is not subscriptable
     @property
     @deprecated("Use ws.merged_cells.ranges")
-    def merged_cell_ranges(self) -> NoReturn: ...
+    def merged_cell_ranges(self) -> Never: ...
     def unmerge_cells(
         self,
         range_string: str | None = None,
@@ -261,7 +263,7 @@ class Worksheet(_WorkbookChild):
             | tuple[_CellOrMergedCell | _CellGetValue, ...]
             | range
             | GeneratorType[_CellOrMergedCell | _CellGetValue, object, object]
-            | dict[int | str, _AnyCellValue]
+            | dict[_ColumnKey, _AnyCellValue]
         ),
     ) -> None: ...
     def insert_rows(self, idx: int, amount: int = 1) -> None: ...
