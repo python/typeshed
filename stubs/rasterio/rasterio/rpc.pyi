@@ -3,40 +3,40 @@ from typing import Any
 from typing_extensions import Self
 
 class RPC:
-    height_off: float
-    height_scale: float
-    lat_off: float
-    lat_scale: float
-    line_den_coeff: Sequence[float]
-    line_num_coeff: Sequence[float]
-    line_off: float
-    line_scale: float
-    long_off: float
-    long_scale: float
-    samp_den_coeff: Sequence[float]
-    samp_num_coeff: Sequence[float]
-    samp_off: float
-    samp_scale: float
-    err_bias: float | None
-    err_rand: float | None
+    height_off: float | int
+    height_scale: float | int
+    lat_off: float | int
+    lat_scale: float | int
+    line_den_coeff: Sequence[float | int]
+    line_num_coeff: Sequence[float | int]
+    line_off: float | int
+    line_scale: float | int
+    long_off: float | int
+    long_scale: float | int
+    samp_den_coeff: Sequence[float | int]
+    samp_num_coeff: Sequence[float | int]
+    samp_off: float | int
+    samp_scale: float | int
+    err_bias: float | int | None
+    err_rand: float | int | None
     def __init__(
         self,
-        height_off: float,
-        height_scale: float,
-        lat_off: float,
-        lat_scale: float,
-        line_den_coeff: Sequence[float],
-        line_num_coeff: Sequence[float],
-        line_off: float,
-        line_scale: float,
-        long_off: float,
-        long_scale: float,
-        samp_den_coeff: Sequence[float],
-        samp_num_coeff: Sequence[float],
-        samp_off: float,
-        samp_scale: float,
-        err_bias: float | None = None,
-        err_rand: float | None = None,
+        height_off: float | int,
+        height_scale: float | int,
+        lat_off: float | int,
+        lat_scale: float | int,
+        line_den_coeff: Sequence[float | int],
+        line_num_coeff: Sequence[float | int],
+        line_off: float | int,
+        line_scale: float | int,
+        long_off: float | int,
+        long_scale: float | int,
+        samp_den_coeff: Sequence[float | int],
+        samp_num_coeff: Sequence[float | int],
+        samp_off: float | int,
+        samp_scale: float | int,
+        err_bias: float | int | None = None,
+        err_rand: float | int | None = None,
     ) -> None: ...
     def to_dict(self) -> dict[str, Any]: ...
     def to_gdal(self) -> dict[str, str]: ...

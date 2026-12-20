@@ -1,7 +1,8 @@
-from _typeshed import ConvertibleToInt, Incomplete
+from _typeshed import ConvertibleToInt
 from typing import ClassVar, Literal, TypeAlias, overload
 
 from openpyxl.descriptors.base import Bool, Integer, Set, String, Typed, _ConvertibleToBool
+from openpyxl.descriptors.sequence import Sequence
 from openpyxl.descriptors.serialisable import Serialisable
 from openpyxl.drawing.spreadsheet_drawing import AnchorMarker
 
@@ -111,6 +112,6 @@ class OleObject(Serialisable):
 
 class OleObjects(Serialisable):
     tagname: ClassVar[str]
-    oleObject: Incomplete
+    oleObject: Sequence[list[OleObject]]
     __elements__: ClassVar[tuple[str, ...]]
-    def __init__(self, oleObject=()) -> None: ...
+    def __init__(self, oleObject: list[OleObject] | tuple[OleObject, ...] = ()) -> None: ...

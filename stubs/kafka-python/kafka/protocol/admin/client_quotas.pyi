@@ -17,10 +17,10 @@ class AlterClientQuotasRequest(ApiMessage):
 
         class OpData(DataContainer):
             key: str
-            value: float
+            value: float | int
             remove: bool
             def __init__(
-                self, *args, key: str = ..., value: float = ..., remove: bool = ..., version: int | None = None, **kwargs
+                self, *args, key: str = ..., value: float | int = ..., remove: bool = ..., version: int | None = None, **kwargs
             ) -> None: ...
             @property
             def version(self) -> int | None: ...
@@ -161,8 +161,8 @@ class DescribeClientQuotasResponse(ApiMessage):
 
         class ValueData(DataContainer):
             key: str
-            value: float
-            def __init__(self, *args, key: str = ..., value: float = ..., version: int | None = None, **kwargs) -> None: ...
+            value: float | int
+            def __init__(self, *args, key: str = ..., value: float | int = ..., version: int | None = None, **kwargs) -> None: ...
             @property
             def version(self) -> int | None: ...
             def to_dict(self, meta: bool = False, json: bool = True) -> dict[Incomplete, Incomplete]: ...
