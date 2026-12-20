@@ -5,6 +5,8 @@ from typing import Literal, TypedDict, overload, type_check_only
 
 import pandas as pd
 from pandas._typing import Axes
+from pyogrio._typing import ReadPathOrBuffer
+from pyogrio.core import _LayerInfo
 
 from ..base import _BboxLike, _MaskLike
 from ..geodataframe import GeoDataFrame
@@ -45,4 +47,5 @@ class _Schema(TypedDict):
     properties: OrderedDict[str, str]
 
 def infer_schema(df: GeoDataFrame) -> _Schema: ...
-def _list_layers(filename: str | bytes | os.PathLike[str] | os.PathLike[bytes] | SupportsRead[Incomplete]) -> pd.DataFrame: ...
+def _list_layers(filename: ReadPathOrBuffer) -> pd.DataFrame: ...
+def _read_file_info(filename: ReadPathOrBuffer, layer: int | str | None = None) -> _LayerInfo: ...
