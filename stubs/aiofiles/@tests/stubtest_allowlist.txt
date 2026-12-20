@@ -1,8 +1,3 @@
-# TODO: missing from stub
-aiofiles.__all__
-aiofiles.tempfile.__all__
-aiofiles.threadpool.__all__
-
 # These all delegate using *args,**kwargs, but stubs use signature of
 # method they are being delegated to.
 aiofiles.threadpool.binary.AsyncBufferedIOBase.close
@@ -76,15 +71,20 @@ aiofiles.os.rmdir
 aiofiles.os.removedirs
 aiofiles.os.scandir
 aiofiles.os.listdir
+aiofiles.os.access
+aiofiles.os.getcwd
 aiofiles.ospath.exists
 aiofiles.ospath.isfile
 aiofiles.ospath.isdir
+aiofiles.ospath.islink
+aiofiles.ospath.ismount
 aiofiles.ospath.getsize
 aiofiles.ospath.getmtime
 aiofiles.ospath.getatime
 aiofiles.ospath.getctime
 aiofiles.ospath.samefile
 aiofiles.ospath.sameopenfile
+aiofiles.ospath.abspath
 
 # Same issues as above
 aiofiles.tempfile.temptypes.AsyncSpooledTemporaryFile.close

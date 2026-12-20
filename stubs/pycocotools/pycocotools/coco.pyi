@@ -1,55 +1,57 @@
-from _typeshed import Incomplete
 from collections.abc import Collection, Sequence
 from pathlib import Path
-from typing import Generic, Literal, TypedDict, TypeVar, overload
-from typing_extensions import TypeAlias
+from typing import Any, Generic, Literal, TypeAlias, TypedDict, TypeVar, overload, type_check_only
+
+import numpy as np
+import numpy.typing as npt
 
 from . import _EncodedRLE
 
-# TODO: Use numpy types when #5768 is resolved.
-# import numpy as np
-# import numpy.typing as npt
+PYTHON_VERSION: int
 
-PYTHON_VERSION: Incomplete
-_NDArray: TypeAlias = Incomplete
-
+@type_check_only
 class _Image(TypedDict):
     id: int
     width: int
     height: int
     file_name: str
 
-_TPolygonSegmentation: TypeAlias = list[list[float]]
+_TPolygonSegmentation: TypeAlias = list[list[float | int]]
 
+@type_check_only
 class _RLE(TypedDict):
     size: list[int]
     counts: list[int]
 
+@type_check_only
 class _Annotation(TypedDict):
     id: int
     image_id: int
     category_id: int
     segmentation: _TPolygonSegmentation | _RLE | _EncodedRLE
-    area: float
-    bbox: list[float]
+    area: float | int
+    bbox: list[float | int]
     iscrowd: int
 
 _TSeg = TypeVar("_TSeg", _TPolygonSegmentation, _RLE, _EncodedRLE)
 
+@type_check_only
 class _AnnotationG(TypedDict, Generic[_TSeg]):
     id: int
     image_id: int
     category_id: int
     segmentation: _TSeg
-    area: float
-    bbox: list[float]
+    area: float | int
+    bbox: list[float | int]
     iscrowd: int
 
+@type_check_only
 class _Category(TypedDict):
     id: int
     name: str
     supercategory: str
 
+@type_check_only
 class _Dataset(TypedDict):
     images: list[_Image]
     annotations: list[_Annotation]
@@ -69,7 +71,7 @@ class COCO:
         self,
         imgIds: Collection[int] | int = [],
         catIds: Collection[int] | int = [],
-        areaRng: Sequence[float] = [],
+        areaRng: Sequence[float | int] = [],
         iscrowd: bool | None = None,
     ) -> list[int]: ...
     def getCatIds(
@@ -80,15 +82,15 @@ class COCO:
     def loadCats(self, ids: Collection[int] | int = []) -> list[_Category]: ...
     def loadImgs(self, ids: Collection[int] | int = []) -> list[_Image]: ...
     def showAnns(self, anns: Sequence[_Annotation], draw_bbox: bool = False) -> None: ...
-    def loadRes(self, resFile: str) -> COCO: ...
+    def loadRes(self, resFile: str | npt.NDArray[np.float64] | list[dict[str, Any]]) -> COCO: ...
     def download(self, tarDir: str | None = None, imgIds: Collection[int] = []) -> Literal[-1] | None: ...
-    def loadNumpyAnnotations(self, data: _NDArray) -> list[_Annotation]: ...
-    # def loadNumpyAnnotations(self, data: npt.NDArray[np.float64]) -> list[_Annotation]: ...
+    def loadNumpyAnnotations(self, data: npt.NDArray[np.float64]) -> list[_Annotation]: ...
+
     @overload
     def annToRLE(self, ann: _AnnotationG[_RLE]) -> _RLE: ...
     @overload
     def annToRLE(self, ann: _AnnotationG[_EncodedRLE]) -> _EncodedRLE: ...
     @overload
     def annToRLE(self, ann: _AnnotationG[_TPolygonSegmentation]) -> _EncodedRLE: ...
-    def annToMask(self, ann: _Annotation) -> _NDArray: ...
-    # def annToMask(self, ann: _Annotation) -> npt.NDArray[np.uint8]: ...
+
+    def annToMask(self, ann: _Annotation) -> npt.NDArray[np.uint8]: ...

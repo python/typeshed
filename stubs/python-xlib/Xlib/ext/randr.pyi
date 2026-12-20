@@ -1,6 +1,5 @@
 from collections.abc import Sequence
-from typing import Final
-from typing_extensions import TypeAlias
+from typing import Final, TypeAlias
 
 from Xlib.display import Display
 from Xlib.protocol import request, rq
@@ -128,7 +127,12 @@ def configure_output_property(self: Display | resource.Resource, output: int, pr
 class ChangeOutputProperty(rq.Request): ...
 
 def change_output_property(
-    self: Display | resource.Resource, output: int, property: int, type: int, mode: int, value: Sequence[float] | Sequence[str]
+    self: Display | resource.Resource,
+    output: int,
+    property: int,
+    type: int,
+    mode: int,
+    value: Sequence[float | int] | Sequence[str],
 ) -> ChangeOutputProperty: ...
 
 class DeleteOutputProperty(rq.Request): ...

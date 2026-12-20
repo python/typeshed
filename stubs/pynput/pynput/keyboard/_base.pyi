@@ -1,3 +1,4 @@
+import builtins
 import contextlib
 import enum
 import sys
@@ -79,11 +80,14 @@ class Key(enum.Enum):
     tab = cast(KeyCode, ...)
     up = cast(KeyCode, ...)
     media_play_pause = cast(KeyCode, ...)
+    media_stop = cast(KeyCode, ...)
     media_volume_mute = cast(KeyCode, ...)
     media_volume_down = cast(KeyCode, ...)
     media_volume_up = cast(KeyCode, ...)
     media_previous = cast(KeyCode, ...)
     media_next = cast(KeyCode, ...)
+    if sys.platform == "darwin":
+        media_eject = cast(KeyCode, ...)
     insert = cast(KeyCode, ...)
     menu = cast(KeyCode, ...)
     num_lock = cast(KeyCode, ...)
@@ -92,8 +96,8 @@ class Key(enum.Enum):
     scroll_lock = cast(KeyCode, ...)
 
 class Controller:
-    _KeyCode: ClassVar[type[KeyCode]]  # undocumented
-    _Key: ClassVar[type[Key]]  # undocumented
+    _KeyCode: ClassVar[builtins.type[KeyCode]]  # undocumented
+    _Key: ClassVar[builtins.type[Key]]  # undocumented
 
     if sys.platform == "linux":
         CTRL_MASK: ClassVar[int]
@@ -124,8 +128,18 @@ class Controller:
 class Listener(AbstractListener):
     def __init__(
         self,
-        on_press: Callable[[Key | KeyCode | None], None] | None = None,
-        on_release: Callable[[Key | KeyCode | None], None] | None = None,
+        on_press: (
+            Callable[[], bool | None]
+            | Callable[[Key | KeyCode | None], bool | None]
+            | Callable[[Key | KeyCode | None, bool], bool | None]
+            | None
+        ) = None,
+        on_release: (
+            Callable[[], bool | None]
+            | Callable[[Key | KeyCode | None], bool | None]
+            | Callable[[Key | KeyCode | None, bool], bool | None]
+            | None
+        ) = None,
         suppress: bool = False,
         **kwargs: Any,
     ) -> None: ...

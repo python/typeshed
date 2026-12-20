@@ -1,12 +1,13 @@
 from _typeshed import Incomplete, Unused
-from typing import ClassVar, Literal
-from typing_extensions import TypeAlias
+from typing import ClassVar, Literal, TypeAlias
 
 from openpyxl.chart.axis import ChartLines, NumericAxis, SeriesAxis, TextAxis
 from openpyxl.chart.label import DataLabelList
+from openpyxl.chart.series import Series
 from openpyxl.descriptors.base import Alias, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
 from openpyxl.descriptors.nested import NestedBool, NestedSet
+from openpyxl.descriptors.sequence import Sequence
 
 from ..xml._functions_overloads import _HasTagAndGet
 from ._chart import ChartBase
@@ -16,7 +17,7 @@ _AreaChartBaseGrouping: TypeAlias = Literal["percentStacked", "standard", "stack
 class _AreaChartBase(ChartBase):
     grouping: NestedSet[_AreaChartBaseGrouping]
     varyColors: NestedBool[Literal[True]]
-    ser: Incomplete
+    ser: Sequence[list[Series]]
     dLbls: Typed[DataLabelList, Literal[True]]
     dataLabels: Alias
     dropLines: Typed[ChartLines, Literal[True]]
@@ -25,7 +26,7 @@ class _AreaChartBase(ChartBase):
         self,
         grouping: _HasTagAndGet[_AreaChartBaseGrouping] | _AreaChartBaseGrouping = "standard",
         varyColors: _HasTagAndGet[_ConvertibleToBool | None] | _ConvertibleToBool | None = None,
-        ser=(),
+        ser: list[Series] | tuple[Series, ...] = (),
         dLbls: DataLabelList | None = None,
         dropLines: ChartLines | None = None,
     ) -> None: ...
@@ -57,4 +58,4 @@ class AreaChart3D(AreaChart):
     y_axis: Typed[NumericAxis, Literal[False]]
     z_axis: Typed[SeriesAxis, Literal[True]]
     __elements__: ClassVar[tuple[str, ...]]
-    def __init__(self, gapDepth: Incomplete | None = None, **kw) -> None: ...
+    def __init__(self, gapDepth=None, **kw) -> None: ...

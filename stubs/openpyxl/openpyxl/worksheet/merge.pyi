@@ -1,7 +1,8 @@
-from _typeshed import Incomplete, Unused
+from _typeshed import Unused
 from typing import ClassVar
 
 from openpyxl.cell import _CellOrMergedCell
+from openpyxl.descriptors.sequence import Sequence
 from openpyxl.descriptors.serialisable import Serialisable
 from openpyxl.worksheet.worksheet import Worksheet
 
@@ -14,17 +15,17 @@ class MergeCell(CellRange):
     @property
     def ref(self) -> str: ...
     __attrs__: ClassVar[tuple[str, ...]]
-    def __init__(self, ref: Incomplete | None = None) -> None: ...
+    def __init__(self, ref=None) -> None: ...
     def __copy__(self): ...
 
 class MergeCells(Serialisable):
     tagname: ClassVar[str]
     # Overwritten by property below
     # count: Integer
-    mergeCell: Incomplete
+    mergeCell: Sequence[list[MergeCell]]
     __elements__: ClassVar[tuple[str, ...]]
     __attrs__: ClassVar[tuple[str, ...]]
-    def __init__(self, count: Unused = None, mergeCell=()) -> None: ...
+    def __init__(self, count: Unused = None, mergeCell: list[MergeCell] | tuple[MergeCell, ...] = ()) -> None: ...
     @property
     def count(self) -> int: ...
 
