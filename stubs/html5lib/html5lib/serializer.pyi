@@ -1,8 +1,8 @@
-from _typeshed import Incomplete
 from collections.abc import Generator
 from typing import Literal, overload
 
 def htmlentityreplace_errors(exc: UnicodeError) -> tuple[str | bytes, int]: ...
+
 @overload
 def serialize(
     input,
@@ -62,7 +62,7 @@ class HTMLSerializer:
     strip_whitespace: bool
     sanitize: bool
     options: tuple[str, ...]
-    errors: list[Incomplete]
+    errors: list[str]
     strict: bool
     def __init__(
         self,
@@ -85,14 +85,17 @@ class HTMLSerializer:
     def encode(self, string: str) -> str | bytes: ...  # result depends on self.encoding
     def encodeStrict(self, string: str) -> str | bytes: ...  # result depends on self.encoding
     encoding: str | None
+
     @overload
     def serialize(self, treewalker, encoding: Literal[""] | None = None) -> Generator[str]: ...
     @overload
     def serialize(self, treewalker, encoding: str = ...) -> Generator[bytes]: ...
+
     @overload
     def render(self, treewalker, encoding: Literal[""] | None = None) -> str: ...
     @overload
     def render(self, treewalker, encoding: str = ...) -> bytes: ...
-    def serializeError(self, data="XXX ERROR MESSAGE NEEDED") -> None: ...
+
+    def serializeError(self, data: str = "XXX ERROR MESSAGE NEEDED") -> None: ...
 
 class SerializeError(Exception): ...

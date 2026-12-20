@@ -1,0 +1,2 @@
+# Tests are included in the wheels, but are not part of the public API
+lupa\.tests(\..*)?

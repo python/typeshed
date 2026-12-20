@@ -1,15 +1,13 @@
 import sys
-from _typeshed import structseq
-from typing import Any, Final, Literal, Protocol, SupportsFloat, SupportsIndex, final, type_check_only
-from typing_extensions import TypeAlias
+from _typeshed import FloatInt, structseq
+from typing import Any, Final, Literal, Protocol, SupportsFloat, SupportsIndex, TypeAlias, final, type_check_only
 
 _TimeTuple: TypeAlias = tuple[int, int, int, int, int, int, int, int, int]
 
 if sys.version_info >= (3, 15):
-    # anticipate on https://github.com/python/cpython/pull/139224
     _SupportsFloatOrIndex: TypeAlias = SupportsFloat | SupportsIndex
 else:
-    # before, time functions only accept (subclass of) float, *not* SupportsFloat
+    # time functions only accept float, *not* SupportsFloat
     _SupportsFloatOrIndex: TypeAlias = float | SupportsIndex
 
 altzone: int
@@ -47,8 +45,7 @@ if sys.platform == "linux":
 # https://github.com/python/typeshed/pull/6560#discussion_r767162532
 @final
 class struct_time(structseq[Any | int], _TimeTuple):
-    if sys.version_info >= (3, 10):
-        __match_args__: Final = ("tm_year", "tm_mon", "tm_mday", "tm_hour", "tm_min", "tm_sec", "tm_wday", "tm_yday", "tm_isdst")
+    __match_args__: Final = ("tm_year", "tm_mon", "tm_mday", "tm_hour", "tm_min", "tm_sec", "tm_wday", "tm_yday", "tm_isdst")
 
     @property
     def tm_year(self) -> int: ...
@@ -92,7 +89,7 @@ class _ClockInfo(Protocol):
     adjustable: bool
     implementation: str
     monotonic: bool
-    resolution: float
+    resolution: FloatInt
 
 def get_clock_info(name: Literal["monotonic", "perf_counter", "process_time", "time", "thread_time"], /) -> _ClockInfo: ...
 def monotonic() -> float: ...
@@ -102,7 +99,7 @@ def process_time() -> float: ...
 if sys.platform != "win32":
     def clock_getres(clk_id: int, /) -> float: ...  # Unix only
     def clock_gettime(clk_id: int, /) -> float: ...  # Unix only
-    def clock_settime(clk_id: int, time: float, /) -> None: ...  # Unix only
+    def clock_settime(clk_id: int, time: FloatInt, /) -> None: ...  # Unix only
 
 if sys.platform != "win32":
     def clock_gettime_ns(clk_id: int, /) -> int: ...

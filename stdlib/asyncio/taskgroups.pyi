@@ -30,6 +30,7 @@ class TaskGroup:
             name: str | None = None,
             context: Context | None = None,
             eager_start: bool | None = None,
+            **kwargs: Any,
         ) -> Task[_T]: ...
     else:
         def create_task(
@@ -37,3 +38,5 @@ class TaskGroup:
         ) -> Task[_T]: ...
 
     def _on_task_done(self, task: Task[object]) -> None: ...
+    if sys.version_info >= (3, 15):
+        def cancel(self) -> None: ...

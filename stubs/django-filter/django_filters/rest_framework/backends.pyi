@@ -1,5 +1,4 @@
-from typing import Any
-from typing_extensions import TypeAlias
+from typing import Any, TypeAlias
 
 from django.db.models import QuerySet
 from django.http import HttpRequest
@@ -27,4 +26,5 @@ class DjangoFilterBackend:
 
     # Filters any model type
     def filter_queryset(self, request: HttpRequest, queryset: QuerySet[Any], view: _APIView) -> QuerySet[Any]: ...
-    def to_html(self, request: HttpRequest, queryset: QuerySet[Any], view: _APIView) -> str: ...  # Renders form for any model
+    # Renders form for any model
+    def to_html(self, request: HttpRequest, queryset: QuerySet[Any], view: _APIView) -> str | None: ...
