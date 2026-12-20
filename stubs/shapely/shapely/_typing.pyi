@@ -16,18 +16,19 @@ _T_co = TypeVar("_T_co", covariant=True)
 _ScalarT = TypeVar("_ScalarT", bound=np.generic)
 _DType = TypeVar("_DType", bound=np.dtype[Any])
 _DType_co = TypeVar("_DType_co", covariant=True, bound=np.dtype[Any])
+_ShapeT_co = TypeVar("_ShapeT_co", covariant=True, bound=tuple[int, ...])
 
 GeoT = TypeVar("GeoT", bound=Geometry)  # noqa: Y001
 OptGeoT = TypeVar("OptGeoT", bound=Geometry | None)  # noqa: Y001
 
 @type_check_only
-class SupportsArray(Protocol[_DType_co]):
-    def __array__(self) -> np.ndarray[Any, _DType_co]: ...
+class SupportsArray(Protocol[_ShapeT_co, _DType_co]):
+    def __array__(self) -> np.ndarray[_ShapeT_co, _DType_co]: ...
 
 # TODO: revisit when mypy is happy with generic recursive type alias
 # NestedSequence: TypeAlias = Sequence[_T] | Sequence[NestedSequence[_T]]
 NestedSequence: TypeAlias = Sequence[_T] | Sequence[Sequence[_T]] | Sequence[Sequence[Sequence[_T]]]
-DualArrayLike: TypeAlias = SupportsArray[_DType] | NestedSequence[SupportsArray[_DType]] | NestedSequence[_T]
+DualArrayLike: TypeAlias = SupportsArray[Any, _DType] | NestedSequence[SupportsArray[Any, _DType]] | NestedSequence[_T]
 
 # array-like sequences: objects accepted by np.array that produce at least 1-D arrays
 if sys.version_info >= (3, 12):
@@ -51,6 +52,11 @@ GeoArray: TypeAlias = npt.NDArray[np.object_]
 Array1D: TypeAlias = np.ndarray[tuple[int], np.dtype[_ScalarT]]
 Array2D: TypeAlias = np.ndarray[tuple[int, int], np.dtype[_ScalarT]]
 Array3D: TypeAlias = np.ndarray[tuple[int, int, int], np.dtype[_ScalarT]]
+
+# 1-D array-like: a 1-D array (or a pandas series), or a sequence of scalars
+ArrayLike1D: TypeAlias = np.ndarray[tuple[int], np.dtype[Any]] | SupportsArray[tuple[int], np.dtype[Any]] | Sequence[_T]
+# Integer scalar: unlike `SupportsIndex`, it excludes arrays (they implement `__index__`).
+IntLike: TypeAlias = int | np.integer[Any]
 
 @type_check_only
 class SupportsGeoInterface(Protocol):
