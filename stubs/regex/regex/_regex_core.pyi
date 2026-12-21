@@ -1,5 +1,4 @@
 import enum
-from _typeshed import FloatInt
 from collections.abc import Callable
 from typing import Any, AnyStr, Generic, TypeAlias
 
