@@ -3,6 +3,10 @@ from collections.abc import Iterable
 
 from ..zoneinfo import _MetadataType
 
+__all__ = ["rebuild", "RebuildDeprecationWarning"]
+
+class RebuildDeprecationWarning(FutureWarning): ...
+
 def rebuild(
     filename: StrOrBytesPath,
     tag: Unused | None = None,
