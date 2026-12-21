@@ -43,6 +43,11 @@ item_3 = mp.get(3, "default")
 assert_type(item_3, int | str)
 # Default isn't accepted as a keyword argument.
 mp.get(4, default="default")  # type: ignore
+assert_type(mp.__contains__(1), bool)
+# `MappingProxyType` defines its own `__contains__`, so the unbound method
+# requires a `MappingProxyType` instance as its first argument.
+mp_contains = types.MappingProxyType.__contains__
+mp_contains({}, 1)  # type: ignore[arg-type]
 
 
 # test: `types.DynamicClassAttribute`
