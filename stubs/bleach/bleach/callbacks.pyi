@@ -1,13 +1,10 @@
-from collections.abc import MutableMapping
-from typing import Protocol, TypeAlias, type_check_only
+from collections.abc import Callable, MutableMapping
+from typing import TypeAlias
 
 from bleach import _HTMLAttrKey
 
 _HTMLAttrs: TypeAlias = MutableMapping[_HTMLAttrKey, str]
-
-@type_check_only
-class _Callback(Protocol):  # noqa: Y046
-    def __call__(self, attrs: _HTMLAttrs, new: bool = ..., /) -> _HTMLAttrs: ...
+_Callback: TypeAlias = Callable[[_HTMLAttrs, bool], _HTMLAttrs | None]  # noqa: Y047
 
 def nofollow(attrs: _HTMLAttrs, new: bool = False) -> _HTMLAttrs: ...
 def target_blank(attrs: _HTMLAttrs, new: bool = False) -> _HTMLAttrs: ...
