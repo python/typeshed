@@ -259,6 +259,7 @@ class croniter(Generic[_R_co]):
         from_timestamp_tz: datetime.tzinfo | None = None,
         strict: bool = False,
         strict_year: int | Iterable[int] | None = None,
+        day_or: bool = True,
     ) -> tuple[list[ExpandedExpression], dict[int, set[int | Literal["l"]]]]: ...
     @classmethod
     def is_valid(
@@ -269,6 +270,7 @@ class croniter(Generic[_R_co]):
         second_at_beginning: bool = False,
         strict: bool = False,
         strict_year: int | Iterable[int] | None = None,
+        day_or: bool = True,
     ) -> bool: ...
     @classmethod
     def match(
