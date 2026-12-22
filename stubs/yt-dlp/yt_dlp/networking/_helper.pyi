@@ -1,6 +1,6 @@
 import ssl
 from _socket import _Address
-from _typeshed import FloatInt, StrOrBytesPath
+from _typeshed import StrOrBytesPath
 from collections.abc import Callable, Iterable, Mapping
 from socket import AddressFamily, SocketKind
 from typing import Any, TypeAlias
@@ -38,7 +38,7 @@ def create_socks_proxy_socket(
     dest_addr: _Address,
     proxy_args: Mapping[str, Any],
     proxy_ip_addr: _IPAddress,
-    timeout: FloatInt | None,
+    timeout: float | int | None,
     source_address: _Address,
 ) -> sockssocket: ...
 def create_connection(
