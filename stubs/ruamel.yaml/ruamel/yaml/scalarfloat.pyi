@@ -19,7 +19,7 @@ class ScalarFloat(float):
     _underscore: _Underscore | None
     def __new__(
         cls,
-        value: float,
+        value: float | int,
         width: int,
         prec: int,
         m_sign: Literal[False, "+", "-"],
@@ -31,11 +31,11 @@ class ScalarFloat(float):
         anchor: str | None = None,
     ) -> Self: ...
     # The following methods explicitly return floats
-    def __iadd__(self, a: float, /) -> float: ...  # noqa: Y034
-    def __ifloordiv__(self, a: float, /) -> float: ...  # noqa: Y034
-    def __imul__(self, a: float, /) -> float: ...  # noqa: Y034
-    def __ipow__(self, a: float, /) -> float: ...  # type: ignore[override, misc]  # noqa: Y034
-    def __isub__(self, a: float, /) -> float: ...  # noqa: Y034
+    def __iadd__(self, a: float | int, /) -> float: ...  # noqa: Y034
+    def __ifloordiv__(self, a: float | int, /) -> float: ...  # noqa: Y034
+    def __imul__(self, a: float | int, /) -> float: ...  # noqa: Y034
+    def __ipow__(self, a: float | int, /) -> float: ...  # type: ignore[override, misc]  # noqa: Y034
+    def __isub__(self, a: float | int, /) -> float: ...  # noqa: Y034
     @property
     def anchor(self) -> Anchor: ...
     def yaml_anchor(self, any: bool = False) -> Anchor | None: ...
@@ -43,7 +43,7 @@ class ScalarFloat(float):
     def dump(self, out: SupportsWrite[str] = ...) -> None: ...
 
 class ExponentialFloat(ScalarFloat):
-    def __new__(cls, value: float, width: int | None = None, underscore: _Underscore | None = None) -> Self: ...
+    def __new__(cls, value: float | int, width: int | None = None, underscore: _Underscore | None = None) -> Self: ...
 
 class ExponentialCapsFloat(ScalarFloat):
-    def __new__(cls, value: float, width: int | None = None, underscore: _Underscore | None = None) -> Self: ...
+    def __new__(cls, value: float | int, width: int | None = None, underscore: _Underscore | None = None) -> Self: ...
