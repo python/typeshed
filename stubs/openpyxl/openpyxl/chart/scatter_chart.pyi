@@ -1,11 +1,13 @@
-from _typeshed import Incomplete, Unused
+from _typeshed import Unused
 from typing import ClassVar, Literal, TypeAlias
 
 from openpyxl.chart.axis import NumericAxis, TextAxis
 from openpyxl.chart.label import DataLabelList
+from openpyxl.chart.series import XYSeries
 from openpyxl.descriptors.base import Alias, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
 from openpyxl.descriptors.nested import NestedBool, NestedNoneSet, _NestedNoneSetParam
+from openpyxl.descriptors.sequence import Sequence
 
 from ..xml._functions_overloads import _HasTagAndGet
 from ._chart import ChartBase as ChartBase
@@ -16,7 +18,7 @@ class ScatterChart(ChartBase):
     tagname: ClassVar[str]
     scatterStyle: NestedNoneSet[_ScatterChartScatterStyle]
     varyColors: NestedBool[Literal[True]]
-    ser: Incomplete
+    ser: Sequence[list[XYSeries]]
     dLbls: Typed[DataLabelList, Literal[True]]
     dataLabels: Alias
     extLst: Typed[ExtensionList, Literal[True]]
@@ -27,7 +29,7 @@ class ScatterChart(ChartBase):
         self,
         scatterStyle: _NestedNoneSetParam[_ScatterChartScatterStyle] = None,
         varyColors: _HasTagAndGet[_ConvertibleToBool | None] | _ConvertibleToBool | None = None,
-        ser=(),
+        ser: list[XYSeries] | tuple[XYSeries, ...] = (),
         dLbls: DataLabelList | None = None,
         extLst: Unused = None,
         **kw,

@@ -1,7 +1,7 @@
 from _typeshed import Incomplete, SupportsKeysAndGetItem
 from collections.abc import Callable, Generator, Iterable, Iterator, Mapping
 from contextlib import contextmanager
-from typing import Any, ClassVar, TypeAlias, overload, type_check_only
+from typing import Any, ClassVar, TypeAlias, TypeVar, overload, type_check_only
 from typing_extensions import deprecated
 
 from referencing.jsonschema import Schema, SchemaRegistry
@@ -24,8 +24,8 @@ _ValidatorCallback: TypeAlias = Callable[[Any, Any, _JsonValue, _JsonObject], It
 class _Validator(Validator):
     VALIDATORS: ClassVar[dict[Incomplete, Incomplete]]
     META_SCHEMA: ClassVar[dict[Incomplete, Incomplete]]
-    TYPE_CHECKER: ClassVar[Incomplete]
-    FORMAT_CHECKER: ClassVar[Incomplete]
+    TYPE_CHECKER: ClassVar[TypeChecker]
+    FORMAT_CHECKER: ClassVar[FormatChecker]
     @staticmethod
     def ID_OF(contents: Schema) -> URI | None: ...
     schema: Schema
@@ -49,14 +49,14 @@ class _Validator(Validator):
     def evolve(self, **changes) -> _Validator: ...
 
     @overload
-    def iter_errors(self, instance) -> Generator[Incomplete]: ...
+    def iter_errors(self, instance) -> Generator[ValidationError]: ...
     @overload
     @deprecated("Passing a schema to Validator.iter_errors is deprecated and will be removed in a future release.")
-    def iter_errors(self, instance, _schema: Schema | None) -> Generator[Incomplete]: ...
+    def iter_errors(self, instance, _schema: Schema | None) -> Generator[ValidationError]: ...
 
     def descend(
-        self, instance, schema: Schema, path: Incomplete | None = ..., schema_path: Incomplete | None = ..., resolver=None
-    ) -> Generator[Incomplete]: ...
+        self, instance, schema: Schema, path: str | int | None = None, schema_path: str | int | None = None, resolver=None
+    ) -> Generator[ValidationError]: ...
     def validate(self, *args, **kwargs) -> None: ...
     def is_type(self, instance, type) -> bool: ...
 
@@ -66,7 +66,9 @@ class _Validator(Validator):
     @deprecated("Passing a schema to Validator.is_valid is deprecated and will be removed in a future release.")
     def is_valid(self, instance, _schema: Schema | None) -> bool: ...
 
-def validates(version: str) -> Callable[[_Validator], _Validator]: ...
+_ValidatorT = TypeVar("_ValidatorT", bound=_Validator)
+
+def validates(version: str) -> Callable[[type[_ValidatorT]], type[_ValidatorT]]: ...
 def create(
     meta_schema: Schema,
     validators: Mapping[str, _ValidatorCallback] | tuple[()] = (),
