@@ -165,7 +165,7 @@ if sys.version_info >= (3, 14):
     @overload
     def update_wrapper(
         wrapper: _DescriptorT,
-        wrapped: Callable[..., object],
+        wrapped: Callable[_PWrapped, _RWrapped],
         assigned: Iterable[str] = ("__module__", "__name__", "__qualname__", "__doc__", "__annotate__", "__type_params__"),
         updated: Iterable[str] = ("__dict__",),
     ) -> _DescriptorT: ...
@@ -186,7 +186,7 @@ elif sys.version_info >= (3, 12):
     @overload
     def update_wrapper(
         wrapper: _DescriptorT,
-        wrapped: Callable[..., object],
+        wrapped: Callable[_PWrapped, _RWrapped],
         assigned: Iterable[str] = ("__module__", "__name__", "__qualname__", "__doc__", "__annotations__", "__type_params__"),
         updated: Iterable[str] = ("__dict__",),
     ) -> _DescriptorT: ...
@@ -207,7 +207,7 @@ else:
     @overload
     def update_wrapper(
         wrapper: _DescriptorT,
-        wrapped: Callable[..., object],
+        wrapped: Callable[_PWrapped, _RWrapped],
         assigned: Iterable[str] = ("__module__", "__name__", "__qualname__", "__doc__", "__annotations__"),
         updated: Iterable[str] = ("__dict__",),
     ) -> _DescriptorT: ...
