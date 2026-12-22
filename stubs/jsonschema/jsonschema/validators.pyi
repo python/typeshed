@@ -1,7 +1,7 @@
 from _typeshed import Incomplete, SupportsKeysAndGetItem
 from collections.abc import Callable, Generator, Iterable, Iterator, Mapping
 from contextlib import contextmanager
-from typing import Any, ClassVar, TypeAlias, overload, type_check_only
+from typing import Any, ClassVar, TypeAlias, TypeVar, overload, type_check_only
 from typing_extensions import deprecated
 
 from referencing.jsonschema import Schema, SchemaRegistry
@@ -66,7 +66,9 @@ class _Validator(Validator):
     @deprecated("Passing a schema to Validator.is_valid is deprecated and will be removed in a future release.")
     def is_valid(self, instance, _schema: Schema | None) -> bool: ...
 
-def validates(version: str) -> Callable[[_Validator], _Validator]: ...
+_ValidatorT = TypeVar("_ValidatorT", bound=_Validator)
+
+def validates(version: str) -> Callable[[type[_ValidatorT]], type[_ValidatorT]]: ...
 def create(
     meta_schema: Schema,
     validators: Mapping[str, _ValidatorCallback] | tuple[()] = (),
