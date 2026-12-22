@@ -28,7 +28,7 @@ class _InstructionDict(TypedDict):
     value: str
 
 class DockerfileParser:
-    fileobj: IO[bytes]
+    fileobj: IO[bytes] | None
     dockerfile_path: str
     cache_content: bool
     cached_content: str
