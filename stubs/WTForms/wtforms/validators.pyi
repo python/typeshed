@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from collections.abc import Callable, Collection, Iterable
 from datetime import date, datetime
 from decimal import Decimal
@@ -70,14 +69,14 @@ class Length:
     def __call__(self, form: BaseForm, field: StringField) -> None: ...
 
 class NumberRange:
-    min: FloatInt | Decimal | Callable[[], float | Decimal | None] | None
-    max: FloatInt | Decimal | Callable[[], float | Decimal | None] | None
+    min: float | int | Decimal | Callable[[], float | Decimal | None] | None
+    max: float | int | Decimal | Callable[[], float | Decimal | None] | None
     message: _Text | None
     field_flags: dict[str, Any]
     def __init__(
         self,
-        min: FloatInt | Decimal | Callable[[], float | Decimal | None] | None = None,
-        max: FloatInt | Decimal | Callable[[], float | Decimal | None] | None = None,
+        min: float | int | Decimal | Callable[[], float | Decimal | None] | None = None,
+        max: float | int | Decimal | Callable[[], float | Decimal | None] | None = None,
         message: _Text | None = None,
     ) -> None: ...
     # any numeric field will work, for now we don't try to use a union
