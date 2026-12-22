@@ -28,7 +28,7 @@ class _InstructionDict(TypedDict):
     value: str
 
 class DockerfileParser:
-    fileobj: IO[str]
+    fileobj: IO[bytes]
     dockerfile_path: str
     cache_content: bool
     cached_content: str
@@ -41,7 +41,7 @@ class DockerfileParser:
         cache_content: bool = False,
         env_replace: bool = True,
         parent_env: dict[str, str] | None = None,
-        fileobj: IO[str] | None = None,
+        fileobj: IO[bytes] | None = None,
         build_args: dict[str, str] | None = None,
     ) -> None: ...
     lines: list[str]
