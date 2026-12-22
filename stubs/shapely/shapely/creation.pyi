@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from collections.abc import Sequence
 from typing import Literal, SupportsIndex, TypeAlias, overload
 from typing_extensions import Unpack
@@ -36,9 +35,9 @@ _HandleNaN: TypeAlias = Literal["allow", "skip", "error"] | HandleNaN
 
 @overload
 def points(
-    coords: FloatInt,
-    y: FloatInt,
-    z: FloatInt | None = None,
+    coords: float | int,
+    y: float | int,
+    z: float | int | None = None,
     indices: None = None,
     *,
     handle_nan: _HandleNaN = ...,
@@ -47,7 +46,7 @@ def points(
 ) -> Point: ...
 @overload
 def points(
-    coords: Sequence[FloatInt],
+    coords: Sequence[float | int],
     y: None = None,
     z: None = None,
     indices: None = None,
@@ -58,9 +57,9 @@ def points(
 ) -> Point: ...
 @overload
 def points(
-    coords: Sequence[FloatInt],  # acts as (x1, x2, ...)
-    y: Sequence[FloatInt],  # must be (y1, y2, ...)
-    z: Sequence[FloatInt] | None = None,
+    coords: Sequence[float | int],  # acts as (x1, x2, ...)
+    y: Sequence[float | int],  # must be (y1, y2, ...)
+    z: Sequence[float | int] | None = None,
     indices: ArrayLikeSeq[int] | None = None,
     *,
     handle_nan: _HandleNaN = ...,
@@ -69,7 +68,7 @@ def points(
 ) -> GeoArray: ...
 @overload
 def points(
-    coords: Sequence[Sequence[FloatInt]],  # acts as (x1, x2, ...), (y1, y2, ...)[, (z1, z2, ...)]
+    coords: Sequence[Sequence[float | int]],  # acts as (x1, x2, ...), (y1, y2, ...)[, (z1, z2, ...)]
     y: None = None,
     z: None = None,
     indices: ArrayLikeSeq[int] | None = None,
@@ -80,9 +79,9 @@ def points(
 ) -> GeoArray: ...
 @overload
 def points(
-    coords: ArrayLike[FloatInt],
-    y: ArrayLike[FloatInt],
-    z: ArrayLike[FloatInt] | None = None,
+    coords: ArrayLike[float | int],
+    y: ArrayLike[float | int],
+    z: ArrayLike[float | int] | None = None,
     indices: ArrayLikeSeq[int] | None = None,
     *,
     handle_nan: _HandleNaN = ...,
@@ -91,9 +90,9 @@ def points(
 ) -> Point | GeoArray: ...
 @overload
 def points(
-    coords: ArrayLikeSeq[FloatInt],
-    y: ArrayLike[FloatInt] | None = None,
-    z: ArrayLike[FloatInt] | None = None,
+    coords: ArrayLikeSeq[float | int],
+    y: ArrayLike[float | int] | None = None,
+    z: ArrayLike[float | int] | None = None,
     indices: ArrayLikeSeq[int] | None = None,
     *,
     handle_nan: _HandleNaN = ...,
@@ -103,9 +102,9 @@ def points(
 
 @overload
 def linestrings(
-    coords: Sequence[FloatInt],  # acts as (x1, x2, ...)
-    y: Sequence[FloatInt],
-    z: Sequence[FloatInt] | None = None,
+    coords: Sequence[float | int],  # acts as (x1, x2, ...)
+    y: Sequence[float | int],
+    z: Sequence[float | int] | None = None,
     indices: None = None,
     *,
     handle_nan: _HandleNaN = ...,
@@ -114,7 +113,7 @@ def linestrings(
 ) -> LineString: ...
 @overload
 def linestrings(
-    coords: Sequence[Sequence[FloatInt]],  # acts as (x1, y1[, z1]), (x2, y2[, z2]), ...
+    coords: Sequence[Sequence[float | int]],  # acts as (x1, y1[, z1]), (x2, y2[, z2]), ...
     y: None = None,
     z: None = None,
     indices: None = None,
@@ -125,7 +124,7 @@ def linestrings(
 ) -> LineString: ...
 @overload
 def linestrings(
-    coords: Sequence[Sequence[Sequence[FloatInt]]],  # acts as seq of (x1, y1[, z1]), (x2, y2[, z2]), ...
+    coords: Sequence[Sequence[Sequence[float | int]]],  # acts as seq of (x1, y1[, z1]), (x2, y2[, z2]), ...
     y: None = None,
     z: None = None,
     indices: ArrayLikeSeq[int] | None = None,
@@ -136,9 +135,9 @@ def linestrings(
 ) -> GeoArray: ...
 @overload
 def linestrings(
-    coords: ArrayLikeSeq[FloatInt],
-    y: ArrayLikeSeq[FloatInt] | None = None,
-    z: ArrayLikeSeq[FloatInt] | None = None,
+    coords: ArrayLikeSeq[float | int],
+    y: ArrayLikeSeq[float | int] | None = None,
+    z: ArrayLikeSeq[float | int] | None = None,
     indices: ArrayLikeSeq[int] | None = None,
     *,
     handle_nan: _HandleNaN = ...,
@@ -148,9 +147,9 @@ def linestrings(
 
 @overload
 def linearrings(
-    coords: Sequence[FloatInt],  # acts as (x1, x2, ...)
-    y: Sequence[FloatInt],
-    z: Sequence[FloatInt] | None = None,
+    coords: Sequence[float | int],  # acts as (x1, x2, ...)
+    y: Sequence[float | int],
+    z: Sequence[float | int] | None = None,
     indices: None = None,
     *,
     handle_nan: _HandleNaN = ...,
@@ -159,7 +158,7 @@ def linearrings(
 ) -> LinearRing: ...
 @overload
 def linearrings(
-    coords: Sequence[Sequence[FloatInt]],  # acts as (x1, y1[, z1]), (x2, y2[, z2]), ...
+    coords: Sequence[Sequence[float | int]],  # acts as (x1, y1[, z1]), (x2, y2[, z2]), ...
     y: None = None,
     z: None = None,
     indices: None = None,
@@ -170,7 +169,7 @@ def linearrings(
 ) -> LinearRing: ...
 @overload
 def linearrings(
-    coords: Sequence[Sequence[Sequence[FloatInt]]],  # acts as seq of (x1, y1[, z1]), (x2, y2[, z2]), ...
+    coords: Sequence[Sequence[Sequence[float | int]]],  # acts as seq of (x1, y1[, z1]), (x2, y2[, z2]), ...
     y: None = None,
     z: None = None,
     indices: ArrayLikeSeq[int] | None = None,
@@ -181,9 +180,9 @@ def linearrings(
 ) -> GeoArray: ...
 @overload
 def linearrings(
-    coords: ArrayLikeSeq[FloatInt],
-    y: ArrayLikeSeq[FloatInt] | None = None,
-    z: ArrayLikeSeq[FloatInt] | None = None,
+    coords: ArrayLikeSeq[float | int],
+    y: ArrayLikeSeq[float | int] | None = None,
+    z: ArrayLikeSeq[float | int] | None = None,
     indices: ArrayLikeSeq[int] | None = None,
     *,
     handle_nan: _HandleNaN = ...,
@@ -193,8 +192,8 @@ def linearrings(
 
 @overload
 def polygons(
-    geometries: LinearRing | Sequence[Sequence[FloatInt]] | None,
-    holes: ArrayLikeSeq[FloatInt] | OptGeoArrayLikeSeq | None = None,
+    geometries: LinearRing | Sequence[Sequence[float | int]] | None,
+    holes: ArrayLikeSeq[float | int] | OptGeoArrayLikeSeq | None = None,
     indices: None = None,
     *,
     out: None = None,
@@ -202,8 +201,8 @@ def polygons(
 ) -> Polygon: ...
 @overload
 def polygons(
-    geometries: Sequence[LinearRing | Sequence[Sequence[FloatInt]] | None],
-    holes: ArrayLikeSeq[FloatInt] | OptGeoArrayLikeSeq | None = None,
+    geometries: Sequence[LinearRing | Sequence[Sequence[float | int]] | None],
+    holes: ArrayLikeSeq[float | int] | OptGeoArrayLikeSeq | None = None,
     indices: ArrayLikeSeq[int] | None = None,
     *,
     out: NDArray[np.object_] | None = None,
@@ -211,8 +210,8 @@ def polygons(
 ) -> GeoArray: ...
 @overload
 def polygons(
-    geometries: ArrayLikeSeq[FloatInt] | OptGeoArrayLikeSeq,
-    holes: ArrayLikeSeq[FloatInt] | OptGeoArrayLikeSeq | None = None,
+    geometries: ArrayLikeSeq[float | int] | OptGeoArrayLikeSeq,
+    holes: ArrayLikeSeq[float | int] | OptGeoArrayLikeSeq | None = None,
     indices: ArrayLikeSeq[int] | None = None,
     *,
     out: NDArray[np.object_] | None = None,
@@ -221,21 +220,26 @@ def polygons(
 
 @overload
 def box(
-    xmin: FloatInt, ymin: FloatInt, xmax: FloatInt, ymax: FloatInt, ccw: bool = True, **kwargs: Unpack[UFuncKwargsNoOut]
+    xmin: float | int,
+    ymin: float | int,
+    xmax: float | int,
+    ymax: float | int,
+    ccw: bool = True,
+    **kwargs: Unpack[UFuncKwargsNoOut],
 ) -> Polygon: ...
 @overload
 def box(
-    xmin: ArrayLikeSeq[FloatInt],
-    ymin: ArrayLikeSeq[FloatInt],
-    xmax: ArrayLikeSeq[FloatInt],
-    ymax: ArrayLikeSeq[FloatInt],
+    xmin: ArrayLikeSeq[float | int],
+    ymin: ArrayLikeSeq[float | int],
+    xmax: ArrayLikeSeq[float | int],
+    ymax: ArrayLikeSeq[float | int],
     ccw: bool = True,
     **kwargs: Unpack[UFuncKwargsNoOut],
 ) -> GeoArray: ...
 
 @overload
 def multipoints(
-    geometries: Sequence[Point | Sequence[FloatInt] | None],
+    geometries: Sequence[Point | Sequence[float | int] | None],
     indices: None = None,
     *,
     out: None = None,
@@ -243,7 +247,7 @@ def multipoints(
 ) -> MultiPoint: ...
 @overload
 def multipoints(
-    geometries: Sequence[Sequence[Point | Sequence[FloatInt] | None]],
+    geometries: Sequence[Sequence[Point | Sequence[float | int] | None]],
     indices: ArrayLikeSeq[int] | None = None,
     *,
     out: NDArray[np.object_] | None = None,
@@ -260,7 +264,7 @@ def multipoints(
 
 @overload
 def multilinestrings(
-    geometries: Sequence[LineString | Sequence[Sequence[FloatInt]] | None],
+    geometries: Sequence[LineString | Sequence[Sequence[float | int]] | None],
     indices: None = None,
     *,
     out: None = None,
@@ -268,7 +272,7 @@ def multilinestrings(
 ) -> MultiLineString: ...
 @overload
 def multilinestrings(
-    geometries: Sequence[Sequence[LineString | Sequence[Sequence[FloatInt]] | None]],
+    geometries: Sequence[Sequence[LineString | Sequence[Sequence[float | int]] | None]],
     indices: ArrayLikeSeq[int] | None = None,
     *,
     out: NDArray[np.object_] | None = None,
@@ -285,7 +289,7 @@ def multilinestrings(
 
 @overload
 def multipolygons(
-    geometries: Sequence[Polygon | Sequence[Sequence[FloatInt]] | None],
+    geometries: Sequence[Polygon | Sequence[Sequence[float | int]] | None],
     indices: None = None,
     *,
     out: None = None,
@@ -293,7 +297,7 @@ def multipolygons(
 ) -> MultiPolygon: ...
 @overload
 def multipolygons(
-    geometries: Sequence[Sequence[Polygon | Sequence[Sequence[FloatInt]] | None]],
+    geometries: Sequence[Sequence[Polygon | Sequence[Sequence[float | int]] | None]],
     indices: ArrayLikeSeq[int] | None = None,
     *,
     out: NDArray[np.object_] | None = None,
