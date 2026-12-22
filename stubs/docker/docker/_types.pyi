@@ -1,6 +1,7 @@
 # Internal-use module for types shared by multiple modules.
 # This does not match a module in docker-py.
 
+from collections.abc import Mapping
 from pathlib import Path
 from typing import TypeAlias, TypedDict, type_check_only
 from typing_extensions import NotRequired
@@ -8,6 +9,10 @@ from typing_extensions import NotRequired
 # Type alias for JSON, explained at:
 # https://github.com/python/typing/issues/182#issuecomment-1320974824.
 JSON: TypeAlias = dict[str, JSON] | list[JSON] | str | float | int | bool | None
+
+_HostPort: TypeAlias = int | list[int] | tuple[str, int] | None
+# Mapping is invariant in its key type, so all key combinations need to be listed.
+PortBindings: TypeAlias = Mapping[str, _HostPort] | Mapping[int, _HostPort] | Mapping[int | str, _HostPort]
 
 @type_check_only
 class ContainerWeightDevice(TypedDict):
