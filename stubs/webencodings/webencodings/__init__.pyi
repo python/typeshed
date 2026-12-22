@@ -1,6 +1,6 @@
 import codecs
 from collections.abc import Iterable, Iterator
-from typing import Final
+from typing import Final, Protocol, type_check_only
 
 VERSION: Final[str]
 __version__: Final[str]
@@ -21,7 +21,7 @@ def decode(input: bytes | bytearray, fallback_encoding: str | Encoding, errors: 
 def encode(input: str, encoding: str | Encoding = ..., errors: str = "strict") -> bytes: ...
 def iter_decode(
     input: Iterable[bytes | bytearray], fallback_encoding: str | Encoding, errors: str = "replace"
-) -> tuple[Iterator[Encoding | str], Encoding]: ...
+) -> tuple[Iterator[str], Encoding]: ...
 def iter_encode(input: Iterable[str], encoding: str | Encoding = ..., errors: str = "strict") -> Iterator[bytes]: ...
 
 class IncrementalDecoder:
@@ -29,6 +29,10 @@ class IncrementalDecoder:
     def __init__(self, fallback_encoding: str | Encoding, errors: str = "replace") -> None: ...
     def decode(self, input: bytes | bytearray, final: bool = False) -> str: ...
 
+@type_check_only
+class _Encode(Protocol):
+    def __call__(self, input: str, final: bool = False) -> bytes: ...
+
 class IncrementalEncoder:
-    encode: bytes
+    encode: _Encode
     def __init__(self, encoding: str | Encoding = ..., errors: str = "strict") -> None: ...

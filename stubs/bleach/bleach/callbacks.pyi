@@ -1,9 +1,9 @@
 from collections.abc import MutableMapping
-from typing import Protocol, TypeAlias, type_check_only
+from typing import Literal, Protocol, TypeAlias, type_check_only
 
 from bleach import _HTMLAttrKey
 
-_HTMLAttrs: TypeAlias = MutableMapping[_HTMLAttrKey, str]
+_HTMLAttrs: TypeAlias = MutableMapping[_HTMLAttrKey | Literal["_text"], str]
 
 @type_check_only
 class _Callback(Protocol):  # noqa: Y046
