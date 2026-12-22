@@ -1,16 +1,16 @@
 import ast
 from argparse import Namespace
 from collections.abc import Container, Generator
-from typing import Any
+from typing import Any, Final
 
 rst_prefix: str
 rst_fail_load: int
 rst_fail_lint: int
 code_mapping_info: dict[str, int]
-code_mapping_warning: dict[str, int]
-code_mapping_error: dict[str, int]
-code_mapping_severe: dict[str, int]
-code_mappings_by_level: dict[int, dict[str, int]]
+code_mapping_warning: Final[dict[str, int]]
+code_mapping_error: Final[dict[str, int]]
+code_mapping_severe: Final[dict[str, int]]
+code_mappings_by_level: Final[dict[int, dict[str, int]]]
 
 def code_mapping(
     level: int,
