@@ -1,5 +1,4 @@
 import datetime
-from _typeshed import FloatInt
 from collections.abc import Callable, Mapping
 from typing import Any, Literal, ParamSpec, TypeVar
 from typing_extensions import Self, deprecated
@@ -36,7 +35,7 @@ class Settings:
     PARSERS: list[Literal["timestamp", "relative-time", "custom-formats", "absolute-time", "no-spaces-time"]]
     DEFAULT_LANGUAGES: list[str]
     USE_GIVEN_LANGUAGE_ORDER: bool
-    LANGUAGE_DETECTION_CONFIDENCE_THRESHOLD: FloatInt
+    LANGUAGE_DETECTION_CONFIDENCE_THRESHOLD: float
     CACHE_SIZE_LIMIT: int
 
     def __init__(self, settings: Mapping[str, Any] | None = None) -> None: ...
