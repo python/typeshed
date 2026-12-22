@@ -3,9 +3,9 @@ from argparse import Namespace
 from collections.abc import Container, Generator
 from typing import Any, Final
 
-rst_prefix: Final[str]
-rst_fail_load: Final[int]
-rst_fail_lint: Final[int]
+rst_prefix: Final = "RST"
+rst_fail_load: Final = 900
+rst_fail_lint: Final = 903
 code_mapping_info: dict[str, int]
 code_mapping_warning: Final[dict[str, int]]
 code_mapping_error: Final[dict[str, int]]
