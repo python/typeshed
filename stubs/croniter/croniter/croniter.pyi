@@ -276,7 +276,7 @@ class croniter(Generic[_R_co]):
     def match(
         cls,
         cron_expression: str,
-        testdate: FloatInt | datetime.datetime | None,
+        testdate: datetime.datetime,
         day_or: bool = True,
         second_at_beginning: bool = False,
         precision_in_seconds: int | None = None,
