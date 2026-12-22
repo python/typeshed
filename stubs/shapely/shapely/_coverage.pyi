@@ -4,7 +4,7 @@ from typing import Literal, overload
 import numpy as np
 
 from ._enum import ParamEnum
-from ._typing import ArrayLike, GeoArray, GeoArrayLikeSeq, OptGeoArrayLike
+from ._typing import Array1D, ArrayLike, GeoArray, GeoArrayLikeSeq, OptGeoArrayLike
 from .geometry import Polygon
 
 __all__ = ["coverage_clean", "coverage_invalid_edges", "coverage_is_valid", "coverage_simplify"]
@@ -23,7 +23,7 @@ def coverage_clean(
     merge_strategy: Literal["longest_border", "max_area", "min_area", "min_index"] | int = "longest_border",
 ) -> GeoArray: ...
 def coverage_is_valid(geometry: OptGeoArrayLike, gap_width: FloatInt = 0.0, **kwargs) -> np.bool_: ...
-def coverage_invalid_edges(geometry: OptGeoArrayLike, gap_width: FloatInt = 0.0, **kwargs) -> GeoArray: ...
+def coverage_invalid_edges(geometry: OptGeoArrayLike, gap_width: FloatInt = 0.0, **kwargs) -> Array1D[np.object_]: ...
 
 @overload
 def coverage_simplify(geometry: Polygon, tolerance: ArrayLike[FloatInt], *, simplify_boundary: bool = True) -> Polygon: ...
