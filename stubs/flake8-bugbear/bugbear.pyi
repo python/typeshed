@@ -2,7 +2,7 @@ import argparse
 import ast
 import sys
 import tokenize
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from logging import Logger
 from typing import Any, ClassVar, Final, Literal, NamedTuple, Protocol
 
@@ -18,6 +18,9 @@ B018_RAISING_BLOCKS: Final[tuple[type[ast.stmt], ...]]
 B908_pytest_functions: Final[set[str]]
 B908_unittest_methods: Final[set[str]]
 B902_default_decorators: Final[set[str]]
+BUILTIN_EXCEPTION_NAMES: frozenset[str]
+B042_NON_EXCEPTION_BASES: frozenset[str]
+B042_EXCEPTION_SUFFIXES: tuple[str]
 
 class Context(NamedTuple):
     node: ast.AST
@@ -224,7 +227,9 @@ class B909Checker(ast.NodeVisitor):
     key: str | None
     check_subscript_assignments: bool
     mutations: dict[int, list[ast.Assign | ast.AnnAssign | ast.AugAssign | ast.Delete | ast.Call]]
-    def __init__(self, name: str, key: str | None, *, check_subscript_assignments: bool = True) -> None: ...
+    def __init__(
+        self, name: str, key: str | None, *, is_builtin: Callable[[ast.Name], bool], check_subscript_assignments: bool = True
+    ) -> None: ...
     def visit_Assign(self, node: ast.Assign) -> None: ...
     def visit_AnnAssign(self, node: ast.AnnAssign) -> None: ...
     def visit_AugAssign(self, node: ast.AugAssign) -> None: ...

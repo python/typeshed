@@ -1,3 +1,3 @@
-version = "26.12.18"
+version = "26.12.21"
 requires-python = ">=3.11"
 upstream-repository = "https://github.com/PyCQA/flake8-bugbear"
