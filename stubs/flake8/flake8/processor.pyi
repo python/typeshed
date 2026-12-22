@@ -1,4 +1,3 @@
-from _typeshed import Incomplete
 from argparse import Namespace
 from ast import AST
 from collections.abc import Generator
@@ -17,28 +16,28 @@ _Logical: TypeAlias = tuple[list[str], list[str], _LogicalMapping]
 
 class FileProcessor:
     noqa: bool
-    options: Incomplete
-    filename: Incomplete
-    lines: Incomplete
+    options: Namespace
+    filename: str
+    lines: list[str]
     blank_before: int
     blank_lines: int
-    checker_state: Incomplete
-    hang_closing: Incomplete
-    indent_char: Incomplete
+    checker_state: dict[Any, Any]
+    hang_closing: bool
+    indent_char: str | None
     indent_level: int
-    indent_size: Incomplete
+    indent_size: int
     line_number: int
     logical_line: str
-    max_line_length: Incomplete
-    max_doc_length: Incomplete
+    max_line_length: int
+    max_doc_length: int | None
     multiline: bool
     previous_indent_level: int
     previous_logical: str
     previous_unindented_logical_line: str
-    tokens: Incomplete
-    total_lines: Incomplete
-    verbose: Incomplete
-    statistics: Incomplete
+    tokens: list[TokenInfo]
+    total_lines: int
+    verbose: int
+    statistics: dict[str, int]
     def __init__(self, filename: str, options: Namespace, lines: list[str] | None = None) -> None: ...
     @property
     def file_tokens(self) -> list[TokenInfo]: ...
