@@ -20,7 +20,7 @@ B908_unittest_methods: Final[set[str]]
 B902_default_decorators: Final[set[str]]
 BUILTIN_EXCEPTION_NAMES: frozenset[str]
 B042_NON_EXCEPTION_BASES: frozenset[str]
-B042_EXCEPTION_SUFFIXES: tuple[str]
+B042_EXCEPTION_SUFFIXES: tuple[Literal["Exception"], Literal["Error"], Literal["Warning"], Literal["ExceptionGroup"]]
 
 class Context(NamedTuple):
     node: ast.AST
@@ -297,7 +297,6 @@ B008_IMMUTABLE_CALLS: Final[set[str]]
 B040_HANDLED_EXCEPTION_CALLS: Final[set[tuple[str, str]]]
 B040_HANDLED_EXCEPTION_NAMES: Final[set[str]]
 B014_REDUNDANT_EXCEPTIONS: Final[dict[Literal["OSError", "ValueError"], set[str]]]
-B019_CACHES: Final[set[str]]
 B049_DESCRIPTORS: Final[set[str]]
 B049_PROPERTY_ACCESSORS: Final[set[str]]
 B902_IMPLICIT_CLASSMETHODS: Final[set[str]]
