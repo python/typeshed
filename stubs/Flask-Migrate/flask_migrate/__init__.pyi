@@ -54,7 +54,7 @@ class Migrate:
         self,
         app: flask.Flask | None = None,
         db: SQLAlchemy | None = None,
-        directory: str = "migrations",
+        directory: StrPath = "migrations",
         command: str = "db",
         compare_type: bool = True,
         render_as_batch: bool = True,
@@ -64,7 +64,7 @@ class Migrate:
         self,
         app: flask.Flask,
         db: SQLAlchemy | None = None,
-        directory: str | None = None,
+        directory: StrPath | None = None,
         command: str | None = None,
         compare_type: bool | None = None,
         render_as_batch: bool | None = None,
@@ -73,7 +73,7 @@ class Migrate:
     def configure(self, f: _ConfigureCallback) -> _ConfigureCallback: ...
     def call_configure_callbacks(self, config: Config) -> Config: ...
     def get_config(
-        self, directory: str | None = None, x_arg: str | Sequence[str] | None = None, opts: Iterable[str] | None = None
+        self, directory: StrPath | None = None, x_arg: str | Sequence[str] | None = None, opts: Iterable[str] | None = None
     ) -> Config: ...
 
 def catch_errors(f: Callable[_P, _T]) -> Callable[_P, _T]: ...
