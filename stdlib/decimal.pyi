@@ -1,4 +1,5 @@
 import numbers
+import sys
 from _decimal import (
     HAVE_CONTEXTVAR as HAVE_CONTEXTVAR,
     HAVE_THREADS as HAVE_THREADS,
@@ -23,21 +24,36 @@ from _decimal import (
     localcontext as localcontext,
     setcontext as setcontext,
 )
+from _typeshed import FloatInt
 from collections.abc import Container, Sequence
 from numbers import Number
-from typing import Any, ClassVar, Literal, NamedTuple, overload
-from typing_extensions import Self, TypeAlias
+from types import TracebackType
+from typing import Any, ClassVar, Literal, NamedTuple, TypeAlias, final, overload, type_check_only
+from typing_extensions import Self, disjoint_base
+
+if sys.version_info >= (3, 14):
+    from _decimal import IEEE_CONTEXT_MAX_BITS as IEEE_CONTEXT_MAX_BITS, IEEEContext as IEEEContext
+if sys.version_info >= (3, 15):
+    from _decimal import SPEC_VERSION as SPEC_VERSION
 
 _Decimal: TypeAlias = Decimal | int
-_DecimalNew: TypeAlias = Decimal | float | str | tuple[int, Sequence[int], int]
-_ComparableNum: TypeAlias = Decimal | float | numbers.Rational
+_DecimalNew: TypeAlias = Decimal | FloatInt | str | tuple[int, Sequence[int], int]
+_ComparableNum: TypeAlias = Decimal | FloatInt | numbers.Rational
 _TrapType: TypeAlias = type[DecimalException]
 
 # At runtime, these classes are implemented in C as part of "_decimal".
 # However, they consider themselves to live in "decimal", so we'll put them here.
 
+# This type isn't exposed at runtime. It calls itself decimal.ContextManager
+@final
+@type_check_only
+class _ContextManager:
+    def __init__(self, new_context: Context) -> None: ...
+    def __enter__(self) -> Context: ...
+    def __exit__(self, t: type[BaseException] | None, v: BaseException | None, tb: TracebackType | None) -> None: ...
+
 class DecimalTuple(NamedTuple):
-    sign: int
+    sign: Literal[0, 1]
     digits: tuple[int, ...]
     exponent: int | Literal["n", "N", "F"]
 
@@ -56,10 +72,15 @@ class Overflow(Inexact, Rounded): ...
 class Underflow(Inexact, Rounded, Subnormal): ...
 class FloatOperation(DecimalException, TypeError): ...
 
+@disjoint_base
 class Decimal(Number):
-    def __new__(cls, value: _DecimalNew = ..., context: Context | None = ...) -> Self: ...
+    def __new__(cls, value: _DecimalNew = "0", context: Context | None = None) -> Self: ...
+    if sys.version_info >= (3, 14):
+        @classmethod
+        def from_number(cls, number: Decimal | FloatInt, /) -> Self: ...
+
     @classmethod
-    def from_float(cls, f: float, /) -> Self: ...
+    def from_float(cls, f: FloatInt, /) -> Self: ...
     def __bool__(self) -> bool: ...
     def compare(self, other: _Decimal, context: Context | None = None) -> Decimal: ...
     def __hash__(self) -> int: ...
@@ -99,10 +120,12 @@ class Decimal(Number):
     def imag(self) -> Decimal: ...
     def conjugate(self) -> Decimal: ...
     def __complex__(self) -> complex: ...
+
     @overload
     def __round__(self) -> int: ...
     @overload
     def __round__(self, ndigits: int, /) -> Decimal: ...
+
     def __floor__(self) -> int: ...
     def __ceil__(self) -> int: ...
     def fma(self, other: _Decimal, third: _Decimal, context: Context | None = None) -> Decimal: ...
@@ -155,14 +178,15 @@ class Decimal(Number):
     def __reduce__(self) -> tuple[type[Self], tuple[str]]: ...
     def __copy__(self) -> Self: ...
     def __deepcopy__(self, memo: Any, /) -> Self: ...
-    def __format__(self, specifier: str, context: Context | None = ..., /) -> str: ...
+    def __format__(self, specifier: str, context: Context | None = None, /) -> str: ...
 
+@disjoint_base
 class Context:
     # TODO: Context doesn't allow you to delete *any* attributes from instances of the class at runtime,
     # even settable attributes like `prec` and `rounding`,
-    # but that's inexpressable in the stub.
+    # but that's inexpressible in the stub.
     # Type checkers either ignore it or misinterpret it
-    # if you add a `def __delattr__(self, name: str, /) -> NoReturn` method to the stub
+    # if you add a `def __delattr__(self, name: str, /) -> Never` method to the stub
     prec: int
     rounding: str
     Emin: int
@@ -173,15 +197,14 @@ class Context:
     flags: dict[_TrapType, bool]
     def __init__(
         self,
-        prec: int | None = ...,
-        rounding: str | None = ...,
-        Emin: int | None = ...,
-        Emax: int | None = ...,
-        capitals: int | None = ...,
-        clamp: int | None = ...,
-        flags: None | dict[_TrapType, bool] | Container[_TrapType] = ...,
-        traps: None | dict[_TrapType, bool] | Container[_TrapType] = ...,
-        _ignored_flags: list[_TrapType] | None = ...,
+        prec: int | None = None,
+        rounding: str | None = None,
+        Emin: int | None = None,
+        Emax: int | None = None,
+        capitals: int | None = None,
+        clamp: int | None = None,
+        flags: dict[_TrapType, bool] | Container[_TrapType] | None = None,
+        traps: dict[_TrapType, bool] | Container[_TrapType] | None = None,
     ) -> None: ...
     def __reduce__(self) -> tuple[type[Self], tuple[Any, ...]]: ...
     def clear_flags(self) -> None: ...
@@ -193,7 +216,7 @@ class Context:
     def Etiny(self) -> int: ...
     def Etop(self) -> int: ...
     def create_decimal(self, num: _DecimalNew = "0", /) -> Decimal: ...
-    def create_decimal_from_float(self, f: float, /) -> Decimal: ...
+    def create_decimal_from_float(self, f: FloatInt, /) -> Decimal: ...
     def abs(self, x: _Decimal, /) -> Decimal: ...
     def add(self, x: _Decimal, y: _Decimal, /) -> Decimal: ...
     def canonical(self, x: Decimal, /) -> Decimal: ...

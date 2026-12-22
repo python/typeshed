@@ -1,8 +1,10 @@
 from collections.abc import Callable, Iterable
-from typing import Any, TypeVar, overload
+from typing import Any, TypeGuard, TypeVar, overload
+from typing_extensions import TypeIs
 
 _T = TypeVar("_T")
 _S = TypeVar("_S")
+_R = TypeVar("_R")
 
 __license__: str
 __title__: str
@@ -11,6 +13,14 @@ __title__: str
 def first(iterable: Iterable[_T]) -> _T | None: ...
 @overload
 def first(iterable: Iterable[_T], default: _S) -> _T | _S: ...
+@overload
+def first(iterable: Iterable[_T], default: _S, key: Callable[[_T], TypeGuard[_R]]) -> _R | _S: ...
+@overload
+def first(iterable: Iterable[_T], default: _S, key: Callable[[_T], TypeIs[_R]]) -> _R | _S: ...
+@overload
+def first(iterable: Iterable[_T], *, key: Callable[[_T], TypeGuard[_R]]) -> _R | None: ...
+@overload
+def first(iterable: Iterable[_T], *, key: Callable[[_T], TypeIs[_R]]) -> _R | None: ...
 @overload
 def first(iterable: Iterable[_T], default: _S, key: Callable[[_T], Any] | None) -> _T | _S: ...
 @overload

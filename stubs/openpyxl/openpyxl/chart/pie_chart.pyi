@@ -1,12 +1,13 @@
 from _typeshed import ConvertibleToFloat, Incomplete, Unused
-from typing import ClassVar, Literal
-from typing_extensions import TypeAlias
+from typing import ClassVar, Literal, TypeAlias
 
 from openpyxl.chart.axis import ChartLines
 from openpyxl.chart.label import DataLabelList
+from openpyxl.chart.series import Series
 from openpyxl.descriptors.base import Alias, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
 from openpyxl.descriptors.nested import NestedBool, NestedFloat, NestedMinMax, NestedNoneSet, NestedSet, _NestedNoneSetParam
+from openpyxl.descriptors.sequence import Sequence
 from openpyxl.descriptors.serialisable import Serialisable
 
 from ..xml._functions_overloads import _HasTagAndGet
@@ -17,14 +18,14 @@ _ProjectedPieChartSplitType: TypeAlias = Literal["auto", "cust", "percent", "pos
 
 class _PieChartBase(ChartBase):
     varyColors: NestedBool[Literal[True]]
-    ser: Incomplete
+    ser: Sequence[list[Series]]
     dLbls: Typed[DataLabelList, Literal[True]]
     dataLabels: Alias
     __elements__: ClassVar[tuple[str, ...]]
     def __init__(
         self,
         varyColors: _HasTagAndGet[_ConvertibleToBool | None] | _ConvertibleToBool | None = True,
-        ser=(),
+        ser: list[Series] | tuple[Series, ...] = (),
         dLbls: DataLabelList | None = None,
     ) -> None: ...
 
@@ -94,7 +95,7 @@ class ProjectedPieChart(_PieChartBase):
     def __init__(
         self,
         ofPieType: _HasTagAndGet[_ProjectedPieChartOfPieType] | _ProjectedPieChartOfPieType = "pie",
-        gapWidth: Incomplete | None = None,
+        gapWidth=None,
         splitType: _NestedNoneSetParam[_ProjectedPieChartSplitType] = "auto",
         splitPos: _HasTagAndGet[ConvertibleToFloat | None] | ConvertibleToFloat | None = None,
         custSplit: CustomSplit | None = None,

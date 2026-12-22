@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from typing import Final
 
 from reportlab.graphics.charts.areas import PlotArea
@@ -10,14 +10,14 @@ __version__: Final[str]
 class BarChartProperties(PropHolder):
     strokeColor: Incomplete
     fillColor: Incomplete
-    strokeWidth: float
+    strokeWidth: FloatInt
     symbol: Incomplete
     strokeDashArray: Incomplete
     def __init__(self) -> None: ...
 
 class BarChart(PlotArea):
     def makeSwatchSample(self, rowNo, x, y, width, height): ...
-    def getSeriesName(self, i, default: Incomplete | None = None): ...
+    def getSeriesName(self, i, default=None): ...
     categoryAxis: Incomplete
     valueAxis: Incomplete
     barSpacing: int
@@ -43,14 +43,14 @@ class VerticalBarChart(BarChart): ...
 class HorizontalBarChart(BarChart): ...
 
 class _FakeGroup:
-    def __init__(self, cmp: Incomplete | None = None) -> None: ...
+    def __init__(self, cmp=None) -> None: ...
     def add(self, what) -> None: ...
     def value(self): ...
     def sort(self) -> None: ...
 
 class BarChart3D(BarChart):
-    theta_x: float
-    theta_y: float
+    theta_x: FloatInt
+    theta_y: FloatInt
     zDepth: Incomplete
     zSpace: Incomplete
     def calcBarPositions(self) -> None: ...

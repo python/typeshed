@@ -1,10 +1,10 @@
-from _typeshed import Incomplete
 from collections.abc import Callable
-from typing import Any, Protocol, TypeVar
+from typing import Any, Protocol, TypeVar, type_check_only
 
 _T = TypeVar("_T")
 
 # at runtime, socketio.namespace.BaseNamespace, but socketio isn't py.typed
+@type_check_only
 class _BaseNamespace(Protocol):
     def is_asyncio_based(self) -> bool: ...
     def trigger_event(self, event: str, *args): ...
@@ -14,12 +14,12 @@ class _Namespace(_BaseNamespace, Protocol):
     def emit(
         self,
         event: str,
-        data: Incomplete | None = None,
+        data=None,
         to=None,
         room: str | None = None,
         skip_sid=None,
         namespace: str | None = None,
-        callback: Callable[..., Incomplete] | None = None,
+        callback: Callable[..., object] | None = None,
         ignore_queue: bool = False,
     ): ...
     def send(
@@ -29,18 +29,11 @@ class _Namespace(_BaseNamespace, Protocol):
         room: str | None = None,
         skip_sid=None,
         namespace: str | None = None,
-        callback: Callable[..., Incomplete] | None = None,
+        callback: Callable[..., object] | None = None,
         ignore_queue: bool = False,
     ) -> None: ...
     def call(
-        self,
-        event: str,
-        data: Incomplete | None = None,
-        to=None,
-        sid=None,
-        namespace: str | None = None,
-        timeout=None,
-        ignore_queue: bool = False,
+        self, event: str, data=None, to=None, sid=None, namespace: str | None = None, timeout=None, ignore_queue: bool = False
     ): ...
     def enter_room(self, sid, room: str, namespace: str | None = None): ...
     def leave_room(self, sid, room: str, namespace: str | None = None): ...
@@ -57,7 +50,7 @@ class Namespace(_Namespace):
     def emit(  # type: ignore[override]
         self,
         event: str,
-        data: Incomplete | None = None,
+        data=None,
         room: str | None = None,
         include_self: bool = True,
         namespace: str | None = None,

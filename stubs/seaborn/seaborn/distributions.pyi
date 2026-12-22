@@ -1,6 +1,7 @@
+from _typeshed import FloatInt
 from collections.abc import Iterable
-from typing import Any, Literal, Protocol, TypeVar
-from typing_extensions import TypeAlias, deprecated
+from typing import Any, Literal, Protocol, TypeAlias, TypeVar, type_check_only
+from typing_extensions import deprecated
 
 from matplotlib.axes import Axes
 from matplotlib.colors import Colormap
@@ -17,6 +18,7 @@ __all__ = ["displot", "histplot", "kdeplot", "ecdfplot", "rugplot", "distplot"]
 _T = TypeVar("_T")
 _OneOrPair: TypeAlias = _T | tuple[_T, _T]
 
+@type_check_only
 class _Fit(Protocol):
     def fit(self, a: ArrayLike) -> tuple[ArrayLike, ...]: ...
     def pdf(self, x: ArrayLike, *params: ArrayLike) -> ArrayLike: ...
@@ -30,8 +32,8 @@ def histplot(
     weights: ColumnName | _Vector | None = None,
     stat: str = "count",
     bins: _OneOrPair[str | int | ArrayLike] = "auto",
-    binwidth: float | tuple[float, float] | None = None,
-    binrange: _OneOrPair[tuple[float, float]] | None = None,
+    binwidth: FloatInt | tuple[FloatInt, FloatInt] | None = None,
+    binrange: _OneOrPair[tuple[FloatInt, FloatInt]] | None = None,
     discrete: bool | None = None,
     cumulative: bool = False,
     common_bins: bool = True,
@@ -39,13 +41,13 @@ def histplot(
     multiple: Literal["layer", "dodge", "stack", "fill"] = "layer",
     element: Literal["bars", "step", "poly"] = "bars",
     fill: bool = True,
-    shrink: float = 1,
+    shrink: float | int = 1,
     kde: bool = False,
     kde_kws: dict[str, Any] | None = None,
     line_kws: dict[str, Any] | None = None,
-    thresh: float | None = 0,
-    pthresh: float | None = None,
-    pmax: float | None = None,
+    thresh: float | int | None = 0,
+    pthresh: FloatInt | None = None,
+    pmax: FloatInt | None = None,
     cbar: bool = False,
     cbar_ax: Axes | None = None,
     cbar_kws: dict[str, Any] | None = None,
@@ -75,14 +77,14 @@ def kdeplot(
     common_grid: bool = False,
     cumulative: bool = False,
     bw_method: _BwMethodType = "scott",
-    bw_adjust: float = 1,
+    bw_adjust: float | int = 1,
     warn_singular: bool = True,
     log_scale: _LogScale | None = None,
-    levels: int | Iterable[float] = 10,
-    thresh: float = 0.05,
+    levels: int | Iterable[FloatInt] = 10,
+    thresh: FloatInt = 0.05,
     gridsize: int = 200,
-    cut: float = 3,
-    clip: _OneOrPair[tuple[float | None, float | None]] | None = None,
+    cut: float | int = 3,
+    clip: _OneOrPair[tuple[FloatInt | None, FloatInt | None]] | None = None,
     legend: bool = True,
     cbar: bool = False,
     cbar_ax: Axes | None = None,
@@ -113,7 +115,7 @@ def rugplot(
     x: ColumnName | _Vector | None = None,
     y: ColumnName | _Vector | None = None,
     hue: ColumnName | _Vector | None = None,
-    height: float = 0.025,
+    height: FloatInt = 0.025,
     expand_margins: bool = True,
     palette: _Palette | Colormap | None = None,
     hue_order: Iterable[ColumnName] | None = None,
@@ -143,8 +145,8 @@ def displot(
     col_wrap: int | None = None,
     row_order: Iterable[ColumnName] | None = None,
     col_order: Iterable[ColumnName] | None = None,
-    height: float = 5,
-    aspect: float = 1,
+    height: float | int = 5,
+    aspect: float | int = 1,
     facet_kws: dict[str, Any] | None = None,
     **kwargs: Any,
 ) -> FacetGrid: ...

@@ -1,7 +1,6 @@
-from _typeshed import Incomplete
 from collections.abc import Callable
-from typing import Any, overload
-from typing_extensions import Self, TypeAlias
+from typing import Any, TypeAlias, overload
+from typing_extensions import Self
 
 from tensorflow import Tensor
 from tensorflow._aliases import DTypeLike, ShapeLike, TensorCompatible
@@ -16,10 +15,14 @@ class Constant(Initializer):
     def __init__(self, value: TensorCompatible = 0.0) -> None: ...
 
 class GlorotNormal(Initializer):
-    def __init__(self, seed: int | None = None) -> None: ...
+    def __init__(
+        self, seed: int | None = None, input_axes: list[int] | None = None, output_axes: list[int] | None = None
+    ) -> None: ...
 
 class GlorotUniform(Initializer):
-    def __init__(self, seed: int | None = None) -> None: ...
+    def __init__(
+        self, seed: int | None = None, input_axes: list[int] | None = None, output_axes: list[int] | None = None
+    ) -> None: ...
 
 class TruncatedNormal(Initializer):
     def __init__(self, mean: TensorCompatible = 0.0, stddev: TensorCompatible = 0.05, seed: int | None = None) -> None: ...
@@ -48,4 +51,5 @@ def get(identifier: None) -> None: ...
 def get(identifier: str | Initializer | dict[str, Any] | type[Initializer]) -> Initializer: ...
 @overload
 def get(identifier: Callable[[ShapeLike], Tensor]) -> Callable[[ShapeLike], Tensor]: ...
-def __getattr__(name: str) -> Incomplete: ...
+
+def __getattr__(name: str): ...  # incomplete module

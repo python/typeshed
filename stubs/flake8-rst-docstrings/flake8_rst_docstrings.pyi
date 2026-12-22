@@ -1,16 +1,16 @@
 import ast
 from argparse import Namespace
 from collections.abc import Container, Generator
-from typing import Any
+from typing import Any, Final
 
-rst_prefix: str
-rst_fail_load: int
-rst_fail_lint: int
-code_mapping_info: dict[str, int]
-code_mapping_warning: dict[str, int]
-code_mapping_error: dict[str, int]
-code_mapping_severe: dict[str, int]
-code_mappings_by_level: dict[int, dict[str, int]]
+rst_prefix: Final = "RST"
+rst_fail_load: Final = 900
+rst_fail_lint: Final = 903
+code_mapping_info: Final[dict[str, int]]
+code_mapping_warning: Final[dict[str, int]]
+code_mapping_error: Final[dict[str, int]]
+code_mapping_severe: Final[dict[str, int]]
+code_mappings_by_level: Final[dict[int, dict[str, int]]]
 
 def code_mapping(
     level: int,
@@ -31,4 +31,4 @@ class reStructuredTextChecker:
     def add_options(cls, parser: Any) -> None: ...
     @classmethod
     def parse_options(cls, options: Namespace) -> None: ...
-    def run(self) -> Generator[tuple[int, int, str, type[reStructuredTextChecker]], None, None]: ...
+    def run(self) -> Generator[tuple[int, int, str, type[reStructuredTextChecker]]]: ...

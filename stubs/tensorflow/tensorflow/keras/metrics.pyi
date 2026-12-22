@@ -1,8 +1,8 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from abc import ABCMeta, abstractmethod
 from collections.abc import Callable, Iterable, Sequence
-from typing import Any, Literal
-from typing_extensions import Self, TypeAlias, override
+from typing import Any, Literal, TypeAlias
+from typing_extensions import Self
 
 import tensorflow as tf
 from tensorflow import Operation, Tensor
@@ -21,17 +21,14 @@ class Metric(tf.keras.layers.Layer[tf.Tensor, tf.Tensor], metaclass=ABCMeta):
     ) -> Operation | None: ...
     @abstractmethod
     def result(self) -> _Output: ...
-    # Metric inherits from keras.Layer, but its add_weight method is incompatible with the one from "Layer".
-    @override
-    def add_weight(  # type: ignore
+    # Metric's compatibility wrapper differs from Layer.add_weight.
+    def add_weight(  # type: ignore[override]
         self,
-        name: str,
-        shape: Iterable[int | None] | None = (),
-        aggregation: tf.VariableAggregation = ...,
-        synchronization: tf.VariableSynchronization = ...,
+        shape: Iterable[int | None] = (),
         initializer: _Initializer | None = None,
         dtype: DTypeLike | None = None,
-    ) -> None: ...
+        name: str | None = None,
+    ): ...  # Keras 3 returns a backend Variable, which is not yet modeled here.
 
 class AUC(Metric):
     _from_logits: bool
@@ -44,7 +41,7 @@ class AUC(Metric):
         summation_method: Literal["interpolation", "minoring", "majoring"] = "interpolation",
         name: str | None = None,
         dtype: DTypeLike | None = None,
-        thresholds: Sequence[float] | None = None,
+        thresholds: Sequence[FloatInt] | None = None,
         multi_label: bool = False,
         num_labels: int | None = None,
         label_weights: TensorCompatible | None = None,
@@ -58,7 +55,7 @@ class AUC(Metric):
 class Precision(Metric):
     def __init__(
         self,
-        thresholds: float | Sequence[float] | None = None,
+        thresholds: FloatInt | Sequence[FloatInt] | None = None,
         top_k: int | None = None,
         class_id: int | None = None,
         name: str | None = None,
@@ -72,7 +69,7 @@ class Precision(Metric):
 class Recall(Metric):
     def __init__(
         self,
-        thresholds: float | Sequence[float] | None = None,
+        thresholds: FloatInt | Sequence[FloatInt] | None = None,
         top_k: int | None = None,
         class_id: int | None = None,
         name: str | None = None,
@@ -93,7 +90,9 @@ class MeanMetricWrapper(Metric):
     def result(self) -> tf.Tensor: ...
 
 class BinaryAccuracy(MeanMetricWrapper):
-    def __init__(self, name: str | None = "binary_accuracy", dtype: DTypeLike | None = None, threshold: float = 0.5) -> None: ...
+    def __init__(
+        self, name: str | None = "binary_accuracy", dtype: DTypeLike | None = None, threshold: FloatInt = 0.5
+    ) -> None: ...
 
 class Accuracy(MeanMetricWrapper):
     def __init__(self, name: str | None = "accuracy", dtype: DTypeLike | None = None) -> None: ...
@@ -106,14 +105,28 @@ class TopKCategoricalAccuracy(MeanMetricWrapper):
 
 class SparseTopKCategoricalAccuracy(MeanMetricWrapper):
     def __init__(
-        self, k: int = 5, name: str | None = "sparse_top_k_categorical_accuracy", dtype: DTypeLike | None = None
+        self,
+        k: int = 5,
+        name: str | None = "sparse_top_k_categorical_accuracy",
+        dtype: DTypeLike | None = None,
+        from_sorted_ids: bool = False,
     ) -> None: ...
+
+class MeanSquaredError(MeanMetricWrapper):
+    def __init__(self, name: str | None = "mean_squared_error", dtype: DTypeLike | None = None) -> None: ...
+
+class Mean(Metric):
+    total: Incomplete
+    count: Incomplete
+    def __init__(self, name: str | None = "mean", dtype: DTypeLike | None = None) -> None: ...
+    def update_state(self, values: TensorCompatible, sample_weight: TensorCompatible | None = None) -> None: ...  # type: ignore[override]
+    def result(self) -> Tensor: ...
 
 def serialize(metric: KerasSerializable) -> dict[str, Any]: ...
 def binary_crossentropy(
-    y_true: TensorCompatible, y_pred: TensorCompatible, from_logits: bool = False, label_smoothing: float = 0.0, axis: int = -1
+    y_true: TensorCompatible, y_pred: TensorCompatible, from_logits: bool = False, label_smoothing: FloatInt = 0.0, axis: int = -1
 ) -> Tensor: ...
 def categorical_crossentropy(
-    y_true: TensorCompatible, y_pred: TensorCompatible, from_logits: bool = False, label_smoothing: float = 0.0, axis: int = -1
+    y_true: TensorCompatible, y_pred: TensorCompatible, from_logits: bool = False, label_smoothing: FloatInt = 0.0, axis: int = -1
 ) -> Tensor: ...
-def __getattr__(name: str) -> Incomplete: ...
+def __getattr__(name: str): ...  # incomplete module

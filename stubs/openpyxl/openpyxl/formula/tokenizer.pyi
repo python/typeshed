@@ -1,7 +1,6 @@
 from _typeshed import Incomplete
 from re import Pattern
-from typing import Final, Literal
-from typing_extensions import TypeAlias
+from typing import Final, Literal, TypeAlias
 
 _TokenTypesNotOperand: TypeAlias = Literal[
     "LITERAL", "FUNC", "ARRAY", "PAREN", "SEP", "OPERATOR-PREFIX", "OPERATOR-INFIX", "OPERATOR-POSTFIX", "WHITE-SPACE"
@@ -19,7 +18,7 @@ class Tokenizer:
     ERROR_CODES: Final[tuple[str, ...]]
     TOKEN_ENDERS: Final = ",;}) +-*/^&=><%"
     formula: Incomplete
-    items: Incomplete
+    items: list[Token]
     token_stack: Incomplete
     offset: int
     token: Incomplete
@@ -30,6 +29,7 @@ class Tokenizer:
     def render(self): ...
 
 class Token:
+    __slots__ = ["value", "type", "subtype"]
     LITERAL: Final = "LITERAL"
     OPERAND: Final = "OPERAND"
     FUNC: Final = "FUNC"

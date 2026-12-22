@@ -1,12 +1,11 @@
 from _typeshed import Incomplete, SupportsRichComparison, sentinel
 from collections import deque
 from collections.abc import Callable, Container, Iterable, Iterator, Mapping, MutableMapping, Sequence
-from typing import Any
-from typing_extensions import Self, TypeAlias, deprecated
+from typing import Any, TypeAlias
+from typing_extensions import Self, deprecated
 
 from ._types import TypeChecker
 from ._utils import Unset
-from .protocols import Validator
 
 _RelevanceFuncType: TypeAlias = Callable[[ValidationError], SupportsRichComparison]
 
@@ -19,9 +18,9 @@ class _Error(Exception):
     relative_path: deque[str | int]
     schema_path: deque[str | int]
     relative_schema_path: deque[str | int]
-    context: list[ValidationError] | None
+    context: list[ValidationError]
     cause: Exception | None
-    validator: Validator | Unset
+    validator: str | Unset
     validator_value: Any | Unset
     instance: Any | Unset
     schema: Mapping[str, Any] | bool | Unset
@@ -71,19 +70,19 @@ class UnknownType(Exception):
 class FormatError(Exception):
     message: Incomplete
     cause: Incomplete
-    def __init__(self, message, cause: Incomplete | None = None) -> None: ...
+    def __init__(self, message, cause=None) -> None: ...
 
 class ErrorTree:
     errors: MutableMapping[str, ValidationError]
     def __init__(self, errors: Iterable[ValidationError] = ()) -> None: ...
     def __contains__(self, index: object) -> bool: ...
-    def __getitem__(self, index): ...
+    def __getitem__(self, index: str | int) -> ErrorTree: ...
     @deprecated("ErrorTree.__setitem__ is deprecated without replacement.")
     def __setitem__(self, index: str | int, value: ErrorTree) -> None: ...
-    def __iter__(self) -> Iterator[str]: ...
+    def __iter__(self) -> Iterator[str | int]: ...
     def __len__(self) -> int: ...
     @property
-    def total_errors(self): ...
+    def total_errors(self) -> int: ...
 
 def by_relevance(weak: Container[str] = ..., strong: Container[str] = ...) -> _RelevanceFuncType: ...
 

@@ -1,5 +1,6 @@
 from collections.abc import Iterator, Sequence
 from configparser import ConfigParser
+from contextlib import _GeneratorContextManager
 from re import Pattern
 from typing import Any
 from typing_extensions import Self
@@ -11,7 +12,7 @@ class BadEntryPoint(Exception):
     epstr: str
     def __init__(self, epstr: str) -> None: ...
     @staticmethod
-    def err_to_warnings() -> Iterator[None]: ...
+    def err_to_warnings() -> _GeneratorContextManager[None]: ...
 
 class NoSuchEntryPoint(Exception):
     group: str
@@ -23,11 +24,16 @@ class CaseSensitiveConfigParser(ConfigParser): ...
 class EntryPoint:
     name: str
     module_name: str
-    object_name: str
+    object_name: str | None
     extras: Sequence[str] | None
     distro: Distribution | None
     def __init__(
-        self, name: str, module_name: str, object_name: str, extras: Sequence[str] | None = ..., distro: Distribution | None = ...
+        self,
+        name: str,
+        module_name: str,
+        object_name: str | None,
+        extras: Sequence[str] | None = ...,
+        distro: Distribution | None = ...,
     ) -> None: ...
     def load(self) -> Any: ...
     @classmethod
@@ -35,8 +41,8 @@ class EntryPoint:
 
 class Distribution:
     name: str
-    version: str
-    def __init__(self, name: str, version: str) -> None: ...
+    version: str | None
+    def __init__(self, name: str, version: str | None) -> None: ...
     @classmethod
     def from_name_version(cls, name: str) -> Self: ...
 
