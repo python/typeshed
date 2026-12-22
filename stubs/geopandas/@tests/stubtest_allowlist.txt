@@ -19,7 +19,5 @@ geopandas.geodataframe.GeoDataFrame.explore
 geopandas.geoseries.GeoSeries.explore
 geopandas.geoseries.GeoSeries.plot
 
-# Inconsistent (TODO)
-geopandas\.(geoseries\.)?GeoSeries\.apply
-geopandas\.(geoseries\.)?GeoSeries\.fillna
+# *args is passed on to a keyword-only pandas method
 geopandas\.(geoseries\.)?GeoSeries\.sort_index

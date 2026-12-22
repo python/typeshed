@@ -3,6 +3,7 @@ upstream-repository = "https://github.com/authlib/authlib"
 dependencies = ["cryptography"]
 # Requires a version of flask with a `py.typed` file
 optional-dependencies = ["django-stubs", "Flask>=2.0.0", "httpx2", "joserfc", "requests", "starlette", "types-oauthlib"]
+obsolete-since = {version = "1.10.0", date = "2026-12-21"}
 
 [tool.stubtest]
 stubtest-dependencies = ["pycryptodomex"]
