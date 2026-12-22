@@ -4,7 +4,7 @@ from _typeshed import OptExcInfo, SupportsKeysAndGetItem, SupportsNoArgReadline,
 from _typeshed.wsgi import WSGIApplication, WSGIEnvironment
 from collections.abc import Iterable, Mapping
 from re import Pattern
-from typing import IO, Any, ClassVar, Literal, Protocol, TypeAlias, TypedDict, TypeVar, overload, type_check_only
+from typing import IO, Any, ClassVar, Literal, Protocol, TypeAlias, TypeVar, overload, type_check_only
 from typing_extensions import Self
 
 from webob._types import AsymmetricProperty, AsymmetricPropertyWithDelete, SymmetricProperty, SymmetricPropertyWithDelete
@@ -29,16 +29,6 @@ _RequestCacheControl: TypeAlias = CacheControl[Literal["request"]]
 
 @type_check_only
 class _SupportsReadAndNoArgReadline(SupportsRead[str | bytes], SupportsNoArgReadline[str | bytes], Protocol): ...
-
-@type_check_only
-class _RequestCacheControlDict(TypedDict, total=False):
-    max_stale: int
-    min_stale: int
-    only_if_cached: bool
-    no_cache: Literal[True] | str
-    no_store: bool
-    no_transform: bool
-    max_age: int
 
 _FieldStorageWithFile = cgi_FieldStorage
 
@@ -152,9 +142,7 @@ class BaseRequest:
     accept_encoding: _AcceptEncodingProperty
     accept_language: _AcceptLanguageProperty
     authorization: AsymmetricPropertyWithDelete[_authorization | None, tuple[str, str | dict[str, str]] | list[Any] | str | None]
-    cache_control: AsymmetricPropertyWithDelete[
-        _RequestCacheControl, _RequestCacheControl | _RequestCacheControlDict | str | None
-    ]
+    cache_control: AsymmetricPropertyWithDelete[_RequestCacheControl, _RequestCacheControl | dict[str, Any] | str | None]
     if_match: _ETagProperty
     if_none_match: _ETagProperty
     date: _DateProperty
@@ -169,7 +157,7 @@ class BaseRequest:
     referer: SymmetricPropertyWithDelete[str | None]
     referrer = referer  # pyrefly: ignore [unknown-name]
     user_agent: SymmetricPropertyWithDelete[str | None]
-    def as_bytes(self, skip_body: bool = False) -> bytes: ...
+    def as_bytes(self, skip_body: int = False) -> bytes: ...
     def as_text(self) -> str: ...
     @classmethod
     def from_bytes(cls, b: bytes) -> Self: ...
@@ -201,7 +189,7 @@ class BaseRequest:
     def blank(
         cls,
         path: str,
-        environ: dict[str, None] | None = None,
+        environ: Mapping[str, Any] | None = None,
         base_url: str | None = None,
         headers: Mapping[str, str] | None = None,
         POST: str | bytes | Mapping[Any, Any] | Mapping[Any, _ListOrTuple[Any]] | None = None,
