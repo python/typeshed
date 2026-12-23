@@ -16,6 +16,7 @@ from typing import AnyStr, Literal, overload
 from ..base import AiofilesContextManager
 from ..threadpool.binary import AsyncBufferedIOBase, AsyncBufferedReader, AsyncFileIO
 from ..threadpool.text import AsyncTextIOWrapper
+from .temptypes import AsyncSpooledTemporaryFile
 
 # Text mode: always returns AsyncTextIOWrapper
 @overload
@@ -199,7 +200,6 @@ else:
         executor: Executor | None = None,
     ) -> AiofilesContextManager[AsyncBufferedIOBase]: ...
 
-# Text mode: always returns AsyncTextIOWrapper
 @overload
 def SpooledTemporaryFile(
     max_size: int = 0,
@@ -213,7 +213,7 @@ def SpooledTemporaryFile(
     dir: StrOrBytesPath | None = None,
     loop: AbstractEventLoop | None = None,
     executor: Executor | None = None,
-) -> AiofilesContextManager[AsyncTextIOWrapper]: ...
+) -> AiofilesContextManager[AsyncSpooledTemporaryFile[str]]: ...
 @overload
 def SpooledTemporaryFile(
     max_size: int,
@@ -226,15 +226,12 @@ def SpooledTemporaryFile(
     dir: StrOrBytesPath | None = None,
     loop: AbstractEventLoop | None = None,
     executor: Executor | None = None,
-) -> AiofilesContextManager[AsyncTextIOWrapper]: ...
-
-# Unbuffered binary: returns a FileIO
+) -> AiofilesContextManager[AsyncSpooledTemporaryFile[str]]: ...
 @overload
 def SpooledTemporaryFile(
     max_size: int = 0,
     mode: OpenBinaryMode = "w+b",
-    *,
-    buffering: Literal[0],
+    buffering: int = -1,
     encoding: None = None,
     newline: None = None,
     suffix: AnyStr | None = None,
@@ -242,64 +239,7 @@ def SpooledTemporaryFile(
     dir: StrOrBytesPath | None = None,
     loop: AbstractEventLoop | None = None,
     executor: Executor | None = None,
-) -> AiofilesContextManager[AsyncFileIO]: ...
-@overload
-def SpooledTemporaryFile(
-    max_size: int,
-    mode: OpenBinaryMode,
-    buffering: Literal[0],
-    encoding: None = None,
-    newline: None = None,
-    suffix: AnyStr | None = None,
-    prefix: AnyStr | None = None,
-    dir: StrOrBytesPath | None = None,
-    loop: AbstractEventLoop | None = None,
-    executor: Executor | None = None,
-) -> AiofilesContextManager[AsyncFileIO]: ...
-
-# Buffered binary reading/updating: AsyncBufferedReader
-@overload
-def SpooledTemporaryFile(
-    max_size: int = 0,
-    mode: OpenBinaryModeReading | OpenBinaryModeUpdating = "w+b",
-    buffering: Literal[-1, 1] = -1,
-    encoding: None = None,
-    newline: None = None,
-    suffix: AnyStr | None = None,
-    prefix: AnyStr | None = None,
-    dir: StrOrBytesPath | None = None,
-    loop: AbstractEventLoop | None = None,
-    executor: Executor | None = None,
-) -> AiofilesContextManager[AsyncBufferedReader]: ...
-
-# Buffered binary writing: AsyncBufferedIOBase
-@overload
-def SpooledTemporaryFile(
-    max_size: int = 0,
-    *,
-    mode: OpenBinaryModeWriting,
-    buffering: Literal[-1, 1] = -1,
-    encoding: None = None,
-    newline: None = None,
-    suffix: AnyStr | None = None,
-    prefix: AnyStr | None = None,
-    dir: StrOrBytesPath | None = None,
-    loop: AbstractEventLoop | None = None,
-    executor: Executor | None = None,
-) -> AiofilesContextManager[AsyncBufferedIOBase]: ...
-@overload
-def SpooledTemporaryFile(
-    max_size: int,
-    mode: OpenBinaryModeWriting,
-    buffering: Literal[-1, 1] = -1,
-    encoding: None = None,
-    newline: None = None,
-    suffix: AnyStr | None = None,
-    prefix: AnyStr | None = None,
-    dir: StrOrBytesPath | None = None,
-    loop: AbstractEventLoop | None = None,
-    executor: Executor | None = None,
-) -> AiofilesContextManager[AsyncBufferedIOBase]: ...
+) -> AiofilesContextManager[AsyncSpooledTemporaryFile[bytes]]: ...
 
 @overload
 def TemporaryDirectory(
