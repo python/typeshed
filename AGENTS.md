@@ -23,7 +23,7 @@ When editing stub (.pyi) files, follow the following guidelines:
 
 - `CONTRIBUTING.md`
 - [Writing and Maintaining Stub Files](https://typing.python.org/en/latest/guides/writing_stubs.html)
-- Please take particular note of the "Using Any and object" section.
+- Take particular note of the "Using Any and object" section.
 
 ## Running Tests
 
