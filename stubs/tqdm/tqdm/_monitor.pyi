@@ -7,7 +7,7 @@ class TqdmSynchronisationWarning(RuntimeWarning): ...
 
 class TMonitor(Thread):
     daemon: bool
-    woken: float
+    woken: float | int
     tqdm_cls: type[Incomplete]
     sleep_interval: FloatInt
     was_killed: Event
