@@ -2,7 +2,7 @@ import datetime
 from _typeshed import Incomplete, ReadableBuffer, SupportsItems
 from collections.abc import Callable, Iterable, Mapping
 from types import BuiltinFunctionType, FunctionType, ModuleType
-from typing import ClassVar, TypeVar
+from typing import ClassVar, TypeVar, overload
 from typing_extensions import Never, Self
 
 from yaml.error import YAMLError as YAMLError
@@ -13,8 +13,8 @@ _T = TypeVar("_T")
 class RepresenterError(YAMLError): ...
 
 class BaseRepresenter:
-    yaml_representers: ClassVar[dict[type[Incomplete], Callable[[BaseRepresenter, Incomplete], Node]]]
-    yaml_multi_representers: ClassVar[dict[type[Incomplete], Callable[[BaseRepresenter, Incomplete], Node]]]
+    yaml_representers: ClassVar[dict[type[Incomplete] | None, Callable[[BaseRepresenter, Incomplete], Node]]]
+    yaml_multi_representers: ClassVar[dict[type[Incomplete] | None, Callable[[BaseRepresenter, Incomplete], Node]]]
     default_style: str | Incomplete
     sort_keys: bool
     default_flow_style: bool
@@ -24,10 +24,21 @@ class BaseRepresenter:
     def __init__(self, default_style: str | None = None, default_flow_style: bool = False, sort_keys: bool = True) -> None: ...
     def represent(self, data) -> None: ...
     def represent_data(self, data) -> Node: ...
+
+    @overload
     @classmethod
     def add_representer(cls, data_type: type[_T], representer: Callable[[Self, _T], Node]) -> None: ...
+    @overload
+    @classmethod
+    def add_representer(cls, data_type: None, representer: Callable[[Self, object], Node]) -> None: ...
+
+    @overload
     @classmethod
     def add_multi_representer(cls, data_type: type[_T], representer: Callable[[Self, _T], Node]) -> None: ...
+    @overload
+    @classmethod
+    def add_multi_representer(cls, data_type: None, representer: Callable[[Self, object], Node]) -> None: ...
+
     def represent_scalar(self, tag: str, value, style: str | None = None) -> ScalarNode: ...
     def represent_sequence(self, tag: str, sequence: Iterable[Incomplete], flow_style: bool | None = None) -> SequenceNode: ...
     def represent_mapping(
