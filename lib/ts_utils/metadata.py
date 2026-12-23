@@ -447,7 +447,7 @@ def read_dependencies(distribution: str) -> PackageDependencies:
 
 @functools.cache
 def get_recursive_requirements(package_name: str) -> PackageDependencies:
-    """Recursively gather dependencies for a single stubs package.
+    """Gather transitive dependencies for a single stubs package.
 
     For example, if the stubs for `caldav`
     declare a dependency on typeshed's stubs for `requests`,
@@ -457,11 +457,15 @@ def get_recursive_requirements(package_name: str) -> PackageDependencies:
     """
     typeshed: set[Requirement] = set()
     external: set[Requirement] = set()
-    non_recursive_requirements = read_dependencies(package_name)
-    typeshed.update(non_recursive_requirements.typeshed_pkgs)
-    external.update(non_recursive_requirements.external_pkgs)
-    for pkg in non_recursive_requirements.typeshed_pkgs:
-        reqs = get_recursive_requirements(pkg.name)
-        typeshed.update(reqs.typeshed_pkgs)
-        external.update(reqs.external_pkgs)
+    seen = {package_name}
+    pending = [package_name]
+    while pending:
+        current = pending.pop()
+        requirements = read_dependencies(current)
+        external.update(requirements.external_pkgs)
+        for pkg in requirements.typeshed_pkgs:
+            if pkg.name not in seen:
+                seen.add(pkg.name)
+                typeshed.add(pkg)
+                pending.append(pkg.name)
     return PackageDependencies(tuple(typeshed), tuple(external))
