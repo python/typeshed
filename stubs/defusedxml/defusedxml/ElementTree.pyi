@@ -1,6 +1,6 @@
 from _typeshed import ReadableBuffer
-from collections.abc import Sequence
-from typing import Any, Final
+from collections.abc import Iterable
+from typing import Any, Final, overload
 from xml.etree.ElementTree import (
     Element,
     ElementTree,
@@ -61,14 +61,25 @@ def parse(
 # Wrapper to xml.etree.ElementTree.iterparse
 #
 # See there for possible return types.
+@overload
 def iterparse(
     source: _FileRead,
-    events: Sequence[str] | None = None,
+    events: None = None,
+    parser: None = None,
+    forbid_dtd: bool = False,
+    forbid_entities: bool = True,
+    forbid_external: bool = True,
+) -> _IterParseIterator[Element[str]]: ...
+@overload
+def iterparse(
+    source: _FileRead,
+    events: Iterable[str] | None = None,
     parser: XMLParser | None = None,
     forbid_dtd: bool = False,
     forbid_entities: bool = True,
     forbid_external: bool = True,
 ) -> _IterParseIterator[Any]: ...
+
 def fromstring(
     text: str | ReadableBuffer, forbid_dtd: bool = False, forbid_entities: bool = True, forbid_external: bool = True
 ) -> Element: ...
