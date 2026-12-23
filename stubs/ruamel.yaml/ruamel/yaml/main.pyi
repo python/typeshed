@@ -4,7 +4,7 @@ from pathlib import Path
 from re import Pattern
 from types import ModuleType, TracebackType
 from typing import Any, ClassVar, Final, Literal, Protocol, TypeAlias, TypeVar, overload, type_check_only
-from typing_extensions import Self, deprecated, Never
+from typing_extensions import Never, Self, deprecated
 
 from _ruamel_yaml import CEmitter, CParser
 

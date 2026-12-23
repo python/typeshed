@@ -3,7 +3,7 @@ from datetime import date, datetime
 from re import Pattern
 from types import ModuleType
 from typing import ClassVar, Final, Protocol, TypeVar, overload, type_check_only
-from typing_extensions import Self, deprecated, Never
+from typing_extensions import Never, Self, deprecated
 
 from .comments import CommentedMap, CommentedOrderedMap, CommentedSeq, CommentedSet, TaggedScalar
 from .compat import ordereddict

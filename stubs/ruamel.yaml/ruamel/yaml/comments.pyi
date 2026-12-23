@@ -2,7 +2,7 @@ import sys
 from _typeshed import SupportsRichComparison, SupportsRichComparisonT, SupportsWrite, sentinel
 from collections.abc import Callable, Hashable, Iterable, Iterator, Mapping, MutableSet, Set as AbstractSet, Sized
 from typing import Any, Final, Generic, SupportsIndex, TypeAlias, TypeVar, overload
-from typing_extensions import Self, deprecated, Never
+from typing_extensions import Never, Self, deprecated
 
 from .anchor import Anchor
 from .compat import MutableSliceableSequence, ordereddict

@@ -4,7 +4,7 @@ from collections.abc import Collection, Mapping, Set as AbstractSet
 from datetime import date, datetime
 from types import ModuleType
 from typing import ClassVar, Final, Protocol, TypeVar, type_check_only
-from typing_extensions import Self, Never
+from typing_extensions import Never, Self
 
 from .anchor import Anchor
 from .comments import CommentedSet, TaggedScalar
