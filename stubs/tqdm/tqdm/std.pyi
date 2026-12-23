@@ -83,7 +83,7 @@ class tqdm(Comparable, Generic[_T]):
         bar_format: str | None = None,
         initial: float | int = 0,
         position: int | None = None,
-        postfix: Mapping[str, object] | str | None = None,
+        postfix: object = None,
         unit_divisor: float | int = 1000,
         write_bytes: bool = False,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = None,
@@ -114,7 +114,7 @@ class tqdm(Comparable, Generic[_T]):
         bar_format: str | None = None,
         initial: float | int = 0,
         position: int | None = None,
-        postfix: Mapping[str, object] | str | None = None,
+        postfix: object = None,
         unit_divisor: float | int = 1000,
         write_bytes: bool | None = False,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = None,
@@ -164,7 +164,7 @@ class tqdm(Comparable, Generic[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -198,7 +198,7 @@ class tqdm(Comparable, Generic[_T]):
     dynamic_ncols: bool
     smoothing: FloatInt
     bar_format: str | None
-    postfix: Mapping[str, object] | str | None
+    postfix: Any  # a str once set_postfix() has run, otherwise whatever was passed to __init__
     colour: str | None
     last_print_n: float | int
     sp: Incomplete
@@ -268,7 +268,7 @@ def trange(
     bar_format: str | None = ...,
     initial: FloatInt = ...,
     position: int | None = ...,
-    postfix: Mapping[str, object] | str | None = ...,
+    postfix: object = ...,
     unit_divisor: FloatInt = ...,
     write_bytes: bool | None = ...,
     lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -297,7 +297,7 @@ def trange(
     bar_format: str | None = ...,
     initial: FloatInt = ...,
     position: int | None = ...,
-    postfix: Mapping[str, object] | str | None = ...,
+    postfix: object = ...,
     unit_divisor: FloatInt = ...,
     write_bytes: bool | None = ...,
     lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
