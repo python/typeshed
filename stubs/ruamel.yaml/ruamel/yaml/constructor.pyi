@@ -2,8 +2,8 @@ from collections.abc import Generator, Iterable, Iterator, Mapping, Set as Abstr
 from datetime import date, datetime
 from re import Pattern
 from types import ModuleType
-from typing import ClassVar, Final, NoReturn, Protocol, TypeVar, overload, type_check_only
-from typing_extensions import Self, deprecated
+from typing import ClassVar, Final, Protocol, TypeVar, overload, type_check_only
+from typing_extensions import Never, Self, deprecated
 
 from .comments import CommentedMap, CommentedOrderedMap, CommentedSeq, CommentedSet, TaggedScalar
 from .compat import ordereddict
@@ -101,7 +101,7 @@ class SafeConstructor(BaseConstructor):
     def construct_yaml_seq(self, node: SequenceNode) -> Iterator[list[_YAMLObject]]: ...
     def construct_yaml_map(self, node: MappingNode) -> Iterator[dict[_YAMLObject, _YAMLObject]]: ...
     def construct_yaml_object(self, node: MappingNode, cls: type[_T]) -> Iterator[_T]: ...
-    def construct_undefined(self, node: Node) -> NoReturn: ...
+    def construct_undefined(self, node: Node) -> Never: ...
 
 class Constructor(SafeConstructor):
     def construct_python_str(self, node: ScalarNode) -> str: ...

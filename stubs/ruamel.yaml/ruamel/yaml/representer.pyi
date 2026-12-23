@@ -3,8 +3,8 @@ from collections import OrderedDict
 from collections.abc import Collection, Mapping, Set as AbstractSet
 from datetime import date, datetime
 from types import ModuleType
-from typing import ClassVar, Final, NoReturn, Protocol, TypeVar, type_check_only
-from typing_extensions import Self
+from typing import ClassVar, Final, Protocol, TypeVar, type_check_only
+from typing_extensions import Never, Self
 
 from .anchor import Anchor
 from .comments import CommentedSet, TaggedScalar
@@ -96,7 +96,7 @@ class SafeRepresenter(BaseRepresenter):
     def represent_yaml_object(
         self, tag: Tag | str | None, data: _YAMLObject, cls: Unused, flow_style: bool | None = None
     ) -> MappingNode: ...
-    def represent_undefined(self, data: object) -> NoReturn: ...
+    def represent_undefined(self, data: object) -> Never: ...
 
 class Representer(SafeRepresenter):
     def represent_complex(self, data: complex) -> ScalarNode: ...
