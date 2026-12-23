@@ -1,5 +1,6 @@
 from _typeshed import StrPath
 from collections.abc import Collection
+from typing import Any
 
 from xdg.IniFile import IniFile
 
@@ -42,9 +43,11 @@ class IconData(IniFile):
 
 icondirs: list[str]
 themes: list[IconTheme]
-theme_cache: dict[str, IconTheme]
-dir_cache: dict[str, tuple[str, float, float]]
-icon_cache: dict[tuple[str, int, str, tuple[str, ...]], tuple[float, str]]
+# Values are [last lookup time, mtime, {directory: [subdirectory, file names]}].
+theme_cache: dict[str, list[Any]]
+dir_cache: dict[str, tuple[list[str], float, float]]
+# The list values are [timestamp, path], where path can be None.
+icon_cache: dict[tuple[str, int, str, tuple[str, ...]], tuple[float, str] | list[Any]]
 
 def getIconPath(
     iconname: str, size: int | None = None, theme: str | None = None, extensions: Collection[str] = ["png", "svg", "xpm"]
