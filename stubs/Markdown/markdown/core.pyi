@@ -43,6 +43,9 @@ class Markdown:
     references: dict[str, tuple[str, str | None]]
     htmlStash: HtmlStash
 
+    # Set when the meta extension is enabled.
+    Meta: dict[str, list[str]]
+
     # Set when the toc extension is enabled.
     toc: str
     toc_tokens: list[_TocToken]
