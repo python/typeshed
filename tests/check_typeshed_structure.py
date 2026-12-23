@@ -10,6 +10,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 from ts_utils.metadata import read_metadata
@@ -110,11 +112,31 @@ def check_distutils() -> None:
     def all_distutils_stub_relative_paths(path: Path) -> set[Path]:
         return {file.relative_to(path) for file in path.rglob("*.pyi")}
 
-    from importlib.util import find_spec
+    def setuptools_distutils_path() -> Path:
+        """Locate `setuptools/_distutils` from the METADATA.toml version, installed by uv in an ephemeral environment."""
+        requirement = f"setuptools{read_metadata('setuptools').version_spec}"
+        result = subprocess.run(
+            (
+                sys.executable,
+                "-m",
+                "uv",
+                "run",
+                "--quiet",
+                "--no-project",
+                f"--python={sys.executable}",
+                f"--with={requirement}",
+                "python",
+                "-c",
+                "import setuptools._distutils; print(setuptools._distutils.__path__[0])",
+            ),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert result.returncode == 0, f"Could not install {requirement}:\n{result.stderr}"
+        return Path(result.stdout.strip())
 
-    setuptools_distutils_spec = find_spec("setuptools._distutils")
-    assert setuptools_distutils_spec and setuptools_distutils_spec.origin, "Is setuptools installed?"
-    setuptools_path = Path(setuptools_distutils_spec.origin).parent
+    setuptools_path = setuptools_distutils_path()
     distutils_path = STUBS_PATH / "setuptools" / "distutils"
     all_setuptools_files = all_setuptools_distutils_relative_paths(setuptools_path)
     all_distutils_files = all_distutils_stub_relative_paths(distutils_path)
