@@ -5,7 +5,6 @@ setuptools._distutils\..+
 # Private APIs, tests and other vendored code
 setuptools.config._validate_pyproject.*
 setuptools.compat.*
-.+?\.tests.*
 
 # stubtest fails on implicit submodule imports for __all__ (in setuptools/_distutils/command/__init__.py)
 # An attempt at a fix was done in https://github.com/pypa/distutils/pull/345,
