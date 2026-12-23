@@ -26,6 +26,9 @@ _NBunch: TypeAlias = _Node | Iterable[_Node] | None
 _Data: TypeAlias = (
     Graph[_Node, _NodeData, _EdgeData]
     | dict[_Node, dict[_Node, _NodeData]]
+    # dict-of-lists (dict is invariant in its value type)
+    | dict[_Node, list[_Node]]
+    | dict[_Node, set[_Node]]
     | dict[_Node, Iterable[_Node]]
     | Iterable[_EdgePlus[_Node, _EdgeData]]
     | numpy.ndarray[Any, Any]
