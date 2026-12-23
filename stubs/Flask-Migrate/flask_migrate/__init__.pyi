@@ -8,7 +8,6 @@ from logging import Logger
 from typing import Any, ParamSpec, Protocol, TypeAlias, TypeVar, type_check_only
 
 import flask
-from flask_sqlalchemy import SQLAlchemy
 
 _T = TypeVar("_T")
 _T_contra = TypeVar("_T_contra", contravariant=True)
@@ -21,6 +20,13 @@ log: Logger
 
 @type_check_only
 class _SupportsWriteAndFlush(SupportsWrite[_T_contra], SupportsFlush, Protocol): ...
+
+# The part of the interface shared by Flask-SQLAlchemy and Flask-SQLAlchemy-Lite
+# that the env.py templates use.
+@type_check_only
+class _SQLAlchemy(Protocol):
+    @property
+    def engine(self) -> Any: ...  # sqlalchemy.engine.Engine
 
 class Config:  # should inherit from alembic.config.Config which is not possible yet
     template_directory: str | None
@@ -47,13 +53,13 @@ class Config:  # should inherit from alembic.config.Config which is not possible
 
 class Migrate:
     configure_callbacks: list[_ConfigureCallback]
-    db: SQLAlchemy | None
+    db: _SQLAlchemy | None
     directory: str
     alembic_ctx_kwargs: dict[str, _AlembicConfigValue]
     def __init__(
         self,
         app: flask.Flask | None = None,
-        db: SQLAlchemy | None = None,
+        db: _SQLAlchemy | None = None,
         directory: str = "migrations",
         command: str = "db",
         compare_type: bool = True,
@@ -63,7 +69,7 @@ class Migrate:
     def init_app(
         self,
         app: flask.Flask,
-        db: SQLAlchemy | None = None,
+        db: _SQLAlchemy | None = None,
         directory: str | None = None,
         command: str | None = None,
         compare_type: bool | None = None,
