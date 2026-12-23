@@ -14,7 +14,15 @@ from ._exports import (
 from .array import points_from_xy as points_from_xy
 from .geodataframe import GeoDataFrame as GeoDataFrame
 from .geoseries import GeoSeries as GeoSeries
-from .tools import clip as clip, overlay as overlay, sjoin as sjoin, sjoin_nearest as sjoin_nearest
+from .tools import (
+    clip as clip,
+    geocode as geocode,
+    make_grid as make_grid,
+    overlay as overlay,
+    reverse_geocode as reverse_geocode,
+    sjoin as sjoin,
+    sjoin_nearest as sjoin_nearest,
+)
 from .tools._show_versions import show_versions as show_versions
 
 __version__: Final[str]
