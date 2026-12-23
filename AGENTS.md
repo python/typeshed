@@ -17,7 +17,15 @@ stub package is distributed as a separate package (usually called
 - `tests/` - scripts for various tests, see `tests/README.md`
 - `lib/` - utility modules used by multiple scripts
 
-## Running tests
+## Stub Contents
+
+When editing stub (.pyi) files, follow the following guidelines:
+
+- `CONTRIBUTING.md`
+- [Writing and Maintaining Stub Files](https://typing.python.org/en/latest/guides/writing_stubs.html)
+- Please take particular note of the "Using Any and object" section.
+
+## Running Tests
 
 To run all tests:
 
