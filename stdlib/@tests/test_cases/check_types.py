@@ -3,7 +3,6 @@ from __future__ import annotations
 import sys
 import types
 from collections import UserDict
-from collections.abc import MutableMapping
 from typing import Any, Literal, TypeVar
 from typing_extensions import assert_type
 
@@ -66,8 +65,15 @@ class DCAtest:
 # test: `types.FrameType.f_locals` (see #14584)
 frame_locals = sys._getframe().f_locals
 assert_type(dict(frame_locals), dict[str, Any])
+assert_type(frame_locals.copy(), dict[str, Any])  # PEP 667: the proxy's copy() is a dict
 frame_locals["key"] = 1
-assert_type(frame_locals, MutableMapping[str, Any])
+if sys.version_info >= (3, 15):
+    assert_type(frame_locals, types.FrameLocalsProxyType | dict[str, Any])
+elif sys.version_info < (3, 13):
+    assert_type(frame_locals, dict[str, Any])
+if sys.version_info >= (3, 13):
+    # the proxy's update() takes no keyword arguments; in a function this raises TypeError
+    frame_locals.update(x=1)  # type: ignore
 
 
 # check that NotImplemented is treated as an "Any"
