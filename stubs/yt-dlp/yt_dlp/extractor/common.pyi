@@ -115,7 +115,7 @@ class _InfoDict(TypedDict, total=False):
     album_artist: Incomplete
     creator: str | None
 
-_StrNoDefaultOrNone: TypeAlias = str | None | type[NO_DEFAULT]
+_StrNoDefaultOrNone: TypeAlias = str | type[NO_DEFAULT] | None
 _T = TypeVar("_T")
 
 class InfoExtractor:
@@ -228,7 +228,7 @@ class InfoExtractor:
     def report_drm(self, video_id: str, partial: bool) -> None: ...
 
     def report_extraction(self, id_or_name: str) -> None: ...
-    def report_download_webpage(self, video_id: str) -> None: ...
+    def report_download_webpage(self, video_id: str, *, note: str | None = None) -> None: ...
     def report_age_confirmation(self) -> None: ...
     def report_login(self) -> None: ...
     def raise_login_required(
@@ -400,7 +400,7 @@ class InfoExtractor:
         errnote: str | None = None,
         fatal: bool = True,
         tries: int = 1,
-        timeout: float | type[NO_DEFAULT] = ...,
+        timeout: float | int | type[NO_DEFAULT] = ...,
         # Remaining arguments are collected with *args, **kwargs and
         # forwarded to _download_webpage_handle().
         encoding: str | None = ...,
@@ -454,7 +454,7 @@ class InfoExtractor:
         name: str,
         default: _StrNoDefaultOrNone = ...,
         fatal: bool = True,
-        flags: int = 0,
+        flags: int = ...,
         group: tuple[int, ...] | list[int] | None = None,
     ) -> str: ...
     def _search_json(
@@ -482,7 +482,7 @@ class InfoExtractor:
         name: str,
         default: _StrNoDefaultOrNone = ...,
         fatal: bool = True,
-        flags: int = 0,
+        flags: int = ...,
         group: int | None = None,
     ) -> str | tuple[str, ...]: ...
     def _get_netrc_login_info(self, netrc_machine: str | None = None) -> tuple[str | None, str | None]: ...
@@ -568,7 +568,7 @@ class InfoExtractor:
     def _remove_duplicate_formats(formats: list[dict[str, Any]]) -> None: ...
     def _is_valid_url(self, url: str, video_id: str, item: str = "video", headers: Mapping[str, Any] = {}) -> bool: ...
     def _proto_relative_url(self, url: str, scheme: str | None = None) -> str: ...
-    def _sleep(self, timeout: float, video_id: str, msg_template: str | None = None) -> None: ...
+    def _sleep(self, timeout: float | int, video_id: str, msg_template: str | None = None) -> None: ...
     def _extract_f4m_formats(
         self,
         manifest_url: str,
@@ -873,7 +873,7 @@ class InfoExtractor:
         base: int | None = None,
     ) -> int | None: ...
     def _float(
-        self, v: Any, name: str, fatal: bool = False, *, scale: int = 1, invscale: int = 1, default: float | None = None
+        self, v: Any, name: str, fatal: bool = False, *, scale: int = 1, invscale: int = 1, default: float | int | None = None
     ) -> float | None: ...
     def _set_cookie(
         self,
@@ -909,6 +909,8 @@ class InfoExtractor:
     def _cookies_passed(self) -> bool: ...
     def _mark_watched(self, *args: Any, **kwargs: Any) -> Any: ...  # Not implemented here.
     @staticmethod
+    def _generate_blockbuster_headers(*, min_headers: int = 2, max_headers: int = 8) -> dict[str, str]: ...
+    @staticmethod
     def _generic_id(url: str) -> str: ...
     def _generic_title(self, url: str = "", webpage: str = "", *, default: str | None = None) -> str | None: ...
     def _extract_chapters_helper(
@@ -916,7 +918,7 @@ class InfoExtractor:
         chapter_list: Iterable[Mapping[str, Any]],
         start_function: Callable[..., Any],
         title_function: Callable[..., Any],
-        duration: float,
+        duration: float | int,
         strict: bool = True,
     ) -> list[dict[str, int]] | None: ...
     def _extract_chapters_from_description(
@@ -943,7 +945,7 @@ class InfoExtractor:
         self,
         url: str,
         *args: Unused,
-        info_dict: _InfoDict = {},  # type: ignore[typeddict-item]  # pyright: ignore[reportArgumentType]
+        info_dict: _InfoDict = {},  # type: ignore[typeddict-item]  # pyright: ignore[reportArgumentType]  # ty:ignore[missing-typed-dict-key]  # pyrefly: ignore [bad-typed-dict-key]
         note: str = "Extracting generic embeds",
         **kwargs: Unused,
     ) -> list[dict[str, Any]]: ...

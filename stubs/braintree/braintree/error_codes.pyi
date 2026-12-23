@@ -258,6 +258,10 @@ class ErrorCodes:
         UnsupportedGrantType: Final = "93805"
 
     class Verification:
+        class ExternalVault:
+            StatusWithPreviousMastercardTransactionLinkIdIsInvalid: Final = "942205"
+            PreviousMastercardTransactionLinkIdIsInvalid: Final = "942206"
+
         ThreeDSecureAuthenticationIdIsInvalid: Final = "942196"
         ThreeDSecureAuthenticationIdDoesntMatchNonceThreeDSecureAuthentication: Final = "942198"
         ThreeDSecureTransactionPaymentMethodDoesntMatchThreeDSecureAuthenticationPaymentMethod: Final = "942197"
@@ -314,6 +318,8 @@ class ErrorCodes:
         CannotVaultOneTimeUsePayPalAccount: Final = "82902"
         ConsentCodeOrAccessTokenIsRequired: Final = "82901"
         CustomerIdIsRequiredForVaulting: Final = "82905"
+        EmailFormatIsInvalid: Final = "92963"
+        EmailIsTooLong: Final = "92964"
         InvalidParamsForPayPalAccountUpdate: Final = "92915"
         PayPalAccountsAreNotAccepted: Final = "82904"
         PayPalCommunicationError: Final = "92910"
@@ -455,6 +461,7 @@ class ErrorCodes:
             IdToRemoveIsInvalid: Final = "92025"
 
     class Transaction:
+        OriginalTransactionNotSurcharged: Final = "97605"
         AmountCannotBeNegative: Final = "81501"
         AmountDoesNotMatch3DSecureAmount: Final = "91585"
         AmountIsInvalid: Final = "81503"
@@ -469,6 +476,7 @@ class ErrorCodes:
         CannotCancelRelease: Final = "91562"
         CannotCloneCredit: Final = "91543"
         CannotCloneMarketplaceTransaction: Final = "915137"
+        CannotCloneThirdPartyCofNetworkTokenTransaction: Final = "915274"
         CannotCloneTransactionWithPayPalAccount: Final = "91573"
         CannotCloneTransactionWithVaultCreditCard: Final = "91540"
         CannotCloneUnsuccessfulTransaction: Final = "91542"
@@ -596,10 +604,12 @@ class ErrorCodes:
         TransferDetailsAreNotApplicableForThisMerchantAccount: Final = "97511"
         TransferDetailsAreRequired: Final = "97510"
         TransferReceiverAccountReferenceNumberIsNotValid: Final = "97509"
+        TransferReceiverAccountReferenceNumberTypeIsNotValid: Final = "97514"
         TransferReceiverFirstNameIsNotValid: Final = "97507"
         TransferReceiverLastNameIsNotValid: Final = "97508"
         TransferReceiverTaxIdIsNotValid: Final = "97506"
         TransferSenderAccountReferenceNumberIsNotValid: Final = "97505"
+        TransferSenderAccountReferenceNumberTypeIsNotValid: Final = "97513"
         TransferSenderFirstNameIsNotValid: Final = "97503"
         TransferSenderLastNameIsNotValid: Final = "97504"
         TransferSenderTaxIdIsNotValid: Final = "97502"
@@ -610,7 +620,11 @@ class ErrorCodes:
         UsBankAccountNonceMustBePlaidVerified: Final = "915171"
         UsBankAccountNotVerified: Final = "915172"
 
+        CannotReverseAtThisTime: Final = "915282"
+
         class ExternalVault:
+            StatusWithPreviousMastercardTransactionLinkIdIsInvalid: Final = "915278"
+            PreviousMastercardTransactionLinkIdIsInvalid: Final = "915279"
             StatusIsInvalid: Final = "915175"
             StatusWithPreviousNetworkTransactionIdIsInvalid: Final = "915177"
             CardTypeIsInvalid: Final = "915178"

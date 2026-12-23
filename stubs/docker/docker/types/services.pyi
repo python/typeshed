@@ -70,6 +70,7 @@ class Mount(dict[str, Any]):
         driver_config: DriverConfig | None = None,
         tmpfs_size: int | str | None = None,
         tmpfs_mode: int | None = None,
+        subpath: str | None = None,
     ) -> None: ...
     @classmethod
     def parse_mount_string(cls, string: str) -> Mount: ...
@@ -98,7 +99,7 @@ class UpdateConfig(dict[str, Any]):
         delay: int | None = None,
         failure_action: Literal["pause", "continue", "rollback"] = "continue",
         monitor: int | None = None,
-        max_failure_ratio: float | None = None,
+        max_failure_ratio: float | int | None = None,
         order: Literal["start-first", "stop-first"] | None = None,
     ) -> None: ...
 
