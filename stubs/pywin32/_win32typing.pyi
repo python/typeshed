@@ -4,7 +4,30 @@ from collections.abc import Callable, Iterable, Iterator, Sequence
 from typing import Literal, SupportsIndex, TypeAlias, TypedDict, final, overload, type_check_only
 from typing_extensions import Never, NotRequired, Required, Self, deprecated, disjoint_base
 
-from win32.lib.pywintypes import TimeType
+from win32.lib.pywintypes import (
+    ACLType,
+    DEVMODEWType,
+    HANDLEType,
+    IIDType,
+    OVERLAPPEDType,
+    SECURITY_ATTRIBUTESType,
+    SECURITY_DESCRIPTORType,
+    SIDType,
+    TimeType,
+    WAVEFORMATEXType,
+)
+
+# Aliases kept for backwards compatibility until 2027-06-01. Prefer the names exposed by pywintypes.
+PyIID: TypeAlias = IIDType
+PySECURITY_DESCRIPTOR: TypeAlias = SECURITY_DESCRIPTORType
+PySECURITY_ATTRIBUTES: TypeAlias = SECURITY_ATTRIBUTESType
+PySID: TypeAlias = SIDType
+PyACL: TypeAlias = ACLType
+PyHANDLE: TypeAlias = HANDLEType
+PyOVERLAPPED: TypeAlias = OVERLAPPEDType
+PyDEVMODEW: TypeAlias = DEVMODEWType
+PyWAVEFORMATEX: TypeAlias = WAVEFORMATEXType
+# End temporary aliases
 
 _TwoIntSequence: TypeAlias = Sequence[int]
 _FourIntSequence: TypeAlias = Sequence[int]
@@ -370,59 +393,6 @@ class DriverInfo6(DriverInfo4):
     Provider: str
     DriverDate: TimeType
     DriverVersion: int
-
-class PyACL:
-    def Initialize(self) -> None: ...
-    def IsValid(self) -> bool: ...
-
-    @overload
-    @deprecated("""\
-Early versions of this function supported only two arguments. \
-This has been deprecated in preference of the three argument version, \
-which reflects the win32 API and the new functions in this module.""")
-    def AddAccessAllowedAce(self, access: int, sid: PySID, /) -> None: ...
-    @overload
-    def AddAccessAllowedAce(self, revision: int, access: int, sid: PySID, /) -> None: ...
-
-    def AddAccessAllowedAceEx(self, revision: int, aceflags: int, access: int, sid: PySID, /) -> None: ...
-    def AddAccessAllowedObjectAce(
-        self, AceRevision, AceFlags, AccessMask, ObjectTypeGuid: PyIID, InheritedObjectTypeGuid: PyIID, sid: PySID, /
-    ) -> None: ...
-
-    @overload
-    @deprecated("""\
-Early versions of this function supported only two arguments. \
-This has been deprecated in preference of the three argument version, \
-which reflects the win32 API and the new functions in this module.""")
-    def AddAccessDeniedAce(self, access: int, sid: PySID, /) -> None: ...
-    @overload
-    def AddAccessDeniedAce(self, revision: int, access: int, sid: PySID, /) -> None: ...
-
-    def AddAccessDeniedAceEx(self, revision: int, aceflags: int, access: int, sid: PySID, /) -> None: ...
-    def AddMandatoryAce(self, AceRevision, AceFlags, MandatoryPolicy, LabelSid: PySID, /) -> None: ...
-    def AddAuditAccessAce(self, dwAceRevision, dwAccessMask, sid: PySID, bAuditSuccess, bAuditFailure, /) -> None: ...
-    def AddAuditAccessAceEx(self, dwAceRevision, AceFlags, dwAccessMask, sid: PySID, bAuditSuccess, bAuditFailure, /) -> None: ...
-    def AddAuditAccessObjectAce(
-        self,
-        dwAceRevision,
-        AceFlags,
-        dwAccessMask,
-        ObjectTypeGuid: PyIID,
-        InheritedObjectTypeGuid: PyIID,
-        sid: PySID,
-        bAuditSuccess,
-        bAuditFailure,
-        /,
-    ) -> None: ...
-    def GetAclSize(self): ...
-    def GetAclRevision(self): ...
-    def GetAceCount(self) -> int: ...
-    def GetAce(self, index: int, /) -> tuple[tuple[int, int], int, PySID]: ...
-    def DeleteAce(self, index: int, /) -> None: ...
-    def GetEffectiveRightsFromAcl(self, trustee: PyTRUSTEE | dict[str, int | PySID], /) -> int: ...
-    def GetAuditedPermissionsFromAcl(self, trustee: PyTRUSTEE, /) -> tuple[Incomplete, Incomplete]: ...
-    def SetEntriesInAcl(self, obexpl_list: tuple[dict[str, int | dict[str, int | PySID]], ...], /) -> PyACL: ...
-    def GetExplicitEntriesFromAcl(self) -> tuple[dict[str, int | dict[str, int | PySID]]] | None: ...
 
 class PyBITMAP:
     @property
@@ -996,57 +966,6 @@ class PyDCB:
     def fDummy2(self) -> int: ...
 
 @disjoint_base
-class PyDEVMODEW:
-    def __new__(self, DriverExtra: int = 0) -> Self: ...
-    def Clear(self) -> None: ...
-    SpecVersion: int
-    DriverVersion: int
-    @property
-    def Size(self) -> int: ...
-    @property
-    def DriverExtra(self) -> int: ...
-    Fields: int
-    Orientation: int
-    PaperSize: int
-    PaperLength: int
-    PaperWidth: int
-    Position_x: int
-    Position_y: int
-    DisplayOrientation: int
-    DisplayFixedOutput: int
-    Scale: int
-    Copies: int
-    DefaultSource: int
-    PrintQuality: int
-    Color: int
-    Duplex: int
-    YResolution: int
-    TTOption: int
-    Collate: int
-    LogPixels: int
-    BitsPerPel: int
-    PelsWidth: int
-    PelsHeight: int
-    DisplayFlags: int
-    DisplayFrequency: int
-    ICMMethod: int
-    ICMIntent: int
-    MediaType: int
-    DitherType: int
-    Reserved1: int
-    Reserved2: int
-    Nup: int
-    PanningWidth: int
-    PanningHeight: int
-    DeviceName: str
-    FormName: str
-
-    @property
-    def DriverData(self) -> bytes | None: ...
-    @DriverData.setter
-    def DriverData(self, value: bytes) -> None: ...
-
-@disjoint_base
 class PyDISPLAY_DEVICE:
     @property
     def Size(self) -> int: ...
@@ -1141,18 +1060,6 @@ class PyGROUP_USERS_INFO_1:
 
 class PyGdiHANDLE: ...
 class PyGetSignerCertificate: ...
-
-@disjoint_base  # type: ignore[type-var]
-class PyHANDLE:
-    def __new__(cls, *args: Never) -> Never: ...
-    @property
-    def handle(self) -> int: ...
-    def Close(self) -> None: ...
-    def close(self) -> None: ...
-    def Detach(self) -> Self: ...
-    def __bool__(self) -> bool: ...
-    def __int__(self) -> int: ...
-    # PyHANDLE sets a lot more dunder methods, only to make them all raise with `TypeError: bad operand type`
 
 @final
 class PyHDESK:
@@ -1303,9 +1210,6 @@ class PyHWINSTA:
 PyICONINFO: TypeAlias = tuple[int, int, int, PyGdiHANDLE, PyGdiHANDLE]
 
 @final
-class PyIID: ...
-
-@final
 class PyINPUT_RECORD:
     def __new__(self, EventType: int) -> Self: ...
     EventType: int
@@ -1430,15 +1334,6 @@ class PyNMHDR:
 
 class PyNOTIFYICONDATA: ...
 
-class PyOVERLAPPED:
-    Offset: int
-    OffsetHigh: int
-    object: object
-    dword: int
-    hEvent: int
-    Internal: int
-    InternalHigh: int
-
 # Is actually a memoryview over a bytearray, as created by win32file.AllocateReadBuffer
 PyOVERLAPPEDReadBuffer: TypeAlias = memoryview
 
@@ -1506,25 +1401,6 @@ PySCROLLINFOArg: TypeAlias = (
 )
 
 class PySC_HANDLE: ...
-
-class PySECURITY_ATTRIBUTES:
-    bInheritHandle: int
-    SECURITY_DESCRIPTOR: PySECURITY_DESCRIPTOR
-
-class PySECURITY_DESCRIPTOR:
-    def Initialize(self) -> None: ...
-    def GetSecurityDescriptorOwner(self) -> PySID: ...
-    def GetSecurityDescriptorDacl(self) -> PyACL: ...
-    def GetSecurityDescriptorSacl(self) -> PyACL: ...
-    def GetSecurityDescriptorControl(self) -> tuple[Incomplete, Incomplete]: ...
-    def SetSecurityDescriptorOwner(self, sid: PySID, bOwnerDefaulted: int | bool, /) -> None: ...
-    def SetSecurityDescriptorGroup(self, sid: PySID, bOwnerDefaulted, /): ...
-    def SetSecurityDescriptorDacl(self, bSaclPresent: int | bool, SACL: PyACL, bSaclDefaulted: int | bool, /) -> None: ...
-    def SetSecurityDescriptorSacl(self, bSaclPresent, SACL: PyACL, bSaclDefaulted, /) -> None: ...
-    def SetSecurityDescriptorControl(self, ControlBitsOfInterest, ControlBitsToSet, /) -> None: ...
-    def IsValid(self) -> bool: ...
-    def GetLength(self) -> None: ...
-    def IsSelfRelative(self) -> bool: ...
 
 class PySERVER_INFO_100:
     @property
@@ -1868,16 +1744,8 @@ class PySHARE_INFO_502:
     @property
     def security_descriptor(self) -> PySECURITY_DESCRIPTOR: ...
 
-class PySID:
-    def Initialize(self, idAuthority, numSubauthorities, /) -> None: ...
-    def IsValid(self) -> bool: ...
-    def SetSubAuthority(self, index, val, /) -> None: ...
-    def GetLength(self): ...
-    def GetSubAuthorityCount(self): ...
-    def GetSubAuthority(self): ...
-    def GetSidIdentifierAuthority(self) -> tuple[Incomplete, Incomplete, Incomplete, Incomplete, Incomplete, Incomplete]: ...
-
 PySID_AND_ATTRIBUTES: TypeAlias = tuple[PySID, int]
+SID_IDENTIFIER_AUTHORITY: TypeAlias = tuple[int, int, int, int, int, int]
 
 class PySIZE: ...
 
@@ -1944,19 +1812,6 @@ class PyTRIVERTEX:
     def Blue(self): ...
     @property
     def Alpha(self): ...
-
-# Properties Multiple* are ignored
-class PyTRUSTEE:
-    @property
-    def TrusteeForm(self) -> int: ...
-    @property
-    def TrusteeType(self) -> int: ...
-    @property
-    def Identifier(self) -> PySID: ...
-    @property
-    def MultipleTrustee(self) -> None: ...
-    @property
-    def MultipleTrusteeOperation(self) -> Literal[0]: ...
 
 class PyTS_HANDLE: ...
 
@@ -2345,21 +2200,6 @@ class PyUSE_INFO_3:
     def flags(self): ...
 
 class PyUrlCacheHANDLE: ...
-
-class PyWAVEFORMATEX:
-    @property
-    def wFormatTag(self) -> int: ...
-    @property
-    def nChannels(self) -> int: ...
-    @property
-    def nSamplesPerSec(self) -> int: ...
-    @property
-    def nAvgBytesPerSec(self) -> int: ...
-    @property
-    def nBlockAlign(self) -> int: ...
-    @property
-    def wBitsPerSample(self) -> int: ...
-
 class PyWINHTTP_AUTOPROXY_OPTIONS: ...
 class PyWINHTTP_PROXY_INFO: ...
 
