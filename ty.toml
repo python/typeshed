@@ -9,10 +9,10 @@ allowed-unresolved-imports = [
     "scipy.**",
     "twisted.**",
     "xyzservices",
-    # setuptools stubs import `setuptools._distutils`, which is inline-typed, not stubbed.
-    # `partial-stub = true` is set in its METADATA.toml, but unlike other checkers,
-    # ty doesn't fall back to the runtime package for modules missing from a partial
-    # stub on `--extra-search-path`.
+    # setuptools stubs import `setuptools._distutils`, which is not stubbed: it vendors
+    # a `py.typed` distutils. `partial-stub = true` is set in its METADATA.toml, but
+    # unlike other checkers, ty doesn't fall back to the runtime package for modules
+    # missing from a partial stub on `--extra-search-path`.
     "setuptools._distutils.**",
 ]
 
