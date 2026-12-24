@@ -91,9 +91,7 @@ class PassMetrics(_message.Message):
         custom_metrics: _any_pb2.Any | None = ...,
         kv_metrics: _abc.Iterable[Global___KeyValueMetric] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "custom_metrics", b"custom_metrics", "pass_duration", b"pass_duration"
-    ]
+    _HasFieldArgType: _TypeAlias = _typing.Literal["custom_metrics", b"custom_metrics", "pass_duration", b"pass_duration"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "custom_metrics",
@@ -365,9 +363,7 @@ class CompilationLogEntry(_message.Message):
         hlo_module_name: _builtins.str | None = ...,
         tag: _abc.Iterable[Global___TagMetric] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "duration", b"duration", "job_info", b"job_info", "timestamp", b"timestamp"
-    ]
+    _HasFieldArgType: _TypeAlias = _typing.Literal["duration", b"duration", "job_info", b"job_info", "timestamp", b"timestamp"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "duration",

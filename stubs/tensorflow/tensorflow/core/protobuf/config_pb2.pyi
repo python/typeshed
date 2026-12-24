@@ -1576,9 +1576,7 @@ class RunOptions(_message.Message):
         report_tensor_allocations_upon_oom: _builtins.bool | None = ...,
         experimental: Global___RunOptions.Experimental | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "debug_options", b"debug_options", "experimental", b"experimental"
-    ]
+    _HasFieldArgType: _TypeAlias = _typing.Literal["debug_options", b"debug_options", "experimental", b"experimental"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "debug_options",

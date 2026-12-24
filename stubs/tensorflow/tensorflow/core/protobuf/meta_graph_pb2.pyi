@@ -135,9 +135,7 @@ class MetaGraphDef(_message.Message):
             stripped_default_attrs: _builtins.bool | None = ...,
             function_aliases: _abc.Mapping[_builtins.str, _builtins.str] | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal[
-            "any_info", b"any_info", "stripped_op_list", b"stripped_op_list"
-        ]
+        _HasFieldArgType: _TypeAlias = _typing.Literal["any_info", b"any_info", "stripped_op_list", b"stripped_op_list"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "any_info",
@@ -497,9 +495,7 @@ class CollectionDef(_message.Message):
         b"node_list",
     ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal[
-        "node_list", "bytes_list", "int64_list", "float_list", "any_list"
-    ]
+    _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal["node_list", "bytes_list", "int64_list", "float_list", "any_list"]
     _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_kind) -> _WhichOneofReturnType_kind | None: ...
 

@@ -84,13 +84,9 @@ class ControlFlowContextDef(_message.Message):
     def __init__(
         self, *, cond_ctxt: Global___CondContextDef | None = ..., while_ctxt: Global___WhileContextDef | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "cond_ctxt", b"cond_ctxt", "ctxt", b"ctxt", "while_ctxt", b"while_ctxt"
-    ]
+    _HasFieldArgType: _TypeAlias = _typing.Literal["cond_ctxt", b"cond_ctxt", "ctxt", b"ctxt", "while_ctxt", b"while_ctxt"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "cond_ctxt", b"cond_ctxt", "ctxt", b"ctxt", "while_ctxt", b"while_ctxt"
-    ]
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["cond_ctxt", b"cond_ctxt", "ctxt", b"ctxt", "while_ctxt", b"while_ctxt"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_ctxt: _TypeAlias = _typing.Literal["cond_ctxt", "while_ctxt"]
     _WhichOneofArgType_ctxt: _TypeAlias = _typing.Literal["ctxt", b"ctxt"]

@@ -46,9 +46,7 @@ class TensorDescription(_message.Message):
         shape: _tensor_shape_pb2.TensorShapeProto | None = ...,
         allocation_description: _allocation_description_pb2.AllocationDescription | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "allocation_description", b"allocation_description", "shape", b"shape"
-    ]
+    _HasFieldArgType: _TypeAlias = _typing.Literal["allocation_description", b"allocation_description", "shape", b"shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allocation_description", b"allocation_description", "dtype", b"dtype", "shape", b"shape"

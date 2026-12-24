@@ -198,9 +198,7 @@ class OpDef(_message.Message):
             minimum: _builtins.int | None = ...,
             allowed_values: _attr_value_pb2.AttrValue | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal[
-            "allowed_values", b"allowed_values", "default_value", b"default_value"
-        ]
+        _HasFieldArgType: _TypeAlias = _typing.Literal["allowed_values", b"allowed_values", "default_value", b"default_value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "allowed_values",

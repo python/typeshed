@@ -220,9 +220,7 @@ class DataServiceMetadata(_message.Message):
     ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_optional_element_spec: _TypeAlias = _typing.Literal["element_spec"]
-    _WhichOneofArgType_optional_element_spec: _TypeAlias = _typing.Literal[
-        "optional_element_spec", b"optional_element_spec"
-    ]
+    _WhichOneofArgType_optional_element_spec: _TypeAlias = _typing.Literal["optional_element_spec", b"optional_element_spec"]
     def WhichOneof(
         self, oneof_group: _WhichOneofArgType_optional_element_spec
     ) -> _WhichOneofReturnType_optional_element_spec | None: ...
