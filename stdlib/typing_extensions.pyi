@@ -692,7 +692,7 @@ else:
         globals: Mapping[str, Any] | None = None,  # value types depend on the key
         locals: Mapping[str, Any] | None = None,  # value types depend on the key
         eval_str: bool = False,
-        format: Format = Format.VALUE,  # noqa: Y011
+        format: Format = Format.VALUE,
     ) -> dict[str, AnnotationForm]: ...
 
     @overload
