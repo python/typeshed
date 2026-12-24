@@ -751,7 +751,7 @@ class ModelIndex(Index):
         safe: bool = True,
         where: Node | None = None,
         using: str | None = None,
-        name: str | None =None,
+        name: str | None = None,
         nulls_distinct: bool | None = None,
         options: dict[str, Incomplete] | None = None,
     ) -> None: ...
