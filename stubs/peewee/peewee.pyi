@@ -725,14 +725,14 @@ class Delete(_WriteQuery):
 class Index(Node):
     def __init__(
         self,
-        name,
-        table,
-        expressions,
+        name: str,
+        table: Table | str,
+        expressions: Sequence[str | Node],
         unique: bool = False,
         safe: bool = False,
-        where=None,
-        using=None,
-        nulls_distinct=None,
+        where: Node | None = None,
+        using: str | None = None,
+        nulls_distinct: bool | None = None,
         options: dict[str, Incomplete] | None = None,
     ) -> None: ...
     def safe(self, _safe: bool = True) -> Self: ...
@@ -745,14 +745,14 @@ class Index(Node):
 class ModelIndex(Index):
     def __init__(
         self,
-        model,
-        fields,
+        model: Model,
+        fields: Sequence[Node | str],
         unique: bool = False,
         safe: bool = True,
-        where=None,
-        using=None,
-        name=None,
-        nulls_distinct=None,
+        where: Node | None = None,
+        using: str | None = None,
+        name: str | None =None,
+        nulls_distinct: bool | None = None,
         options: dict[str, Incomplete] | None = None,
     ) -> None: ...
 
