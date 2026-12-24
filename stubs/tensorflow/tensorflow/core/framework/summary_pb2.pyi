@@ -24,7 +24,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _DataClass:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _DataClassEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_DataClass.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -67,7 +67,7 @@ DATA_CLASS_BLOB_SEQUENCE: DataClass.ValueType  # 3
 """Blob sequence time series. Each `Value` for the corresponding tag must
 have `tensor` set to a rank-1 tensor of bytestring dtype.
 """
-Global___DataClass: _TypeAlias = DataClass  # noqa: Y015
+Global___DataClass: _TypeAlias = DataClass
 
 @_typing.final
 class SummaryDescription(_message.Message):
@@ -81,13 +81,13 @@ class SummaryDescription(_message.Message):
     Supported values include "scalar", "histogram", "image", "audio"
     """
     def __init__(self, *, type_hint: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["type_hint", b"type_hint"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["type_hint", b"type_hint"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SummaryDescription: _TypeAlias = SummaryDescription  # noqa: Y015
+Global___SummaryDescription: _TypeAlias = SummaryDescription
 
 @_typing.final
 class SummaryMetadata(_message.Message):
@@ -110,9 +110,9 @@ class SummaryMetadata(_message.Message):
         a binary serialized protocol buffer.
         """
         def __init__(self, *, plugin_name: _builtins.str | None = ..., content: _builtins.bytes | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["content", b"content", "plugin_name", b"plugin_name"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["content", b"content", "plugin_name", b"plugin_name"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -142,7 +142,7 @@ class SummaryMetadata(_message.Message):
         summary_description: _builtins.str | None = ...,
         data_class: Global___DataClass.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["plugin_data", b"plugin_data"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["plugin_data", b"plugin_data"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "data_class",
@@ -153,11 +153,11 @@ class SummaryMetadata(_message.Message):
         b"plugin_data",
         "summary_description",
         b"summary_description",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SummaryMetadata: _TypeAlias = SummaryMetadata  # noqa: Y015
+Global___SummaryMetadata: _TypeAlias = SummaryMetadata
 
 @_typing.final
 class Summary(_message.Message):
@@ -203,11 +203,11 @@ class Summary(_message.Message):
             colorspace: _builtins.int | None = ...,
             encoded_image_string: _builtins.bytes | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "colorspace", b"colorspace", "encoded_image_string", b"encoded_image_string", "height", b"height", "width", b"width"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -240,7 +240,7 @@ class Summary(_message.Message):
             encoded_audio_string: _builtins.bytes | None = ...,
             content_type: _builtins.str | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "content_type",
@@ -253,7 +253,7 @@ class Summary(_message.Message):
             b"num_channels",
             "sample_rate",
             b"sample_rate",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -326,7 +326,7 @@ class Summary(_message.Message):
             b"tensor",
             "value",
             b"value",
-        ]  # noqa: Y015
+        ]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "audio",
@@ -349,12 +349,12 @@ class Summary(_message.Message):
             b"tensor",
             "value",
             b"value",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         _WhichOneofReturnType_value: _TypeAlias = _typing.Literal[
             "simple_value", "obsolete_old_style_histogram", "image", "histo", "audio", "tensor"
-        ]  # noqa: Y015
-        _WhichOneofArgType_value: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        ]
+        _WhichOneofArgType_value: _TypeAlias = _typing.Literal["value", b"value"]
         def WhichOneof(self, oneof_group: _WhichOneofArgType_value) -> _WhichOneofReturnType_value | None: ...
 
     VALUE_FIELD_NUMBER: _builtins.int
@@ -363,10 +363,10 @@ class Summary(_message.Message):
         """Set of values for the summary."""
 
     def __init__(self, *, value: _abc.Iterable[Global___Summary.Value] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Summary: _TypeAlias = Summary  # noqa: Y015
+Global___Summary: _TypeAlias = Summary

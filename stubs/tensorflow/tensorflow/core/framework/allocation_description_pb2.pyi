@@ -49,7 +49,7 @@ class AllocationDescription(_message.Message):
         has_single_reference: _builtins.bool | None = ...,
         ptr: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allocated_bytes",
@@ -64,8 +64,8 @@ class AllocationDescription(_message.Message):
         b"ptr",
         "requested_bytes",
         b"requested_bytes",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AllocationDescription: _TypeAlias = AllocationDescription  # noqa: Y015
+Global___AllocationDescription: _TypeAlias = AllocationDescription

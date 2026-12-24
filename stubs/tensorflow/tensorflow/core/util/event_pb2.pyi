@@ -27,7 +27,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _WorkerHealth:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _WorkerHealthEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_WorkerHealth.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -51,11 +51,11 @@ RECEIVED_SHUTDOWN_SIGNAL: WorkerHealth.ValueType  # 1
 INTERNAL_ERROR: WorkerHealth.ValueType  # 2
 SHUTTING_DOWN: WorkerHealth.ValueType  # 3
 """Worker has been instructed to shutdown after a timeout."""
-Global___WorkerHealth: _TypeAlias = WorkerHealth  # noqa: Y015
+Global___WorkerHealth: _TypeAlias = WorkerHealth
 
 class _WorkerShutdownMode:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _WorkerShutdownModeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_WorkerShutdownMode.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -73,7 +73,7 @@ DEFAULT: WorkerShutdownMode.ValueType  # 0
 NOT_CONFIGURED: WorkerShutdownMode.ValueType  # 1
 WAIT_FOR_COORDINATOR: WorkerShutdownMode.ValueType  # 2
 SHUTDOWN_AFTER_TIMEOUT: WorkerShutdownMode.ValueType  # 3
-Global___WorkerShutdownMode: _TypeAlias = WorkerShutdownMode  # noqa: Y015
+Global___WorkerShutdownMode: _TypeAlias = WorkerShutdownMode
 
 @_typing.final
 class Event(_message.Message):
@@ -166,7 +166,7 @@ class Event(_message.Message):
         b"tagged_run_metadata",
         "what",
         b"what",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "file_version",
@@ -191,15 +191,15 @@ class Event(_message.Message):
         b"wall_time",
         "what",
         b"what",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_what: _TypeAlias = _typing.Literal[
         "file_version", "graph_def", "summary", "log_message", "session_log", "tagged_run_metadata", "meta_graph_def"
-    ]  # noqa: Y015
-    _WhichOneofArgType_what: _TypeAlias = _typing.Literal["what", b"what"]  # noqa: Y015
+    ]
+    _WhichOneofArgType_what: _TypeAlias = _typing.Literal["what", b"what"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_what) -> _WhichOneofReturnType_what | None: ...
 
-Global___Event: _TypeAlias = Event  # noqa: Y015
+Global___Event: _TypeAlias = Event
 
 @_typing.final
 class SourceMetadata(_message.Message):
@@ -213,13 +213,13 @@ class SourceMetadata(_message.Message):
     `tensorflow.core.util.events_writer`.
     """
     def __init__(self, *, writer: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["writer", b"writer"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["writer", b"writer"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SourceMetadata: _TypeAlias = SourceMetadata  # noqa: Y015
+Global___SourceMetadata: _TypeAlias = SourceMetadata
 
 @_deprecated("""This message has been marked as deprecated using proto message options.""")
 @_typing.final
@@ -234,7 +234,7 @@ class LogMessage(_message.Message):
 
     class _Level:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _LevelEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[LogMessage._Level.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -272,13 +272,13 @@ class LogMessage(_message.Message):
     def __init__(
         self, *, level: Global___LogMessage.Level.ValueType | None = ..., message: _builtins.str | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["level", b"level", "message", b"message"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["level", b"level", "message", b"message"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___LogMessage: _TypeAlias = LogMessage  # noqa: Y015
+Global___LogMessage: _TypeAlias = LogMessage
 
 @_typing.final
 class SessionLog(_message.Message):
@@ -288,7 +288,7 @@ class SessionLog(_message.Message):
 
     class _SessionStatus:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _SessionStatusEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[SessionLog._SessionStatus.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -317,15 +317,15 @@ class SessionLog(_message.Message):
         checkpoint_path: _builtins.str | None = ...,
         msg: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "checkpoint_path", b"checkpoint_path", "msg", b"msg", "status", b"status"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SessionLog: _TypeAlias = SessionLog  # noqa: Y015
+Global___SessionLog: _TypeAlias = SessionLog
 
 @_typing.final
 class TaggedRunMetadata(_message.Message):
@@ -342,13 +342,13 @@ class TaggedRunMetadata(_message.Message):
     deserialization.
     """
     def __init__(self, *, tag: _builtins.str | None = ..., run_metadata: _builtins.bytes | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["run_metadata", b"run_metadata", "tag", b"tag"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["run_metadata", b"run_metadata", "tag", b"tag"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TaggedRunMetadata: _TypeAlias = TaggedRunMetadata  # noqa: Y015
+Global___TaggedRunMetadata: _TypeAlias = TaggedRunMetadata
 
 @_typing.final
 class WatchdogConfig(_message.Message):
@@ -357,13 +357,13 @@ class WatchdogConfig(_message.Message):
     TIMEOUT_MS_FIELD_NUMBER: _builtins.int
     timeout_ms: _builtins.int
     def __init__(self, *, timeout_ms: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["timeout_ms", b"timeout_ms"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["timeout_ms", b"timeout_ms"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___WatchdogConfig: _TypeAlias = WatchdogConfig  # noqa: Y015
+Global___WatchdogConfig: _TypeAlias = WatchdogConfig
 
 @_typing.final
 class RequestedExitCode(_message.Message):
@@ -372,13 +372,13 @@ class RequestedExitCode(_message.Message):
     EXIT_CODE_FIELD_NUMBER: _builtins.int
     exit_code: _builtins.int
     def __init__(self, *, exit_code: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["exit_code", b"exit_code"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["exit_code", b"exit_code"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RequestedExitCode: _TypeAlias = RequestedExitCode  # noqa: Y015
+Global___RequestedExitCode: _TypeAlias = RequestedExitCode
 
 @_typing.final
 class WorkerHeartbeatRequest(_message.Message):
@@ -399,15 +399,15 @@ class WorkerHeartbeatRequest(_message.Message):
         watchdog_config: Global___WatchdogConfig | None = ...,
         exit_code: Global___RequestedExitCode | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["exit_code", b"exit_code", "watchdog_config", b"watchdog_config"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["exit_code", b"exit_code", "watchdog_config", b"watchdog_config"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "exit_code", b"exit_code", "shutdown_mode", b"shutdown_mode", "watchdog_config", b"watchdog_config"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___WorkerHeartbeatRequest: _TypeAlias = WorkerHeartbeatRequest  # noqa: Y015
+Global___WorkerHeartbeatRequest: _TypeAlias = WorkerHeartbeatRequest
 
 @_typing.final
 class WorkerHeartbeatResponse(_message.Message):
@@ -427,12 +427,12 @@ class WorkerHeartbeatResponse(_message.Message):
         worker_log: _abc.Iterable[Global___Event] | None = ...,
         hostname: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "health_status", b"health_status", "hostname", b"hostname", "worker_log", b"worker_log"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___WorkerHeartbeatResponse: _TypeAlias = WorkerHeartbeatResponse  # noqa: Y015
+Global___WorkerHeartbeatResponse: _TypeAlias = WorkerHeartbeatResponse

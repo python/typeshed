@@ -40,7 +40,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _PrimitiveType:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _PrimitiveTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_PrimitiveType.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -299,11 +299,11 @@ BUFFER: PrimitiveType.ValueType  # 34
 """A buffer type. A shape of this primitive type has empty dimensions and
 its underlying primitive type is in the tuple_shapes field.
 """
-Global___PrimitiveType: _TypeAlias = PrimitiveType  # noqa: Y015
+Global___PrimitiveType: _TypeAlias = PrimitiveType
 
 class _AsyncStreamKind:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _AsyncStreamKindEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_AsyncStreamKind.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -333,11 +333,11 @@ ASYNC_STREAM_KIND_P2P1: AsyncStreamKind.ValueType  # 2
 """Another Stream for P2P Send and Recv ops."""
 ASYNC_STREAM_KIND_MEMCPYP2P: AsyncStreamKind.ValueType  # 3
 """Stream for MemCpyP2P"""
-Global___AsyncStreamKind: _TypeAlias = AsyncStreamKind  # noqa: Y015
+Global___AsyncStreamKind: _TypeAlias = AsyncStreamKind
 
 class _CollectiveOpGroupMode:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _CollectiveOpGroupModeEnumTypeWrapper(
     _enum_type_wrapper._EnumTypeWrapper[_CollectiveOpGroupMode.ValueType], _builtins.type
@@ -388,11 +388,11 @@ COLLECTIVE_OP_GROUP_MODE_CROSS_REPLICA: CollectiveOpGroupMode.ValueType  # 0
 COLLECTIVE_OP_GROUP_MODE_CROSS_PARTITION: CollectiveOpGroupMode.ValueType  # 1
 COLLECTIVE_OP_GROUP_MODE_CROSS_REPLICA_AND_PARTITION: CollectiveOpGroupMode.ValueType  # 2
 COLLECTIVE_OP_GROUP_MODE_FLATTENED_ID: CollectiveOpGroupMode.ValueType  # 3
-Global___CollectiveOpGroupMode: _TypeAlias = CollectiveOpGroupMode  # noqa: Y015
+Global___CollectiveOpGroupMode: _TypeAlias = CollectiveOpGroupMode
 
 class _DimLevelType:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _DimLevelTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_DimLevelType.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -431,11 +431,11 @@ DIM_LOOSE_COMPRESSED: DimLevelType.ValueType  # 3
 zeros, thus an extra upper bound (high) is used to exclude those zeros.
 E.g., indices = [1, 2, 0, 0, 3, 4, 0, 0], position = [(0, 2), (4, 6)].
 """
-Global___DimLevelType: _TypeAlias = DimLevelType  # noqa: Y015
+Global___DimLevelType: _TypeAlias = DimLevelType
 
 class _ProfileType:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _ProfileTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_ProfileType.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -451,11 +451,11 @@ INVALID: ProfileType.ValueType  # 0
 WINDOW: ProfileType.ValueType  # 1
 FLAG: ProfileType.ValueType  # 2
 INTEGER: ProfileType.ValueType  # 3
-Global___ProfileType: _TypeAlias = ProfileType  # noqa: Y015
+Global___ProfileType: _TypeAlias = ProfileType
 
 class _ProfileSource:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _ProfileSourceEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_ProfileSource.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -469,11 +469,11 @@ class ProfileSource(_ProfileSource, metaclass=_ProfileSourceEnumTypeWrapper):
 PROFILE_SOURCE_UNKNOWN_SOURCE: ProfileSource.ValueType  # 0
 PROFILE_SOURCE_EMBEDDED: ProfileSource.ValueType  # 1
 PROFILE_SOURCE_REMOTE: ProfileSource.ValueType  # 2
-Global___ProfileSource: _TypeAlias = ProfileSource  # noqa: Y015
+Global___ProfileSource: _TypeAlias = ProfileSource
 
 class _CompilationEvent:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _CompilationEventEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_CompilationEvent.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -487,11 +487,11 @@ class CompilationEvent(_CompilationEvent, metaclass=_CompilationEventEnumTypeWra
 COMPILATION_EVENT_UNKNOWN_EVENT: CompilationEvent.ValueType  # 0
 COMPILATION_EVENT_FIRST_COMPILATION: CompilationEvent.ValueType  # 1
 COMPILATION_EVENT_RECOMPILATION: CompilationEvent.ValueType  # 2
-Global___CompilationEvent: _TypeAlias = CompilationEvent  # noqa: Y015
+Global___CompilationEvent: _TypeAlias = CompilationEvent
 
 class _ProfileGenerationStrategy:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _ProfileGenerationStrategyEnumTypeWrapper(
     _enum_type_wrapper._EnumTypeWrapper[_ProfileGenerationStrategy.ValueType], _builtins.type
@@ -529,11 +529,11 @@ PROFILE_GENERATION_STRATEGY_LCM_MOE: ProfileGenerationStrategy.ValueType  # 6
 """The profile was generated using a learned cost model with a MOE
 architecture.
 """
-Global___ProfileGenerationStrategy: _TypeAlias = ProfileGenerationStrategy  # noqa: Y015
+Global___ProfileGenerationStrategy: _TypeAlias = ProfileGenerationStrategy
 
 class _PaddingType:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _PaddingTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_PaddingType.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -550,11 +550,11 @@ PADDING_VALID: PaddingType.ValueType  # 1
 """Only valid portion of the base are covered."""
 PADDING_SAME: PaddingType.ValueType  # 2
 """Extra is added to produce same output size as the input."""
-Global___PaddingType: _TypeAlias = PaddingType  # noqa: Y015
+Global___PaddingType: _TypeAlias = PaddingType
 
 class _FftType:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _FftTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_FftType.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -577,11 +577,11 @@ RFFT: FftType.ValueType  # 2
 """Forward real FFT; real in, fft_length / 2 + 1 complex out"""
 IRFFT: FftType.ValueType  # 3
 """Inverse real FFT; fft_length / 2 + 1 complex in,"""
-Global___FftType: _TypeAlias = FftType  # noqa: Y015
+Global___FftType: _TypeAlias = FftType
 
 class _RandomDistribution:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _RandomDistributionEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_RandomDistribution.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -606,11 +606,11 @@ RNG_NORMAL: RandomDistribution.ValueType  # 2
 """Creates a normal-distribution-generated random number with mean
 parameter[0] and standard deviation parameter[1].
 """
-Global___RandomDistribution: _TypeAlias = RandomDistribution  # noqa: Y015
+Global___RandomDistribution: _TypeAlias = RandomDistribution
 
 class _RandomAlgorithm:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _RandomAlgorithmEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_RandomAlgorithm.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -627,7 +627,7 @@ RNG_DEFAULT: RandomAlgorithm.ValueType  # 0
 RNG_THREE_FRY: RandomAlgorithm.ValueType  # 1
 RNG_PHILOX: RandomAlgorithm.ValueType  # 2
 """Next: 2"""
-Global___RandomAlgorithm: _TypeAlias = RandomAlgorithm  # noqa: Y015
+Global___RandomAlgorithm: _TypeAlias = RandomAlgorithm
 
 @_typing.final
 class PaddingConfig(_message.Message):
@@ -661,7 +661,7 @@ class PaddingConfig(_message.Message):
             edge_padding_high: _builtins.int | None = ...,
             interior_padding: _builtins.int | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "edge_padding_high",
@@ -670,7 +670,7 @@ class PaddingConfig(_message.Message):
             b"edge_padding_low",
             "interior_padding",
             b"interior_padding",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -680,13 +680,13 @@ class PaddingConfig(_message.Message):
         """The padding configuration for all dimensions."""
 
     def __init__(self, *, dimensions: _abc.Iterable[Global___PaddingConfig.PaddingConfigDimension] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["dimensions", b"dimensions"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["dimensions", b"dimensions"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___PaddingConfig: _TypeAlias = PaddingConfig  # noqa: Y015
+Global___PaddingConfig: _TypeAlias = PaddingConfig
 
 @_typing.final
 class TileProto(_message.Message):
@@ -707,13 +707,13 @@ class TileProto(_message.Message):
         """
 
     def __init__(self, *, dimensions: _abc.Iterable[_builtins.int] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["dimensions", b"dimensions"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["dimensions", b"dimensions"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TileProto: _TypeAlias = TileProto  # noqa: Y015
+Global___TileProto: _TypeAlias = TileProto
 
 @_typing.final
 class SplitConfigProto(_message.Message):
@@ -735,13 +735,13 @@ class SplitConfigProto(_message.Message):
     def __init__(
         self, *, dimension: _builtins.int | None = ..., split_indices: _abc.Iterable[_builtins.int] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["dimension", b"dimension", "split_indices", b"split_indices"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["dimension", b"dimension", "split_indices", b"split_indices"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SplitConfigProto: _TypeAlias = SplitConfigProto  # noqa: Y015
+Global___SplitConfigProto: _TypeAlias = SplitConfigProto
 
 @_typing.final
 class LayoutProto(_message.Message):
@@ -871,7 +871,7 @@ class LayoutProto(_message.Message):
         dynamic_shape_metadata_prefix_bytes: _builtins.int | None = ...,
         split_configs: _abc.Iterable[Global___SplitConfigProto] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["physical_shape", b"physical_shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["physical_shape", b"physical_shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "dim_level_types",
@@ -900,11 +900,11 @@ class LayoutProto(_message.Message):
         b"tail_padding_alignment_in_elements",
         "tiles",
         b"tiles",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___LayoutProto: _TypeAlias = LayoutProto  # noqa: Y015
+Global___LayoutProto: _TypeAlias = LayoutProto
 
 @_typing.final
 class ShapeProto(_message.Message):
@@ -976,7 +976,7 @@ class ShapeProto(_message.Message):
         tuple_shapes: _abc.Iterable[Global___ShapeProto] | None = ...,
         layout: Global___LayoutProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["layout", b"layout"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["layout", b"layout"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "dimensions",
@@ -989,11 +989,11 @@ class ShapeProto(_message.Message):
         b"layout",
         "tuple_shapes",
         b"tuple_shapes",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ShapeProto: _TypeAlias = ShapeProto  # noqa: Y015
+Global___ShapeProto: _TypeAlias = ShapeProto
 
 @_typing.final
 class ProgramShapeProto(_message.Message):
@@ -1019,15 +1019,15 @@ class ProgramShapeProto(_message.Message):
         result: Global___ShapeProto | None = ...,
         parameter_names: _abc.Iterable[_builtins.str] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["result", b"result"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["result", b"result"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "parameter_names", b"parameter_names", "parameters", b"parameters", "result", b"result"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ProgramShapeProto: _TypeAlias = ProgramShapeProto  # noqa: Y015
+Global___ProgramShapeProto: _TypeAlias = ProgramShapeProto
 
 @_typing.final
 class ComputationStats(_message.Message):
@@ -1044,15 +1044,15 @@ class ComputationStats(_message.Message):
     def __init__(
         self, *, flop_count: _builtins.float | None = ..., transcendental_count: _builtins.float | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "flop_count", b"flop_count", "transcendental_count", b"transcendental_count"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ComputationStats: _TypeAlias = ComputationStats  # noqa: Y015
+Global___ComputationStats: _TypeAlias = ComputationStats
 
 @_typing.final
 class OpMetadata(_message.Message):
@@ -1098,7 +1098,7 @@ class OpMetadata(_message.Message):
             compilation_event: Global___CompilationEvent.ValueType | None = ...,
             profile_generation_strategy: Global___ProfileGenerationStrategy.ValueType | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "compilation_event",
@@ -1111,7 +1111,7 @@ class OpMetadata(_message.Message):
             b"profile_type",
             "relative_speedup",
             b"relative_speedup",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1200,7 +1200,7 @@ class OpMetadata(_message.Message):
         stack_frame_id: _builtins.int | None = ...,
         scheduling_name: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["profile_info", b"profile_info"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["profile_info", b"profile_info"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "deduplicated_name",
@@ -1231,11 +1231,11 @@ class OpMetadata(_message.Message):
         b"source_line",
         "stack_frame_id",
         b"stack_frame_id",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OpMetadata: _TypeAlias = OpMetadata  # noqa: Y015
+Global___OpMetadata: _TypeAlias = OpMetadata
 
 @_typing.final
 class ExecutionProfile(_message.Message):
@@ -1293,7 +1293,7 @@ class ExecutionProfile(_message.Message):
         profile_cache_hit: _builtins.bool | None = ...,
         warmup_run_executed: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "compilation_cache_hit",
@@ -1312,11 +1312,11 @@ class ExecutionProfile(_message.Message):
         b"profile_cache_hit",
         "warmup_run_executed",
         b"warmup_run_executed",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ExecutionProfile: _TypeAlias = ExecutionProfile  # noqa: Y015
+Global___ExecutionProfile: _TypeAlias = ExecutionProfile
 
 @_typing.final
 class ExecutionHandle(_message.Message):
@@ -1329,13 +1329,13 @@ class ExecutionHandle(_message.Message):
     HANDLE_FIELD_NUMBER: _builtins.int
     handle: _builtins.int
     def __init__(self, *, handle: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["handle", b"handle"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["handle", b"handle"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ExecutionHandle: _TypeAlias = ExecutionHandle  # noqa: Y015
+Global___ExecutionHandle: _TypeAlias = ExecutionHandle
 
 @_typing.final
 class GlobalDataHandle(_message.Message):
@@ -1349,13 +1349,13 @@ class GlobalDataHandle(_message.Message):
     HANDLE_FIELD_NUMBER: _builtins.int
     handle: _builtins.int
     def __init__(self, *, handle: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["handle", b"handle"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["handle", b"handle"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GlobalDataHandle: _TypeAlias = GlobalDataHandle  # noqa: Y015
+Global___GlobalDataHandle: _TypeAlias = GlobalDataHandle
 
 @_typing.final
 class DeviceHandle(_message.Message):
@@ -1374,13 +1374,13 @@ class DeviceHandle(_message.Message):
     Send/Recv instructions.
     """
     def __init__(self, *, handle: _builtins.int | None = ..., device_count: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["device_count", b"device_count", "handle", b"handle"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["device_count", b"device_count", "handle", b"handle"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DeviceHandle: _TypeAlias = DeviceHandle  # noqa: Y015
+Global___DeviceHandle: _TypeAlias = DeviceHandle
 
 @_typing.final
 class ChannelHandle(_message.Message):
@@ -1393,7 +1393,7 @@ class ChannelHandle(_message.Message):
 
     class _ChannelType:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ChannelTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[ChannelHandle._ChannelType.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -1431,13 +1431,13 @@ class ChannelHandle(_message.Message):
     def __init__(
         self, *, handle: _builtins.int | None = ..., type: Global___ChannelHandle.ChannelType.ValueType | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["handle", b"handle", "type", b"type"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["handle", b"handle", "type", b"type"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ChannelHandle: _TypeAlias = ChannelHandle  # noqa: Y015
+Global___ChannelHandle: _TypeAlias = ChannelHandle
 
 @_typing.final
 class DeviceAssignmentProto(_message.Message):
@@ -1460,9 +1460,9 @@ class DeviceAssignmentProto(_message.Message):
         @_builtins.property
         def replica_device_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
         def __init__(self, *, replica_device_ids: _abc.Iterable[_builtins.int] | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["replica_device_ids", b"replica_device_ids"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["replica_device_ids", b"replica_device_ids"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1482,7 +1482,7 @@ class DeviceAssignmentProto(_message.Message):
         computation_count: _builtins.int | None = ...,
         computation_devices: _abc.Iterable[Global___DeviceAssignmentProto.ComputationDevice] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "computation_count",
@@ -1491,11 +1491,11 @@ class DeviceAssignmentProto(_message.Message):
         b"computation_devices",
         "replica_count",
         b"replica_count",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DeviceAssignmentProto: _TypeAlias = DeviceAssignmentProto  # noqa: Y015
+Global___DeviceAssignmentProto: _TypeAlias = DeviceAssignmentProto
 
 @_typing.final
 class LiteralProto(_message.Message):
@@ -1631,7 +1631,7 @@ class LiteralProto(_message.Message):
         f8e8m0fnus: _builtins.bytes | None = ...,
         sparse_indices: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bf16s",
@@ -1700,11 +1700,11 @@ class LiteralProto(_message.Message):
         b"u64s",
         "u8s",
         b"u8s",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___LiteralProto: _TypeAlias = LiteralProto  # noqa: Y015
+Global___LiteralProto: _TypeAlias = LiteralProto
 
 @_typing.final
 class WindowDimension(_message.Message):
@@ -1768,7 +1768,7 @@ class WindowDimension(_message.Message):
         base_dilation: _builtins.int | None = ...,
         window_reversal: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "base_dilation",
@@ -1785,11 +1785,11 @@ class WindowDimension(_message.Message):
         b"window_dilation",
         "window_reversal",
         b"window_reversal",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___WindowDimension: _TypeAlias = WindowDimension  # noqa: Y015
+Global___WindowDimension: _TypeAlias = WindowDimension
 
 @_typing.final
 class Window(_message.Message):
@@ -1806,13 +1806,13 @@ class Window(_message.Message):
     @_builtins.property
     def dimensions(self) -> _containers.RepeatedCompositeFieldContainer[Global___WindowDimension]: ...
     def __init__(self, *, dimensions: _abc.Iterable[Global___WindowDimension] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["dimensions", b"dimensions"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["dimensions", b"dimensions"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Window: _TypeAlias = Window  # noqa: Y015
+Global___Window: _TypeAlias = Window
 
 @_typing.final
 class GatherDimensionNumbers(_message.Message):
@@ -1880,7 +1880,7 @@ class GatherDimensionNumbers(_message.Message):
         operand_batching_dims: _abc.Iterable[_builtins.int] | None = ...,
         start_indices_batching_dims: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "collapsed_slice_dims",
@@ -1895,11 +1895,11 @@ class GatherDimensionNumbers(_message.Message):
         b"start_index_map",
         "start_indices_batching_dims",
         b"start_indices_batching_dims",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GatherDimensionNumbers: _TypeAlias = GatherDimensionNumbers  # noqa: Y015
+Global___GatherDimensionNumbers: _TypeAlias = GatherDimensionNumbers
 
 @_typing.final
 class ScatterDimensionNumbers(_message.Message):
@@ -1946,7 +1946,7 @@ class ScatterDimensionNumbers(_message.Message):
         input_batching_dims: _abc.Iterable[_builtins.int] | None = ...,
         scatter_indices_batching_dims: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "index_vector_dim",
@@ -1961,11 +1961,11 @@ class ScatterDimensionNumbers(_message.Message):
         b"scatter_indices_batching_dims",
         "update_window_dims",
         b"update_window_dims",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ScatterDimensionNumbers: _TypeAlias = ScatterDimensionNumbers  # noqa: Y015
+Global___ScatterDimensionNumbers: _TypeAlias = ScatterDimensionNumbers
 
 @_typing.final
 class ConvolutionDimensionNumbers(_message.Message):
@@ -2028,7 +2028,7 @@ class ConvolutionDimensionNumbers(_message.Message):
         output_feature_dimension: _builtins.int | None = ...,
         output_spatial_dimensions: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "input_batch_dimension",
@@ -2049,11 +2049,11 @@ class ConvolutionDimensionNumbers(_message.Message):
         b"output_feature_dimension",
         "output_spatial_dimensions",
         b"output_spatial_dimensions",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ConvolutionDimensionNumbers: _TypeAlias = ConvolutionDimensionNumbers  # noqa: Y015
+Global___ConvolutionDimensionNumbers: _TypeAlias = ConvolutionDimensionNumbers
 
 @_typing.final
 class DotDimensionNumbers(_message.Message):
@@ -2087,7 +2087,7 @@ class DotDimensionNumbers(_message.Message):
         lhs_batch_dimensions: _abc.Iterable[_builtins.int] | None = ...,
         rhs_batch_dimensions: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "lhs_batch_dimensions",
@@ -2098,11 +2098,11 @@ class DotDimensionNumbers(_message.Message):
         b"rhs_batch_dimensions",
         "rhs_contracting_dimensions",
         b"rhs_contracting_dimensions",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DotDimensionNumbers: _TypeAlias = DotDimensionNumbers  # noqa: Y015
+Global___DotDimensionNumbers: _TypeAlias = DotDimensionNumbers
 
 @_typing.final
 class RaggedDotDimensionNumbers(_message.Message):
@@ -2130,7 +2130,7 @@ class RaggedDotDimensionNumbers(_message.Message):
         lhs_ragged_dimensions: _abc.Iterable[_builtins.int] | None = ...,
         rhs_group_dimensions: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["dot_dimension_numbers", b"dot_dimension_numbers"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["dot_dimension_numbers", b"dot_dimension_numbers"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "dot_dimension_numbers",
@@ -2139,11 +2139,11 @@ class RaggedDotDimensionNumbers(_message.Message):
         b"lhs_ragged_dimensions",
         "rhs_group_dimensions",
         b"rhs_group_dimensions",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RaggedDotDimensionNumbers: _TypeAlias = RaggedDotDimensionNumbers  # noqa: Y015
+Global___RaggedDotDimensionNumbers: _TypeAlias = RaggedDotDimensionNumbers
 
 @_typing.final
 class TriangularSolveOptions(_message.Message):
@@ -2151,7 +2151,7 @@ class TriangularSolveOptions(_message.Message):
 
     class _Transpose:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _TransposeEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[TriangularSolveOptions._Transpose.ValueType], _builtins.type
@@ -2195,15 +2195,15 @@ class TriangularSolveOptions(_message.Message):
         unit_diagonal: _builtins.bool | None = ...,
         transpose_a: Global___TriangularSolveOptions.Transpose.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "left_side", b"left_side", "lower", b"lower", "transpose_a", b"transpose_a", "unit_diagonal", b"unit_diagonal"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TriangularSolveOptions: _TypeAlias = TriangularSolveOptions  # noqa: Y015
+Global___TriangularSolveOptions: _TypeAlias = TriangularSolveOptions
 
 @_typing.final
 class CholeskyOptions(_message.Message):
@@ -2215,13 +2215,13 @@ class CholeskyOptions(_message.Message):
     of `a`.
     """
     def __init__(self, *, lower: _builtins.bool | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["lower", b"lower"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["lower", b"lower"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CholeskyOptions: _TypeAlias = CholeskyOptions  # noqa: Y015
+Global___CholeskyOptions: _TypeAlias = CholeskyOptions
 
 @_typing.final
 class SortOptions(_message.Message):
@@ -2232,13 +2232,13 @@ class SortOptions(_message.Message):
     DESCENDING_FIELD_NUMBER: _builtins.int
     descending: _builtins.bool
     def __init__(self, *, descending: _builtins.bool | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["descending", b"descending"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["descending", b"descending"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SortOptions: _TypeAlias = SortOptions  # noqa: Y015
+Global___SortOptions: _TypeAlias = SortOptions
 
 @_typing.final
 class FrontendAttributes(_message.Message):
@@ -2257,9 +2257,9 @@ class FrontendAttributes(_message.Message):
         key: _builtins.str
         value: _builtins.str
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -2267,13 +2267,13 @@ class FrontendAttributes(_message.Message):
     @_builtins.property
     def map(self) -> _containers.ScalarMap[_builtins.str, _builtins.str]: ...
     def __init__(self, *, map: _abc.Mapping[_builtins.str, _builtins.str] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["map", b"map"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["map", b"map"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FrontendAttributes: _TypeAlias = FrontendAttributes  # noqa: Y015
+Global___FrontendAttributes: _TypeAlias = FrontendAttributes
 
 @_typing.final
 class Statistic(_message.Message):
@@ -2290,13 +2290,13 @@ class Statistic(_message.Message):
     properly render the statistic onto the graph.
     """
     def __init__(self, *, stat_name: _builtins.str | None = ..., stat_val: _builtins.float | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["stat_name", b"stat_name", "stat_val", b"stat_val"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["stat_name", b"stat_name", "stat_val", b"stat_val"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Statistic: _TypeAlias = Statistic  # noqa: Y015
+Global___Statistic: _TypeAlias = Statistic
 
 @_typing.final
 class StatisticsViz(_message.Message):
@@ -2315,15 +2315,15 @@ class StatisticsViz(_message.Message):
     def __init__(
         self, *, stat_index_to_visualize: _builtins.int | None = ..., statistics: _abc.Iterable[Global___Statistic] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "stat_index_to_visualize", b"stat_index_to_visualize", "statistics", b"statistics"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___StatisticsViz: _TypeAlias = StatisticsViz  # noqa: Y015
+Global___StatisticsViz: _TypeAlias = StatisticsViz
 
 @_typing.final
 class MeshProto(_message.Message):
@@ -2357,9 +2357,9 @@ class MeshProto(_message.Message):
         name: _builtins.str
         size: _builtins.int
         def __init__(self, *, name: _builtins.str | None = ..., size: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "size", b"size"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "size", b"size"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -2375,13 +2375,13 @@ class MeshProto(_message.Message):
         axes: _abc.Iterable[Global___MeshProto.MeshAxis] | None = ...,
         device_ids: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["axes", b"axes", "device_ids", b"device_ids"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["axes", b"axes", "device_ids", b"device_ids"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MeshProto: _TypeAlias = MeshProto  # noqa: Y015
+Global___MeshProto: _TypeAlias = MeshProto
 
 @_typing.final
 class AxisRefProto(_message.Message):
@@ -2420,9 +2420,9 @@ class AxisRefProto(_message.Message):
         pre_size: _builtins.int
         size: _builtins.int
         def __init__(self, *, pre_size: _builtins.int | None = ..., size: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["pre_size", b"pre_size", "size", b"size"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["pre_size", b"pre_size", "size", b"size"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -2436,17 +2436,17 @@ class AxisRefProto(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "_sub_axis_info", b"_sub_axis_info", "sub_axis_info", b"sub_axis_info"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "_sub_axis_info", b"_sub_axis_info", "mesh_axis_index", b"mesh_axis_index", "sub_axis_info", b"sub_axis_info"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__sub_axis_info: _TypeAlias = _typing.Literal["sub_axis_info"]  # noqa: Y015
-    _WhichOneofArgType__sub_axis_info: _TypeAlias = _typing.Literal["_sub_axis_info", b"_sub_axis_info"]  # noqa: Y015
+    _WhichOneofReturnType__sub_axis_info: _TypeAlias = _typing.Literal["sub_axis_info"]
+    _WhichOneofArgType__sub_axis_info: _TypeAlias = _typing.Literal["_sub_axis_info", b"_sub_axis_info"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType__sub_axis_info) -> _WhichOneofReturnType__sub_axis_info | None: ...
 
-Global___AxisRefProto: _TypeAlias = AxisRefProto  # noqa: Y015
+Global___AxisRefProto: _TypeAlias = AxisRefProto
 
 @_typing.final
 class NamedShardingProto(_message.Message):
@@ -2487,9 +2487,9 @@ class NamedShardingProto(_message.Message):
         def __init__(
             self, *, axes: _abc.Iterable[Global___AxisRefProto] | None = ..., is_closed: _builtins.bool | None = ...
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["axes", b"axes", "is_closed", b"is_closed"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["axes", b"axes", "is_closed", b"is_closed"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -2539,7 +2539,7 @@ class NamedShardingProto(_message.Message):
         manual_axes: _abc.Iterable[Global___AxisRefProto] | None = ...,
         metadata: _abc.Iterable[Global___OpMetadata] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["mesh", b"mesh"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["mesh", b"mesh"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "dim_shardings",
@@ -2554,11 +2554,11 @@ class NamedShardingProto(_message.Message):
         b"replicated_axes",
         "unreduced_axes",
         b"unreduced_axes",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___NamedShardingProto: _TypeAlias = NamedShardingProto  # noqa: Y015
+Global___NamedShardingProto: _TypeAlias = NamedShardingProto
 
 @_typing.final
 class OpSharding(_message.Message):
@@ -2568,7 +2568,7 @@ class OpSharding(_message.Message):
 
     class _Type:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _TypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[OpSharding._Type.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -2617,7 +2617,7 @@ class OpSharding(_message.Message):
 
     class _ShardGroupType:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ShardGroupTypeEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[OpSharding._ShardGroupType.ValueType], _builtins.type
@@ -2773,7 +2773,7 @@ class OpSharding(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "_named_sharding", b"_named_sharding", "named_sharding", b"named_sharding", "tile_shape", b"tile_shape"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "_named_sharding",
@@ -2806,13 +2806,13 @@ class OpSharding(_message.Message):
         b"tuple_shardings",
         "type",
         b"type",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__named_sharding: _TypeAlias = _typing.Literal["named_sharding"]  # noqa: Y015
-    _WhichOneofArgType__named_sharding: _TypeAlias = _typing.Literal["_named_sharding", b"_named_sharding"]  # noqa: Y015
+    _WhichOneofReturnType__named_sharding: _TypeAlias = _typing.Literal["named_sharding"]
+    _WhichOneofArgType__named_sharding: _TypeAlias = _typing.Literal["_named_sharding", b"_named_sharding"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType__named_sharding) -> _WhichOneofReturnType__named_sharding | None: ...
 
-Global___OpSharding: _TypeAlias = OpSharding  # noqa: Y015
+Global___OpSharding: _TypeAlias = OpSharding
 
 @_typing.final
 class ReplicaGroup(_message.Message):
@@ -2830,13 +2830,13 @@ class ReplicaGroup(_message.Message):
         """
 
     def __init__(self, *, replica_ids: _abc.Iterable[_builtins.int] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["replica_ids", b"replica_ids"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["replica_ids", b"replica_ids"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ReplicaGroup: _TypeAlias = ReplicaGroup  # noqa: Y015
+Global___ReplicaGroup: _TypeAlias = ReplicaGroup
 
 @_typing.final
 class MeshAxesReplicaGroupListProto(_message.Message):
@@ -2864,13 +2864,13 @@ class MeshAxesReplicaGroupListProto(_message.Message):
     def __init__(
         self, *, mesh: Global___MeshProto | None = ..., axes: _abc.Iterable[Global___AxisRefProto] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["mesh", b"mesh"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["mesh", b"mesh"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["axes", b"axes", "mesh", b"mesh"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["axes", b"axes", "mesh", b"mesh"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MeshAxesReplicaGroupListProto: _TypeAlias = MeshAxesReplicaGroupListProto  # noqa: Y015
+Global___MeshAxesReplicaGroupListProto: _TypeAlias = MeshAxesReplicaGroupListProto
 
 @_typing.final
 class IotaReplicaGroupListProto(_message.Message):
@@ -2908,7 +2908,7 @@ class IotaReplicaGroupListProto(_message.Message):
         iota_reshape_dims: _abc.Iterable[_builtins.int] | None = ...,
         iota_transpose_perm: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "iota_reshape_dims",
@@ -2919,11 +2919,11 @@ class IotaReplicaGroupListProto(_message.Message):
         b"num_devices_per_group",
         "num_replica_groups",
         b"num_replica_groups",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___IotaReplicaGroupListProto: _TypeAlias = IotaReplicaGroupListProto  # noqa: Y015
+Global___IotaReplicaGroupListProto: _TypeAlias = IotaReplicaGroupListProto
 
 @_typing.final
 class CollectiveDeviceListProto(_message.Message):
@@ -2954,15 +2954,15 @@ class CollectiveDeviceListProto(_message.Message):
         replica_groups: _abc.Iterable[Global___ReplicaGroup] | None = ...,
         iota_replica_group_list: Global___IotaReplicaGroupListProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["iota_replica_group_list", b"iota_replica_group_list"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["iota_replica_group_list", b"iota_replica_group_list"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "iota_replica_group_list", b"iota_replica_group_list", "replica_groups", b"replica_groups"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CollectiveDeviceListProto: _TypeAlias = CollectiveDeviceListProto  # noqa: Y015
+Global___CollectiveDeviceListProto: _TypeAlias = CollectiveDeviceListProto
 
 @_typing.final
 class SourceTarget(_message.Message):
@@ -2975,13 +2975,13 @@ class SourceTarget(_message.Message):
     source: _builtins.int
     target: _builtins.int
     def __init__(self, *, source: _builtins.int | None = ..., target: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["source", b"source", "target", b"target"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["source", b"source", "target", b"target"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SourceTarget: _TypeAlias = SourceTarget  # noqa: Y015
+Global___SourceTarget: _TypeAlias = SourceTarget
 
 @_typing.final
 class ResultAccuracy(_message.Message):
@@ -2993,7 +2993,7 @@ class ResultAccuracy(_message.Message):
 
     class _Mode:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ModeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[ResultAccuracy._Mode.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -3022,9 +3022,9 @@ class ResultAccuracy(_message.Message):
         def __init__(
             self, *, atol: _builtins.float | None = ..., rtol: _builtins.float | None = ..., ulps: _builtins.int | None = ...
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["atol", b"atol", "rtol", b"rtol", "ulps", b"ulps"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["atol", b"atol", "rtol", b"rtol", "ulps", b"ulps"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3040,15 +3040,15 @@ class ResultAccuracy(_message.Message):
         mode: Global___ResultAccuracy.Mode.ValueType | None = ...,
         tolerance: Global___ResultAccuracy.Tolerance | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["mode", b"mode", "specs", b"specs", "tolerance", b"tolerance"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["mode", b"mode", "specs", b"specs", "tolerance", b"tolerance"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["mode", b"mode", "specs", b"specs", "tolerance", b"tolerance"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["mode", b"mode", "specs", b"specs", "tolerance", b"tolerance"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_specs: _TypeAlias = _typing.Literal["mode", "tolerance"]  # noqa: Y015
-    _WhichOneofArgType_specs: _TypeAlias = _typing.Literal["specs", b"specs"]  # noqa: Y015
+    _WhichOneofReturnType_specs: _TypeAlias = _typing.Literal["mode", "tolerance"]
+    _WhichOneofArgType_specs: _TypeAlias = _typing.Literal["specs", b"specs"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_specs) -> _WhichOneofReturnType_specs | None: ...
 
-Global___ResultAccuracy: _TypeAlias = ResultAccuracy  # noqa: Y015
+Global___ResultAccuracy: _TypeAlias = ResultAccuracy
 
 @_typing.final
 class PrecisionConfig(_message.Message):
@@ -3060,7 +3060,7 @@ class PrecisionConfig(_message.Message):
 
     class _Precision:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _PrecisionEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[PrecisionConfig._Precision.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -3075,7 +3075,7 @@ class PrecisionConfig(_message.Message):
 
     class _Algorithm:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _AlgorithmEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[PrecisionConfig._Algorithm.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -3181,15 +3181,15 @@ class PrecisionConfig(_message.Message):
         operand_precision: _abc.Iterable[Global___PrecisionConfig.Precision.ValueType] | None = ...,
         algorithm: Global___PrecisionConfig.Algorithm.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "algorithm", b"algorithm", "operand_precision", b"operand_precision"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___PrecisionConfig: _TypeAlias = PrecisionConfig  # noqa: Y015
+Global___PrecisionConfig: _TypeAlias = PrecisionConfig
 
 @_typing.final
 class ParameterReplication(_message.Message):
@@ -3211,13 +3211,13 @@ class ParameterReplication(_message.Message):
         """
 
     def __init__(self, *, replicated_at_leaf_buffers: _abc.Iterable[_builtins.bool] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["replicated_at_leaf_buffers", b"replicated_at_leaf_buffers"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["replicated_at_leaf_buffers", b"replicated_at_leaf_buffers"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ParameterReplication: _TypeAlias = ParameterReplication  # noqa: Y015
+Global___ParameterReplication: _TypeAlias = ParameterReplication
 
 @_typing.final
 class WhileLoopBackendConfig(_message.Message):
@@ -3242,9 +3242,9 @@ class WhileLoopBackendConfig(_message.Message):
         init: _builtins.int
         step: _builtins.int
         def __init__(self, *, init: _builtins.int | None = ..., step: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["init", b"init", "step", b"step"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["init", b"init", "step", b"step"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3255,9 +3255,9 @@ class WhileLoopBackendConfig(_message.Message):
         N_FIELD_NUMBER: _builtins.int
         n: _builtins.int
         def __init__(self, *, n: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["n", b"n"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["n", b"n"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3268,9 +3268,9 @@ class WhileLoopBackendConfig(_message.Message):
         TUPLE_INDEX_FIELD_NUMBER: _builtins.int
         tuple_index: _builtins.int
         def __init__(self, *, tuple_index: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["tuple_index", b"tuple_index"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["tuple_index", b"tuple_index"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3317,7 +3317,7 @@ class WhileLoopBackendConfig(_message.Message):
         b"known_init_step",
         "known_trip_count",
         b"known_trip_count",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "dynamic_variable_tuple_indices",
@@ -3328,11 +3328,11 @@ class WhileLoopBackendConfig(_message.Message):
         b"known_init_step",
         "known_trip_count",
         b"known_trip_count",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___WhileLoopBackendConfig: _TypeAlias = WhileLoopBackendConfig  # noqa: Y015
+Global___WhileLoopBackendConfig: _TypeAlias = WhileLoopBackendConfig
 
 @_typing.final
 class OutputOperandAliasing(_message.Message):
@@ -3357,7 +3357,7 @@ class OutputOperandAliasing(_message.Message):
         operand_index: _builtins.int | None = ...,
         operand_shape_index: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "operand_index",
@@ -3366,11 +3366,11 @@ class OutputOperandAliasing(_message.Message):
         b"operand_shape_index",
         "output_shape_index",
         b"output_shape_index",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OutputOperandAliasing: _TypeAlias = OutputOperandAliasing  # noqa: Y015
+Global___OutputOperandAliasing: _TypeAlias = OutputOperandAliasing
 
 @_typing.final
 class OriginalArrayProto(_message.Message):
@@ -3384,15 +3384,15 @@ class OriginalArrayProto(_message.Message):
     def __init__(
         self, *, instruction_name: _builtins.str | None = ..., shape_index: _abc.Iterable[_builtins.int] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "instruction_name", b"instruction_name", "shape_index", b"shape_index"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OriginalArrayProto: _TypeAlias = OriginalArrayProto  # noqa: Y015
+Global___OriginalArrayProto: _TypeAlias = OriginalArrayProto
 
 @_typing.final
 class OriginalValueElementProto(_message.Message):
@@ -3407,15 +3407,15 @@ class OriginalValueElementProto(_message.Message):
     def __init__(
         self, *, shape_index: _abc.Iterable[_builtins.int] | None = ..., original_array: Global___OriginalArrayProto | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["original_array", b"original_array"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["original_array", b"original_array"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "original_array", b"original_array", "shape_index", b"shape_index"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OriginalValueElementProto: _TypeAlias = OriginalValueElementProto  # noqa: Y015
+Global___OriginalValueElementProto: _TypeAlias = OriginalValueElementProto
 
 @_typing.final
 class OriginalValueProto(_message.Message):
@@ -3435,15 +3435,15 @@ class OriginalValueProto(_message.Message):
         elements: _abc.Iterable[Global___OriginalValueElementProto] | None = ...,
         is_synthetic_call: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "elements", b"elements", "is_synthetic_call", b"is_synthetic_call"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OriginalValueProto: _TypeAlias = OriginalValueProto  # noqa: Y015
+Global___OriginalValueProto: _TypeAlias = OriginalValueProto
 
 @_typing.final
 class GemmPerfTableEntry(_message.Message):
@@ -3458,9 +3458,9 @@ class GemmPerfTableEntry(_message.Message):
         key: _builtins.str
         value: _builtins.int
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3488,13 +3488,13 @@ class GemmPerfTableEntry(_message.Message):
         k: _builtins.int | None = ...,
         flops: _abc.Mapping[_builtins.str, _builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["b", b"b", "flops", b"flops", "k", b"k", "m", b"m", "n", b"n"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["b", b"b", "flops", b"flops", "k", b"k", "m", b"m", "n", b"n"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GemmPerfTableEntry: _TypeAlias = GemmPerfTableEntry  # noqa: Y015
+Global___GemmPerfTableEntry: _TypeAlias = GemmPerfTableEntry
 
 @_typing.final
 class GemmPerfTableEntryValues(_message.Message):
@@ -3504,13 +3504,13 @@ class GemmPerfTableEntryValues(_message.Message):
     @_builtins.property
     def entries(self) -> _containers.RepeatedCompositeFieldContainer[Global___GemmPerfTableEntry]: ...
     def __init__(self, *, entries: _abc.Iterable[Global___GemmPerfTableEntry] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["entries", b"entries"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["entries", b"entries"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GemmPerfTableEntryValues: _TypeAlias = GemmPerfTableEntryValues  # noqa: Y015
+Global___GemmPerfTableEntryValues: _TypeAlias = GemmPerfTableEntryValues
 
 @_typing.final
 class GemmPerfTable(_message.Message):
@@ -3526,9 +3526,9 @@ class GemmPerfTable(_message.Message):
         @_builtins.property
         def value(self) -> Global___GemmPerfTableEntryValues: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___GemmPerfTableEntryValues | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3538,10 +3538,10 @@ class GemmPerfTable(_message.Message):
         """sm86 -> entry content."""
 
     def __init__(self, *, entries: _abc.Mapping[_builtins.str, Global___GemmPerfTableEntryValues] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["entries", b"entries"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["entries", b"entries"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GemmPerfTable: _TypeAlias = GemmPerfTable  # noqa: Y015
+Global___GemmPerfTable: _TypeAlias = GemmPerfTable

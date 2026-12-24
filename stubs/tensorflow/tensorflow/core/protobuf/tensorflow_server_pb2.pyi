@@ -104,7 +104,7 @@ class ServerDef(_message.Message):
         b"cluster_device_filters",
         "default_session_config",
         b"default_session_config",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "cluster",
@@ -123,8 +123,8 @@ class ServerDef(_message.Message):
         b"replica",
         "task_index",
         b"task_index",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ServerDef: _TypeAlias = ServerDef  # noqa: Y015
+Global___ServerDef: _TypeAlias = ServerDef

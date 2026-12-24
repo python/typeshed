@@ -29,13 +29,13 @@ class MemoryLogStep(_message.Message):
     handle: _builtins.str
     """Handle describing the feeds and fetches of the step."""
     def __init__(self, *, step_id: _builtins.int | None = ..., handle: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["handle", b"handle", "step_id", b"step_id"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["handle", b"handle", "step_id", b"step_id"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemoryLogStep: _TypeAlias = MemoryLogStep  # noqa: Y015
+Global___MemoryLogStep: _TypeAlias = MemoryLogStep
 
 @_typing.final
 class MemoryLogTensorAllocation(_message.Message):
@@ -61,15 +61,15 @@ class MemoryLogTensorAllocation(_message.Message):
         kernel_name: _builtins.str | None = ...,
         tensor: _tensor_description_pb2.TensorDescription | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor", b"tensor"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor", b"tensor"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "kernel_name", b"kernel_name", "step_id", b"step_id", "tensor", b"tensor"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemoryLogTensorAllocation: _TypeAlias = MemoryLogTensorAllocation  # noqa: Y015
+Global___MemoryLogTensorAllocation: _TypeAlias = MemoryLogTensorAllocation
 
 @_typing.final
 class MemoryLogTensorDeallocation(_message.Message):
@@ -84,15 +84,15 @@ class MemoryLogTensorDeallocation(_message.Message):
     allocator_name: _builtins.str
     """Name of the allocator used."""
     def __init__(self, *, allocation_id: _builtins.int | None = ..., allocator_name: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allocation_id", b"allocation_id", "allocator_name", b"allocator_name"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemoryLogTensorDeallocation: _TypeAlias = MemoryLogTensorDeallocation  # noqa: Y015
+Global___MemoryLogTensorDeallocation: _TypeAlias = MemoryLogTensorDeallocation
 
 @_typing.final
 class MemoryLogTensorOutput(_message.Message):
@@ -122,15 +122,15 @@ class MemoryLogTensorOutput(_message.Message):
         index: _builtins.int | None = ...,
         tensor: _tensor_description_pb2.TensorDescription | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor", b"tensor"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor", b"tensor"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "index", b"index", "kernel_name", b"kernel_name", "step_id", b"step_id", "tensor", b"tensor"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemoryLogTensorOutput: _TypeAlias = MemoryLogTensorOutput  # noqa: Y015
+Global___MemoryLogTensorOutput: _TypeAlias = MemoryLogTensorOutput
 
 @_typing.final
 class MemoryLogRawAllocation(_message.Message):
@@ -166,7 +166,7 @@ class MemoryLogRawAllocation(_message.Message):
         allocation_id: _builtins.int | None = ...,
         allocator_name: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allocation_id",
@@ -181,11 +181,11 @@ class MemoryLogRawAllocation(_message.Message):
         b"ptr",
         "step_id",
         b"step_id",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemoryLogRawAllocation: _TypeAlias = MemoryLogRawAllocation  # noqa: Y015
+Global___MemoryLogRawAllocation: _TypeAlias = MemoryLogRawAllocation
 
 @_typing.final
 class MemoryLogRawDeallocation(_message.Message):
@@ -219,7 +219,7 @@ class MemoryLogRawDeallocation(_message.Message):
         allocator_name: _builtins.str | None = ...,
         deferred: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allocation_id",
@@ -232,8 +232,8 @@ class MemoryLogRawDeallocation(_message.Message):
         b"operation",
         "step_id",
         b"step_id",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemoryLogRawDeallocation: _TypeAlias = MemoryLogRawDeallocation  # noqa: Y015
+Global___MemoryLogRawDeallocation: _TypeAlias = MemoryLogRawDeallocation

@@ -20,7 +20,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _DeploymentMode:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _DeploymentModeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_DeploymentMode.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -46,7 +46,7 @@ DEPLOYMENT_MODE_HYBRID: DeploymentMode.ValueType  # 3
 """tf.data service workers run in colocated TF hosts and dedicated tf.data
 hosts.
 """
-Global___DeploymentMode: _TypeAlias = DeploymentMode  # noqa: Y015
+Global___DeploymentMode: _TypeAlias = DeploymentMode
 
 @_typing.final
 class ProcessingModeDef(_message.Message):
@@ -56,7 +56,7 @@ class ProcessingModeDef(_message.Message):
 
     class _ShardingPolicy:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ShardingPolicyEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[ProcessingModeDef._ShardingPolicy.ValueType], _builtins.type
@@ -144,13 +144,13 @@ class ProcessingModeDef(_message.Message):
     SHARDING_POLICY_FIELD_NUMBER: _builtins.int
     sharding_policy: Global___ProcessingModeDef.ShardingPolicy.ValueType
     def __init__(self, *, sharding_policy: Global___ProcessingModeDef.ShardingPolicy.ValueType | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["sharding_policy", b"sharding_policy"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["sharding_policy", b"sharding_policy"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ProcessingModeDef: _TypeAlias = ProcessingModeDef  # noqa: Y015
+Global___ProcessingModeDef: _TypeAlias = ProcessingModeDef
 
 @_typing.final
 class DataServiceMetadata(_message.Message):
@@ -162,7 +162,7 @@ class DataServiceMetadata(_message.Message):
 
     class _Compression:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _CompressionEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[DataServiceMetadata._Compression.ValueType], _builtins.type
@@ -206,7 +206,7 @@ class DataServiceMetadata(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "element_spec", b"element_spec", "optional_element_spec", b"optional_element_spec"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "cardinality",
@@ -217,17 +217,17 @@ class DataServiceMetadata(_message.Message):
         b"element_spec",
         "optional_element_spec",
         b"optional_element_spec",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_optional_element_spec: _TypeAlias = _typing.Literal["element_spec"]  # noqa: Y015
+    _WhichOneofReturnType_optional_element_spec: _TypeAlias = _typing.Literal["element_spec"]
     _WhichOneofArgType_optional_element_spec: _TypeAlias = _typing.Literal[
         "optional_element_spec", b"optional_element_spec"
-    ]  # noqa: Y015
+    ]
     def WhichOneof(
         self, oneof_group: _WhichOneofArgType_optional_element_spec
     ) -> _WhichOneofReturnType_optional_element_spec | None: ...
 
-Global___DataServiceMetadata: _TypeAlias = DataServiceMetadata  # noqa: Y015
+Global___DataServiceMetadata: _TypeAlias = DataServiceMetadata
 
 @_typing.final
 class CrossTrainerCacheOptions(_message.Message):
@@ -236,13 +236,13 @@ class CrossTrainerCacheOptions(_message.Message):
     TRAINER_ID_FIELD_NUMBER: _builtins.int
     trainer_id: _builtins.str
     def __init__(self, *, trainer_id: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["trainer_id", b"trainer_id"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["trainer_id", b"trainer_id"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CrossTrainerCacheOptions: _TypeAlias = CrossTrainerCacheOptions  # noqa: Y015
+Global___CrossTrainerCacheOptions: _TypeAlias = CrossTrainerCacheOptions
 
 @_typing.final
 class DataServiceConfig(_message.Message):
@@ -255,10 +255,10 @@ class DataServiceConfig(_message.Message):
     DEPLOYMENT_MODE_FIELD_NUMBER: _builtins.int
     deployment_mode: Global___DeploymentMode.ValueType
     def __init__(self, *, deployment_mode: Global___DeploymentMode.ValueType | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["deployment_mode", b"deployment_mode"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["deployment_mode", b"deployment_mode"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DataServiceConfig: _TypeAlias = DataServiceConfig  # noqa: Y015
+Global___DataServiceConfig: _TypeAlias = DataServiceConfig

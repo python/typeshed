@@ -40,7 +40,7 @@ class VarLenFeatureProto(_message.Message):
         indices_output_tensor_name: _builtins.str | None = ...,
         shapes_output_tensor_name: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "dtype",
@@ -51,11 +51,11 @@ class VarLenFeatureProto(_message.Message):
         b"shapes_output_tensor_name",
         "values_output_tensor_name",
         b"values_output_tensor_name",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___VarLenFeatureProto: _TypeAlias = VarLenFeatureProto  # noqa: Y015
+Global___VarLenFeatureProto: _TypeAlias = VarLenFeatureProto
 
 @_typing.final
 class FixedLenFeatureProto(_message.Message):
@@ -79,7 +79,7 @@ class FixedLenFeatureProto(_message.Message):
         default_value: _tensor_pb2.TensorProto | None = ...,
         values_output_tensor_name: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["default_value", b"default_value", "shape", b"shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["default_value", b"default_value", "shape", b"shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "default_value",
@@ -90,11 +90,11 @@ class FixedLenFeatureProto(_message.Message):
         b"shape",
         "values_output_tensor_name",
         b"values_output_tensor_name",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FixedLenFeatureProto: _TypeAlias = FixedLenFeatureProto  # noqa: Y015
+Global___FixedLenFeatureProto: _TypeAlias = FixedLenFeatureProto
 
 @_typing.final
 class FeatureConfiguration(_message.Message):
@@ -114,17 +114,17 @@ class FeatureConfiguration(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "config", b"config", "fixed_len_feature", b"fixed_len_feature", "var_len_feature", b"var_len_feature"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "config", b"config", "fixed_len_feature", b"fixed_len_feature", "var_len_feature", b"var_len_feature"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_config: _TypeAlias = _typing.Literal["fixed_len_feature", "var_len_feature"]  # noqa: Y015
-    _WhichOneofArgType_config: _TypeAlias = _typing.Literal["config", b"config"]  # noqa: Y015
+    _WhichOneofReturnType_config: _TypeAlias = _typing.Literal["fixed_len_feature", "var_len_feature"]
+    _WhichOneofArgType_config: _TypeAlias = _typing.Literal["config", b"config"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_config) -> _WhichOneofReturnType_config | None: ...
 
-Global___FeatureConfiguration: _TypeAlias = FeatureConfiguration  # noqa: Y015
+Global___FeatureConfiguration: _TypeAlias = FeatureConfiguration
 
 @_typing.final
 class ExampleParserConfiguration(_message.Message):
@@ -140,9 +140,9 @@ class ExampleParserConfiguration(_message.Message):
         @_builtins.property
         def value(self) -> Global___FeatureConfiguration: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___FeatureConfiguration | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -150,10 +150,10 @@ class ExampleParserConfiguration(_message.Message):
     @_builtins.property
     def feature_map(self) -> _containers.MessageMap[_builtins.str, Global___FeatureConfiguration]: ...
     def __init__(self, *, feature_map: _abc.Mapping[_builtins.str, Global___FeatureConfiguration] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["feature_map", b"feature_map"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["feature_map", b"feature_map"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ExampleParserConfiguration: _TypeAlias = ExampleParserConfiguration  # noqa: Y015
+Global___ExampleParserConfiguration: _TypeAlias = ExampleParserConfiguration

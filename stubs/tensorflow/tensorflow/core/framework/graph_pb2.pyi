@@ -111,12 +111,12 @@ class GraphDef(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "debug_info", b"debug_info", "library", b"library", "versions", b"versions"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "debug_info", b"debug_info", "library", b"library", "node", b"node", "version", b"version", "versions", b"versions"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphDef: _TypeAlias = GraphDef  # noqa: Y015
+Global___GraphDef: _TypeAlias = GraphDef

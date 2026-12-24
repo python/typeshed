@@ -5,7 +5,7 @@ select = Y
 # Also ignore Y041 (redundant (complex |) float | int), see
 # https://github.com/python/typeshed/issues/16059
 # TODO: remove Y011, Y041, when we release the new flake8-pyi
-extend-ignore = Y011,Y041,Y090,Y091
+extend-ignore = Y011,Y014,Y015,Y041,Y090,Y091
 per-file-ignores =
   # Generated protobuf files:
   # Y015: mypy-protobuf aliases TypeAlias and Literal with private names.
@@ -13,6 +13,6 @@ per-file-ignores =
   # Y023: Alias typing as typing_extensions
   # Y026: Have implicit type aliases
   # Y053: have literals >50 characters long
-  stubs/*_pb2.pyi: Y015, Y021, Y023, Y026, Y053
+  stubs/*_pb2.pyi: Y021, Y023, Y026, Y053
 
 exclude = .venv*,.git

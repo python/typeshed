@@ -86,7 +86,7 @@ class DebugTensorWatch(_message.Message):
         debug_urls: _abc.Iterable[_builtins.str] | None = ...,
         tolerate_debug_op_creation_failures: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "debug_ops",
@@ -99,11 +99,11 @@ class DebugTensorWatch(_message.Message):
         b"output_slot",
         "tolerate_debug_op_creation_failures",
         b"tolerate_debug_op_creation_failures",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DebugTensorWatch: _TypeAlias = DebugTensorWatch  # noqa: Y015
+Global___DebugTensorWatch: _TypeAlias = DebugTensorWatch
 
 @_typing.final
 class DebugOptions(_message.Message):
@@ -136,7 +136,7 @@ class DebugOptions(_message.Message):
         global_step: _builtins.int | None = ...,
         reset_disk_byte_usage: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "debug_tensor_watch_opts",
@@ -145,11 +145,11 @@ class DebugOptions(_message.Message):
         b"global_step",
         "reset_disk_byte_usage",
         b"reset_disk_byte_usage",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DebugOptions: _TypeAlias = DebugOptions  # noqa: Y015
+Global___DebugOptions: _TypeAlias = DebugOptions
 
 @_typing.final
 class DebuggedSourceFile(_message.Message):
@@ -181,15 +181,15 @@ class DebuggedSourceFile(_message.Message):
         bytes: _builtins.int | None = ...,
         lines: _abc.Iterable[_builtins.str] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bytes", b"bytes", "file_path", b"file_path", "host", b"host", "last_modified", b"last_modified", "lines", b"lines"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DebuggedSourceFile: _TypeAlias = DebuggedSourceFile  # noqa: Y015
+Global___DebuggedSourceFile: _TypeAlias = DebuggedSourceFile
 
 @_typing.final
 class DebuggedSourceFiles(_message.Message):
@@ -201,10 +201,10 @@ class DebuggedSourceFiles(_message.Message):
         """A collection of source code files."""
 
     def __init__(self, *, source_files: _abc.Iterable[Global___DebuggedSourceFile] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["source_files", b"source_files"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["source_files", b"source_files"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DebuggedSourceFiles: _TypeAlias = DebuggedSourceFiles  # noqa: Y015
+Global___DebuggedSourceFiles: _TypeAlias = DebuggedSourceFiles

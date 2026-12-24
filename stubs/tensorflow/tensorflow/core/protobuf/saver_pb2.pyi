@@ -26,7 +26,7 @@ class SaverDef(_message.Message):
 
     class _CheckpointFormatVersion:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _CheckpointFormatVersionEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[SaverDef._CheckpointFormatVersion.ValueType], _builtins.type
@@ -90,7 +90,7 @@ class SaverDef(_message.Message):
         keep_checkpoint_every_n_hours: _builtins.float | None = ...,
         version: Global___SaverDef.CheckpointFormatVersion.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "filename_tensor_name",
@@ -107,8 +107,8 @@ class SaverDef(_message.Message):
         b"sharded",
         "version",
         b"version",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SaverDef: _TypeAlias = SaverDef  # noqa: Y015
+Global___SaverDef: _TypeAlias = SaverDef

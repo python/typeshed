@@ -32,15 +32,15 @@ class InterconnectLink(_message.Message):
     def __init__(
         self, *, device_id: _builtins.int | None = ..., type: _builtins.str | None = ..., strength: _builtins.int | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "device_id", b"device_id", "strength", b"strength", "type", b"type"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___InterconnectLink: _TypeAlias = InterconnectLink  # noqa: Y015
+Global___InterconnectLink: _TypeAlias = InterconnectLink
 
 @_typing.final
 class LocalLinks(_message.Message):
@@ -50,13 +50,13 @@ class LocalLinks(_message.Message):
     @_builtins.property
     def link(self) -> _containers.RepeatedCompositeFieldContainer[Global___InterconnectLink]: ...
     def __init__(self, *, link: _abc.Iterable[Global___InterconnectLink] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["link", b"link"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["link", b"link"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___LocalLinks: _TypeAlias = LocalLinks  # noqa: Y015
+Global___LocalLinks: _TypeAlias = LocalLinks
 
 @_typing.final
 class DeviceLocality(_message.Message):
@@ -82,15 +82,15 @@ class DeviceLocality(_message.Message):
         numa_node: _builtins.int | None = ...,
         links: Global___LocalLinks | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["links", b"links"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["links", b"links"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bus_id", b"bus_id", "links", b"links", "numa_node", b"numa_node"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DeviceLocality: _TypeAlias = DeviceLocality  # noqa: Y015
+Global___DeviceLocality: _TypeAlias = DeviceLocality
 
 @_typing.final
 class DeviceAttributes(_message.Message):
@@ -137,7 +137,7 @@ class DeviceAttributes(_message.Message):
         physical_device_desc: _builtins.str | None = ...,
         xla_global_id: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["locality", b"locality"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["locality", b"locality"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "device_type",
@@ -154,8 +154,8 @@ class DeviceAttributes(_message.Message):
         b"physical_device_desc",
         "xla_global_id",
         b"xla_global_id",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DeviceAttributes: _TypeAlias = DeviceAttributes  # noqa: Y015
+Global___DeviceAttributes: _TypeAlias = DeviceAttributes

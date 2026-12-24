@@ -39,13 +39,13 @@ class ClippingLimits(_message.Message):
         """+inf if not set"""
 
     def __init__(self, *, lower: _wrappers_pb2.FloatValue | None = ..., upper: _wrappers_pb2.FloatValue | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["lower", b"lower", "upper", b"upper"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["lower", b"lower", "upper", b"upper"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["lower", b"lower", "upper", b"upper"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["lower", b"lower", "upper", b"upper"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ClippingLimits: _TypeAlias = ClippingLimits  # noqa: Y015
+Global___ClippingLimits: _TypeAlias = ClippingLimits
 
 @_typing.final
 class SimulatedQuantization(_message.Message):
@@ -84,15 +84,15 @@ class SimulatedQuantization(_message.Message):
         clipping_limits: Global___ClippingLimits | None = ...,
         num_buckets: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["clipping_limits", b"clipping_limits"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["clipping_limits", b"clipping_limits"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "clipping_limits", b"clipping_limits", "enabled", b"enabled", "num_buckets", b"num_buckets"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SimulatedQuantization: _TypeAlias = SimulatedQuantization  # noqa: Y015
+Global___SimulatedQuantization: _TypeAlias = SimulatedQuantization
 
 @_typing.final
 class OptimizerDynamicInput(_message.Message):
@@ -129,13 +129,13 @@ class OptimizerDynamicInput(_message.Message):
     list of scalars.
     """
     def __init__(self, *, tag: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["tag", b"tag"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["tag", b"tag"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OptimizerDynamicInput: _TypeAlias = OptimizerDynamicInput  # noqa: Y015
+Global___OptimizerDynamicInput: _TypeAlias = OptimizerDynamicInput
 
 @_typing.final
 class LearningRate(_message.Message):
@@ -153,17 +153,17 @@ class LearningRate(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "constant", b"constant", "dynamic", b"dynamic", "learning_rate", b"learning_rate"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "constant", b"constant", "dynamic", b"dynamic", "learning_rate", b"learning_rate"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_learning_rate: _TypeAlias = _typing.Literal["constant", "dynamic"]  # noqa: Y015
-    _WhichOneofArgType_learning_rate: _TypeAlias = _typing.Literal["learning_rate", b"learning_rate"]  # noqa: Y015
+    _WhichOneofReturnType_learning_rate: _TypeAlias = _typing.Literal["constant", "dynamic"]
+    _WhichOneofArgType_learning_rate: _TypeAlias = _typing.Literal["learning_rate", b"learning_rate"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_learning_rate) -> _WhichOneofReturnType_learning_rate | None: ...
 
-Global___LearningRate: _TypeAlias = LearningRate  # noqa: Y015
+Global___LearningRate: _TypeAlias = LearningRate
 
 @_typing.final
 class AdagradParameters(_message.Message):
@@ -177,13 +177,13 @@ class AdagradParameters(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     def __init__(self) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _Never
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AdagradParameters: _TypeAlias = AdagradParameters  # noqa: Y015
+Global___AdagradParameters: _TypeAlias = AdagradParameters
 
 @_typing.final
 class AdagradMomentumParameters(_message.Message):
@@ -226,7 +226,7 @@ class AdagradMomentumParameters(_message.Message):
         beta2: _builtins.float | None = ...,
         epsilon: _builtins.float | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "beta2",
@@ -239,11 +239,11 @@ class AdagradMomentumParameters(_message.Message):
         b"momentum",
         "use_nesterov",
         b"use_nesterov",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AdagradMomentumParameters: _TypeAlias = AdagradMomentumParameters  # noqa: Y015
+Global___AdagradMomentumParameters: _TypeAlias = AdagradMomentumParameters
 
 @_typing.final
 class BoundedAdagradParameters(_message.Message):
@@ -274,7 +274,7 @@ class BoundedAdagradParameters(_message.Message):
         max_var_update: _builtins.float | None = ...,
         max_accumulator: _builtins.float | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "max_accumulator",
@@ -283,11 +283,11 @@ class BoundedAdagradParameters(_message.Message):
         b"max_var_update",
         "update_accumulator_first",
         b"update_accumulator_first",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BoundedAdagradParameters: _TypeAlias = BoundedAdagradParameters  # noqa: Y015
+Global___BoundedAdagradParameters: _TypeAlias = BoundedAdagradParameters
 
 @_typing.final
 class FrequencyAwareAdagradParameters(_message.Message):
@@ -356,7 +356,7 @@ class FrequencyAwareAdagradParameters(_message.Message):
         initial_accumulator_value: _builtins.float | None = ...,
         step_counter: Global___OptimizerDynamicInput | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["step_counter", b"step_counter"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["step_counter", b"step_counter"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "accumulator_decay",
@@ -373,11 +373,11 @@ class FrequencyAwareAdagradParameters(_message.Message):
         b"probability_exponent",
         "step_counter",
         b"step_counter",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FrequencyAwareAdagradParameters: _TypeAlias = FrequencyAwareAdagradParameters  # noqa: Y015
+Global___FrequencyAwareAdagradParameters: _TypeAlias = FrequencyAwareAdagradParameters
 
 @_typing.final
 class StochasticGradientDescentParameters(_message.Message):
@@ -388,13 +388,13 @@ class StochasticGradientDescentParameters(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     def __init__(self) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _Never
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___StochasticGradientDescentParameters: _TypeAlias = StochasticGradientDescentParameters  # noqa: Y015
+Global___StochasticGradientDescentParameters: _TypeAlias = StochasticGradientDescentParameters
 
 @_typing.final
 class FtrlParameters(_message.Message):
@@ -458,7 +458,7 @@ class FtrlParameters(_message.Message):
         multiply_linear_by_lr: _builtins.bool | None = ...,
         allow_zero_accumulator: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allow_zero_accumulator",
@@ -473,11 +473,11 @@ class FtrlParameters(_message.Message):
         b"lr_power",
         "multiply_linear_by_lr",
         b"multiply_linear_by_lr",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FtrlParameters: _TypeAlias = FtrlParameters  # noqa: Y015
+Global___FtrlParameters: _TypeAlias = FtrlParameters
 
 @_typing.final
 class AdamParameters(_message.Message):
@@ -524,7 +524,7 @@ class AdamParameters(_message.Message):
         use_non_lazy_adam: _builtins.bool | None = ...,
         use_sum_inside_sqrt: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "beta1",
@@ -537,11 +537,11 @@ class AdamParameters(_message.Message):
         b"use_non_lazy_adam",
         "use_sum_inside_sqrt",
         b"use_sum_inside_sqrt",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AdamParameters: _TypeAlias = AdamParameters  # noqa: Y015
+Global___AdamParameters: _TypeAlias = AdamParameters
 
 @_typing.final
 class MomentumParameters(_message.Message):
@@ -556,13 +556,13 @@ class MomentumParameters(_message.Message):
     momentum: _builtins.float
     use_nesterov: _builtins.bool
     def __init__(self, *, momentum: _builtins.float | None = ..., use_nesterov: _builtins.bool | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["momentum", b"momentum", "use_nesterov", b"use_nesterov"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["momentum", b"momentum", "use_nesterov", b"use_nesterov"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MomentumParameters: _TypeAlias = MomentumParameters  # noqa: Y015
+Global___MomentumParameters: _TypeAlias = MomentumParameters
 
 @_typing.final
 class LionParameters(_message.Message):
@@ -588,15 +588,15 @@ class LionParameters(_message.Message):
         beta2: _builtins.float | None = ...,
         use_non_lazy_lion: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "beta1", b"beta1", "beta2", b"beta2", "use_non_lazy_lion", b"use_non_lazy_lion"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___LionParameters: _TypeAlias = LionParameters  # noqa: Y015
+Global___LionParameters: _TypeAlias = LionParameters
 
 @_typing.final
 class RmsPropParameters(_message.Message):
@@ -615,13 +615,13 @@ class RmsPropParameters(_message.Message):
     def __init__(
         self, *, rho: _builtins.float | None = ..., momentum: _builtins.float | None = ..., epsilon: _builtins.float | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["epsilon", b"epsilon", "momentum", b"momentum", "rho", b"rho"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["epsilon", b"epsilon", "momentum", b"momentum", "rho", b"rho"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RmsPropParameters: _TypeAlias = RmsPropParameters  # noqa: Y015
+Global___RmsPropParameters: _TypeAlias = RmsPropParameters
 
 @_typing.final
 class CenteredRmsPropParameters(_message.Message):
@@ -640,13 +640,13 @@ class CenteredRmsPropParameters(_message.Message):
     def __init__(
         self, *, rho: _builtins.float | None = ..., momentum: _builtins.float | None = ..., epsilon: _builtins.float | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["epsilon", b"epsilon", "momentum", b"momentum", "rho", b"rho"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["epsilon", b"epsilon", "momentum", b"momentum", "rho", b"rho"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CenteredRmsPropParameters: _TypeAlias = CenteredRmsPropParameters  # noqa: Y015
+Global___CenteredRmsPropParameters: _TypeAlias = CenteredRmsPropParameters
 
 @_typing.final
 class MdlAdagradLightParameters(_message.Message):
@@ -694,7 +694,7 @@ class MdlAdagradLightParameters(_message.Message):
         hard_limit_min_benefit: _builtins.bool | None = ...,
         mdl_regularize: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "benefit_revisit_scale",
@@ -721,11 +721,11 @@ class MdlAdagradLightParameters(_message.Message):
         b"mdl_regularize",
         "min_servable_mdl_benefit",
         b"min_servable_mdl_benefit",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MdlAdagradLightParameters: _TypeAlias = MdlAdagradLightParameters  # noqa: Y015
+Global___MdlAdagradLightParameters: _TypeAlias = MdlAdagradLightParameters
 
 @_typing.final
 class AdadeltaParameters(_message.Message):
@@ -740,13 +740,13 @@ class AdadeltaParameters(_message.Message):
     rho: _builtins.float
     epsilon: _builtins.float
     def __init__(self, *, rho: _builtins.float | None = ..., epsilon: _builtins.float | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["epsilon", b"epsilon", "rho", b"rho"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["epsilon", b"epsilon", "rho", b"rho"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AdadeltaParameters: _TypeAlias = AdadeltaParameters  # noqa: Y015
+Global___AdadeltaParameters: _TypeAlias = AdadeltaParameters
 
 @_typing.final
 class ProximalAdagradParameters(_message.Message):
@@ -761,13 +761,13 @@ class ProximalAdagradParameters(_message.Message):
     l1: _builtins.float
     l2: _builtins.float
     def __init__(self, *, l1: _builtins.float | None = ..., l2: _builtins.float | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["l1", b"l1", "l2", b"l2"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["l1", b"l1", "l2", b"l2"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ProximalAdagradParameters: _TypeAlias = ProximalAdagradParameters  # noqa: Y015
+Global___ProximalAdagradParameters: _TypeAlias = ProximalAdagradParameters
 
 @_typing.final
 class OnlineYogiParameters(_message.Message):
@@ -796,13 +796,13 @@ class OnlineYogiParameters(_message.Message):
     def __init__(
         self, *, l1: _builtins.float | None = ..., l2: _builtins.float | None = ..., beta2: _builtins.float | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["beta2", b"beta2", "l1", b"l1", "l2", b"l2"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["beta2", b"beta2", "l1", b"l1", "l2", b"l2"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OnlineYogiParameters: _TypeAlias = OnlineYogiParameters  # noqa: Y015
+Global___OnlineYogiParameters: _TypeAlias = OnlineYogiParameters
 
 @_typing.final
 class ProximalYogiParameters(_message.Message):
@@ -843,15 +843,15 @@ class ProximalYogiParameters(_message.Message):
         beta2: _builtins.float | None = ...,
         epsilon: _builtins.float | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "beta1", b"beta1", "beta2", b"beta2", "epsilon", b"epsilon", "l1", b"l1", "l2", b"l2"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ProximalYogiParameters: _TypeAlias = ProximalYogiParameters  # noqa: Y015
+Global___ProximalYogiParameters: _TypeAlias = ProximalYogiParameters
 
 @_typing.final
 class FrequencyEstimatorParameters(_message.Message):
@@ -907,15 +907,15 @@ class FrequencyEstimatorParameters(_message.Message):
         outlier_threshold: _builtins.float | None = ...,
         weight_exponent: _builtins.float | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "max_delta", b"max_delta", "outlier_threshold", b"outlier_threshold", "tau", b"tau", "weight_exponent", b"weight_exponent"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FrequencyEstimatorParameters: _TypeAlias = FrequencyEstimatorParameters  # noqa: Y015
+Global___FrequencyEstimatorParameters: _TypeAlias = FrequencyEstimatorParameters
 
 @_typing.final
 class UserDefinedProgramParameters(_message.Message):
@@ -946,13 +946,13 @@ class UserDefinedProgramParameters(_message.Message):
     @_builtins.property
     def program(self) -> _hlo_pb2.HloModuleProto: ...
     def __init__(self, *, program: _hlo_pb2.HloModuleProto | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["program", b"program"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["program", b"program"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["program", b"program"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["program", b"program"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___UserDefinedProgramParameters: _TypeAlias = UserDefinedProgramParameters  # noqa: Y015
+Global___UserDefinedProgramParameters: _TypeAlias = UserDefinedProgramParameters
 
 @_typing.final
 class AssignParameters(_message.Message):
@@ -965,13 +965,13 @@ class AssignParameters(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     def __init__(self) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _Never
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AssignParameters: _TypeAlias = AssignParameters  # noqa: Y015
+Global___AssignParameters: _TypeAlias = AssignParameters
 
 @_typing.final
 class GradientAccumulationStatus(_message.Message):
@@ -985,7 +985,7 @@ class GradientAccumulationStatus(_message.Message):
 
     class _Status:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _StatusEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[GradientAccumulationStatus._Status.ValueType], _builtins.type
@@ -1003,13 +1003,13 @@ class GradientAccumulationStatus(_message.Message):
     DISABLED: GradientAccumulationStatus.Status.ValueType  # 2
 
     def __init__(self) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _Never
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GradientAccumulationStatus: _TypeAlias = GradientAccumulationStatus  # noqa: Y015
+Global___GradientAccumulationStatus: _TypeAlias = GradientAccumulationStatus
 
 @_typing.final
 class LowDimensionalPackingStatus(_message.Message):
@@ -1057,7 +1057,7 @@ class LowDimensionalPackingStatus(_message.Message):
 
     class _Status:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _StatusEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[LowDimensionalPackingStatus._Status.ValueType], _builtins.type
@@ -1085,13 +1085,13 @@ class LowDimensionalPackingStatus(_message.Message):
     DISABLED: LowDimensionalPackingStatus.Status.ValueType  # 2
 
     def __init__(self) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _Never
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___LowDimensionalPackingStatus: _TypeAlias = LowDimensionalPackingStatus  # noqa: Y015
+Global___LowDimensionalPackingStatus: _TypeAlias = LowDimensionalPackingStatus
 
 @_typing.final
 class HotIdReplicationConfiguration(_message.Message):
@@ -1103,7 +1103,7 @@ class HotIdReplicationConfiguration(_message.Message):
 
     class _Status:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _StatusEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[HotIdReplicationConfiguration._Status.ValueType], _builtins.type
@@ -1129,13 +1129,13 @@ class HotIdReplicationConfiguration(_message.Message):
     STATUS_FIELD_NUMBER: _builtins.int
     status: Global___HotIdReplicationConfiguration.Status.ValueType
     def __init__(self, *, status: Global___HotIdReplicationConfiguration.Status.ValueType | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["status", b"status"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["status", b"status"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HotIdReplicationConfiguration: _TypeAlias = HotIdReplicationConfiguration  # noqa: Y015
+Global___HotIdReplicationConfiguration: _TypeAlias = HotIdReplicationConfiguration
 
 @_typing.final
 class OptimizationParameters(_message.Message):
@@ -1342,7 +1342,7 @@ class OptimizationParameters(_message.Message):
         b"stochastic_gradient_descent",
         "user_defined_program",
         b"user_defined_program",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "adadelta",
@@ -1403,7 +1403,7 @@ class OptimizationParameters(_message.Message):
         b"user_defined_program",
         "weight_decay_factor",
         b"weight_decay_factor",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_parameters: _TypeAlias = _typing.Literal[
         "adagrad",
@@ -1425,11 +1425,11 @@ class OptimizationParameters(_message.Message):
         "frequency_estimator",
         "user_defined_program",
         "assign",
-    ]  # noqa: Y015
-    _WhichOneofArgType_parameters: _TypeAlias = _typing.Literal["parameters", b"parameters"]  # noqa: Y015
+    ]
+    _WhichOneofArgType_parameters: _TypeAlias = _typing.Literal["parameters", b"parameters"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_parameters) -> _WhichOneofReturnType_parameters | None: ...
 
-Global___OptimizationParameters: _TypeAlias = OptimizationParameters  # noqa: Y015
+Global___OptimizationParameters: _TypeAlias = OptimizationParameters
 
 @_typing.final
 class StateVariableSpecification(_message.Message):
@@ -1449,9 +1449,9 @@ class StateVariableSpecification(_message.Message):
         DESCRIPTOR: _descriptor.Descriptor
 
         def __init__(self) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _Never
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1467,9 +1467,9 @@ class StateVariableSpecification(_message.Message):
         INITIAL_VALUE_FIELD_NUMBER: _builtins.int
         initial_value: _builtins.float
         def __init__(self, *, initial_value: _builtins.float | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["initial_value", b"initial_value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["initial_value", b"initial_value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1491,14 +1491,14 @@ class StateVariableSpecification(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "fill_with_constant", b"fill_with_constant", "usage", b"usage", "user_defined", b"user_defined"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "fill_with_constant", b"fill_with_constant", "name", b"name", "usage", b"usage", "user_defined", b"user_defined"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_usage: _TypeAlias = _typing.Literal["user_defined", "fill_with_constant"]  # noqa: Y015
-    _WhichOneofArgType_usage: _TypeAlias = _typing.Literal["usage", b"usage"]  # noqa: Y015
+    _WhichOneofReturnType_usage: _TypeAlias = _typing.Literal["user_defined", "fill_with_constant"]
+    _WhichOneofArgType_usage: _TypeAlias = _typing.Literal["usage", b"usage"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_usage) -> _WhichOneofReturnType_usage | None: ...
 
-Global___StateVariableSpecification: _TypeAlias = StateVariableSpecification  # noqa: Y015
+Global___StateVariableSpecification: _TypeAlias = StateVariableSpecification

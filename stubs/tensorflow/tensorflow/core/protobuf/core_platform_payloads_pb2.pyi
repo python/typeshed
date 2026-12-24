@@ -29,7 +29,7 @@ class ErrorSourceProto(_message.Message):
 
     class _ErrorSource:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ErrorSourceEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[ErrorSourceProto._ErrorSource.ValueType], _builtins.type
@@ -61,10 +61,10 @@ class ErrorSourceProto(_message.Message):
     ERROR_SOURCE_FIELD_NUMBER: _builtins.int
     error_source: Global___ErrorSourceProto.ErrorSource.ValueType
     def __init__(self, *, error_source: Global___ErrorSourceProto.ErrorSource.ValueType | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["error_source", b"error_source"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["error_source", b"error_source"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ErrorSourceProto: _TypeAlias = ErrorSourceProto  # noqa: Y015
+Global___ErrorSourceProto: _TypeAlias = ErrorSourceProto

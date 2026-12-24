@@ -19,7 +19,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _Code:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _CodeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Code.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -286,4 +286,4 @@ case instead of a case that mentions this enumeration entry.
 Nobody should rely on the value (currently 20) listed here.  It
 may change in the future.
 """
-Global___Code: _TypeAlias = Code  # noqa: Y015
+Global___Code: _TypeAlias = Code

@@ -22,7 +22,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _AutoShardPolicy:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _AutoShardPolicyEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_AutoShardPolicy.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -70,11 +70,11 @@ as a placeholder to replace with `shard(num_workers, worker_index)`.
 """
 OFF: AutoShardPolicy.ValueType  # -1
 """OFF: No sharding will be performed."""
-Global___AutoShardPolicy: _TypeAlias = AutoShardPolicy  # noqa: Y015
+Global___AutoShardPolicy: _TypeAlias = AutoShardPolicy
 
 class _ExternalStatePolicy:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _ExternalStatePolicyEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_ExternalStatePolicy.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -88,7 +88,7 @@ class ExternalStatePolicy(_ExternalStatePolicy, metaclass=_ExternalStatePolicyEn
 POLICY_WARN: ExternalStatePolicy.ValueType  # 0
 POLICY_IGNORE: ExternalStatePolicy.ValueType  # 1
 POLICY_FAIL: ExternalStatePolicy.ValueType  # 2
-Global___ExternalStatePolicy: _TypeAlias = ExternalStatePolicy  # noqa: Y015
+Global___ExternalStatePolicy: _TypeAlias = ExternalStatePolicy
 
 @_typing.final
 class AutotuneOptions(_message.Message):
@@ -143,7 +143,7 @@ class AutotuneOptions(_message.Message):
         b"optional_ram_budget",
         "ram_budget",
         b"ram_budget",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "autotune_algorithm",
@@ -170,30 +170,30 @@ class AutotuneOptions(_message.Message):
         b"optional_ram_budget",
         "ram_budget",
         b"ram_budget",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_optional_autotune_algorithm: _TypeAlias = _typing.Literal["autotune_algorithm"]  # noqa: Y015
+    _WhichOneofReturnType_optional_autotune_algorithm: _TypeAlias = _typing.Literal["autotune_algorithm"]
     _WhichOneofArgType_optional_autotune_algorithm: _TypeAlias = _typing.Literal[
         "optional_autotune_algorithm", b"optional_autotune_algorithm"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_cpu_budget: _TypeAlias = _typing.Literal["cpu_budget"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_cpu_budget: _TypeAlias = _typing.Literal["cpu_budget"]
     _WhichOneofArgType_optional_cpu_budget: _TypeAlias = _typing.Literal[
         "optional_cpu_budget", b"optional_cpu_budget"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_enabled: _TypeAlias = _typing.Literal["enabled"]  # noqa: Y015
-    _WhichOneofArgType_optional_enabled: _TypeAlias = _typing.Literal["optional_enabled", b"optional_enabled"]  # noqa: Y015
-    _WhichOneofReturnType_optional_initial_parallelism: _TypeAlias = _typing.Literal["initial_parallelism"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_enabled: _TypeAlias = _typing.Literal["enabled"]
+    _WhichOneofArgType_optional_enabled: _TypeAlias = _typing.Literal["optional_enabled", b"optional_enabled"]
+    _WhichOneofReturnType_optional_initial_parallelism: _TypeAlias = _typing.Literal["initial_parallelism"]
     _WhichOneofArgType_optional_initial_parallelism: _TypeAlias = _typing.Literal[
         "optional_initial_parallelism", b"optional_initial_parallelism"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_min_parallelism: _TypeAlias = _typing.Literal["min_parallelism"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_min_parallelism: _TypeAlias = _typing.Literal["min_parallelism"]
     _WhichOneofArgType_optional_min_parallelism: _TypeAlias = _typing.Literal[
         "optional_min_parallelism", b"optional_min_parallelism"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_ram_budget: _TypeAlias = _typing.Literal["ram_budget"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_ram_budget: _TypeAlias = _typing.Literal["ram_budget"]
     _WhichOneofArgType_optional_ram_budget: _TypeAlias = _typing.Literal[
         "optional_ram_budget", b"optional_ram_budget"
-    ]  # noqa: Y015
+    ]
 
     @_typing.overload
     def WhichOneof(
@@ -218,7 +218,7 @@ class AutotuneOptions(_message.Message):
         self, oneof_group: _WhichOneofArgType_optional_ram_budget
     ) -> _WhichOneofReturnType_optional_ram_budget | None: ...
 
-Global___AutotuneOptions: _TypeAlias = AutotuneOptions  # noqa: Y015
+Global___AutotuneOptions: _TypeAlias = AutotuneOptions
 
 @_typing.final
 class CardinalityOptions(_message.Message):
@@ -228,7 +228,7 @@ class CardinalityOptions(_message.Message):
 
     class _ComputeLevel:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ComputeLevelEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[CardinalityOptions._ComputeLevel.ValueType], _builtins.type
@@ -264,13 +264,13 @@ class CardinalityOptions(_message.Message):
     COMPUTE_LEVEL_FIELD_NUMBER: _builtins.int
     compute_level: Global___CardinalityOptions.ComputeLevel.ValueType
     def __init__(self, *, compute_level: Global___CardinalityOptions.ComputeLevel.ValueType | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["compute_level", b"compute_level"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["compute_level", b"compute_level"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CardinalityOptions: _TypeAlias = CardinalityOptions  # noqa: Y015
+Global___CardinalityOptions: _TypeAlias = CardinalityOptions
 
 @_typing.final
 class DistributeOptions(_message.Message):
@@ -287,21 +287,21 @@ class DistributeOptions(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "num_devices", b"num_devices", "optional_num_devices", b"optional_num_devices"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "auto_shard_policy", b"auto_shard_policy", "num_devices", b"num_devices", "optional_num_devices", b"optional_num_devices"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_optional_num_devices: _TypeAlias = _typing.Literal["num_devices"]  # noqa: Y015
+    _WhichOneofReturnType_optional_num_devices: _TypeAlias = _typing.Literal["num_devices"]
     _WhichOneofArgType_optional_num_devices: _TypeAlias = _typing.Literal[
         "optional_num_devices", b"optional_num_devices"
-    ]  # noqa: Y015
+    ]
     def WhichOneof(
         self, oneof_group: _WhichOneofArgType_optional_num_devices
     ) -> _WhichOneofReturnType_optional_num_devices | None: ...
 
-Global___DistributeOptions: _TypeAlias = DistributeOptions  # noqa: Y015
+Global___DistributeOptions: _TypeAlias = DistributeOptions
 
 @_typing.final
 class OptimizationOptions(_message.Message):
@@ -398,7 +398,7 @@ class OptimizationOptions(_message.Message):
         b"seq_interleave_prefetch",
         "shuffle_and_repeat_fusion",
         b"shuffle_and_repeat_fusion",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "apply_default_optimizations",
@@ -449,60 +449,60 @@ class OptimizationOptions(_message.Message):
         b"seq_interleave_prefetch",
         "shuffle_and_repeat_fusion",
         b"shuffle_and_repeat_fusion",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_optional_apply_default_optimizations: _TypeAlias = _typing.Literal[
         "apply_default_optimizations"
-    ]  # noqa: Y015
+    ]
     _WhichOneofArgType_optional_apply_default_optimizations: _TypeAlias = _typing.Literal[
         "optional_apply_default_optimizations", b"optional_apply_default_optimizations"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_filter_fusion: _TypeAlias = _typing.Literal["filter_fusion"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_filter_fusion: _TypeAlias = _typing.Literal["filter_fusion"]
     _WhichOneofArgType_optional_filter_fusion: _TypeAlias = _typing.Literal[
         "optional_filter_fusion", b"optional_filter_fusion"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_filter_parallelization: _TypeAlias = _typing.Literal["filter_parallelization"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_filter_parallelization: _TypeAlias = _typing.Literal["filter_parallelization"]
     _WhichOneofArgType_optional_filter_parallelization: _TypeAlias = _typing.Literal[
         "optional_filter_parallelization", b"optional_filter_parallelization"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_inject_prefetch: _TypeAlias = _typing.Literal["inject_prefetch"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_inject_prefetch: _TypeAlias = _typing.Literal["inject_prefetch"]
     _WhichOneofArgType_optional_inject_prefetch: _TypeAlias = _typing.Literal[
         "optional_inject_prefetch", b"optional_inject_prefetch"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_map_and_batch_fusion: _TypeAlias = _typing.Literal["map_and_batch_fusion"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_map_and_batch_fusion: _TypeAlias = _typing.Literal["map_and_batch_fusion"]
     _WhichOneofArgType_optional_map_and_batch_fusion: _TypeAlias = _typing.Literal[
         "optional_map_and_batch_fusion", b"optional_map_and_batch_fusion"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_map_and_filter_fusion: _TypeAlias = _typing.Literal["map_and_filter_fusion"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_map_and_filter_fusion: _TypeAlias = _typing.Literal["map_and_filter_fusion"]
     _WhichOneofArgType_optional_map_and_filter_fusion: _TypeAlias = _typing.Literal[
         "optional_map_and_filter_fusion", b"optional_map_and_filter_fusion"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_map_fusion: _TypeAlias = _typing.Literal["map_fusion"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_map_fusion: _TypeAlias = _typing.Literal["map_fusion"]
     _WhichOneofArgType_optional_map_fusion: _TypeAlias = _typing.Literal[
         "optional_map_fusion", b"optional_map_fusion"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_map_parallelization: _TypeAlias = _typing.Literal["map_parallelization"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_map_parallelization: _TypeAlias = _typing.Literal["map_parallelization"]
     _WhichOneofArgType_optional_map_parallelization: _TypeAlias = _typing.Literal[
         "optional_map_parallelization", b"optional_map_parallelization"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_noop_elimination: _TypeAlias = _typing.Literal["noop_elimination"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_noop_elimination: _TypeAlias = _typing.Literal["noop_elimination"]
     _WhichOneofArgType_optional_noop_elimination: _TypeAlias = _typing.Literal[
         "optional_noop_elimination", b"optional_noop_elimination"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_parallel_batch: _TypeAlias = _typing.Literal["parallel_batch"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_parallel_batch: _TypeAlias = _typing.Literal["parallel_batch"]
     _WhichOneofArgType_optional_parallel_batch: _TypeAlias = _typing.Literal[
         "optional_parallel_batch", b"optional_parallel_batch"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_seq_interleave_prefetch: _TypeAlias = _typing.Literal["seq_interleave_prefetch"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_seq_interleave_prefetch: _TypeAlias = _typing.Literal["seq_interleave_prefetch"]
     _WhichOneofArgType_optional_seq_interleave_prefetch: _TypeAlias = _typing.Literal[
         "optional_seq_interleave_prefetch", b"optional_seq_interleave_prefetch"
-    ]  # noqa: Y015
+    ]
     _WhichOneofReturnType_optional_shuffle_and_repeat_fusion: _TypeAlias = _typing.Literal[
         "shuffle_and_repeat_fusion"
-    ]  # noqa: Y015
+    ]
     _WhichOneofArgType_optional_shuffle_and_repeat_fusion: _TypeAlias = _typing.Literal[
         "optional_shuffle_and_repeat_fusion", b"optional_shuffle_and_repeat_fusion"
-    ]  # noqa: Y015
+    ]
 
     @_typing.overload
     def WhichOneof(
@@ -553,7 +553,7 @@ class OptimizationOptions(_message.Message):
         self, oneof_group: _WhichOneofArgType_optional_shuffle_and_repeat_fusion
     ) -> _WhichOneofReturnType_optional_shuffle_and_repeat_fusion | None: ...
 
-Global___OptimizationOptions: _TypeAlias = OptimizationOptions  # noqa: Y015
+Global___OptimizationOptions: _TypeAlias = OptimizationOptions
 
 @_typing.final
 class ServiceOptions(_message.Message):
@@ -564,15 +564,15 @@ class ServiceOptions(_message.Message):
     PINNED_FIELD_NUMBER: _builtins.int
     pinned: _builtins.bool
     def __init__(self, *, pinned: _builtins.bool | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["optional_pinned", b"optional_pinned", "pinned", b"pinned"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["optional_pinned", b"optional_pinned", "pinned", b"pinned"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["optional_pinned", b"optional_pinned", "pinned", b"pinned"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["optional_pinned", b"optional_pinned", "pinned", b"pinned"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_optional_pinned: _TypeAlias = _typing.Literal["pinned"]  # noqa: Y015
-    _WhichOneofArgType_optional_pinned: _TypeAlias = _typing.Literal["optional_pinned", b"optional_pinned"]  # noqa: Y015
+    _WhichOneofReturnType_optional_pinned: _TypeAlias = _typing.Literal["pinned"]
+    _WhichOneofArgType_optional_pinned: _TypeAlias = _typing.Literal["optional_pinned", b"optional_pinned"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_optional_pinned) -> _WhichOneofReturnType_optional_pinned | None: ...
 
-Global___ServiceOptions: _TypeAlias = ServiceOptions  # noqa: Y015
+Global___ServiceOptions: _TypeAlias = ServiceOptions
 
 @_typing.final
 class ThreadingOptions(_message.Message):
@@ -596,7 +596,7 @@ class ThreadingOptions(_message.Message):
         b"optional_private_threadpool_size",
         "private_threadpool_size",
         b"private_threadpool_size",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "max_intra_op_parallelism",
@@ -607,18 +607,18 @@ class ThreadingOptions(_message.Message):
         b"optional_private_threadpool_size",
         "private_threadpool_size",
         b"private_threadpool_size",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_optional_max_intra_op_parallelism: _TypeAlias = _typing.Literal[
         "max_intra_op_parallelism"
-    ]  # noqa: Y015
+    ]
     _WhichOneofArgType_optional_max_intra_op_parallelism: _TypeAlias = _typing.Literal[
         "optional_max_intra_op_parallelism", b"optional_max_intra_op_parallelism"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_private_threadpool_size: _TypeAlias = _typing.Literal["private_threadpool_size"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_private_threadpool_size: _TypeAlias = _typing.Literal["private_threadpool_size"]
     _WhichOneofArgType_optional_private_threadpool_size: _TypeAlias = _typing.Literal[
         "optional_private_threadpool_size", b"optional_private_threadpool_size"
-    ]  # noqa: Y015
+    ]
 
     @_typing.overload
     def WhichOneof(
@@ -629,7 +629,7 @@ class ThreadingOptions(_message.Message):
         self, oneof_group: _WhichOneofArgType_optional_private_threadpool_size
     ) -> _WhichOneofReturnType_optional_private_threadpool_size | None: ...
 
-Global___ThreadingOptions: _TypeAlias = ThreadingOptions  # noqa: Y015
+Global___ThreadingOptions: _TypeAlias = ThreadingOptions
 
 @_typing.final
 class Options(_message.Message):
@@ -734,7 +734,7 @@ class Options(_message.Message):
         b"threading_options",
         "warm_start",
         b"warm_start",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "autotune_options",
@@ -773,30 +773,30 @@ class Options(_message.Message):
         b"threading_options",
         "warm_start",
         b"warm_start",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_optional_dataset_name: _TypeAlias = _typing.Literal["dataset_name"]  # noqa: Y015
+    _WhichOneofReturnType_optional_dataset_name: _TypeAlias = _typing.Literal["dataset_name"]
     _WhichOneofArgType_optional_dataset_name: _TypeAlias = _typing.Literal[
         "optional_dataset_name", b"optional_dataset_name"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_deterministic: _TypeAlias = _typing.Literal["deterministic"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_deterministic: _TypeAlias = _typing.Literal["deterministic"]
     _WhichOneofArgType_optional_deterministic: _TypeAlias = _typing.Literal[
         "optional_deterministic", b"optional_deterministic"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_external_state_policy: _TypeAlias = _typing.Literal["external_state_policy"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_external_state_policy: _TypeAlias = _typing.Literal["external_state_policy"]
     _WhichOneofArgType_optional_external_state_policy: _TypeAlias = _typing.Literal[
         "optional_external_state_policy", b"optional_external_state_policy"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_slack: _TypeAlias = _typing.Literal["slack"]  # noqa: Y015
-    _WhichOneofArgType_optional_slack: _TypeAlias = _typing.Literal["optional_slack", b"optional_slack"]  # noqa: Y015
-    _WhichOneofReturnType_optional_symbolic_checkpoint: _TypeAlias = _typing.Literal["symbolic_checkpoint"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_slack: _TypeAlias = _typing.Literal["slack"]
+    _WhichOneofArgType_optional_slack: _TypeAlias = _typing.Literal["optional_slack", b"optional_slack"]
+    _WhichOneofReturnType_optional_symbolic_checkpoint: _TypeAlias = _typing.Literal["symbolic_checkpoint"]
     _WhichOneofArgType_optional_symbolic_checkpoint: _TypeAlias = _typing.Literal[
         "optional_symbolic_checkpoint", b"optional_symbolic_checkpoint"
-    ]  # noqa: Y015
-    _WhichOneofReturnType_optional_warm_start: _TypeAlias = _typing.Literal["warm_start"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType_optional_warm_start: _TypeAlias = _typing.Literal["warm_start"]
     _WhichOneofArgType_optional_warm_start: _TypeAlias = _typing.Literal[
         "optional_warm_start", b"optional_warm_start"
-    ]  # noqa: Y015
+    ]
 
     @_typing.overload
     def WhichOneof(
@@ -821,4 +821,4 @@ class Options(_message.Message):
         self, oneof_group: _WhichOneofArgType_optional_warm_start
     ) -> _WhichOneofReturnType_optional_warm_start | None: ...
 
-Global___Options: _TypeAlias = Options  # noqa: Y015
+Global___Options: _TypeAlias = Options

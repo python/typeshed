@@ -21,7 +21,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _VariableSynchronization:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _VariableSynchronizationEnumTypeWrapper(
     _enum_type_wrapper._EnumTypeWrapper[_VariableSynchronization.ValueType], _builtins.type
@@ -67,11 +67,11 @@ VARIABLE_SYNCHRONIZATION_ON_READ: VariableSynchronization.ValueType  # 3
 when it is read (eg. when checkpointing or when evaluating an op that uses
 the variable).
 """
-Global___VariableSynchronization: _TypeAlias = VariableSynchronization  # noqa: Y015
+Global___VariableSynchronization: _TypeAlias = VariableSynchronization
 
 class _VariableAggregation:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _VariableAggregationEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_VariableAggregation.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -109,7 +109,7 @@ VARIABLE_AGGREGATION_ONLY_FIRST_REPLICA: VariableAggregation.ValueType  # 3
 update, but we only want to perform the update once. Used, e.g., for the
 global step counter.
 """
-Global___VariableAggregation: _TypeAlias = VariableAggregation  # noqa: Y015
+Global___VariableAggregation: _TypeAlias = VariableAggregation
 
 @_typing.final
 class VariableDef(_message.Message):
@@ -159,7 +159,7 @@ class VariableDef(_message.Message):
         synchronization: Global___VariableSynchronization.ValueType | None = ...,
         aggregation: Global___VariableAggregation.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["save_slice_info_def", b"save_slice_info_def"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["save_slice_info_def", b"save_slice_info_def"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "aggregation",
@@ -180,11 +180,11 @@ class VariableDef(_message.Message):
         b"trainable",
         "variable_name",
         b"variable_name",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___VariableDef: _TypeAlias = VariableDef  # noqa: Y015
+Global___VariableDef: _TypeAlias = VariableDef
 
 @_typing.final
 class SaveSliceInfoDef(_message.Message):
@@ -216,12 +216,12 @@ class SaveSliceInfoDef(_message.Message):
         var_offset: _abc.Iterable[_builtins.int] | None = ...,
         var_shape: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "full_name", b"full_name", "full_shape", b"full_shape", "var_offset", b"var_offset", "var_shape", b"var_shape"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SaveSliceInfoDef: _TypeAlias = SaveSliceInfoDef  # noqa: Y015
+Global___SaveSliceInfoDef: _TypeAlias = SaveSliceInfoDef

@@ -65,9 +65,9 @@ class MetaGraphDef(_message.Message):
             key: _builtins.str
             value: _builtins.str
             def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _Never
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-            _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+            _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -137,7 +137,7 @@ class MetaGraphDef(_message.Message):
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _typing.Literal[
             "any_info", b"any_info", "stripped_op_list", b"stripped_op_list"
-        ]  # noqa: Y015
+        ]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "any_info",
@@ -156,7 +156,7 @@ class MetaGraphDef(_message.Message):
             b"tensorflow_git_version",
             "tensorflow_version",
             b"tensorflow_version",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -170,9 +170,9 @@ class MetaGraphDef(_message.Message):
         @_builtins.property
         def value(self) -> Global___CollectionDef: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___CollectionDef | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -186,9 +186,9 @@ class MetaGraphDef(_message.Message):
         @_builtins.property
         def value(self) -> Global___SignatureDef: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___SignatureDef | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -249,7 +249,7 @@ class MetaGraphDef(_message.Message):
         b"object_graph_def",
         "saver_def",
         b"saver_def",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "asset_file_def",
@@ -266,11 +266,11 @@ class MetaGraphDef(_message.Message):
         b"saver_def",
         "signature_def",
         b"signature_def",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MetaGraphDef: _TypeAlias = MetaGraphDef  # noqa: Y015
+Global___MetaGraphDef: _TypeAlias = MetaGraphDef
 
 @_typing.final
 class CollectionDef(_message.Message):
@@ -360,9 +360,9 @@ class CollectionDef(_message.Message):
         @_builtins.property
         def value(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
         def __init__(self, *, value: _abc.Iterable[_builtins.str] | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -389,9 +389,9 @@ class CollectionDef(_message.Message):
         @_builtins.property
         def value(self) -> _containers.RepeatedScalarFieldContainer[_builtins.bytes]: ...
         def __init__(self, *, value: _abc.Iterable[_builtins.bytes] | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -405,9 +405,9 @@ class CollectionDef(_message.Message):
         @_builtins.property
         def value(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
         def __init__(self, *, value: _abc.Iterable[_builtins.int] | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -421,9 +421,9 @@ class CollectionDef(_message.Message):
         @_builtins.property
         def value(self) -> _containers.RepeatedScalarFieldContainer[_builtins.float]: ...
         def __init__(self, *, value: _abc.Iterable[_builtins.float] | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -437,9 +437,9 @@ class CollectionDef(_message.Message):
         @_builtins.property
         def value(self) -> _containers.RepeatedCompositeFieldContainer[_any_pb2.Any]: ...
         def __init__(self, *, value: _abc.Iterable[_any_pb2.Any] | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -480,7 +480,7 @@ class CollectionDef(_message.Message):
         b"kind",
         "node_list",
         b"node_list",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "any_list",
@@ -495,15 +495,15 @@ class CollectionDef(_message.Message):
         b"kind",
         "node_list",
         b"node_list",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal[
         "node_list", "bytes_list", "int64_list", "float_list", "any_list"
-    ]  # noqa: Y015
-    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]  # noqa: Y015
+    ]
+    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_kind) -> _WhichOneofReturnType_kind | None: ...
 
-Global___CollectionDef: _TypeAlias = CollectionDef  # noqa: Y015
+Global___CollectionDef: _TypeAlias = CollectionDef
 
 @_typing.final
 class TensorInfo(_message.Message):
@@ -539,7 +539,7 @@ class TensorInfo(_message.Message):
             indices_tensor_name: _builtins.str | None = ...,
             dense_shape_tensor_name: _builtins.str | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "dense_shape_tensor_name",
@@ -548,7 +548,7 @@ class TensorInfo(_message.Message):
             b"indices_tensor_name",
             "values_tensor_name",
             b"values_tensor_name",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -574,9 +574,9 @@ class TensorInfo(_message.Message):
             type_spec: _struct_pb2.TypeSpecProto | None = ...,
             components: _abc.Iterable[Global___TensorInfo] | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["type_spec", b"type_spec"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["type_spec", b"type_spec"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["components", b"components", "type_spec", b"type_spec"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["components", b"components", "type_spec", b"type_spec"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -627,7 +627,7 @@ class TensorInfo(_message.Message):
         b"name",
         "tensor_shape",
         b"tensor_shape",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "composite_tensor",
@@ -642,13 +642,13 @@ class TensorInfo(_message.Message):
         b"name",
         "tensor_shape",
         b"tensor_shape",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_encoding: _TypeAlias = _typing.Literal["name", "coo_sparse", "composite_tensor"]  # noqa: Y015
-    _WhichOneofArgType_encoding: _TypeAlias = _typing.Literal["encoding", b"encoding"]  # noqa: Y015
+    _WhichOneofReturnType_encoding: _TypeAlias = _typing.Literal["name", "coo_sparse", "composite_tensor"]
+    _WhichOneofArgType_encoding: _TypeAlias = _typing.Literal["encoding", b"encoding"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_encoding) -> _WhichOneofReturnType_encoding | None: ...
 
-Global___TensorInfo: _TypeAlias = TensorInfo  # noqa: Y015
+Global___TensorInfo: _TypeAlias = TensorInfo
 
 @_typing.final
 class SignatureDef(_message.Message):
@@ -668,9 +668,9 @@ class SignatureDef(_message.Message):
         @_builtins.property
         def value(self) -> Global___TensorInfo: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___TensorInfo | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -684,9 +684,9 @@ class SignatureDef(_message.Message):
         @_builtins.property
         def value(self) -> Global___TensorInfo: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___TensorInfo | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -700,9 +700,9 @@ class SignatureDef(_message.Message):
         @_builtins.property
         def value(self) -> _tensor_pb2.TensorProto: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: _tensor_pb2.TensorProto | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -739,15 +739,15 @@ class SignatureDef(_message.Message):
         method_name: _builtins.str | None = ...,
         defaults: _abc.Mapping[_builtins.str, _tensor_pb2.TensorProto] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "defaults", b"defaults", "inputs", b"inputs", "method_name", b"method_name", "outputs", b"outputs"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SignatureDef: _TypeAlias = SignatureDef  # noqa: Y015
+Global___SignatureDef: _TypeAlias = SignatureDef
 
 @_typing.final
 class AssetFileDef(_message.Message):
@@ -769,10 +769,10 @@ class AssetFileDef(_message.Message):
         """The tensor to bind the asset filename to."""
 
     def __init__(self, *, tensor_info: Global___TensorInfo | None = ..., filename: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_info", b"tensor_info"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_info", b"tensor_info"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["filename", b"filename", "tensor_info", b"tensor_info"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["filename", b"filename", "tensor_info", b"tensor_info"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AssetFileDef: _TypeAlias = AssetFileDef  # noqa: Y015
+Global___AssetFileDef: _TypeAlias = AssetFileDef

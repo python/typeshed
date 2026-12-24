@@ -46,9 +46,9 @@ class DeviceProperties(_message.Message):
         key: _builtins.str
         value: _builtins.str
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -114,7 +114,7 @@ class DeviceProperties(_message.Message):
         memory_size: _builtins.int | None = ...,
         bandwidth: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bandwidth",
@@ -143,11 +143,11 @@ class DeviceProperties(_message.Message):
         b"type",
         "vendor",
         b"vendor",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DeviceProperties: _TypeAlias = DeviceProperties  # noqa: Y015
+Global___DeviceProperties: _TypeAlias = DeviceProperties
 
 @_typing.final
 class NamedDevice(_message.Message):
@@ -159,10 +159,10 @@ class NamedDevice(_message.Message):
     @_builtins.property
     def properties(self) -> Global___DeviceProperties: ...
     def __init__(self, *, name: _builtins.str | None = ..., properties: Global___DeviceProperties | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["properties", b"properties"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["properties", b"properties"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "properties", b"properties"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "properties", b"properties"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___NamedDevice: _TypeAlias = NamedDevice  # noqa: Y015
+Global___NamedDevice: _TypeAlias = NamedDevice

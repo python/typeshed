@@ -46,7 +46,7 @@ class ApiDef(_message.Message):
 
     class _Visibility:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _VisibilityEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[ApiDef._Visibility.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -116,11 +116,11 @@ class ApiDef(_message.Message):
             deprecated: _builtins.bool | None = ...,
             deprecation_version: _builtins.int | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "deprecated", b"deprecated", "deprecation_version", b"deprecation_version", "name", b"name"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -149,11 +149,11 @@ class ApiDef(_message.Message):
             rename_to: _builtins.str | None = ...,
             description: _builtins.str | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "description", b"description", "name", b"name", "rename_to", b"rename_to"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -196,11 +196,11 @@ class ApiDef(_message.Message):
             default_value: _attr_value_pb2.AttrValue | None = ...,
             description: _builtins.str | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["default_value", b"default_value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["default_value", b"default_value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "default_value", b"default_value", "description", b"description", "name", b"name", "rename_to", b"rename_to"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -271,7 +271,7 @@ class ApiDef(_message.Message):
         description_prefix: _builtins.str | None = ...,
         description_suffix: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "arg_order",
@@ -300,11 +300,11 @@ class ApiDef(_message.Message):
         b"summary",
         "visibility",
         b"visibility",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ApiDef: _TypeAlias = ApiDef  # noqa: Y015
+Global___ApiDef: _TypeAlias = ApiDef
 
 @_typing.final
 class ApiDefs(_message.Message):
@@ -314,10 +314,10 @@ class ApiDefs(_message.Message):
     @_builtins.property
     def op(self) -> _containers.RepeatedCompositeFieldContainer[Global___ApiDef]: ...
     def __init__(self, *, op: _abc.Iterable[Global___ApiDef] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["op", b"op"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["op", b"op"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ApiDefs: _TypeAlias = ApiDefs  # noqa: Y015
+Global___ApiDefs: _TypeAlias = ApiDefs

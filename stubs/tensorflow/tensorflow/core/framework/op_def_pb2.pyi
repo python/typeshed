@@ -110,7 +110,7 @@ class OpDef(_message.Message):
             is_ref: _builtins.bool | None = ...,
             experimental_full_type: _full_type_pb2.FullTypeDef | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["experimental_full_type", b"experimental_full_type"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["experimental_full_type", b"experimental_full_type"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "description",
@@ -131,7 +131,7 @@ class OpDef(_message.Message):
             b"type_attr",
             "type_list_attr",
             b"type_list_attr",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -200,7 +200,7 @@ class OpDef(_message.Message):
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _typing.Literal[
             "allowed_values", b"allowed_values", "default_value", b"default_value"
-        ]  # noqa: Y015
+        ]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "allowed_values",
@@ -217,7 +217,7 @@ class OpDef(_message.Message):
             b"name",
             "type",
             b"type",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -328,7 +328,7 @@ class OpDef(_message.Message):
         allows_uninitialized_input: _builtins.bool | None = ...,
         is_distributed_communication: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["deprecation", b"deprecation"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["deprecation", b"deprecation"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allows_uninitialized_input",
@@ -357,11 +357,11 @@ class OpDef(_message.Message):
         b"output_arg",
         "summary",
         b"summary",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OpDef: _TypeAlias = OpDef  # noqa: Y015
+Global___OpDef: _TypeAlias = OpDef
 
 @_typing.final
 class OpDeprecation(_message.Message):
@@ -376,13 +376,13 @@ class OpDeprecation(_message.Message):
     explanation: _builtins.str
     """Explanation of why it was deprecated and what to use instead."""
     def __init__(self, *, version: _builtins.int | None = ..., explanation: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["explanation", b"explanation", "version", b"version"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["explanation", b"explanation", "version", b"version"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OpDeprecation: _TypeAlias = OpDeprecation  # noqa: Y015
+Global___OpDeprecation: _TypeAlias = OpDeprecation
 
 @_typing.final
 class OpList(_message.Message):
@@ -394,10 +394,10 @@ class OpList(_message.Message):
     @_builtins.property
     def op(self) -> _containers.RepeatedCompositeFieldContainer[Global___OpDef]: ...
     def __init__(self, *, op: _abc.Iterable[Global___OpDef] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["op", b"op"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["op", b"op"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OpList: _TypeAlias = OpList  # noqa: Y015
+Global___OpList: _TypeAlias = OpList

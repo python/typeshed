@@ -26,7 +26,7 @@ class VerifierConfig(_message.Message):
 
     class _Toggle:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ToggleEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[VerifierConfig._Toggle.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -53,12 +53,12 @@ class VerifierConfig(_message.Message):
         verification_timeout_in_ms: _builtins.int | None = ...,
         structure_verifier: Global___VerifierConfig.Toggle.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "structure_verifier", b"structure_verifier", "verification_timeout_in_ms", b"verification_timeout_in_ms"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___VerifierConfig: _TypeAlias = VerifierConfig  # noqa: Y015
+Global___VerifierConfig: _TypeAlias = VerifierConfig

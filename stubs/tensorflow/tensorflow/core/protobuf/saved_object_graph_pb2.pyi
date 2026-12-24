@@ -51,9 +51,9 @@ class SavedObjectGraph(_message.Message):
         @_builtins.property
         def value(self) -> Global___SavedConcreteFunction: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___SavedConcreteFunction | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -79,13 +79,13 @@ class SavedObjectGraph(_message.Message):
         nodes: _abc.Iterable[Global___SavedObject] | None = ...,
         concrete_functions: _abc.Mapping[_builtins.str, Global___SavedConcreteFunction] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["concrete_functions", b"concrete_functions", "nodes", b"nodes"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["concrete_functions", b"concrete_functions", "nodes", b"nodes"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedObjectGraph: _TypeAlias = SavedObjectGraph  # noqa: Y015
+Global___SavedObjectGraph: _TypeAlias = SavedObjectGraph
 
 @_typing.final
 class SavedObject(_message.Message):
@@ -101,9 +101,9 @@ class SavedObject(_message.Message):
         @_builtins.property
         def value(self) -> Global___SaveableObject: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___SaveableObject | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -256,7 +256,7 @@ class SavedObject(_message.Message):
         b"user_object",
         "variable",
         b"variable",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "asset",
@@ -291,15 +291,15 @@ class SavedObject(_message.Message):
         b"user_object",
         "variable",
         b"variable",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal[
         "user_object", "asset", "function", "variable", "bare_concrete_function", "constant", "resource", "captured_tensor"
-    ]  # noqa: Y015
-    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]  # noqa: Y015
+    ]
+    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_kind) -> _WhichOneofReturnType_kind | None: ...
 
-Global___SavedObject: _TypeAlias = SavedObject  # noqa: Y015
+Global___SavedObject: _TypeAlias = SavedObject
 
 @_typing.final
 class SavedUserObject(_message.Message):
@@ -349,15 +349,15 @@ class SavedUserObject(_message.Message):
         version: _versions_pb2.VersionDef | None = ...,
         metadata: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["version", b"version"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["version", b"version"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "identifier", b"identifier", "metadata", b"metadata", "version", b"version"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedUserObject: _TypeAlias = SavedUserObject  # noqa: Y015
+Global___SavedUserObject: _TypeAlias = SavedUserObject
 
 @_typing.final
 class SavedAsset(_message.Message):
@@ -378,13 +378,13 @@ class SavedAsset(_message.Message):
     `AssetFileDef.tensor_info`, MUST be ignored.
     """
     def __init__(self, *, asset_file_def_index: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["asset_file_def_index", b"asset_file_def_index"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["asset_file_def_index", b"asset_file_def_index"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedAsset: _TypeAlias = SavedAsset  # noqa: Y015
+Global___SavedAsset: _TypeAlias = SavedAsset
 
 @_typing.final
 class SavedFunction(_message.Message):
@@ -401,15 +401,15 @@ class SavedFunction(_message.Message):
     def __init__(
         self, *, concrete_functions: _abc.Iterable[_builtins.str] | None = ..., function_spec: Global___FunctionSpec | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["function_spec", b"function_spec"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["function_spec", b"function_spec"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "concrete_functions", b"concrete_functions", "function_spec", b"function_spec"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedFunction: _TypeAlias = SavedFunction  # noqa: Y015
+Global___SavedFunction: _TypeAlias = SavedFunction
 
 @_typing.final
 class CapturedTensor(_message.Message):
@@ -422,13 +422,13 @@ class CapturedTensor(_message.Message):
     concrete_function: _builtins.str
     """Name of concrete function which contains the computed graph tensor."""
     def __init__(self, *, name: _builtins.str | None = ..., concrete_function: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["concrete_function", b"concrete_function", "name", b"name"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["concrete_function", b"concrete_function", "name", b"name"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CapturedTensor: _TypeAlias = CapturedTensor  # noqa: Y015
+Global___CapturedTensor: _TypeAlias = CapturedTensor
 
 @_typing.final
 class SavedConcreteFunction(_message.Message):
@@ -465,7 +465,7 @@ class SavedConcreteFunction(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "canonicalized_input_signature", b"canonicalized_input_signature", "output_signature", b"output_signature"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bound_inputs",
@@ -474,11 +474,11 @@ class SavedConcreteFunction(_message.Message):
         b"canonicalized_input_signature",
         "output_signature",
         b"output_signature",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedConcreteFunction: _TypeAlias = SavedConcreteFunction  # noqa: Y015
+Global___SavedConcreteFunction: _TypeAlias = SavedConcreteFunction
 
 @_typing.final
 class SavedBareConcreteFunction(_message.Message):
@@ -514,7 +514,7 @@ class SavedBareConcreteFunction(_message.Message):
         allowed_positional_arguments: _builtins.int | None = ...,
         function_spec: Global___FunctionSpec | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["function_spec", b"function_spec"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["function_spec", b"function_spec"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allowed_positional_arguments",
@@ -525,11 +525,11 @@ class SavedBareConcreteFunction(_message.Message):
         b"concrete_function_name",
         "function_spec",
         b"function_spec",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedBareConcreteFunction: _TypeAlias = SavedBareConcreteFunction  # noqa: Y015
+Global___SavedBareConcreteFunction: _TypeAlias = SavedBareConcreteFunction
 
 @_typing.final
 class SavedConstant(_message.Message):
@@ -539,13 +539,13 @@ class SavedConstant(_message.Message):
     operation: _builtins.str
     """An Operation name for a ConstantOp in this SavedObjectGraph's MetaGraph."""
     def __init__(self, *, operation: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["operation", b"operation"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["operation", b"operation"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedConstant: _TypeAlias = SavedConstant  # noqa: Y015
+Global___SavedConstant: _TypeAlias = SavedConstant
 
 @_typing.final
 class SavedVariable(_message.Message):
@@ -593,7 +593,7 @@ class SavedVariable(_message.Message):
         device: _builtins.str | None = ...,
         experimental_distributed_variable_components: _abc.Iterable[Global___SavedVariable] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "aggregation",
@@ -612,11 +612,11 @@ class SavedVariable(_message.Message):
         b"synchronization",
         "trainable",
         b"trainable",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedVariable: _TypeAlias = SavedVariable  # noqa: Y015
+Global___SavedVariable: _TypeAlias = SavedVariable
 
 @_typing.final
 class FunctionSpec(_message.Message):
@@ -628,7 +628,7 @@ class FunctionSpec(_message.Message):
 
     class _JitCompile:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _JitCompileEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[FunctionSpec._JitCompile.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -676,7 +676,7 @@ class FunctionSpec(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "fullargspec", b"fullargspec", "input_signature", b"input_signature"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "fullargspec",
@@ -687,11 +687,11 @@ class FunctionSpec(_message.Message):
         b"is_method",
         "jit_compile",
         b"jit_compile",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FunctionSpec: _TypeAlias = FunctionSpec  # noqa: Y015
+Global___FunctionSpec: _TypeAlias = FunctionSpec
 
 @_typing.final
 class SavedResource(_message.Message):
@@ -709,13 +709,13 @@ class SavedResource(_message.Message):
     device.
     """
     def __init__(self, *, device: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["device", b"device"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["device", b"device"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedResource: _TypeAlias = SavedResource  # noqa: Y015
+Global___SavedResource: _TypeAlias = SavedResource
 
 @_typing.final
 class SaveableObject(_message.Message):
@@ -729,12 +729,12 @@ class SaveableObject(_message.Message):
     """
     restore_function: _builtins.int
     def __init__(self, *, save_function: _builtins.int | None = ..., restore_function: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "restore_function", b"restore_function", "save_function", b"save_function"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SaveableObject: _TypeAlias = SaveableObject  # noqa: Y015
+Global___SaveableObject: _TypeAlias = SaveableObject

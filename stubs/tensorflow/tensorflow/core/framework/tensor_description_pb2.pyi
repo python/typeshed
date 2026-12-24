@@ -48,12 +48,12 @@ class TensorDescription(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "allocation_description", b"allocation_description", "shape", b"shape"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allocation_description", b"allocation_description", "dtype", b"dtype", "shape", b"shape"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TensorDescription: _TypeAlias = TensorDescription  # noqa: Y015
+Global___TensorDescription: _TypeAlias = TensorDescription

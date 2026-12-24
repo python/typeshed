@@ -40,14 +40,14 @@ class TensorSliceProto(_message.Message):
         """Start index of the slice, starting at 0."""
         length: _builtins.int
         def __init__(self, *, start: _builtins.int | None = ..., length: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["has_length_hack", b"has_length_hack", "length", b"length"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["has_length_hack", b"has_length_hack", "length", b"length"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "has_length_hack", b"has_length_hack", "length", b"length", "start", b"start"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-        _WhichOneofReturnType_has_length_hack: _TypeAlias = _typing.Literal["length"]  # noqa: Y015
-        _WhichOneofArgType_has_length_hack: _TypeAlias = _typing.Literal["has_length_hack", b"has_length_hack"]  # noqa: Y015
+        _WhichOneofReturnType_has_length_hack: _TypeAlias = _typing.Literal["length"]
+        _WhichOneofArgType_has_length_hack: _TypeAlias = _typing.Literal["has_length_hack", b"has_length_hack"]
         def WhichOneof(self, oneof_group: _WhichOneofArgType_has_length_hack) -> _WhichOneofReturnType_has_length_hack | None: ...
 
     EXTENT_FIELD_NUMBER: _builtins.int
@@ -61,10 +61,10 @@ class TensorSliceProto(_message.Message):
         """
 
     def __init__(self, *, extent: _abc.Iterable[Global___TensorSliceProto.Extent] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["extent", b"extent"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["extent", b"extent"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TensorSliceProto: _TypeAlias = TensorSliceProto  # noqa: Y015
+Global___TensorSliceProto: _TypeAlias = TensorSliceProto

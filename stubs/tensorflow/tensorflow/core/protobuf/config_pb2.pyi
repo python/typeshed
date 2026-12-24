@@ -93,11 +93,11 @@ class GPUOptions(_message.Message):
                 priority: _abc.Iterable[_builtins.int] | None = ...,
                 device_ordinal: _abc.Iterable[_builtins.int] | None = ...,
             ) -> None: ...
-            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _Never
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
             _ClearFieldArgType: _TypeAlias = _typing.Literal[
                 "device_ordinal", b"device_ordinal", "memory_limit_mb", b"memory_limit_mb", "priority", b"priority"
-            ]  # noqa: Y015
+            ]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -142,7 +142,7 @@ class GPUOptions(_message.Message):
                 merge_device_to_host_stream: _builtins.bool | None = ...,
                 merge_device_to_device_stream: _builtins.bool | None = ...,
             ) -> None: ...
-            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _Never
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
             _ClearFieldArgType: _TypeAlias = _typing.Literal[
                 "merge_device_to_device_stream",
@@ -151,7 +151,7 @@ class GPUOptions(_message.Message):
                 b"merge_device_to_host_stream",
                 "merge_host_to_device_stream",
                 b"merge_host_to_device_stream",
-            ]  # noqa: Y015
+            ]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -342,7 +342,7 @@ class GPUOptions(_message.Message):
             node_id: _builtins.int | None = ...,
             stream_merge_options: Global___GPUOptions.Experimental.StreamMergeOptions | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["stream_merge_options", b"stream_merge_options"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["stream_merge_options", b"stream_merge_options"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "collective_ring_order",
@@ -381,7 +381,7 @@ class GPUOptions(_message.Message):
             b"use_unified_memory",
             "virtual_devices",
             b"virtual_devices",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -499,7 +499,7 @@ class GPUOptions(_message.Message):
         force_gpu_compatible: _builtins.bool | None = ...,
         experimental: Global___GPUOptions.Experimental | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["experimental", b"experimental"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["experimental", b"experimental"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allocator_type",
@@ -520,11 +520,11 @@ class GPUOptions(_message.Message):
         b"polling_inactive_delay_msecs",
         "visible_device_list",
         b"visible_device_list",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GPUOptions: _TypeAlias = GPUOptions  # noqa: Y015
+Global___GPUOptions: _TypeAlias = GPUOptions
 
 @_typing.final
 class OptimizerOptions(_message.Message):
@@ -534,7 +534,7 @@ class OptimizerOptions(_message.Message):
 
     class _Level:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _LevelEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[OptimizerOptions._Level.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -561,7 +561,7 @@ class OptimizerOptions(_message.Message):
 
     class _GlobalJitLevel:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _GlobalJitLevelEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[OptimizerOptions._GlobalJitLevel.ValueType], _builtins.type
@@ -640,7 +640,7 @@ class OptimizerOptions(_message.Message):
         global_jit_level: Global___OptimizerOptions.GlobalJitLevel.ValueType | None = ...,
         cpu_global_jit: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "cpu_global_jit",
@@ -657,11 +657,11 @@ class OptimizerOptions(_message.Message):
         b"max_folded_constant_in_bytes",
         "opt_level",
         b"opt_level",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OptimizerOptions: _TypeAlias = OptimizerOptions  # noqa: Y015
+Global___OptimizerOptions: _TypeAlias = OptimizerOptions
 
 @_typing.final
 class GraphOptions(_message.Message):
@@ -734,7 +734,7 @@ class GraphOptions(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "optimizer_options", b"optimizer_options", "rewrite_options", b"rewrite_options"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "build_cost_model",
@@ -755,11 +755,11 @@ class GraphOptions(_message.Message):
         b"rewrite_options",
         "timeline_step",
         b"timeline_step",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphOptions: _TypeAlias = GraphOptions  # noqa: Y015
+Global___GraphOptions: _TypeAlias = GraphOptions
 
 @_typing.final
 class ThreadPoolOptionProto(_message.Message):
@@ -791,13 +791,13 @@ class ThreadPoolOptionProto(_message.Message):
     - threadpools created this way are never garbage collected.
     """
     def __init__(self, *, num_threads: _builtins.int | None = ..., global_name: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["global_name", b"global_name", "num_threads", b"num_threads"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["global_name", b"global_name", "num_threads", b"num_threads"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ThreadPoolOptionProto: _TypeAlias = ThreadPoolOptionProto  # noqa: Y015
+Global___ThreadPoolOptionProto: _TypeAlias = ThreadPoolOptionProto
 
 @_typing.final
 class SessionMetadata(_message.Message):
@@ -819,13 +819,13 @@ class SessionMetadata(_message.Message):
     version: _builtins.int
     """The version is optional. If set, needs to be >= 0."""
     def __init__(self, *, name: _builtins.str | None = ..., version: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "version", b"version"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "version", b"version"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SessionMetadata: _TypeAlias = SessionMetadata  # noqa: Y015
+Global___SessionMetadata: _TypeAlias = SessionMetadata
 
 @_typing.final
 class ConfigProto(_message.Message):
@@ -844,9 +844,9 @@ class ConfigProto(_message.Message):
         key: _builtins.str
         value: _builtins.int
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -861,7 +861,7 @@ class ConfigProto(_message.Message):
 
         class _MlirBridgeRollout:
             ValueType = _typing.NewType("ValueType", _builtins.int)
-            V: _TypeAlias = ValueType  # noqa: Y015
+            V: _TypeAlias = ValueType
 
         class _MlirBridgeRolloutEnumTypeWrapper(
             _enum_type_wrapper._EnumTypeWrapper[ConfigProto.Experimental._MlirBridgeRollout.ValueType], _builtins.type
@@ -1140,7 +1140,7 @@ class ConfigProto(_message.Message):
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _typing.Literal[
             "coordination_config", b"coordination_config", "session_metadata", b"session_metadata"
-        ]  # noqa: Y015
+        ]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "backend_server_port",
@@ -1207,7 +1207,7 @@ class ConfigProto(_message.Message):
             b"xla_fusion_autotuner_thresh",
             "xla_prefer_single_graph_cluster",
             b"xla_prefer_single_graph_cluster",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1394,7 +1394,7 @@ class ConfigProto(_message.Message):
         b"pluggable_device_options",
         "rpc_options",
         b"rpc_options",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allow_soft_placement",
@@ -1433,11 +1433,11 @@ class ConfigProto(_message.Message):
         b"share_cluster_devices_in_session",
         "use_per_session_threads",
         b"use_per_session_threads",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ConfigProto: _TypeAlias = ConfigProto  # noqa: Y015
+Global___ConfigProto: _TypeAlias = ConfigProto
 
 @_typing.final
 class RunOptions(_message.Message):
@@ -1447,7 +1447,7 @@ class RunOptions(_message.Message):
 
     class _TraceLevel:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _TraceLevelEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[RunOptions._TraceLevel.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -1487,9 +1487,9 @@ class RunOptions(_message.Message):
             based on the priority number. The larger number means higher priority.
             """
             def __init__(self, *, priority: _builtins.int | None = ...) -> None: ...
-            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _Never
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-            _ClearFieldArgType: _TypeAlias = _typing.Literal["priority", b"priority"]  # noqa: Y015
+            _ClearFieldArgType: _TypeAlias = _typing.Literal["priority", b"priority"]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1517,7 +1517,7 @@ class RunOptions(_message.Message):
             use_run_handler_pool: _builtins.bool | None = ...,
             run_handler_pool_options: Global___RunOptions.Experimental.RunHandlerPoolOptions | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["run_handler_pool_options", b"run_handler_pool_options"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["run_handler_pool_options", b"run_handler_pool_options"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "collective_graph_key",
@@ -1526,7 +1526,7 @@ class RunOptions(_message.Message):
             b"run_handler_pool_options",
             "use_run_handler_pool",
             b"use_run_handler_pool",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1578,7 +1578,7 @@ class RunOptions(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "debug_options", b"debug_options", "experimental", b"experimental"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "debug_options",
@@ -1595,11 +1595,11 @@ class RunOptions(_message.Message):
         b"timeout_in_ms",
         "trace_level",
         b"trace_level",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RunOptions: _TypeAlias = RunOptions  # noqa: Y015
+Global___RunOptions: _TypeAlias = RunOptions
 
 @_typing.final
 class RunMetadata(_message.Message):
@@ -1631,7 +1631,7 @@ class RunMetadata(_message.Message):
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _typing.Literal[
             "post_optimization_graph", b"post_optimization_graph", "pre_optimization_graph", b"pre_optimization_graph"
-        ]  # noqa: Y015
+        ]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "partition_graphs",
@@ -1640,7 +1640,7 @@ class RunMetadata(_message.Message):
             b"post_optimization_graph",
             "pre_optimization_graph",
             b"pre_optimization_graph",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1693,7 +1693,7 @@ class RunMetadata(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "cost_graph", b"cost_graph", "session_metadata", b"session_metadata", "step_stats", b"step_stats"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "cost_graph",
@@ -1706,11 +1706,11 @@ class RunMetadata(_message.Message):
         b"session_metadata",
         "step_stats",
         b"step_stats",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RunMetadata: _TypeAlias = RunMetadata  # noqa: Y015
+Global___RunMetadata: _TypeAlias = RunMetadata
 
 @_typing.final
 class TensorConnection(_message.Message):
@@ -1729,13 +1729,13 @@ class TensorConnection(_message.Message):
     value of the tensor named in `from_tensor`.
     """
     def __init__(self, *, from_tensor: _builtins.str | None = ..., to_tensor: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["from_tensor", b"from_tensor", "to_tensor", b"to_tensor"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["from_tensor", b"from_tensor", "to_tensor", b"to_tensor"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TensorConnection: _TypeAlias = TensorConnection  # noqa: Y015
+Global___TensorConnection: _TypeAlias = TensorConnection
 
 @_typing.final
 class CallableOptions(_message.Message):
@@ -1756,9 +1756,9 @@ class CallableOptions(_message.Message):
         key: _builtins.str
         value: _builtins.str
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1771,9 +1771,9 @@ class CallableOptions(_message.Message):
         key: _builtins.str
         value: _builtins.str
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1890,7 +1890,7 @@ class CallableOptions(_message.Message):
         fetch_devices: _abc.Mapping[_builtins.str, _builtins.str] | None = ...,
         fetch_skip_sync: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["run_options", b"run_options"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["run_options", b"run_options"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "feed",
@@ -1909,11 +1909,11 @@ class CallableOptions(_message.Message):
         b"target",
         "tensor_connection",
         b"tensor_connection",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CallableOptions: _TypeAlias = CallableOptions  # noqa: Y015
+Global___CallableOptions: _TypeAlias = CallableOptions
 
 @_typing.final
 class BatchingOptions(_message.Message):
@@ -1958,7 +1958,7 @@ class BatchingOptions(_message.Message):
         allowed_batch_sizes: _abc.Iterable[_builtins.int] | None = ...,
         max_enqueued_batches: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allowed_batch_sizes",
@@ -1971,8 +1971,8 @@ class BatchingOptions(_message.Message):
         b"max_enqueued_batches",
         "num_batch_threads",
         b"num_batch_threads",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BatchingOptions: _TypeAlias = BatchingOptions  # noqa: Y015
+Global___BatchingOptions: _TypeAlias = BatchingOptions
