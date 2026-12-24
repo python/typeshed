@@ -18,7 +18,7 @@ def maximum_flow(
     capacity: str | _CapacityFunc[_Node] = "capacity",
     flow_func: Callable[..., Incomplete] | None = None,
     **kwargs,
-) -> tuple[int | float, dict[Incomplete, Incomplete]]: ...
+) -> tuple[float | int, dict[Incomplete, Incomplete]]: ...
 @_dispatchable
 def maximum_flow_value(
     flowG: Graph[_Node],
@@ -27,7 +27,7 @@ def maximum_flow_value(
     capacity: str | _CapacityFunc[_Node] = "capacity",
     flow_func: Callable[..., Incomplete] | None = None,
     **kwargs,
-) -> int | float: ...
+) -> float | int: ...
 @_dispatchable
 def minimum_cut(
     flowG: Graph[_Node],
@@ -36,7 +36,7 @@ def minimum_cut(
     capacity: str | _CapacityFunc[_Node] = "capacity",
     flow_func: Callable[..., Incomplete] | None = None,
     **kwargs,
-) -> tuple[int | float, tuple[set[Incomplete], set[Incomplete]]]: ...
+) -> tuple[float | int, tuple[set[Incomplete], set[Incomplete]]]: ...
 @_dispatchable
 def minimum_cut_value(
     flowG: Graph[_Node],
@@ -45,4 +45,4 @@ def minimum_cut_value(
     capacity: str | _CapacityFunc[_Node] = "capacity",
     flow_func: Callable[..., Incomplete] | None = None,
     **kwargs,
-) -> int | float: ...
+) -> float | int: ...
