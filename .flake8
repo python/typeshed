@@ -4,7 +4,8 @@ select = Y
 # Ignore rules normally excluded by default
 # Also ignore Y041 (redundant (complex |) float | int), see
 # https://github.com/python/typeshed/issues/16059
-extend-ignore = Y041,Y090,Y091
+# TODO: remove Y011, Y041, when we release the new flake8-pyi
+extend-ignore = Y041,Y090,Y091, Y011
 per-file-ignores =
   # Generated protobuf files:
   # Y015: mypy-protobuf aliases TypeAlias and Literal with private names.
