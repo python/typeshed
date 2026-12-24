@@ -6,11 +6,7 @@ class OAuth1Error(Exception):
     uri: str | None
     status_code: int
     def __init__(
-        self,
-        description: str | None = None,
-        uri: str | None = None,
-        status_code: int = 400,
-        request: Request | None = None,
+        self, description: str | None = None, uri: str | None = None, status_code: int = 400, request: Request | None = None
     ) -> None: ...
     def in_uri(self, uri: str) -> str: ...
     @property
