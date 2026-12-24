@@ -1,6 +1,10 @@
 from typing_extensions import assert_type
 
 import networkx as nx
+import numpy as np
+from networkx.algorithms.approximation import density
+from networkx.algorithms.community import local
+from networkx.classes.graphviews import generic_graph_view
 from networkx.classes.reportviews import DegreeView, DiDegreeView
 
 # Test covariant dict type for `pos` in nx_latex functions
@@ -28,3 +32,13 @@ assert_type(degree_view(None), DegreeView[str])
 assert_type(degree_view(""), int | DegreeView[str])
 assert_type(degree_view([""]), DegreeView[str])
 assert_type(degree_view({""}), DegreeView[str])
+
+# Concrete Graph/DiGraph types should be accepted (regression test for #12186).
+D_str: nx.DiGraph[str] = nx.DiGraph()
+assert_type(generic_graph_view(G), nx.Graph[int])
+assert_type(nx.reverse_view(D_str), nx.DiGraph[str])
+assert_type(nx.convert_node_labels_to_integers(G_str), nx.Graph[int])
+assert_type(nx.reverse(D_str), nx.DiGraph[str])
+assert_type(nx.from_numpy_array(np.zeros((2, 2)), create_using=nx.DiGraph[int]), nx.DiGraph[int])
+density.ALGORITHMS["fista"](G, 1)
+local.ALGORITHMS["clauset"](G_str, "a", None)
