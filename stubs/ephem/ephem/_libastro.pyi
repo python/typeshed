@@ -64,8 +64,8 @@ meters_per_au: Final[float]
 moon_radius: Final[float]
 sun_radius: Final[float]
 
-@disjoint_base
-class Angle(float):  # type: ignore[type-var]
+@disjoint_base  # type: ignore[type-var]
+class Angle(float):
     def __new__(cls, *args: Unused, **kwargs: Unused) -> Never: ...
     @property
     def norm(self) -> Angle: ...

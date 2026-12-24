@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from decimal import Decimal
 from typing import Any, Literal, TypeAlias
 
@@ -129,14 +128,14 @@ class TimeInput(Input): ...
 class DateTimeLocalInput(Input): ...
 
 class NumberInput(Input):
-    step: Decimal | FloatInt | str | None
-    min: Decimal | FloatInt | str | None
-    max: Decimal | FloatInt | str | None
+    step: Decimal | float | int | str | None
+    min: Decimal | float | int | str | None
+    max: Decimal | float | int | str | None
     def __init__(
         self,
-        step: Decimal | FloatInt | str | None = None,
-        min: Decimal | FloatInt | str | None = None,
-        max: Decimal | FloatInt | str | None = None,
+        step: Decimal | float | int | str | None = None,
+        min: Decimal | float | int | str | None = None,
+        max: Decimal | float | int | str | None = None,
     ) -> None: ...
 
 class RangeInput(Input): ...

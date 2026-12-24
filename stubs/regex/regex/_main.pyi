@@ -80,6 +80,7 @@ def compile(
     flags: int = 0,
     ignore_unused: bool = False,
     cache_pattern: bool | None = None,
+    timeout: float | int | None = None,
     **kwargs: Any,
 ) -> Pattern[AnyStr]: ...
 

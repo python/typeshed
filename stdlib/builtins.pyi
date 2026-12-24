@@ -1939,6 +1939,9 @@ def len(obj: Sized, /) -> int: ...
 
 license: _sitebuiltins._Printer
 
+# Not reflected here: at class scope this is the mapping the metaclass's `__prepare__`
+# returned, and in code run by `eval()` or `exec()` it is the mapping passed in; either
+# can be a non-`dict`, even read-only. Those cases are rare, so this stays `dict` (#14584).
 def locals() -> dict[str, Any]: ...
 
 @disjoint_base

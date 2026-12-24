@@ -1,5 +1,5 @@
 import sys
-from _typeshed import FloatInt, Incomplete
+from _typeshed import Incomplete
 from typing import NamedTuple
 
 from kafka.structs import TopicPartition
@@ -71,7 +71,7 @@ class TransactionsAdminMixin:
         broker_ids=None,
         producer_id_filters=None,
         state_filters=None,
-        duration_filter_ms: FloatInt | None = None,
+        duration_filter_ms: float | int | None = None,
         transactional_id_pattern: str | None = None,
     ): ...
     def describe_transactions(self, transactional_ids): ...

@@ -1,9 +1,8 @@
-# TODO: check these entries
-authlib.jose.drafts._jwe_enc_cryptodome
-
 # Are set to `None` by default, initialized later:
 authlib.jose.drafts._jwe_algorithms.ECDH1PUAlgorithm.description
 authlib.jose.drafts._jwe_algorithms.ECDH1PUAlgorithm.name
+authlib.jose.drafts._jwe_enc_cryptodome.XC20PEncAlgorithm.description
+authlib.jose.drafts._jwe_enc_cryptodome.XC20PEncAlgorithm.name
 authlib.jose.drafts._jwe_enc_cryptography.C20PEncAlgorithm.description
 authlib.jose.drafts._jwe_enc_cryptography.C20PEncAlgorithm.name
 authlib.jose.rfc7518.jwe_algs.AESAlgorithm.description

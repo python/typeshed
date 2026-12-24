@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from collections.abc import Sequence
 from typing import Any, Final, overload
 from typing_extensions import deprecated
@@ -27,15 +26,15 @@ def _reproject(
     gcps: Sequence[GroundControlPoint] | None = None,
     rpcs: RPC | None = None,
     src_crs: CRSInput | None = None,
-    src_nodata: FloatInt | None = None,
+    src_nodata: float | int | None = None,
     dst_transform: Affine | None = None,
     dst_crs: CRSInput | None = None,
-    dst_nodata: FloatInt | None = None,
+    dst_nodata: float | int | None = None,
     dst_alpha: int = 0,
     src_alpha: int = 0,
     resampling: Resampling = ...,
     init_dest_nodata: bool = True,
-    tolerance: FloatInt = 0.125,
+    tolerance: float | int = 0.125,
     num_threads: int = 1,
     warp_mem_limit: int = 0,
     working_data_type: int = 0,
@@ -47,17 +46,17 @@ def _calculate_default_transform(
     dst_crs: CRSInput,
     width: int,
     height: int,
-    left: FloatInt | None = None,
-    bottom: FloatInt | None = None,
-    right: FloatInt | None = None,
-    top: FloatInt | None = None,
+    left: float | int | None = None,
+    bottom: float | int | None = None,
+    right: float | int | None = None,
+    top: float | int | None = None,
     gcps: Sequence[GroundControlPoint] | None = None,
     rpcs: RPC | None = None,
     src_geoloc_array: NDArray[Any] | None = None,
     **kwargs: _GDALOption,
 ) -> tuple[Affine, int, int]: ...
 def _transform_bounds(
-    src_crs: CRS, dst_crs: CRS, left: FloatInt, bottom: FloatInt, right: FloatInt, top: FloatInt, densify_pts: int
+    src_crs: CRS, dst_crs: CRS, left: float | int, bottom: float | int, right: float | int, top: float | int, densify_pts: int
 ) -> tuple[float, float, float, float]: ...
 def _suggested_proxy_vrt_doc(
     width: int,
@@ -73,9 +72,9 @@ class WarpedVRTReaderBase(DatasetReaderBase):
     src_crs: CRS
     src_transform: Affine | None
     resampling: Resampling
-    tolerance: FloatInt
-    src_nodata: FloatInt | None
-    dst_nodata: FloatInt | None
+    tolerance: float | int
+    src_nodata: float | int | None
+    dst_nodata: float | int | None
     working_dtype: DTypeLike | None
     warp_extras: dict[str, _GDALOption]
 
@@ -91,9 +90,9 @@ class WarpedVRTReaderBase(DatasetReaderBase):
         src_crs: CRSInput | None = None,
         crs: CRSInput | None = None,
         resampling: Resampling = ...,
-        tolerance: FloatInt = 0.125,
-        src_nodata: FloatInt | None = ...,
-        nodata: FloatInt | None = ...,
+        tolerance: float | int = 0.125,
+        src_nodata: float | int | None = ...,
+        nodata: float | int | None = ...,
         width: int | None = None,
         height: int | None = None,
         src_transform: Affine | None = None,
@@ -113,9 +112,9 @@ class WarpedVRTReaderBase(DatasetReaderBase):
         src_crs: CRSInput | None = None,
         crs: CRSInput | None = None,
         resampling: Resampling = ...,
-        tolerance: FloatInt = 0.125,
-        src_nodata: FloatInt | None = ...,
-        nodata: FloatInt | None = ...,
+        tolerance: float | int = 0.125,
+        src_nodata: float | int | None = ...,
+        nodata: float | int | None = ...,
         width: int | None = None,
         height: int | None = None,
         src_transform: Affine | None = None,
@@ -137,7 +136,7 @@ class WarpedVRTReaderBase(DatasetReaderBase):
         masked: bool = False,
         out_shape: ShapeND | None = None,
         resampling: Resampling = ...,
-        fill_value: FloatInt | None = None,
+        fill_value: float | int | None = None,
         out_dtype: DTypeLike | None = None,
         # Swallows the deprecated `boundless` kwarg (raises ValueError if True).
         **kwargs: bool,

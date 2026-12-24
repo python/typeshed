@@ -32,8 +32,11 @@ def check_one_sided_comparisons(lt: LessThan, ge: GreaterEqual, other: Operand) 
     operator.le(other, ge)
     operator.lt(1, other)  # type: ignore[misc]
 
+    order_ops = {"<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
+    order_ops["<"](lt, other)
+
     operators = {"<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge, "==": operator.eq, "!=": operator.ne}
-    operators["<"](lt, other)
+    operators["<"](lt, other)  # mypy: ignore[operator]
 
 
 class Overloaded:
