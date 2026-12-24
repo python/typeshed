@@ -1,5 +1,4 @@
-from _typeshed import Incomplete
-from typing import Literal, TypedDict, type_check_only
+from typing import Any, Literal, TypedDict, type_check_only
 from typing_extensions import NotRequired
 
 from gunicorn.arbiter import Arbiter
@@ -77,6 +76,59 @@ class _WorkerKillFailedReturnType(TypedDict):
     error: str
 
 @type_check_only
+class _DirtyAddSuccessReturnType(TypedDict):
+    success: Literal[True]
+    operation: Literal["add"]
+    requested: int
+    spawned: int
+    reason: NotRequired[str]
+    total_workers: int
+    target_workers: int
+
+@type_check_only
+class _DirtyRemoveSuccessReturnType(TypedDict):
+    success: Literal[True]
+    operation: Literal["remove"]
+    requested: int
+    removed: int
+    total_workers: int
+    target_workers: int
+
+@type_check_only
+class _DirtyManageFailedReturnType(TypedDict):
+    success: Literal[False]
+    error: str
+
+@type_check_only
+class _ArbiterInfo(TypedDict):
+    pid: int
+    type: Literal["arbiter"]
+    role: Literal["master"]
+
+@type_check_only
+class _DirtyArbiterInfo(TypedDict):
+    pid: int
+    type: Literal["dirty_arbiter"]
+    role: Literal["dirty master"]
+
+@type_check_only
+class _WebWorkerInfo(TypedDict):
+    pid: int
+    type: Literal["web"]
+    age: int
+    booted: bool
+    last_heartbeat: float | None
+
+@type_check_only
+class _ShowAllReturnType(TypedDict):
+    arbiter: _ArbiterInfo
+    web_workers: list[_WebWorkerInfo]
+    web_worker_count: int
+    dirty_arbiter: _DirtyArbiterInfo | None
+    dirty_workers: list[_Worker]
+    dirty_worker_count: int
+
+@type_check_only
 class _ReloadReturnType(TypedDict):
     status: Literal["reloading"]
 
@@ -98,16 +150,17 @@ class CommandHandlers:
     def __init__(self, arbiter: Arbiter) -> None: ...
     def show_workers(self) -> _ShowWorkersReturnType: ...
     def show_dirty(self) -> _ShowDirtyReturnType: ...
-    def show_config(self) -> dict[str, Incomplete]: ...
+    def show_config(self) -> dict[str, Any]: ...
     def show_stats(self) -> _ShowStatsReturnType: ...
     def show_listeners(self) -> _ShowListenersReturnType: ...
     def worker_add(self, count: int = 1) -> _WorkerAddReturnType: ...
     def worker_remove(self, count: int = 1) -> _WorkerRemovedReturnType: ...
     def worker_kill(self, pid: int) -> _WorkerKillSucessReturnType | _WorkerKillFailedReturnType: ...
-    def dirty_add(self, count: int = 1) -> dict[str, Incomplete]: ...
-    def dirty_remove(self, count: int = 1) -> dict[str, Incomplete]: ...
+    def dirty_add(self, count: int = 1) -> _DirtyAddSuccessReturnType | _DirtyManageFailedReturnType: ...
+    def dirty_remove(self, count: int = 1) -> _DirtyRemoveSuccessReturnType | _DirtyManageFailedReturnType: ...
     def reload(self) -> _ReloadReturnType: ...
     def reopen(self) -> _ReopenReturnType: ...
     def shutdown(self, mode: str = "graceful") -> _ShutdownReturnType: ...
-    def show_all(self) -> dict[str, Incomplete]: ...
+    def show_all(self) -> _ShowAllReturnType: ...
     def help(self) -> _HelpReturnType: ...
+    
