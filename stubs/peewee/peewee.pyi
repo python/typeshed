@@ -5,7 +5,7 @@ from collections.abc import Callable, Generator, Iterable, Iterator
 from datetime import date, datetime, time
 from decimal import Decimal
 from types import TracebackType
-from typing import Any, ClassVar, Final, Generic, Literal, NamedTuple, TypeAlias, TypedDict, overload, type_check_only
+from typing import Any, ClassVar, Final, Generic, Literal, NamedTuple, TypeAlias, TypedDict, overload, type_check_only, Sequence
 from typing_extensions import Self, TypeVar, Unpack
 from uuid import UUID
 
