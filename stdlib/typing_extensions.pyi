@@ -49,7 +49,7 @@ from typing import (  # noqa: Y022,Y037,Y038,Y039  # ruff: ignore[deprecated-imp
     FrozenSet as FrozenSet,
     Generic as Generic,
     List as List,
-    NoReturn as NoReturn,
+    NoReturn as NoReturn,  # noqa: Y069
     Optional as Optional,
     ParamSpecArgs as ParamSpecArgs,
     ParamSpecKwargs as ParamSpecKwargs,
