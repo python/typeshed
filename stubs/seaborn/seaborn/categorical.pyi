@@ -216,7 +216,7 @@ def pointplot(
     hue_norm: NormSpec = None,
     markers: MarkerType | list[MarkerType] | Default = ...,
     linestyles: LineStyleType | list[LineStyleType] | Default = ...,
-    dodge: bool = False,
+    dodge: bool | FloatInt = False,
     log_scale: _LogScale | None = None,
     native_scale: bool = False,
     orient: Literal["v", "h", "x", "y"] | None = None,
