@@ -57,7 +57,7 @@ class KafkaConsumer(Iterator[ConsumerRecord]):
         send_buffer_bytes: int | None = None,
         receive_message_max_bytes: int = 100_000_000,
         socket_options: Sequence[tuple[int, int, int]] = ...,
-        consumer_timeout_ms: int | float = ...,
+        consumer_timeout_ms: float | int = ...,
         security_protocol: Literal["PLAINTEXT", "SSL", "SASL_PLAINTEXT", "SASL_SSL"] = "PLAINTEXT",
         ssl_context: ssl.SSLContext | None = None,
         ssl_check_hostname: bool = True,

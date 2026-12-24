@@ -31,7 +31,7 @@ Colormap: TypeAlias = dict[int, tuple[int, int, int] | tuple[int, int, int, int]
 CRSInput: TypeAlias = str | int | dict[str, str] | CRS | _SupportsToWkt
 FileOrBytes: TypeAlias = BinaryIO | bytes
 Indexes: TypeAlias = int | Sequence[int]
-NumType: TypeAlias = int | float
+NumType: TypeAlias = float | int
 ShapeND: TypeAlias = Sequence[int]
 WindowInput: TypeAlias = Window | tuple[tuple[int, int], tuple[int, int]]
 
@@ -41,14 +41,14 @@ WindowInput: TypeAlias = Window | tuple[tuple[int, int], tuple[int, int]]
 # RPC_DEM, COORDINATE_OPERATION, …), and metadata tag values. The
 # runtime stringifies each value at the C boundary and does not
 # special-case Enum or tuple types here (use `_OpenOption` for those).
-_GDALOption: TypeAlias = str | int | float | bool | None  # noqa: Y047
+_GDALOption: TypeAlias = str | float | int | bool | None  # noqa: Y047
 
 # GDAL driver-specific open/creation option values. The runtime coerces
 # every value to a string at the C boundary; documented usage covers
 # scalars, Enum members (encoded as `.name.upper()`), and tuples of
 # scalars (joined with commas). Lists are not handled specially — pass
 # a tuple if you need a multi-value option.
-_OpenOption: TypeAlias = str | int | float | bool | Enum | tuple[str | int | float | bool, ...] | None  # noqa: Y047
+_OpenOption: TypeAlias = str | float | int | bool | Enum | tuple[str | float | int | bool, ...] | None  # noqa: Y047
 
 # Opaque OGR geometry handle (a Cython-wrapped C object). Callers only
 # pass it back to other Cython internals; the public API surfaces
