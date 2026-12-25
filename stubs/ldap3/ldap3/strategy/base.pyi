@@ -1,4 +1,6 @@
-from typing import Any
+from _typeshed import Incomplete
+
+from ..protocol.convert import _ControlSequence
 
 unix_socket_available: bool
 SESSION_TERMINATED_BY_SERVER: str
@@ -6,17 +8,17 @@ TRANSACTION_ERROR: str
 RESPONSE_COMPLETE: str
 
 class BaseStrategy:
-    connection: Any
-    sync: Any
-    no_real_dsa: Any
-    pooled: Any
-    can_stream: Any
-    referral_cache: Any
+    connection: Incomplete
+    sync: Incomplete
+    no_real_dsa: Incomplete
+    pooled: Incomplete
+    can_stream: Incomplete
+    referral_cache: Incomplete
     thread_safe: bool
     def __init__(self, ldap_connection) -> None: ...
     def open(self, reset_usage: bool = True, read_server_info: bool = True) -> None: ...
     def close(self) -> None: ...
-    def send(self, message_type, request, controls=None): ...
+    def send(self, message_type, request, controls: _ControlSequence | None = None): ...
     def get_response(self, message_id, timeout=None, get_request: bool = False): ...
     @staticmethod
     def compute_ldap_message_size(data): ...

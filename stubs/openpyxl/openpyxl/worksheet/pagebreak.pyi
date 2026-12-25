@@ -1,7 +1,8 @@
-from _typeshed import ConvertibleToInt, Incomplete, Unused
+from _typeshed import ConvertibleToInt, Unused
 from typing import ClassVar, Literal
 
 from openpyxl.descriptors.base import Bool, Integer, _ConvertibleToBool
+from openpyxl.descriptors.sequence import Sequence
 from openpyxl.descriptors.serialisable import Serialisable
 
 class Break(Serialisable):
@@ -25,10 +26,12 @@ class RowBreak(Serialisable):
     # Overwritten by properties below
     # count: Integer
     # manualBreakCount: Integer
-    brk: Incomplete
+    brk: Sequence[list[Break]]
     __elements__: ClassVar[tuple[str, ...]]
     __attrs__: ClassVar[tuple[str, ...]]
-    def __init__(self, count: Unused = None, manualBreakCount: Unused = None, brk=()) -> None: ...
+    def __init__(
+        self, count: Unused = None, manualBreakCount: Unused = None, brk: list[Break] | tuple[Break, ...] = ()
+    ) -> None: ...
     def __bool__(self) -> bool: ...
     def __len__(self) -> int: ...
     @property

@@ -2,13 +2,14 @@ import io
 import json
 import os
 from _typeshed import Incomplete, SupportsRead
-from collections.abc import Callable, Hashable
+from collections.abc import Callable, Hashable, Mapping, Sequence, Set as AbstractSet
 from typing import Any, Literal, final, overload
 from typing_extensions import Self
 
 import pandas as pd
 from numpy.typing import ArrayLike
-from pandas._typing import Axes, Dtype
+from pandas._typing import Axes, Axis, AxisIndex, Dtype, IndexKeyFunc, Level, NaPosition, Scalar, SequenceNotStr, SortKind
+from pandas.api.typing import NAType
 from pyproj import CRS
 from shapely.geometry.base import BaseGeometry
 
@@ -19,7 +20,7 @@ from .explore import _explore_geoseries
 from .io._geoarrow import GeoArrowArray
 from .plotting import plot_series
 
-class GeoSeries(GeoPandasBase, pd.Series[BaseGeometry]):  # type: ignore[type-var,misc]  # pyright: ignore[reportInvalidTypeArguments]
+class GeoSeries(GeoPandasBase, pd.Series[BaseGeometry]):  # type: ignore[type-var,misc]  # pyright: ignore[reportInvalidTypeArguments]  # ty:ignore[invalid-type-arguments]  # pyrefly: ignore [bad-specialization, inconsistent-inheritance]
     # Override the weird annotation of Series.__new__ in pandas-stubs
     def __new__(
         self,
@@ -147,21 +148,84 @@ class GeoSeries(GeoPandasBase, pd.Series[BaseGeometry]):  # type: ignore[type-va
         overwrite: bool | None = ...,
         **kwargs,  # engine and driver dependent
     ) -> None: ...
-    # *** `__getitem__`, `sort_index` and `take` are annotated with `-> Self` in pandas-stubs; no need to override them ***
-    # *** `apply` annotation in pandas-stubs is compatible except for deprecated `convert_dtype` argument ***
-    # def apply(self, func, convert_dtype: bool | None = None, args=(), **kwargs): ...
+    # *** `take` is annotated with `-> Self` in pandas-stubs; no need to override it ***
+    # *** TODO: `__getitem__` annotation in pandas-stubs is NOT compatible; must `-> GeoSeries` for non-scalar keys ***
+
+    @overload
+    def sort_index(
+        self,
+        *,
+        axis: Axis = 0,
+        level: Level | list[int] | list[str] | None = None,
+        ascending: bool | Sequence[bool] = True,
+        kind: SortKind = "quicksort",
+        na_position: NaPosition = "last",
+        sort_remaining: bool = True,
+        ignore_index: bool = False,
+        inplace: Literal[True],
+        key: IndexKeyFunc = None,
+    ) -> None: ...
+    @overload
+    def sort_index(
+        self,
+        *,
+        axis: Axis = 0,
+        level: Level | list[int] | list[str] | None = None,
+        ascending: bool | Sequence[bool] = True,
+        kind: SortKind = "quicksort",
+        na_position: NaPosition = "last",
+        sort_remaining: bool = True,
+        ignore_index: bool = False,
+        inplace: Literal[False] = False,
+        key: IndexKeyFunc = None,
+    ) -> GeoSeries: ...
+
+    # Keep the geometry overload last, otherwise untyped functions match it
+    @overload  # type: ignore[override]
+    def apply(
+        self,
+        func: Callable[..., Scalar | Sequence[Any] | AbstractSet[Any] | Mapping[Any, Any] | NAType | None],
+        convert_dtype: bool | None = None,
+        args: SequenceNotStr[Any] = (),
+        **kwargs: Any,
+    ) -> pd.Series[Any]: ...
+    @overload
+    def apply(
+        self,
+        func: Callable[..., pd.Series[Any]],
+        convert_dtype: bool | None = None,
+        args: SequenceNotStr[Any] = (),
+        **kwargs: Any,
+    ) -> pd.DataFrame: ...
+    @overload
+    def apply(
+        self,
+        func: Callable[..., BaseGeometry | None],
+        convert_dtype: bool | None = None,
+        args: SequenceNotStr[Any] = (),
+        **kwargs: Any,
+    ) -> GeoSeries: ...
+
     def isna(self) -> pd.Series[bool]: ...
     def isnull(self) -> pd.Series[bool]: ...
     def notna(self) -> pd.Series[bool]: ...
     def notnull(self) -> pd.Series[bool]: ...
-    # *** TODO: `fillna` annotation in pandas-stubs is NOT compatible; must `-> Self` ***
-    # def fillna(self, value=None, method: FillnaOptions | None = None, inplace: bool = False, **kwargs): ...
+    def fillna(  # type: ignore[override]
+        self,
+        # float is for np.nan
+        value: BaseGeometry | pd.Series[Any] | NAType | float | None = None,
+        inplace: bool = False,
+        limit: int | None = None,
+        *,
+        axis: AxisIndex = ...,
+    ) -> GeoSeries: ...
     def __contains__(self, other: object) -> bool: ...  # type: ignore[misc]
     @doc(plot_series)
     def plot(self, *args, **kwargs): ...  # type: ignore[override]  # signature of `plot_series` copied in `@doc`
     @doc(_explore_geoseries)  # pyright: ignore[reportUnknownArgumentType]
     def explore(self, *args, **kwargs): ...  # signature of `_explore_geoseries` copied in `@doc`
     def explode(self, ignore_index: bool = False, index_parts: bool = False) -> GeoSeries: ...
+
     @overload
     def set_crs(
         self, crs: _ConvertibleToCRS, epsg: int | None = None, inplace: bool = False, allow_override: bool = False
@@ -172,12 +236,14 @@ class GeoSeries(GeoPandasBase, pd.Series[BaseGeometry]):  # type: ignore[type-va
     ) -> Self: ...
     @overload
     def set_crs(self, crs: _ConvertibleToCRS | None, epsg: int, inplace: bool = False, allow_override: bool = False) -> Self: ...
+
     @overload
     def to_crs(self, crs: _ConvertibleToCRS, epsg: int | None = None) -> GeoSeries: ...
     @overload
     def to_crs(self, crs: _ConvertibleToCRS | None = None, *, epsg: int) -> GeoSeries: ...
     @overload
     def to_crs(self, crs: _ConvertibleToCRS | None, epsg: int) -> GeoSeries: ...
+
     def estimate_utm_crs(self, datum_name: str = "WGS 84") -> CRS: ...
     def to_json(  # type: ignore[override]
         self,
@@ -191,18 +257,20 @@ class GeoSeries(GeoPandasBase, pd.Series[BaseGeometry]):  # type: ignore[type-va
         check_circular: bool = True,
         allow_nan: bool = True,
         cls: type[json.JSONEncoder] | None = None,
-        indent: None | int | str = None,
+        indent: int | str | None = None,
         separators: tuple[str, str] | None = None,
         default: Callable[..., Any] | None = None,  # as typed in the json stdlib module
         sort_keys: bool = False,
         **kwds,
     ) -> str: ...
+
     @overload
     def to_wkb(self, hex: Literal[False] = False, **kwargs) -> pd.Series[bytes]: ...
     @overload
     def to_wkb(self, hex: Literal[True], **kwargs) -> pd.Series[str]: ...
     @overload
     def to_wkb(self, hex: bool = False, **kwargs) -> pd.Series[str] | pd.Series[bytes]: ...
+
     def to_wkt(self, **kwargs) -> pd.Series[str]: ...
     def to_arrow(
         self,

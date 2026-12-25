@@ -1,7 +1,7 @@
-from _typeshed import Incomplete
 from typing import ClassVar, Literal
 
 from openpyxl.descriptors.base import String
+from openpyxl.descriptors.sequence import Sequence
 from openpyxl.descriptors.serialisable import Serialisable
 
 class CellWatch(Serialisable):
@@ -11,6 +11,6 @@ class CellWatch(Serialisable):
 
 class CellWatches(Serialisable):
     tagname: ClassVar[str]
-    cellWatch: Incomplete
+    cellWatch: Sequence[list[CellWatch]]
     __elements__: ClassVar[tuple[str, ...]]
-    def __init__(self, cellWatch=()) -> None: ...
+    def __init__(self, cellWatch: list[CellWatch] | tuple[CellWatch, ...] = ()) -> None: ...

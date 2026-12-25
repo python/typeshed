@@ -1,4 +1,5 @@
 from _typeshed import Incomplete
+from datetime import datetime
 from decimal import Decimal
 from typing import Final
 
@@ -14,6 +15,7 @@ from braintree.descriptor import Descriptor
 from braintree.disbursement_detail import DisbursementDetail
 from braintree.discount import Discount
 from braintree.dispute import Dispute
+from braintree.error_result import ErrorResult
 from braintree.europe_bank_account import EuropeBankAccount
 from braintree.facilitated_details import FacilitatedDetails
 from braintree.facilitator_details import FacilitatorDetails
@@ -26,11 +28,13 @@ from braintree.payment_facilitator import PaymentFacilitator
 from braintree.paypal_account import PayPalAccount
 from braintree.paypal_here import PayPalHere
 from braintree.resource import Resource
+from braintree.resource_collection import ResourceCollection
 from braintree.risk_data import RiskData
 from braintree.samsung_pay_card import SamsungPayCard
 from braintree.sepa_direct_debit_account import SepaDirectDebitAccount
 from braintree.status_event import StatusEvent
 from braintree.subscription_details import SubscriptionDetails
+from braintree.successful_result import SuccessfulResult
 from braintree.three_d_secure_info import ThreeDSecureInfo
 from braintree.transfer import Transfer
 from braintree.us_bank_account import UsBankAccount
@@ -38,6 +42,10 @@ from braintree.venmo_account import VenmoAccount
 from braintree.visa_checkout_card import VisaCheckoutCard
 
 class Transaction(Resource):
+    class AchType:
+        SameDay: Final = "same_day"
+        Standard: Final = "standard"
+
     class CreatedUsing:
         FullInformation: Final = "full_information"
         Token: Final = "token"
@@ -102,19 +110,21 @@ class Transaction(Resource):
     @staticmethod
     def credit(params=None): ...
     @staticmethod
-    def find(transaction_id): ...
+    def find(transaction_id: str) -> Transaction: ...
     @staticmethod
     def refund(transaction_id, amount_or_options=None): ...
     @staticmethod
     def sale(params=None): ...
     @staticmethod
-    def search(*query): ...
+    def search(*query) -> ResourceCollection: ...
     @staticmethod
     def submit_for_settlement(transaction_id, amount=None, params=None): ...
     @staticmethod
     def update_details(transaction_id, params=None): ...
     @staticmethod
-    def void(transaction_id): ...
+    def reverse(transaction_id: str, params: dict[str, str] | None = None) -> SuccessfulResult | ErrorResult | None: ...
+    @staticmethod
+    def void(transaction_id, params=None): ...
     @staticmethod
     def create(params): ...
     @staticmethod
@@ -132,6 +142,8 @@ class Transaction(Resource):
     @staticmethod
     def update_details_signature(): ...
     @staticmethod
+    def reverse_signature() -> list[str]: ...
+    @staticmethod
     def refund_signature(): ...
     @staticmethod
     def submit_for_partial_settlement(transaction_id, amount, params=None): ...
@@ -139,6 +151,7 @@ class Transaction(Resource):
     tax_amount: Decimal | None
     discount_amount: Decimal | None
     shipping_amount: Decimal | None
+    surcharge_amount: Decimal | None
     billing_details: Address
     credit_card_details: CreditCard
     packages: list[PackageDetails]
@@ -176,6 +189,10 @@ class Transaction(Resource):
     network_transaction_id: Incomplete
     payment_facilitator: PaymentFacilitator
     transfer: Transfer
+    partially_authorized: bool
+    mastercard_transaction_link_id: str | None
+    subscription_id: str
+    created_at: datetime
     def __init__(self, gateway, attributes) -> None: ...
     @property
     def vault_billing_address(self): ...
@@ -184,6 +201,6 @@ class Transaction(Resource):
     @property
     def vault_customer(self): ...
     @property
-    def is_disbursed(self): ...
+    def is_disbursed(self) -> bool: ...
     @property
     def line_items(self): ...

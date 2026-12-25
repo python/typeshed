@@ -1,9 +1,9 @@
 import sys
-from _typeshed import MaybeNone, ReadableBuffer, StrOrBytesPath
+from _typeshed import FloatInt, MaybeNone, ReadableBuffer, StrOrBytesPath
 from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from types import GenericAlias, TracebackType
-from typing import IO, Any, AnyStr, Final, Generic, Literal, TypeVar, overload
-from typing_extensions import Self, TypeAlias
+from typing import IO, Any, AnyStr, Final, Generic, Literal, TypeAlias, TypeVar, overload
+from typing_extensions import Self
 
 __all__ = [
     "Popen",
@@ -59,7 +59,7 @@ if sys.platform == "win32":
 #    reveal_type(x)  # bytes, based on the overloads
 # except TimeoutError as e:
 #    reveal_type(e.cmd)  # Any, but morally is _CMD
-_FILE: TypeAlias = None | int | IO[Any]
+_FILE: TypeAlias = int | IO[Any] | None
 _InputString: TypeAlias = ReadableBuffer | str
 _CMD: TypeAlias = StrOrBytesPath | Sequence[StrOrBytesPath]
 if sys.platform == "win32":
@@ -88,7 +88,7 @@ class CompletedProcess(Generic[_T]):
 
 if sys.version_info >= (3, 11):
     # 3.11 adds "process_group" argument
-    @overload
+    @overload  # text is True
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -96,12 +96,12 @@ if sys.version_info >= (3, 11):
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
         env: _ENV | None = None,
-        universal_newlines: bool | None = None,
+        universal_newlines: Literal[True] | None = None,
         startupinfo: Any = None,
         creationflags: int = 0,
         restore_signals: bool = True,
@@ -114,7 +114,7 @@ if sys.version_info >= (3, 11):
         errors: str | None = None,
         input: str | None = None,
         text: Literal[True],
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
@@ -122,7 +122,7 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> CompletedProcess[str]: ...
-    @overload
+    @overload  # encoding is str
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -130,7 +130,7 @@ if sys.version_info >= (3, 11):
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -148,7 +148,7 @@ if sys.version_info >= (3, 11):
         errors: str | None = None,
         input: str | None = None,
         text: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
@@ -156,7 +156,7 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> CompletedProcess[str]: ...
-    @overload
+    @overload  # errors is str
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -164,7 +164,7 @@ if sys.version_info >= (3, 11):
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -182,7 +182,7 @@ if sys.version_info >= (3, 11):
         errors: str,
         input: str | None = None,
         text: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
@@ -190,7 +190,7 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> CompletedProcess[str]: ...
-    @overload
+    @overload  # universal_newlines is True
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -198,7 +198,7 @@ if sys.version_info >= (3, 11):
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -216,8 +216,8 @@ if sys.version_info >= (3, 11):
         encoding: str | None = None,
         errors: str | None = None,
         input: str | None = None,
-        text: bool | None = None,
-        timeout: float | None = None,
+        text: Literal[True] | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
@@ -225,7 +225,7 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> CompletedProcess[str]: ...
-    @overload
+    @overload  # universal_newlines and text are False, None, or missing
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -233,7 +233,7 @@ if sys.version_info >= (3, 11):
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -251,7 +251,7 @@ if sys.version_info >= (3, 11):
         errors: None = None,
         input: ReadableBuffer | None = None,
         text: Literal[False] | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
@@ -259,7 +259,7 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> CompletedProcess[bytes]: ...
-    @overload
+    @overload  # fallback
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -267,7 +267,7 @@ if sys.version_info >= (3, 11):
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -285,7 +285,7 @@ if sys.version_info >= (3, 11):
         errors: str | None = None,
         input: _InputString | None = None,
         text: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
@@ -293,212 +293,9 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> CompletedProcess[Any]: ...
-
-elif sys.version_info >= (3, 10):
-    # 3.10 adds "pipesize" argument
-    @overload
-    def run(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stdout: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: bool | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        capture_output: bool = False,
-        check: bool = False,
-        encoding: str | None = None,
-        errors: str | None = None,
-        input: str | None = None,
-        text: Literal[True],
-        timeout: float | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> CompletedProcess[str]: ...
-    @overload
-    def run(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stdout: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: bool | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        capture_output: bool = False,
-        check: bool = False,
-        encoding: str,
-        errors: str | None = None,
-        input: str | None = None,
-        text: bool | None = None,
-        timeout: float | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> CompletedProcess[str]: ...
-    @overload
-    def run(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stdout: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: bool | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        capture_output: bool = False,
-        check: bool = False,
-        encoding: str | None = None,
-        errors: str,
-        input: str | None = None,
-        text: bool | None = None,
-        timeout: float | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> CompletedProcess[str]: ...
-    @overload
-    def run(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stdout: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        *,
-        universal_newlines: Literal[True],
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        # where the *real* keyword only args start
-        capture_output: bool = False,
-        check: bool = False,
-        encoding: str | None = None,
-        errors: str | None = None,
-        input: str | None = None,
-        text: bool | None = None,
-        timeout: float | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> CompletedProcess[str]: ...
-    @overload
-    def run(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stdout: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: Literal[False] | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        capture_output: bool = False,
-        check: bool = False,
-        encoding: None = None,
-        errors: None = None,
-        input: ReadableBuffer | None = None,
-        text: Literal[False] | None = None,
-        timeout: float | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> CompletedProcess[bytes]: ...
-    @overload
-    def run(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stdout: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: bool | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        capture_output: bool = False,
-        check: bool = False,
-        encoding: str | None = None,
-        errors: str | None = None,
-        input: _InputString | None = None,
-        text: bool | None = None,
-        timeout: float | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> CompletedProcess[Any]: ...
-
 else:
-    # 3.9 adds arguments "user", "group", "extra_groups" and "umask"
-    @overload
+    # 3.10 adds "pipesize" argument
+    @overload  # text is True
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -506,12 +303,12 @@ else:
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
         env: _ENV | None = None,
-        universal_newlines: bool | None = None,
+        universal_newlines: Literal[True] | None = None,
         startupinfo: Any = None,
         creationflags: int = 0,
         restore_signals: bool = True,
@@ -524,13 +321,14 @@ else:
         errors: str | None = None,
         input: str | None = None,
         text: Literal[True],
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> CompletedProcess[str]: ...
-    @overload
+    @overload  # encoding is str
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -538,7 +336,7 @@ else:
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -556,13 +354,14 @@ else:
         errors: str | None = None,
         input: str | None = None,
         text: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> CompletedProcess[str]: ...
-    @overload
+    @overload  # errors is str
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -570,7 +369,7 @@ else:
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -588,13 +387,14 @@ else:
         errors: str,
         input: str | None = None,
         text: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> CompletedProcess[str]: ...
-    @overload
+    @overload  # universal_newlines is True
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -602,7 +402,7 @@ else:
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -620,14 +420,15 @@ else:
         encoding: str | None = None,
         errors: str | None = None,
         input: str | None = None,
-        text: bool | None = None,
-        timeout: float | None = None,
+        text: Literal[True] | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> CompletedProcess[str]: ...
-    @overload
+    @overload  # universal_newlines and text are False, None, or missing
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -635,7 +436,7 @@ else:
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -653,13 +454,14 @@ else:
         errors: None = None,
         input: ReadableBuffer | None = None,
         text: Literal[False] | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> CompletedProcess[bytes]: ...
-    @overload
+    @overload  # fallback
     def run(
         args: _CMD,
         bufsize: int = -1,
@@ -667,7 +469,7 @@ else:
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -685,11 +487,12 @@ else:
         errors: str | None = None,
         input: _InputString | None = None,
         text: bool | None = None,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> CompletedProcess[Any]: ...
 
 # Same args as Popen.__init__
@@ -702,7 +505,7 @@ if sys.version_info >= (3, 11):
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -715,7 +518,8 @@ if sys.version_info >= (3, 11):
         pass_fds: Collection[int] = (),
         *,
         encoding: str | None = None,
-        timeout: float | None = None,
+        errors: str | None = None,
+        timeout: FloatInt | None = None,
         text: bool | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
@@ -725,7 +529,7 @@ if sys.version_info >= (3, 11):
         process_group: int | None = None,
     ) -> int: ...
 
-elif sys.version_info >= (3, 10):
+else:
     # 3.10 adds "pipesize" argument
     def call(
         args: _CMD,
@@ -734,7 +538,7 @@ elif sys.version_info >= (3, 10):
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -747,42 +551,14 @@ elif sys.version_info >= (3, 10):
         pass_fds: Collection[int] = (),
         *,
         encoding: str | None = None,
-        timeout: float | None = None,
+        errors: str | None = None,
+        timeout: FloatInt | None = None,
         text: bool | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
         pipesize: int = -1,
-    ) -> int: ...
-
-else:
-    def call(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stdout: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: bool | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        encoding: str | None = None,
-        timeout: float | None = None,
-        text: bool | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
     ) -> int: ...
 
 # Same args as Popen.__init__
@@ -795,7 +571,7 @@ if sys.version_info >= (3, 11):
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -806,9 +582,10 @@ if sys.version_info >= (3, 11):
         restore_signals: bool = True,
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         *,
         encoding: str | None = None,
+        errors: str | None = None,
         text: bool | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
@@ -818,7 +595,7 @@ if sys.version_info >= (3, 11):
         process_group: int | None = None,
     ) -> int: ...
 
-elif sys.version_info >= (3, 10):
+else:
     # 3.10 adds "pipesize" argument
     def check_call(
         args: _CMD,
@@ -827,7 +604,7 @@ elif sys.version_info >= (3, 10):
         stdin: _FILE = None,
         stdout: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -838,68 +615,40 @@ elif sys.version_info >= (3, 10):
         restore_signals: bool = True,
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         *,
         encoding: str | None = None,
+        errors: str | None = None,
         text: bool | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
         pipesize: int = -1,
-    ) -> int: ...
-
-else:
-    def check_call(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stdout: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: bool | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        timeout: float | None = None,
-        *,
-        encoding: str | None = None,
-        text: bool | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
     ) -> int: ...
 
 if sys.version_info >= (3, 11):
     # 3.11 adds "process_group" argument
-    @overload
+    @overload  # text is True
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
         env: _ENV | None = None,
-        universal_newlines: bool | None = None,
+        universal_newlines: Literal[True] | None = None,
         startupinfo: Any = None,
         creationflags: int = 0,
         restore_signals: bool = True,
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         *,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: str | None = None,
         errors: str | None = None,
@@ -911,14 +660,14 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> str: ...
-    @overload
+    @overload  # encoding is str
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -930,7 +679,7 @@ if sys.version_info >= (3, 11):
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         *,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: str,
         errors: str | None = None,
@@ -942,14 +691,14 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> str: ...
-    @overload
+    @overload  # errors is str
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -961,7 +710,7 @@ if sys.version_info >= (3, 11):
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         *,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: str | None = None,
         errors: str,
@@ -973,14 +722,14 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> str: ...
-    @overload
+    @overload  # universal_newlines is True
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -993,11 +742,11 @@ if sys.version_info >= (3, 11):
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         # where the real keyword only ones start
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: str | None = None,
         errors: str | None = None,
-        text: bool | None = None,
+        text: Literal[True] | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
@@ -1005,14 +754,14 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> str: ...
-    @overload
+    @overload  # universal_newlines and text are False, None, or missing
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -1024,7 +773,7 @@ if sys.version_info >= (3, 11):
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         *,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: None = None,
         errors: None = None,
@@ -1036,14 +785,14 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> bytes: ...
-    @overload
+    @overload  # fallback
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -1055,7 +804,7 @@ if sys.version_info >= (3, 11):
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         *,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: str | None = None,
         errors: str | None = None,
@@ -1067,212 +816,28 @@ if sys.version_info >= (3, 11):
         pipesize: int = -1,
         process_group: int | None = None,
     ) -> Any: ...  # morally: -> str | bytes
-
-elif sys.version_info >= (3, 10):
-    # 3.10 adds "pipesize" argument
-    @overload
-    def check_output(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: bool | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        timeout: float | None = None,
-        input: _InputString | None = None,
-        encoding: str | None = None,
-        errors: str | None = None,
-        text: Literal[True],
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> str: ...
-    @overload
-    def check_output(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: bool | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        timeout: float | None = None,
-        input: _InputString | None = None,
-        encoding: str,
-        errors: str | None = None,
-        text: bool | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> str: ...
-    @overload
-    def check_output(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: bool | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        timeout: float | None = None,
-        input: _InputString | None = None,
-        encoding: str | None = None,
-        errors: str,
-        text: bool | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> str: ...
-    @overload
-    def check_output(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        *,
-        universal_newlines: Literal[True],
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        # where the real keyword only ones start
-        timeout: float | None = None,
-        input: _InputString | None = None,
-        encoding: str | None = None,
-        errors: str | None = None,
-        text: bool | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> str: ...
-    @overload
-    def check_output(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: Literal[False] | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        timeout: float | None = None,
-        input: _InputString | None = None,
-        encoding: None = None,
-        errors: None = None,
-        text: Literal[False] | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> bytes: ...
-    @overload
-    def check_output(
-        args: _CMD,
-        bufsize: int = -1,
-        executable: StrOrBytesPath | None = None,
-        stdin: _FILE = None,
-        stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
-        close_fds: bool = True,
-        shell: bool = False,
-        cwd: StrOrBytesPath | None = None,
-        env: _ENV | None = None,
-        universal_newlines: bool | None = None,
-        startupinfo: Any = None,
-        creationflags: int = 0,
-        restore_signals: bool = True,
-        start_new_session: bool = False,
-        pass_fds: Collection[int] = (),
-        *,
-        timeout: float | None = None,
-        input: _InputString | None = None,
-        encoding: str | None = None,
-        errors: str | None = None,
-        text: bool | None = None,
-        user: str | int | None = None,
-        group: str | int | None = None,
-        extra_groups: Iterable[str | int] | None = None,
-        umask: int = -1,
-        pipesize: int = -1,
-    ) -> Any: ...  # morally: -> str | bytes
-
 else:
-    @overload
+    # 3.10 adds "pipesize" argument
+    @overload  # text is True
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
         env: _ENV | None = None,
-        universal_newlines: bool | None = None,
+        universal_newlines: Literal[True] | None = None,
         startupinfo: Any = None,
         creationflags: int = 0,
         restore_signals: bool = True,
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         *,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: str | None = None,
         errors: str | None = None,
@@ -1281,15 +846,16 @@ else:
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> str: ...
-    @overload
+    @overload  # encoding is str
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -1301,7 +867,7 @@ else:
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         *,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: str,
         errors: str | None = None,
@@ -1310,15 +876,16 @@ else:
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> str: ...
-    @overload
+    @overload  # errors is str
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -1330,7 +897,7 @@ else:
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         *,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: str | None = None,
         errors: str,
@@ -1339,15 +906,16 @@ else:
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> str: ...
-    @overload
+    @overload  # universal_newlines is True
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -1360,24 +928,25 @@ else:
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         # where the real keyword only ones start
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: str | None = None,
         errors: str | None = None,
-        text: bool | None = None,
+        text: Literal[True] | None = None,
         user: str | int | None = None,
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> str: ...
-    @overload
+    @overload  # universal_newlines and text are False, None, or missing
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -1389,7 +958,7 @@ else:
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         *,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: None = None,
         errors: None = None,
@@ -1398,15 +967,16 @@ else:
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> bytes: ...
-    @overload
+    @overload  # fallback
     def check_output(
         args: _CMD,
         bufsize: int = -1,
         executable: StrOrBytesPath | None = None,
         stdin: _FILE = None,
         stderr: _FILE = None,
-        preexec_fn: Callable[[], Any] | None = None,
+        preexec_fn: Callable[[], object] | None = None,
         close_fds: bool = True,
         shell: bool = False,
         cwd: StrOrBytesPath | None = None,
@@ -1418,7 +988,7 @@ else:
         start_new_session: bool = False,
         pass_fds: Collection[int] = (),
         *,
-        timeout: float | None = None,
+        timeout: FloatInt | None = None,
         input: _InputString | None = None,
         encoding: str | None = None,
         errors: str | None = None,
@@ -1427,6 +997,7 @@ else:
         group: str | int | None = None,
         extra_groups: Iterable[str | int] | None = None,
         umask: int = -1,
+        pipesize: int = -1,
     ) -> Any: ...  # morally: -> str | bytes
 
 PIPE: Final[int]
@@ -1437,11 +1008,11 @@ class SubprocessError(Exception): ...
 
 class TimeoutExpired(SubprocessError):
     def __init__(
-        self, cmd: _CMD, timeout: float, output: str | bytes | None = None, stderr: str | bytes | None = None
+        self, cmd: _CMD, timeout: FloatInt, output: str | bytes | None = None, stderr: str | bytes | None = None
     ) -> None: ...
     # morally: _CMD
     cmd: Any
-    timeout: float
+    timeout: FloatInt
     # morally: str | bytes | None
     output: Any
     stdout: bytes | None
@@ -1472,7 +1043,7 @@ class Popen(Generic[AnyStr]):
 
     if sys.version_info >= (3, 11):
         # process_group is added in 3.11
-        @overload
+        @overload  # encoding is str
         def __init__(
             self: Popen[str],
             args: _CMD,
@@ -1481,7 +1052,7 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
@@ -1503,7 +1074,7 @@ class Popen(Generic[AnyStr]):
             pipesize: int = -1,
             process_group: int | None = None,
         ) -> None: ...
-        @overload
+        @overload  # errors is str
         def __init__(
             self: Popen[str],
             args: _CMD,
@@ -1512,7 +1083,7 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
@@ -1534,7 +1105,7 @@ class Popen(Generic[AnyStr]):
             pipesize: int = -1,
             process_group: int | None = None,
         ) -> None: ...
-        @overload
+        @overload  # universal_newlines is True
         def __init__(
             self: Popen[str],
             args: _CMD,
@@ -1543,7 +1114,7 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
@@ -1566,7 +1137,7 @@ class Popen(Generic[AnyStr]):
             pipesize: int = -1,
             process_group: int | None = None,
         ) -> None: ...
-        @overload
+        @overload  # text is True
         def __init__(
             self: Popen[str],
             args: _CMD,
@@ -1575,12 +1146,12 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
             env: _ENV | None = None,
-            universal_newlines: bool | None = None,
+            universal_newlines: Literal[True] | None = None,
             startupinfo: Any | None = None,
             creationflags: int = 0,
             restore_signals: bool = True,
@@ -1597,7 +1168,7 @@ class Popen(Generic[AnyStr]):
             pipesize: int = -1,
             process_group: int | None = None,
         ) -> None: ...
-        @overload
+        @overload  # universal_newlines and text are False, None, or missing
         def __init__(
             self: Popen[bytes],
             args: _CMD,
@@ -1606,7 +1177,7 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
@@ -1628,7 +1199,7 @@ class Popen(Generic[AnyStr]):
             pipesize: int = -1,
             process_group: int | None = None,
         ) -> None: ...
-        @overload
+        @overload  # fallback
         def __init__(
             self: Popen[Any],
             args: _CMD,
@@ -1637,7 +1208,7 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
@@ -1658,192 +1229,10 @@ class Popen(Generic[AnyStr]):
             umask: int = -1,
             pipesize: int = -1,
             process_group: int | None = None,
-        ) -> None: ...
-    elif sys.version_info >= (3, 10):
-        # pipesize is added in 3.10
-        @overload
-        def __init__(
-            self: Popen[str],
-            args: _CMD,
-            bufsize: int = -1,
-            executable: StrOrBytesPath | None = None,
-            stdin: _FILE | None = None,
-            stdout: _FILE | None = None,
-            stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
-            close_fds: bool = True,
-            shell: bool = False,
-            cwd: StrOrBytesPath | None = None,
-            env: _ENV | None = None,
-            universal_newlines: bool | None = None,
-            startupinfo: Any | None = None,
-            creationflags: int = 0,
-            restore_signals: bool = True,
-            start_new_session: bool = False,
-            pass_fds: Collection[int] = (),
-            *,
-            text: bool | None = None,
-            encoding: str,
-            errors: str | None = None,
-            user: str | int | None = None,
-            group: str | int | None = None,
-            extra_groups: Iterable[str | int] | None = None,
-            umask: int = -1,
-            pipesize: int = -1,
-        ) -> None: ...
-        @overload
-        def __init__(
-            self: Popen[str],
-            args: _CMD,
-            bufsize: int = -1,
-            executable: StrOrBytesPath | None = None,
-            stdin: _FILE | None = None,
-            stdout: _FILE | None = None,
-            stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
-            close_fds: bool = True,
-            shell: bool = False,
-            cwd: StrOrBytesPath | None = None,
-            env: _ENV | None = None,
-            universal_newlines: bool | None = None,
-            startupinfo: Any | None = None,
-            creationflags: int = 0,
-            restore_signals: bool = True,
-            start_new_session: bool = False,
-            pass_fds: Collection[int] = (),
-            *,
-            text: bool | None = None,
-            encoding: str | None = None,
-            errors: str,
-            user: str | int | None = None,
-            group: str | int | None = None,
-            extra_groups: Iterable[str | int] | None = None,
-            umask: int = -1,
-            pipesize: int = -1,
-        ) -> None: ...
-        @overload
-        def __init__(
-            self: Popen[str],
-            args: _CMD,
-            bufsize: int = -1,
-            executable: StrOrBytesPath | None = None,
-            stdin: _FILE | None = None,
-            stdout: _FILE | None = None,
-            stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
-            close_fds: bool = True,
-            shell: bool = False,
-            cwd: StrOrBytesPath | None = None,
-            env: _ENV | None = None,
-            *,
-            universal_newlines: Literal[True],
-            startupinfo: Any | None = None,
-            creationflags: int = 0,
-            restore_signals: bool = True,
-            start_new_session: bool = False,
-            pass_fds: Collection[int] = (),
-            # where the *real* keyword only args start
-            text: bool | None = None,
-            encoding: str | None = None,
-            errors: str | None = None,
-            user: str | int | None = None,
-            group: str | int | None = None,
-            extra_groups: Iterable[str | int] | None = None,
-            umask: int = -1,
-            pipesize: int = -1,
-        ) -> None: ...
-        @overload
-        def __init__(
-            self: Popen[str],
-            args: _CMD,
-            bufsize: int = -1,
-            executable: StrOrBytesPath | None = None,
-            stdin: _FILE | None = None,
-            stdout: _FILE | None = None,
-            stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
-            close_fds: bool = True,
-            shell: bool = False,
-            cwd: StrOrBytesPath | None = None,
-            env: _ENV | None = None,
-            universal_newlines: bool | None = None,
-            startupinfo: Any | None = None,
-            creationflags: int = 0,
-            restore_signals: bool = True,
-            start_new_session: bool = False,
-            pass_fds: Collection[int] = (),
-            *,
-            text: Literal[True],
-            encoding: str | None = None,
-            errors: str | None = None,
-            user: str | int | None = None,
-            group: str | int | None = None,
-            extra_groups: Iterable[str | int] | None = None,
-            umask: int = -1,
-            pipesize: int = -1,
-        ) -> None: ...
-        @overload
-        def __init__(
-            self: Popen[bytes],
-            args: _CMD,
-            bufsize: int = -1,
-            executable: StrOrBytesPath | None = None,
-            stdin: _FILE | None = None,
-            stdout: _FILE | None = None,
-            stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
-            close_fds: bool = True,
-            shell: bool = False,
-            cwd: StrOrBytesPath | None = None,
-            env: _ENV | None = None,
-            universal_newlines: Literal[False] | None = None,
-            startupinfo: Any | None = None,
-            creationflags: int = 0,
-            restore_signals: bool = True,
-            start_new_session: bool = False,
-            pass_fds: Collection[int] = (),
-            *,
-            text: Literal[False] | None = None,
-            encoding: None = None,
-            errors: None = None,
-            user: str | int | None = None,
-            group: str | int | None = None,
-            extra_groups: Iterable[str | int] | None = None,
-            umask: int = -1,
-            pipesize: int = -1,
-        ) -> None: ...
-        @overload
-        def __init__(
-            self: Popen[Any],
-            args: _CMD,
-            bufsize: int = -1,
-            executable: StrOrBytesPath | None = None,
-            stdin: _FILE | None = None,
-            stdout: _FILE | None = None,
-            stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
-            close_fds: bool = True,
-            shell: bool = False,
-            cwd: StrOrBytesPath | None = None,
-            env: _ENV | None = None,
-            universal_newlines: bool | None = None,
-            startupinfo: Any | None = None,
-            creationflags: int = 0,
-            restore_signals: bool = True,
-            start_new_session: bool = False,
-            pass_fds: Collection[int] = (),
-            *,
-            text: bool | None = None,
-            encoding: str | None = None,
-            errors: str | None = None,
-            user: str | int | None = None,
-            group: str | int | None = None,
-            extra_groups: Iterable[str | int] | None = None,
-            umask: int = -1,
-            pipesize: int = -1,
         ) -> None: ...
     else:
-        @overload
+        # pipesize is added in 3.10
+        @overload  # encoding is str
         def __init__(
             self: Popen[str],
             args: _CMD,
@@ -1852,7 +1241,7 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
@@ -1871,8 +1260,9 @@ class Popen(Generic[AnyStr]):
             group: str | int | None = None,
             extra_groups: Iterable[str | int] | None = None,
             umask: int = -1,
+            pipesize: int = -1,
         ) -> None: ...
-        @overload
+        @overload  # errors is str
         def __init__(
             self: Popen[str],
             args: _CMD,
@@ -1881,7 +1271,7 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
@@ -1900,8 +1290,9 @@ class Popen(Generic[AnyStr]):
             group: str | int | None = None,
             extra_groups: Iterable[str | int] | None = None,
             umask: int = -1,
+            pipesize: int = -1,
         ) -> None: ...
-        @overload
+        @overload  # universal_newlines is True
         def __init__(
             self: Popen[str],
             args: _CMD,
@@ -1910,7 +1301,7 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
@@ -1930,8 +1321,9 @@ class Popen(Generic[AnyStr]):
             group: str | int | None = None,
             extra_groups: Iterable[str | int] | None = None,
             umask: int = -1,
+            pipesize: int = -1,
         ) -> None: ...
-        @overload
+        @overload  # text is True
         def __init__(
             self: Popen[str],
             args: _CMD,
@@ -1940,12 +1332,12 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
             env: _ENV | None = None,
-            universal_newlines: bool | None = None,
+            universal_newlines: Literal[True] | None = None,
             startupinfo: Any | None = None,
             creationflags: int = 0,
             restore_signals: bool = True,
@@ -1959,8 +1351,9 @@ class Popen(Generic[AnyStr]):
             group: str | int | None = None,
             extra_groups: Iterable[str | int] | None = None,
             umask: int = -1,
+            pipesize: int = -1,
         ) -> None: ...
-        @overload
+        @overload  # universal_newlines and text are False, None, or missing
         def __init__(
             self: Popen[bytes],
             args: _CMD,
@@ -1969,7 +1362,7 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
@@ -1988,8 +1381,9 @@ class Popen(Generic[AnyStr]):
             group: str | int | None = None,
             extra_groups: Iterable[str | int] | None = None,
             umask: int = -1,
+            pipesize: int = -1,
         ) -> None: ...
-        @overload
+        @overload  # fallback
         def __init__(
             self: Popen[Any],
             args: _CMD,
@@ -1998,7 +1392,7 @@ class Popen(Generic[AnyStr]):
             stdin: _FILE | None = None,
             stdout: _FILE | None = None,
             stderr: _FILE | None = None,
-            preexec_fn: Callable[[], Any] | None = None,
+            preexec_fn: Callable[[], object] | None = None,
             close_fds: bool = True,
             shell: bool = False,
             cwd: StrOrBytesPath | None = None,
@@ -2017,14 +1411,15 @@ class Popen(Generic[AnyStr]):
             group: str | int | None = None,
             extra_groups: Iterable[str | int] | None = None,
             umask: int = -1,
+            pipesize: int = -1,
         ) -> None: ...
 
     def poll(self) -> int | None: ...
-    def wait(self, timeout: float | None = None) -> int: ...
+    def wait(self, timeout: FloatInt | None = None) -> int: ...
     # morally the members of the returned tuple should be optional
     # TODO: this should allow ReadableBuffer for Popen[bytes], but adding
     # overloads for that runs into a mypy bug (python/mypy#14070).
-    def communicate(self, input: AnyStr | None = None, timeout: float | None = None) -> tuple[AnyStr, AnyStr]: ...
+    def communicate(self, input: AnyStr | None = None, timeout: FloatInt | None = None) -> tuple[AnyStr, AnyStr]: ...
     def send_signal(self, sig: int) -> None: ...
     def terminate(self) -> None: ...
     def kill(self) -> None: ...

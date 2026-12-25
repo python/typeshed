@@ -1,15 +1,16 @@
-from typing import Any
+from _typeshed import Incomplete
+from collections.abc import Iterator
 
 class ADPersistentSearch:
-    connection: Any
-    message_id: Any
-    base: Any
-    scope: Any
-    attributes: Any
-    controls: Any
+    connection: Incomplete
+    message_id: Incomplete
+    base: Incomplete
+    scope: Incomplete
+    attributes: Incomplete
+    controls: Incomplete
     filter: str
     def __init__(self, connection, search_base, search_scope, attributes, streaming, callback) -> None: ...
     def start(self) -> None: ...
     def stop(self, unbind: bool = True) -> None: ...
     def next(self, block: bool = False, timeout=None): ...
-    def funnel(self, block: bool = False, timeout=None) -> None: ...
+    def funnel(self, block: bool = False, timeout=None) -> Iterator[Incomplete]: ...

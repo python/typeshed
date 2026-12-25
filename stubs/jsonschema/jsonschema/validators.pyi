@@ -1,8 +1,8 @@
 from _typeshed import Incomplete, SupportsKeysAndGetItem
 from collections.abc import Callable, Generator, Iterable, Iterator, Mapping
 from contextlib import contextmanager
-from typing import Any, ClassVar, overload, type_check_only
-from typing_extensions import TypeAlias, deprecated
+from typing import Any, ClassVar, TypeAlias, TypeVar, overload, type_check_only
+from typing_extensions import deprecated
 
 from referencing.jsonschema import Schema, SchemaRegistry
 from referencing.typing import URI
@@ -15,7 +15,7 @@ from .protocols import Validator
 
 # these type aliases do not exist at runtime, they're only defined here in the stub
 _JsonObject: TypeAlias = Mapping[str, Any]
-_JsonValue: TypeAlias = _JsonObject | list[Any] | str | int | float | bool | None
+_JsonValue: TypeAlias = _JsonObject | list[Any] | str | float | int | bool | None
 _ValidatorCallback: TypeAlias = Callable[[Any, Any, _JsonValue, _JsonObject], Iterator[ValidationError]]
 
 # This class does not exist at runtime. Compatible classes are created at
@@ -24,8 +24,8 @@ _ValidatorCallback: TypeAlias = Callable[[Any, Any, _JsonValue, _JsonObject], It
 class _Validator(Validator):
     VALIDATORS: ClassVar[dict[Incomplete, Incomplete]]
     META_SCHEMA: ClassVar[dict[Incomplete, Incomplete]]
-    TYPE_CHECKER: ClassVar[Incomplete]
-    FORMAT_CHECKER: ClassVar[Incomplete]
+    TYPE_CHECKER: ClassVar[TypeChecker]
+    FORMAT_CHECKER: ClassVar[FormatChecker]
     @staticmethod
     def ID_OF(contents: Schema) -> URI | None: ...
     schema: Schema
@@ -47,23 +47,28 @@ class _Validator(Validator):
     )
     def resolver(self): ...
     def evolve(self, **changes) -> _Validator: ...
+
     @overload
-    def iter_errors(self, instance) -> Generator[Incomplete]: ...
+    def iter_errors(self, instance) -> Generator[ValidationError]: ...
     @overload
     @deprecated("Passing a schema to Validator.iter_errors is deprecated and will be removed in a future release.")
-    def iter_errors(self, instance, _schema: Schema | None) -> Generator[Incomplete]: ...
+    def iter_errors(self, instance, _schema: Schema | None) -> Generator[ValidationError]: ...
+
     def descend(
-        self, instance, schema: Schema, path: Incomplete | None = ..., schema_path: Incomplete | None = ..., resolver=None
-    ) -> Generator[Incomplete]: ...
+        self, instance, schema: Schema, path: str | int | None = None, schema_path: str | int | None = None, resolver=None
+    ) -> Generator[ValidationError]: ...
     def validate(self, *args, **kwargs) -> None: ...
     def is_type(self, instance, type) -> bool: ...
+
     @overload
     def is_valid(self, instance) -> bool: ...
     @overload
     @deprecated("Passing a schema to Validator.is_valid is deprecated and will be removed in a future release.")
     def is_valid(self, instance, _schema: Schema | None) -> bool: ...
 
-def validates(version: str) -> Callable[[_Validator], _Validator]: ...
+_ValidatorT = TypeVar("_ValidatorT", bound=_Validator)
+
+def validates(version: str) -> Callable[[type[_ValidatorT]], type[_ValidatorT]]: ...
 def create(
     meta_schema: Schema,
     validators: Mapping[str, _ValidatorCallback] | tuple[()] = (),
@@ -96,6 +101,14 @@ class Draft202012Validator(_Validator):
 
 _Handler: TypeAlias = Callable[[str], Incomplete]
 
+@deprecated(
+    "jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the "
+    "https://github.com/python-jsonschema/referencing library, which "
+    "provides more compliant referencing behavior as well as more "
+    "flexible APIs for customization. A future release will remove "
+    "RefResolver. Please file a feature request (on referencing) if you "
+    "are missing an API for the kind of customization you need."
+)
 class RefResolver:
     referrer: dict[str, Incomplete]
     cache_remote: Incomplete
@@ -105,7 +118,7 @@ class RefResolver:
         self,
         base_uri: str,
         referrer: dict[str, Incomplete],
-        store: SupportsKeysAndGetItem[str, str] | Iterable[tuple[str, str]] = ...,
+        store: Mapping[str, Mapping[str, Any]] | Iterable[tuple[str, Mapping[str, Any]]] = ...,
         cache_remote: bool = True,
         handlers: SupportsKeysAndGetItem[str, _Handler] | Iterable[tuple[str, _Handler]] = (),
         urljoin_cache=None,

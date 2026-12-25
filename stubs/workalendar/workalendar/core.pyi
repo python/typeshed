@@ -1,10 +1,15 @@
 import datetime
-from _typeshed import Incomplete, StrPath
+from _typeshed import StrPath
 from collections.abc import Generator, Iterable
-from typing import ClassVar, Final, Literal, TypeVar, overload
+from typing import ClassVar, Final, Literal, Protocol, TypeVar, overload, type_check_only
 
 _D = TypeVar("_D", datetime.date, datetime.datetime)
 _DT = TypeVar("_DT", datetime.date, datetime.datetime, datetime.timedelta)
+
+@type_check_only
+class _ConversionMethod(Protocol):
+    def from_gregorian(self, year: int, month: int, day: int, /) -> tuple[int, int, int]: ...
+    def to_gregorian(self, year: int, month: int, day: int, /) -> tuple[int, int, int]: ...
 
 MON: Final = 0
 TUE: Final = 1
@@ -25,6 +30,7 @@ ISO_SUN: Final = 7
 def cleaned_date(day: _D, keep_datetime: Literal[True]) -> _D: ...
 @overload
 def cleaned_date(day: datetime.date | datetime.datetime, keep_datetime: Literal[False] | None = False) -> datetime.date: ...
+
 def daterange(start: _DT, end: _DT) -> Generator[_DT]: ...
 
 class ChristianMixin:
@@ -109,7 +115,7 @@ class ChineseNewYearMixin(LunarMixin):
     def get_calendar_holidays(self, year: int) -> list[tuple[datetime.date, str]]: ...
 
 class CalverterMixin:
-    conversion_method: Incomplete
+    conversion_method: _ConversionMethod | None
     ISLAMIC_HOLIDAYS: ClassVar[tuple[tuple[int, int, str], ...]]
     def __init__(self, *args, **kwargs) -> None: ...
     def converted(self, year: int) -> list[tuple[int, int, int]]: ...
@@ -120,7 +126,7 @@ class CalverterMixin:
 
 class IslamicMixin(CalverterMixin):
     WEEKEND_DAYS: ClassVar[tuple[int, ...]]
-    conversion_method: Incomplete
+    conversion_method: _ConversionMethod
     include_prophet_birthday: ClassVar[bool]
     include_day_after_prophet_birthday: ClassVar[bool]
     include_start_ramadan: ClassVar[bool]

@@ -7,8 +7,8 @@ from _typeshed import SupportsWrite
 from contextlib import _GeneratorContextManager
 from threading import Thread
 from types import TracebackType
-from typing import Any, Final, Literal, Protocol, TextIO, TypeVar, overload, type_check_only
-from typing_extensions import Self, TypeAlias
+from typing import Any, Final, Literal, Protocol, TextIO, TypeAlias, TypeVar, overload, type_check_only
+from typing_extensions import Self
 
 STDOUT: Final = 2
 PIPE: Final = 3
@@ -29,7 +29,7 @@ class _Stream(SupportsWrite[_T_contra], Protocol):
 _InteractiveShell: TypeAlias = Any
 
 class Wurlitzer:
-    flush_interval: float
+    flush_interval: float | int
     encoding: str | None
     thread: Thread | None
     handle: tuple[
@@ -52,7 +52,7 @@ class Wurlitzer:
         self, exc_type: type[BaseException] | None, exc_value: BaseException | None, traceback: TracebackType | None
     ) -> None: ...
 
-def dup2(a: int, b: int, timeout: float = 3) -> int: ...
+def dup2(a: int, b: int, timeout: float | int = 3) -> int: ...
 def sys_pipes(encoding: str = ..., bufsize: int | None = None) -> contextlib._GeneratorContextManager[tuple[TextIO, TextIO]]: ...
 
 # stubtest does not support overloaded context managers, hence the _GeneratorContextManager[Foo] return types.

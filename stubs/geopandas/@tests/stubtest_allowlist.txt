@@ -14,7 +14,10 @@ geopandas\.(geodataframe\.)?GeoDataFrame\.plot
 geopandas\.io\._geoarrow
 geopandas\._exports
 
-# Inconsistent (TODO)
-geopandas\.(geoseries\.)?GeoSeries\.apply
-geopandas\.(geoseries\.)?GeoSeries\.fillna
+# stub parameter differs from runtime parameter "self"
+geopandas.geodataframe.GeoDataFrame.explore
+geopandas.geoseries.GeoSeries.explore
+geopandas.geoseries.GeoSeries.plot
+
+# *args is passed on to a keyword-only pandas method
 geopandas\.(geoseries\.)?GeoSeries\.sort_index

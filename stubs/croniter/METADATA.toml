@@ -1,2 +1,2 @@
-version = "6.0.0"
-upstream_repository = "https://github.com/pallets-eco/croniter"
+version = "8.0.1"
+upstream-repository = "https://github.com/pallets-eco/croniter"

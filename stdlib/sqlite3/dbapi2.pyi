@@ -49,6 +49,7 @@ from _sqlite3 import (
     register_converter as register_converter,
     sqlite_version as sqlite_version,
 )
+from _typeshed import FloatInt
 from datetime import date, datetime, time
 from sqlite3 import (
     Connection as Connection,
@@ -89,6 +90,9 @@ if sys.version_info >= (3, 12):
         SQLITE_DBCONFIG_TRUSTED_SCHEMA as SQLITE_DBCONFIG_TRUSTED_SCHEMA,
         SQLITE_DBCONFIG_WRITABLE_SCHEMA as SQLITE_DBCONFIG_WRITABLE_SCHEMA,
     )
+
+if sys.version_info >= (3, 15):
+    from _sqlite3 import SQLITE_KEYWORDS as SQLITE_KEYWORDS
 
 if sys.version_info >= (3, 11):
     from _sqlite3 import (
@@ -215,18 +219,12 @@ if sys.version_info < (3, 14):
     version: Final[str]
 
 if sys.version_info < (3, 12):
-    if sys.version_info >= (3, 10):
-        # deprecation wrapper that has a different name for the argument...
-        @deprecated(
-            "Deprecated since Python 3.10; removed in Python 3.12. "
-            "Open database in URI mode using `cache=shared` parameter instead."
-        )
-        def enable_shared_cache(enable: int) -> None: ...
-    else:
-        from _sqlite3 import enable_shared_cache as enable_shared_cache
-
-if sys.version_info < (3, 10):
-    from _sqlite3 import OptimizedUnicode as OptimizedUnicode
+    # deprecation wrapper that has a different name for the argument...
+    @deprecated(
+        "Deprecated since Python 3.10; removed in Python 3.12. "
+        "Open database in URI mode using `cache=shared` parameter instead."
+    )
+    def enable_shared_cache(enable: int) -> None: ...
 
 paramstyle: Final = "qmark"
 threadsafety: Literal[0, 1, 3]
@@ -235,9 +233,9 @@ Date = date
 Time = time
 Timestamp = datetime
 
-def DateFromTicks(ticks: float) -> Date: ...
-def TimeFromTicks(ticks: float) -> Time: ...
-def TimestampFromTicks(ticks: float) -> Timestamp: ...
+def DateFromTicks(ticks: FloatInt) -> Date: ...
+def TimeFromTicks(ticks: FloatInt) -> Time: ...
+def TimestampFromTicks(ticks: FloatInt) -> Timestamp: ...
 
 if sys.version_info < (3, 14):
     # Deprecated in 3.12, removed in 3.14.
