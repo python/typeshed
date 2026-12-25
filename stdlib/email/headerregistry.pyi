@@ -21,7 +21,7 @@ from typing_extensions import Self
 
 class BaseHeader(str):
     # max_count is actually more of an abstract ClassVar (not defined on the base class, but expected to be defined in subclasses)
-    max_count: ClassVar[Literal[1] | None]
+    max_count: ClassVar[int | None]
     @property
     def name(self) -> str: ...
     @property
@@ -159,9 +159,8 @@ if sys.version_info >= (3, 13):
 
 @type_check_only
 class _HeaderParser(Protocol):
-    max_count: ClassVar[Literal[1] | None]
-    @staticmethod
-    def value_parser(value: str, /) -> TokenList: ...
+    # ClassVar is invariant in protocols. Specialized headers use different types for max_count.
+    max_count: ClassVar[Incomplete]
     @classmethod
     def parse(cls, value: str, kwds: dict[str, Incomplete], /) -> None: ...
 
@@ -172,7 +171,7 @@ class HeaderRegistry:
     def __init__(
         self, base_class: type[BaseHeader] = ..., default_class: type[_HeaderParser] = ..., use_default_map: bool = True
     ) -> None: ...
-    def map_to_type(self, name: str, cls: type[BaseHeader]) -> None: ...
+    def map_to_type(self, name: str, cls: type[_HeaderParser]) -> None: ...
     def __getitem__(self, name: str) -> type[BaseHeader]: ...
     def __call__(self, name: str, value) -> BaseHeader: ...
 
