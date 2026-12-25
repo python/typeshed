@@ -26,7 +26,7 @@ def lmplot(
     col_wrap: int | None = None,
     height: float | int = 5,
     aspect: float | int = 1,
-    markers: str = "o",
+    markers: str | list[str] = "o",
     sharex: bool | Literal["col", "row"] | None = None,  # deprecated
     sharey: bool | Literal["col", "row"] | None = None,  # deprecated
     hue_order: Iterable[str] | None = None,
