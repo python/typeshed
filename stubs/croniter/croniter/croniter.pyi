@@ -1,5 +1,5 @@
 import datetime
-from _typeshed import FloatInt, Unused
+from _typeshed import Unused
 from collections.abc import Generator, Iterable
 from re import Match, Pattern
 from typing import Any, Final, Generic, Literal, Protocol, TypeAlias, TypeVar, overload, type_check_only
@@ -14,11 +14,14 @@ ExpandedExpression: TypeAlias = list[int | Literal["*", "l"]]
 class _AllIter(Protocol[_R_co]):
     @overload
     def __call__(
-        self, ret_type: type[_R2_co], start_time: FloatInt | datetime.datetime | None = None, update_current: bool | None = None
+        self,
+        ret_type: type[_R2_co],
+        start_time: float | int | datetime.datetime | None = None,
+        update_current: bool | None = None,
     ) -> Generator[_R2_co]: ...
     @overload
     def __call__(
-        self, ret_type: None = None, start_time: FloatInt | datetime.datetime | None = None, update_current: bool | None = None
+        self, ret_type: None = None, start_time: float | int | datetime.datetime | None = None, update_current: bool | None = None
     ) -> Generator[_R_co]: ...
 
 def is_32bit() -> bool: ...
@@ -107,9 +110,9 @@ class croniter(Generic[_R_co]):
     second_at_beginning: bool
     tzinfo: datetime.tzinfo | None
 
-    start_time: FloatInt
-    dst_start_time: FloatInt
-    cur: FloatInt
+    start_time: float | int
+    dst_start_time: float | int
+    cur: float | int
 
     expanded: list[ExpandedExpression]
     nth_weekday_of_month: dict[int, set[int | Literal["l"]]]
@@ -121,7 +124,7 @@ class croniter(Generic[_R_co]):
     def __new__(
         cls,
         expr_format: str,
-        start_time: FloatInt | datetime.datetime | None = None,
+        start_time: float | int | datetime.datetime | None = None,
         ret_type: type[float] = ...,
         day_or: bool = True,
         max_years_between_matches: int | None = None,
@@ -135,7 +138,7 @@ class croniter(Generic[_R_co]):
     def __new__(
         cls,
         expr_format: str,
-        start_time: FloatInt | datetime.datetime | None,
+        start_time: float | int | datetime.datetime | None,
         ret_type: type[datetime.datetime],
         day_or: bool = True,
         max_years_between_matches: int | None = None,
@@ -163,7 +166,7 @@ class croniter(Generic[_R_co]):
     def __init__(
         self,
         expr_format: str,
-        start_time: FloatInt | datetime.datetime | None = None,
+        start_time: float | int | datetime.datetime | None = None,
         ret_type: type[_R_co] = ...,
         day_or: bool = True,
         max_years_between_matches: int | None = None,
@@ -176,20 +179,20 @@ class croniter(Generic[_R_co]):
 
     @overload
     def get_next(
-        self, ret_type: type[_R2_co], start_time: FloatInt | datetime.datetime | None = None, update_current: bool = True
+        self, ret_type: type[_R2_co], start_time: float | int | datetime.datetime | None = None, update_current: bool = True
     ) -> _R2_co: ...
     @overload
     def get_next(
-        self, ret_type: None = None, start_time: FloatInt | datetime.datetime | None = None, update_current: bool = True
+        self, ret_type: None = None, start_time: float | int | datetime.datetime | None = None, update_current: bool = True
     ) -> _R_co: ...
 
     @overload
     def get_prev(
-        self, ret_type: type[_R2_co], start_time: FloatInt | datetime.datetime | None = None, update_current: bool = True
+        self, ret_type: type[_R2_co], start_time: float | int | datetime.datetime | None = None, update_current: bool = True
     ) -> _R2_co: ...
     @overload
     def get_prev(
-        self, ret_type: None = None, start_time: FloatInt | datetime.datetime | None = None, update_current: bool = True
+        self, ret_type: None = None, start_time: float | int | datetime.datetime | None = None, update_current: bool = True
     ) -> _R_co: ...
 
     @overload
@@ -197,27 +200,33 @@ class croniter(Generic[_R_co]):
     @overload
     def get_current(self, ret_type: None = None) -> _R_co: ...
 
-    def set_current(self, start_time: FloatInt | datetime.datetime | None, force: bool = True) -> float: ...
+    def set_current(self, start_time: float | int | datetime.datetime | None, force: bool = True) -> float: ...
     @staticmethod
     def datetime_to_timestamp(d: datetime.datetime) -> float: ...
-    def timestamp_to_datetime(self, timestamp: FloatInt, tzinfo: datetime.tzinfo | None = ...) -> datetime.datetime: ...
+    def timestamp_to_datetime(self, timestamp: float | int, tzinfo: datetime.tzinfo | None = ...) -> datetime.datetime: ...
 
     @overload
     def all_next(
-        self, ret_type: type[_R2_co], start_time: FloatInt | datetime.datetime | None = None, update_current: bool | None = None
+        self,
+        ret_type: type[_R2_co],
+        start_time: float | int | datetime.datetime | None = None,
+        update_current: bool | None = None,
     ) -> Generator[_R2_co]: ...
     @overload
     def all_next(
-        self, ret_type: None = None, start_time: FloatInt | datetime.datetime | None = None, update_current: bool | None = None
+        self, ret_type: None = None, start_time: float | int | datetime.datetime | None = None, update_current: bool | None = None
     ) -> Generator[_R_co]: ...
 
     @overload
     def all_prev(
-        self, ret_type: type[_R2_co], start_time: FloatInt | datetime.datetime | None = None, update_current: bool | None = None
+        self,
+        ret_type: type[_R2_co],
+        start_time: float | int | datetime.datetime | None = None,
+        update_current: bool | None = None,
     ) -> Generator[_R2_co]: ...
     @overload
     def all_prev(
-        self, ret_type: None = None, start_time: FloatInt | datetime.datetime | None = None, update_current: bool | None = None
+        self, ret_type: None = None, start_time: float | int | datetime.datetime | None = None, update_current: bool | None = None
     ) -> Generator[_R_co]: ...
 
     def iter(self, *args: Unused, **kwargs: Unused) -> _AllIter[_R_co]: ...
@@ -227,7 +236,7 @@ class croniter(Generic[_R_co]):
     def next(
         self,
         ret_type: type[_R2_co],
-        start_time: FloatInt | datetime.datetime | None = None,
+        start_time: float | int | datetime.datetime | None = None,
         is_prev: bool | None = None,
         update_current: bool | None = None,
     ) -> _R2_co: ...
@@ -235,7 +244,7 @@ class croniter(Generic[_R_co]):
     def next(
         self,
         ret_type: None = None,
-        start_time: FloatInt | datetime.datetime | None = None,
+        start_time: float | int | datetime.datetime | None = None,
         is_prev: bool | None = None,
         update_current: bool | None = None,
     ) -> _R_co: ...
@@ -255,7 +264,7 @@ class croniter(Generic[_R_co]):
         expr_format: str,
         hash_id: str | bytes | None = None,
         second_at_beginning: bool = False,
-        from_timestamp: FloatInt | None = None,
+        from_timestamp: float | int | None = None,
         from_timestamp_tz: datetime.tzinfo | None = None,
         strict: bool = False,
         strict_year: int | Iterable[int] | None = None,
@@ -296,8 +305,8 @@ class croniter(Generic[_R_co]):
 
 @overload
 def croniter_range(
-    start: FloatInt | datetime.datetime,
-    stop: FloatInt | datetime.datetime,
+    start: float | int | datetime.datetime,
+    stop: float | int | datetime.datetime,
     expr_format: str,
     ret_type: type[_R2_co],
     day_or: bool = True,
@@ -309,8 +318,8 @@ def croniter_range(
 ) -> Generator[_R2_co]: ...
 @overload
 def croniter_range(
-    start: FloatInt,
-    stop: FloatInt | datetime.datetime,
+    start: float | int,
+    stop: float | int | datetime.datetime,
     expr_format: str,
     ret_type: None = None,
     day_or: bool = True,
@@ -323,7 +332,7 @@ def croniter_range(
 @overload
 def croniter_range(
     start: datetime.datetime,
-    stop: FloatInt | datetime.datetime,
+    stop: float | int | datetime.datetime,
     expr_format: str,
     ret_type: None = None,
     day_or: bool = True,
