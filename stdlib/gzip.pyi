@@ -1,6 +1,6 @@
 import sys
 import zlib
-from _typeshed import FloatInt, ReadableBuffer, SizedBuffer, StrOrBytesPath, WriteableBuffer
+from _typeshed import FloatInt, ReadableBuffer, SizedBuffer, StrOrBytesPath, SupportsFlush, SupportsWrite, WriteableBuffer
 from io import FileIO, TextIOWrapper
 from typing import Final, Literal, Protocol, TypeAlias, overload, type_check_only
 from typing_extensions import deprecated
@@ -35,13 +35,12 @@ class _ReadableFileobj(Protocol):
     # def fileno() -> int: ...
 
 @type_check_only
-class _WritableFileobj(Protocol):
-    def write(self, b: bytes, /) -> object: ...
-    def flush(self) -> object: ...
+class _WritableFileobj(SupportsWrite[bytes], SupportsFlush, Protocol):
     # The following attributes and methods are optional:
     # name: str
     # mode: str
     # def fileno() -> int: ...
+    ...
 
 @overload
 def open(

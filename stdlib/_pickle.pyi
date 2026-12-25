@@ -1,13 +1,12 @@
-from _typeshed import ReadableBuffer, SupportsWrite
+from _typeshed import ReadableBuffer, SupportsNoArgReadline, SupportsWrite
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from pickle import PickleBuffer as PickleBuffer
 from typing import Any, Protocol, TypeAlias, type_check_only
 from typing_extensions import disjoint_base
 
 @type_check_only
-class _ReadableFileobj(Protocol):
+class _ReadableFileobj(SupportsNoArgReadline[bytes], Protocol):
     def read(self, n: int, /) -> bytes: ...
-    def readline(self) -> bytes: ...
 
 _BufferCallback: TypeAlias = Callable[[PickleBuffer], Any] | None
 

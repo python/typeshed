@@ -1,5 +1,5 @@
 import sys
-from _typeshed import AnyStr_co, StrOrBytesPath
+from _typeshed import AnyStr_co, HasFileno, StrOrBytesPath, SupportsNoArgReadline
 from collections.abc import Callable, Iterable
 from types import GenericAlias, TracebackType
 from typing import IO, Any, AnyStr, Generic, Literal, Protocol, TypeAlias, overload, type_check_only
@@ -26,9 +26,7 @@ else:
     _TextMode: TypeAlias = Literal["r", "rU", "U"]
 
 @type_check_only
-class _HasReadlineAndFileno(Protocol[AnyStr_co]):
-    def readline(self) -> AnyStr_co: ...
-    def fileno(self) -> int: ...
+class _HasReadlineAndFileno(SupportsNoArgReadline[AnyStr_co], HasFileno, Protocol[AnyStr_co]): ...
 
 # encoding and errors are added
 @overload

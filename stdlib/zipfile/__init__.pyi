@@ -1,6 +1,6 @@
 import io
 import sys
-from _typeshed import FileDescriptorOrPath, SizedBuffer, StrPath
+from _typeshed import FileDescriptorOrPath, SizedBuffer, StrPath, SupportsFlush, SupportsRead, SupportsWrite
 from collections.abc import Callable, Iterable, Iterator
 from io import TextIOWrapper
 from os import PathLike
@@ -51,8 +51,7 @@ class _ZipStream(Protocol):
 
 # Stream shape as required by _EndRecData() and _EndRecData64().
 @type_check_only
-class _SupportsReadSeekTell(Protocol):
-    def read(self, n: int = ..., /) -> bytes: ...
+class _SupportsReadSeekTell(SupportsRead[bytes], Protocol):
     def seek(self, offset: int, whence: Literal[0, 1, 2] = 0, /) -> object: ...
     def tell(self) -> int: ...
 
@@ -104,12 +103,10 @@ class ZipExtFile(io.BufferedIOBase):
     def seek(self, offset: int, whence: int = 0) -> int: ...
 
 @type_check_only
-class _Writer(Protocol):
-    def write(self, s: str, /) -> object: ...
+class _Writer(SupportsWrite[str], Protocol): ...
 
 @type_check_only
-class _ZipWritable(Protocol):
-    def flush(self) -> None: ...
+class _ZipWritable(SupportsFlush, Protocol):
     def write(self, b: bytes, /) -> int: ...
 
 class ZipFile:

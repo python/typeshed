@@ -1,7 +1,7 @@
 import sys
 import types
 from _codecs import *
-from _typeshed import ReadableBuffer
+from _typeshed import ReadableBuffer, SupportsRead, SupportsWrite
 from abc import abstractmethod
 from collections.abc import Callable, Generator, Iterable
 from typing import Any, BinaryIO, ClassVar, Final, Literal, Protocol, TextIO, TypeAlias, overload, type_check_only
@@ -75,14 +75,12 @@ _BufferedEncoding: TypeAlias = Literal[
 ]
 
 @type_check_only
-class _WritableStream(Protocol):
-    def write(self, data: bytes, /) -> object: ...
+class _WritableStream(SupportsWrite[bytes], Protocol):
     def seek(self, offset: int, whence: int, /) -> object: ...
     def close(self) -> object: ...
 
 @type_check_only
-class _ReadableStream(Protocol):
-    def read(self, size: int = ..., /) -> bytes: ...
+class _ReadableStream(SupportsRead[bytes], Protocol):
     def seek(self, offset: int, whence: int, /) -> object: ...
     def close(self) -> object: ...
 

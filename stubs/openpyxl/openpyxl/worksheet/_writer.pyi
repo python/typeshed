@@ -1,4 +1,4 @@
-from _typeshed import Incomplete, ReadableBuffer, StrPath, Unused
+from _typeshed import Incomplete, ReadableBuffer, StrPath, SupportsWrite, Unused
 from collections.abc import Generator, Iterable
 from typing import Protocol, TypeAlias, type_check_only
 
@@ -8,8 +8,7 @@ from openpyxl.worksheet.worksheet import Worksheet
 
 # WorksheetWriter.read has an explicit BytesIO branch. Let's make sure this protocol is viable for BytesIO too.
 @type_check_only
-class _SupportsCloseAndWrite(Protocol):
-    def write(self, buffer: ReadableBuffer, /) -> Unused: ...
+class _SupportsCloseAndWrite(SupportsWrite[ReadableBuffer], Protocol):
     def close(self) -> Unused: ...
 
 # et_xmlfile.xmlfile accepts a str | _SupportsCloseAndWrite

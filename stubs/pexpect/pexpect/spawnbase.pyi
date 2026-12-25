@@ -1,3 +1,4 @@
+from _typeshed import Incomplete, SupportsFlush, SupportsWrite
 from asyncio import ReadTransport
 from collections.abc import Awaitable, Callable, Iterable
 from re import Match, Pattern
@@ -17,9 +18,7 @@ class _NullCoder:
     def decode(b: str, final: bool = False): ...
 
 @type_check_only
-class _Logfile(Protocol):
-    def write(self, s, /) -> object: ...
-    def flush(self) -> object: ...
+class _Logfile(SupportsWrite[Incomplete], SupportsFlush, Protocol): ...
 
 _ErrorPattern: TypeAlias = type[EOF | TIMEOUT]
 _InputStringPattern: TypeAlias = str | bytes | _ErrorPattern

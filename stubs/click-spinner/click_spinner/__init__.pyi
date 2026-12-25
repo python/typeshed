@@ -1,4 +1,5 @@
 import threading
+from _typeshed import SupportsFlush
 from collections.abc import Iterator
 from types import TracebackType
 from typing import Final, Literal, Protocol, type_check_only
@@ -7,9 +8,8 @@ from typing_extensions import Self
 __version__: Final[str]
 
 @type_check_only
-class _Stream(Protocol):
+class _Stream(SupportsFlush, Protocol):
     def isatty(self) -> bool: ...
-    def flush(self) -> None: ...
     def write(self, s: str, /) -> int: ...
 
 class Spinner:

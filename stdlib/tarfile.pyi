@@ -1,7 +1,16 @@
 import bz2
 import io
 import sys
-from _typeshed import FileDescriptorOrPath, FloatInt, ReadableBuffer, StrOrBytesPath, StrPath, SupportsRead, WriteableBuffer
+from _typeshed import (
+    FileDescriptorOrPath,
+    FloatInt,
+    ReadableBuffer,
+    StrOrBytesPath,
+    StrPath,
+    SupportsRead,
+    SupportsWrite,
+    WriteableBuffer,
+)
 from builtins import list as _list  # aliases to avoid name clashes with fields named "type" or "list"
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from gzip import _ReadableFileobj as _GzipReadableFileobj, _WritableFileobj as _GzipWritableFileobj
@@ -48,9 +57,8 @@ _FilterFunction: TypeAlias = Callable[[TarInfo, str], TarInfo | None]
 _TarfileFilter: TypeAlias = Literal["fully_trusted", "tar", "data"] | _FilterFunction
 
 @type_check_only
-class _Fileobj(Protocol):
+class _Fileobj(SupportsWrite[bytes], Protocol):
     def read(self, size: int, /) -> bytes: ...
-    def write(self, b: bytes, /) -> object: ...
     def tell(self) -> int: ...
     def seek(self, pos: int, /) -> object: ...
     def close(self) -> object: ...

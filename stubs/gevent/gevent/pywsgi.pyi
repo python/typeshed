@@ -1,4 +1,4 @@
-from _typeshed import FloatInt, OptExcInfo, StrOrBytesPath, SupportsWrite
+from _typeshed import FloatInt, OptExcInfo, StrOrBytesPath, SupportsFlush, SupportsWrite
 from _typeshed.wsgi import WSGIApplication, WSGIEnvironment
 from collections.abc import Callable, Container, Iterable, Iterator
 from http.client import HTTPMessage
@@ -18,9 +18,8 @@ __all__ = ["WSGIServer", "WSGIHandler", "LoggingLogAdapter", "Environ", "SecureE
 _T = TypeVar("_T")
 
 @type_check_only
-class _LogOutputStream(SupportsWrite[str], Protocol):
+class _LogOutputStream(SupportsFlush, SupportsWrite[str], Protocol):
     def writelines(self, lines: Iterable[str], /) -> None: ...
-    def flush(self) -> None: ...
 
 class Input:
     __slots__ = (

@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import Incomplete, SupportsWrite
 from collections.abc import Callable
 from typing import Any, Final, Protocol, TypeAlias, TypeVar, type_check_only
 from typing_extensions import Never
@@ -11,11 +11,11 @@ _T_contra = TypeVar("_T_contra", str, bytes, contravariant=True)
 _YAMLObject: TypeAlias = Any
 
 @type_check_only
-class _WriteStream(Protocol[_T_contra]):
-    def write(self, data: _T_contra, /) -> object: ...
+class _WriteStream(SupportsWrite[_T_contra], Protocol[_T_contra]):
     # Optional fields:
     # encoding: str
     # def flush(self) -> object: ...
+    ...
 
 class EmitterError(YAMLError): ...
 
