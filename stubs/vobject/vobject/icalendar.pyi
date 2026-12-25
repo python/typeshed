@@ -1,6 +1,6 @@
 import datetime
 import re
-from _typeshed import FloatInt, Incomplete
+from _typeshed import Incomplete
 from collections.abc import Collection, Iterable
 from contextlib import _GeneratorContextManager
 from datetime import timedelta, tzinfo
@@ -221,7 +221,7 @@ utcDateTimeList: list[str]
 dateTimeOrDateList: list[str]
 textList: list[str]
 
-def numToDigits(num: FloatInt | None, places: int) -> str: ...
+def numToDigits(num: float | int | None, places: int) -> str: ...
 def timedeltaToString(delta: datetime.timedelta) -> str: ...
 def timeToString(dateOrDateTime: datetime.date | datetime.datetime) -> str: ...
 def dateToString(date: datetime.date) -> str: ...
