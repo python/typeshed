@@ -1,12 +1,11 @@
-from OpenGL.GL import *  # type: ignore[import-not-found, import-untyped]  # pyright: ignore[reportMissingImports]
-
 from ...functions import _ColorArg
 from ..GLGraphicsItem import GLGraphicsItem, _GLOptionsArg
+from .GLLinePlotItem import GLLinePlotItem
 
 __all__ = ["GLGridItem"]
 
 class GLGridItem(GLGraphicsItem):
-    antialias: bool
+    lineplot: GLLinePlotItem
     def __init__(
         self,
         size=None,
@@ -23,4 +22,4 @@ class GLGridItem(GLGraphicsItem):
     def spacing(self) -> list[float]: ...
     def setColor(self, color: _ColorArg) -> None: ...
     def color(self): ...
-    def paint(self) -> None: ...
+    def updateLines(self) -> None: ...

@@ -1,11 +1,11 @@
-from typing import Literal, TypedDict
-from typing_extensions import TypeAlias
+from typing import Literal, TypeAlias, TypedDict, type_check_only
 
 __all__ = ["Gradients"]
 
 # (position along the gradient, RGBA colour)
 _GradientTick: TypeAlias = tuple[float, tuple[int, int, int, int]]
 
+@type_check_only
 class _GradientPreset(TypedDict):
     ticks: list[_GradientTick]
     mode: Literal["rgb", "hsv"]

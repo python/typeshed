@@ -3,8 +3,7 @@ import weakref
 from _typeshed import ReadableBuffer
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from multiprocessing.connection import Connection
-from typing import Any, ClassVar, Literal
-from typing_extensions import TypeAlias
+from typing import Any, ClassVar, Literal, TypeAlias
 
 _CallSync: TypeAlias = Literal["off", "sync", "async"]
 _ReturnType: TypeAlias = Literal["proxy", "value", "auto"]
@@ -18,7 +17,7 @@ class RemoteExceptionWarning(UserWarning): ...
 
 class RemoteEventHandler:
     handlers: ClassVar[dict[int, RemoteEventHandler]]  # maps {process ID: handler}
-    debug: bool
+    debug: int  # 0, or the color that messages are printed in
     conn: Connection
     name: str
     # maps {reqId: (status, result)}; when status is "error" the result is (exception, formatted exception)
@@ -33,7 +32,7 @@ class RemoteEventHandler:
     exited: bool
     processLock: threading.RLock
     sendLock: threading.RLock
-    def __init__(self, connection: Connection, name: str, pid: int | None, debug: bool = False) -> None: ...
+    def __init__(self, connection: Connection, name: str, pid: int | None, debug: int = False) -> None: ...
     @classmethod
     def getHandler(cls, pid: int) -> RemoteEventHandler: ...
     def debugMsg(self, msg: str, *args: object) -> None: ...

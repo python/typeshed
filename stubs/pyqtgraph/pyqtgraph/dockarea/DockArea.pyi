@@ -2,8 +2,7 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from typing import Any, Literal, TypedDict
-from typing_extensions import TypeAlias
+from typing import Any, Literal, TypeAlias, TypedDict, type_check_only
 from weakref import WeakValueDictionary
 
 from ..Qt import QtWidgets
@@ -21,6 +20,7 @@ _ContainerChildState: TypeAlias = tuple[
 ]
 _ChildState: TypeAlias = _DockChildState | _ContainerChildState
 
+@type_check_only
 class _AreaState(TypedDict):
     main: _ChildState | None
     # Each entry pairs a floating area's own state with its (x, y, w, h) geometry.

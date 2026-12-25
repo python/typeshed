@@ -13,24 +13,24 @@ class LinearRegionItem(GraphicsObject):
     sigRegionChanged: Incomplete
     Vertical: ClassVar[Literal[0]]
     Horizontal: ClassVar[Literal[1]]
-    orientation: Literal["vertical", "horizontal"]
+    orientation: Literal["vertical", "horizontal", 0, 1]
     blockLineSignal: bool
     moving: bool
     mouseHovering: bool
     span: Sequence[float]
     swapMode: Literal["sort", "block", "push"] | None
     clipItem: Incomplete
-    lines: tuple[InfiniteLine, InfiniteLine]
+    lines: list[InfiniteLine]
     def __init__(
         self,
         values: Sequence[float] = (0, 1),
-        orientation: Literal["vertical", "horizontal"] = "vertical",
+        orientation: Literal["vertical", "horizontal", 0, 1] = "vertical",
         brush: _BrushArg = None,
         pen: _PenArg = None,
         hoverBrush: _BrushArg = None,
         hoverPen: _PenArg = None,
         movable: bool = True,
-        bounds: Sequence[float] | None = None,
+        bounds: Sequence[float | None] | None = None,
         span: Sequence[float] = (0, 1),
         swapMode: Literal["sort", "block", "push"] | None = "sort",
         clipItem=None,
@@ -42,7 +42,7 @@ class LinearRegionItem(GraphicsObject):
     def setBrush(self, *br: _BrushArg, **kargs) -> None: ...
     hoverBrush: Incomplete
     def setHoverBrush(self, *br: _BrushArg, **kargs) -> None: ...
-    def setBounds(self, bounds: Sequence[float] | None) -> None: ...
+    def setBounds(self, bounds: Sequence[float | None]) -> None: ...
     movable: Incomplete
     def setMovable(self, m: bool = True) -> None: ...
     def setSpan(self, mn: float, mx: float) -> None: ...

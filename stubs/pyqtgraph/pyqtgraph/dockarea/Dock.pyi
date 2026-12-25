@@ -2,8 +2,8 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from typing import Literal, overload
-from typing_extensions import TypeAlias
+from builtins import float as _float  # `Dock.float()` shadows the builtin
+from typing import Literal, TypeAlias, overload
 
 from ..Qt import QtWidgets
 from ..widgets.VerticalLabel import VerticalLabel
@@ -37,19 +37,21 @@ class Dock(QtWidgets.QWidget):
         self,
         name: str,
         area: DockArea | None = None,
-        size: tuple[float, float] = (10, 10),
+        size: tuple[_float, _float] = (10, 10),
         widget=None,
         hideTitle: bool = False,
         autoOrientation: bool = True,
         label: DockLabel | None = None,
         **kargs,
     ) -> None: ...
+
     @overload
     def implements(self, name: None = None) -> list[str]: ...
     @overload
     def implements(self, name: str) -> bool: ...
-    def setStretch(self, x: float | None = None, y: float | None = None) -> None: ...
-    def stretch(self) -> tuple[float, float]: ...
+
+    def setStretch(self, x: _float | None = None, y: _float | None = None) -> None: ...
+    def stretch(self) -> tuple[_float, _float]: ...
     def hideTitleBar(self) -> None: ...
     def showTitleBar(self) -> None: ...
     def title(self) -> str: ...

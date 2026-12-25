@@ -2,7 +2,7 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
 from typing import ClassVar
 from weakref import WeakKeyDictionary
 
@@ -20,7 +20,7 @@ class WidgetGroup(QtCore.QObject):
     uncachedWidgets: WeakKeyDictionary[Incomplete, None]
     # A list of `(widget, [name], [scale])` specifications, a `{name: widget}` dict, or a
     # QObject whose compatible children are added recursively.
-    def __init__(self, widgetList: Sequence[Incomplete] | Mapping[str, Incomplete] | Incomplete | None = None) -> None: ...
+    def __init__(self, widgetList: list[Incomplete] | dict[str, Incomplete] | Incomplete | None = None) -> None: ...
     def addWidget(self, w, name: str | None = None, scale: float | None = None) -> None: ...
     def findWidget(self, name: str): ...
     def interface(self, obj) -> tuple[Incomplete, ...]: ...

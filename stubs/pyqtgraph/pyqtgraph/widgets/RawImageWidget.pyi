@@ -6,7 +6,6 @@ from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
-from OpenGL.GL import *  # type: ignore[import-not-found, import-untyped]  # pyright: ignore[reportMissingImports]
 
 from ..Qt import QtWidgets
 
@@ -22,15 +21,21 @@ class RawImageWidget(QtWidgets.QWidget):
     def setImage(self, img: NDArray[Any], *args, **kargs) -> None: ...
     def paintEvent(self, ev) -> None: ...
 
+def checkCudaErrors(result): ...  # undocumented
+
 class RawImageGLWidget(QtWidgets.QOpenGLWidget):
-    scaled: bool
     image: NDArray[np.ubyte] | None
     uploaded: bool
     smooth: bool
     opts: tuple[Any, ...] | None
-    def __init__(self, parent=None, scaled: bool = False) -> None: ...
+    gfx_resource: Incomplete
+    m_texture: Incomplete
+    m_blitter: Incomplete
+    try_cuda: bool
+    glfn: Incomplete
+    def __init__(self, parent=None, smooth: bool = False) -> None: ...
     def setImage(self, img: NDArray[Any], *args, **kargs) -> None: ...
-    texture: Incomplete
     def initializeGL(self) -> None: ...
+    def cleanup(self) -> None: ...
     def uploadTexture(self) -> None: ...
     def paintGL(self) -> None: ...

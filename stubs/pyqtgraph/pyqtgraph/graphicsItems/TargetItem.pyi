@@ -1,7 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Callable, Mapping
-from typing import Any
-from typing_extensions import TypeAlias
+from typing import Any, TypeAlias
 
 from ..functions import _BrushArg, _PenArg
 from ..Point import Point, _PointLike
@@ -37,6 +36,7 @@ class TargetItem(UIGraphicsItem):
         label: _LabelText | bool | None = None,
         labelOpts: Mapping[str, Any] | None = None,
     ) -> None: ...
+    def setSymbol(self, symbol: str | Incomplete) -> None: ...
     def setPos(self, *args: _PointLike) -> None: ...
     brush: Incomplete
     def setBrush(self, *args: _BrushArg, **kwargs: _BrushArg) -> None: ...

@@ -2,8 +2,8 @@ from collections.abc import Sequence
 
 from ..graphicsItems.GraphicsLayout import GraphicsLayout
 from ..graphicsItems.LabelItem import LabelItem
-from ..graphicsItems.PlotItem import PlotItem
-from ..graphicsItems.ViewBox import ViewBox
+from ..graphicsItems.PlotItem.PlotItem import PlotItem
+from ..graphicsItems.ViewBox.ViewBox import ViewBox
 from .GraphicsView import GraphicsView
 
 __all__ = ["GraphicsLayoutWidget"]

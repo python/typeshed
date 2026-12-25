@@ -1,7 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Sequence
-from typing import Literal, TypedDict
-from typing_extensions import TypeAlias
+from typing import Literal, TypeAlias, TypedDict, type_check_only
 
 import numpy as np
 from numpy.typing import NDArray
@@ -13,12 +12,13 @@ from .GraphicsWidget import GraphicsWidget
 from .ImageItem import ImageItem
 from .LinearRegionItem import LinearRegionItem
 from .PlotCurveItem import PlotCurveItem
-from .ViewBox import ViewBox
+from .ViewBox.ViewBox import ViewBox
 
 __all__ = ["HistogramLUTItem"]
 
 _LevelMode: TypeAlias = Literal["mono", "rgba"]
 
+@type_check_only
 class _HistogramLUTState(TypedDict):
     gradient: _GradientState
     levels: tuple[float, float] | list[tuple[float, float]]

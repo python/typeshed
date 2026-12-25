@@ -3,8 +3,7 @@
 
 from _typeshed import Incomplete
 from collections.abc import Sequence
-from typing import Any, ClassVar, Literal, TypedDict, overload
-from typing_extensions import TypeAlias
+from typing import Any, ClassVar, Literal, TypeAlias, TypedDict, overload, type_check_only
 
 import numpy as np
 from numpy.typing import NDArray
@@ -38,6 +37,7 @@ _HandleType: TypeAlias = Literal["t", "f", "s", "r", "sr", "rf"]
 # One entry of `ROI.handles`. `center`/`lockAspect` are only present for scale and
 # rotate handles; `xoff`/`yoff` only for scale handles whose position shares an axis
 # with their center.
+@type_check_only
 class _HandleInfo(TypedDict, total=False):
     name: str | None
     type: _HandleType
@@ -48,16 +48,20 @@ class _HandleInfo(TypedDict, total=False):
     xoff: bool
     yoff: bool
 
+@type_check_only
 class _ROIState(TypedDict):
     pos: Point
     size: Point
     angle: float
 
 # `getState()` with `Point`s flattened to tuples, as returned by `saveState()`.
+@type_check_only
 class _ROISavedState(TypedDict):
     pos: tuple[float, float]
     size: tuple[float, float]
     angle: float
+
+def rectStr(r) -> str: ...  # undocumented
 
 class ROI(GraphicsObject):
     sigRegionChangeFinished: Incomplete
@@ -203,20 +207,23 @@ class ROI(GraphicsObject):
     def removeHandle(self, handle: Handle | int) -> None: ...
     def replaceHandle(self, oldHandle: Handle | int, newHandle: Handle) -> None: ...
     def checkRemoveHandle(self, handle: Handle) -> bool: ...
+
     @overload
     def getLocalHandlePositions(self, index: None = None) -> list[tuple[str | None, Point | None]]: ...
     @overload
     def getLocalHandlePositions(self, index: int) -> tuple[str | None, Point | None]: ...
+
     @overload
     def getSceneHandlePositions(self, index: None = None) -> list[tuple[str | None, Incomplete]]: ...
     @overload
     def getSceneHandlePositions(self, index: int) -> tuple[str | None, Incomplete]: ...
+
     def getHandles(self) -> list[Handle]: ...
     def mapSceneToParent(self, pt): ...
     def setSelected(self, s: bool) -> None: ...
     def hoverEvent(self, ev) -> None: ...
     def setMouseHover(self, hover: bool) -> None: ...
-    def contextMenuEnabled(self) -> bool: ...
+    def contextMenuEnabled(self) -> bool | None: ...
     def raiseContextMenu(self, ev) -> None: ...
     def getMenu(self): ...
     def removeClicked(self) -> None: ...
@@ -281,6 +288,7 @@ class Handle(UIGraphicsItem):
         deletable: bool = False,
         antialias: bool = True,
     ) -> None: ...
+    def pos(self) -> Point: ...
     def connectROI(self, roi: ROI) -> None: ...
     def disconnectROI(self, roi: ROI) -> None: ...
     def setDeletable(self, b: bool) -> None: ...
@@ -364,10 +372,12 @@ class EllipseROI(ROI):
 class CircleROI(EllipseROI):
     def __init__(self, pos: _PointLike, size: _PointLike | None = None, radius: float | None = None, **args) -> None: ...
 
+@type_check_only
 class _PolyLineROIState(_ROIState):
     closed: bool
     points: list[Point]
 
+@type_check_only
 class _PolyLineROISavedState(_ROISavedState):
     closed: bool
     points: list[tuple[float, float]]
@@ -395,9 +405,11 @@ class PolyLineROI(ROI):
     def getArrayRegion(self, *args, **kwds): ...
     def setPen(self, *args: _PenArg, **kwds) -> None: ...
 
+@type_check_only
 class _LineSegmentROIState(_ROIState):
     points: list[Point]
 
+@type_check_only
 class _LineSegmentROISavedState(_ROISavedState):
     points: list[tuple[float, float]]
 

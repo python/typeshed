@@ -1,6 +1,6 @@
 from _typeshed import Incomplete
 
-from ..graphicsItems.ViewBox import ViewBox
+from ..graphicsItems.ViewBox.ViewBox import ViewBox
 from ..widgets.GraphicsView import GraphicsView
 
 translate: Incomplete  # undocumented

@@ -4,9 +4,11 @@
 import types
 import weakref
 from _typeshed import Incomplete
+from builtins import type as _type  # `Parameter.type()` shadows the builtin
 from collections import OrderedDict
 from collections.abc import Callable, Iterable, Iterator, Mapping
-from typing import Any, Literal
+from typing import Any, Literal, overload
+from typing_extensions import Self
 
 from ..Qt import QtCore
 from .ParameterItem import ParameterItem
@@ -34,8 +36,15 @@ class Parameter(QtCore.QObject):
     sigStateChanged: Incomplete
     sigTreeStateChanged: Incomplete
     sigContextMenu: Incomplete
-    @staticmethod
-    def create(**opts) -> Parameter: ...
+
+    # `type` selects a registered parameter class; without it, `cls` is instantiated.
+    @overload
+    @classmethod
+    def create(cls, *, type: str, **opts) -> Parameter: ...
+    @overload
+    @classmethod
+    def create(cls, *, type: None = None, **opts) -> Self: ...
+
     opts: dict[str, Any]
     childs: list[Parameter]
     names: dict[str, Parameter]
@@ -47,7 +56,7 @@ class Parameter(QtCore.QObject):
     # (step, siPrefix, suffix, tip, ...). Subclasses add more.
     def __init__(self, **opts) -> None: ...
     @property
-    def itemClass(self) -> type[ParameterItem]: ...
+    def itemClass(self) -> _type[ParameterItem]: ...
     def name(self) -> str: ...
     def title(self) -> str: ...
     def contextMenu(self, name: str) -> None: ...

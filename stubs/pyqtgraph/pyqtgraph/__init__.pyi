@@ -1,13 +1,14 @@
 from _typeshed import Incomplete, StrPath
-from typing import Literal, NoReturn
-from typing_extensions import TypeAlias
+from typing import Literal, NoReturn, TypeAlias
 
 from .colormap import *
 from .colors import palette as palette
+from .console import ConsoleWidget
 from .functions import *
 from .graphicsItems.ArrowItem import *
 from .graphicsItems.AxisItem import *
 from .graphicsItems.BarGraphItem import *
+from .graphicsItems.BoxplotItem import *
 from .graphicsItems.ButtonItem import *
 from .graphicsItems.ColorBarItem import *
 from .graphicsItems.CurvePoint import *
@@ -31,7 +32,6 @@ from .graphicsItems.ItemGroup import *
 from .graphicsItems.LabelItem import *
 from .graphicsItems.LegendItem import *
 from .graphicsItems.LinearRegionItem import *
-from .graphicsItems.MultiPlotItem import *
 from .graphicsItems.PColorMeshItem import *
 from .graphicsItems.PlotCurveItem import *
 from .graphicsItems.PlotDataItem import *
@@ -46,7 +46,6 @@ from .graphicsItems.ViewBox import *
 from .graphicsItems.VTickGroup import *
 from .GraphicsScene import GraphicsScene as GraphicsScene
 from .imageview import *
-from .metaarray import MetaArray as MetaArray
 from .Point import Point as Point
 from .Qt import (
     QtCore as QtCore,
@@ -82,7 +81,6 @@ from .widgets.GroupBox import GroupBox as GroupBox
 from .widgets.HistogramLUTWidget import *
 from .widgets.JoystickButton import *
 from .widgets.LayoutWidget import *
-from .widgets.MultiPlotWidget import *
 from .widgets.PathButton import *
 from .widgets.PlotWidget import *
 from .widgets.ProgressDialog import *
@@ -96,7 +94,6 @@ from .widgets.ValueLabel import *
 from .widgets.VerticalLabel import *
 
 __version__: str
-useOpenGL: bool
 
 # The keys accepted by `setConfigOption`/`getConfigOption`; see
 # https://pyqtgraph.readthedocs.io/en/latest/api_reference/config_options.html
@@ -143,6 +140,6 @@ def image(*args, **kargs) -> ImageView: ...
 
 show = image
 
-def dbg(*args, **kwds): ...
-def stack(*args, **kwds): ...
+def dbg(*args, **kwds) -> ConsoleWidget: ...
+def stack(*args, **kwds) -> ConsoleWidget: ...
 def setPalette(app, style: str | Incomplete) -> None: ...  # undocumented

@@ -1,3 +1,6 @@
+# Qt base classes come from `pyqtgraph.Qt`, which typeshed cannot resolve; see README.md.
+# pyright: reportUntypedBaseClass=false
+
 from _typeshed import Incomplete
 from collections.abc import Sequence
 from typing import Any, Literal, overload
@@ -6,20 +9,43 @@ from numpy.typing import NDArray
 
 from .. import debug
 from ..functions import _BrushArg, _PenArg
+from ..Qt import QtCore
 from .GraphicsObject import GraphicsObject
 
 __all__ = ["PlotCurveItem"]
 
+class OpenGLState(QtCore.QObject):
+    VERT_SRC: str
+    FRAG_SRC: str
+    VERT_SRC_140: str
+    FRAG_SRC_140: str
+    context: Incomplete
+    vbo_nbytes: int
+    render_cache: Incomplete
+    m_vao: Incomplete
+    m_vbo: Incomplete
+    def __init__(self, parent) -> None: ...
+    def setup(self, context) -> None: ...
+    def cleanup(self) -> None: ...
+    def verticesChanged(self, curve: PlotCurveItem) -> None: ...
+
+def arrayToLineSegments(
+    x: NDArray[Any], y: NDArray[Any], connect: Literal["all", "pairs", "finite"] | NDArray[Any], finiteCheck: bool, out=None
+): ...
+
 class PlotCurveItem(GraphicsObject):
     sigPlotChanged: Incomplete
     sigClicked: Incomplete
+    glstate: OpenGLState | None
     metaData: dict[str, Incomplete]
     opts: dict[str, Incomplete]
     def __init__(self, *args, **kargs) -> None: ...
+
     @overload
     def implements(self, interface: str) -> bool: ...
     @overload
     def implements(self, interface: None = None) -> list[str]: ...
+
     def name(self) -> str | None: ...
     clickable: bool
     def setClickable(self, s: bool, width: int | None = None) -> None: ...
@@ -46,7 +72,7 @@ class PlotCurveItem(GraphicsObject):
     def setSegmentedLineMode(self, mode: Literal["auto", "on", "off"]) -> None: ...
     @debug.warnOnException
     def paint(self, p, opt, widget) -> None: ...
-    def paintGL(self, p, opt, widget) -> None: ...
+    def paintGL(self, widget) -> None: ...
     def clear(self) -> None: ...
     def mouseShape(self): ...
     def mouseClickEvent(self, ev) -> None: ...

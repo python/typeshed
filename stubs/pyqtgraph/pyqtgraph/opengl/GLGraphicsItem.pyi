@@ -3,10 +3,7 @@
 
 from _typeshed import Incomplete
 from collections.abc import Mapping
-from typing import Literal
-from typing_extensions import TypeAlias
-
-from OpenGL.GL import *  # type: ignore[import-not-found, import-untyped]  # pyright: ignore[reportMissingImports]
+from typing import Literal, TypeAlias
 
 from ..Qt import QtCore
 from ..Transform3D import Transform3D
@@ -54,3 +51,7 @@ class GLGraphicsItem(QtCore.QObject):
     def mapFromParent(self, point): ...
     def mapToView(self, point): ...
     def mapFromView(self, point): ...
+    # These return a `QMatrix4x4`.
+    def modelViewMatrix(self): ...
+    def projectionMatrix(self): ...
+    def mvpMatrix(self): ...

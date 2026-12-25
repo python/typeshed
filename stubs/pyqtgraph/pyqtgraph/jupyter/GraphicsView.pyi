@@ -1,19 +1,18 @@
 # Qt base classes come from `pyqtgraph.Qt`, which typeshed cannot resolve; see README.md.
 # pyright: reportUntypedBaseClass=false
 
-from _typeshed import Incomplete
-
 import jupyter_rfb  # type: ignore[import-not-found, import-untyped]  # pyright: ignore[reportMissingImports]
 
 from ..graphicsItems.GraphicsLayout import GraphicsLayout
-from ..graphicsItems.PlotItem import PlotItem
-from ..graphicsItems.ViewBox import ViewBox
+from ..graphicsItems.PlotItem.PlotItem import PlotItem
+from ..graphicsItems.ViewBox.ViewBox import ViewBox
+from ..widgets.GraphicsView import GraphicsView as _GraphicsView
 
 __all__ = ["GraphicsLayoutWidget", "PlotWidget"]
 
 class GraphicsView(jupyter_rfb.RemoteFrameBuffer):
-    gfxView: Incomplete
-    logical_size: tuple[float, float]
+    gfxView: _GraphicsView
+    logical_size: tuple[int, int]
     pixel_ratio: float
     def __init__(self, **kwds) -> None: ...
     def get_frame(self): ...

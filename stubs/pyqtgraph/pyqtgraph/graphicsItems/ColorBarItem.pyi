@@ -1,7 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Iterable
-from typing import Literal
-from typing_extensions import TypeAlias
+from typing import Literal, TypeAlias
 
 from ..colormap import ColorMap
 from ..functions import _BrushArg, _PenArg
@@ -23,6 +22,8 @@ class ColorBarItem(PlotItem):
     values: tuple[float, float]
     rounding: float
     horizontal: bool
+    lo_prv: float
+    hi_prv: float
     lo_lim: float | None
     hi_lim: float | None
     colorMapMenu: bool | ColorMapMenu

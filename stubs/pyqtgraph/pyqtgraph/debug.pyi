@@ -65,7 +65,7 @@ class Profiler:
     # qualified names of the functions whose profilers are enabled.
     _profilers: ClassVar[list[str]]
     _depth: ClassVar[int]
-    _msgs: ClassVar[list[tuple[str, tuple[Incomplete, ...]]]]  # maps {format string: args}
+    _msgs: ClassVar[list[tuple[str, tuple[Incomplete, ...]]]]  # (format string, args) pairs
     # Set on the class to disable every profiler, or on an instance to disable just that one.
     disable: bool
 

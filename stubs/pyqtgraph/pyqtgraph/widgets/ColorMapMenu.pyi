@@ -2,9 +2,8 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from collections.abc import Sequence
-from typing import NamedTuple
-from typing_extensions import TypeAlias
+from collections.abc import Iterable, Sequence
+from typing import NamedTuple, TypeAlias
 
 from ..colormap import ColorMap
 from ..Qt import QtWidgets
@@ -14,9 +13,19 @@ __all__ = ["ColorMapMenu"]
 # A colormap name, a (name, source) pair, or a `ColorMap` itself.
 _ColorMapSpecifier: TypeAlias = str | tuple[str, str] | ColorMap
 
+MATPLOTLIB_CMAPS: list[tuple[str, list[str]]]  # undocumented
+
 class PrivateActionData(NamedTuple):
     name: str | None
     source: str | ColorMap | None
+
+def buildMenuEntryWidget(cmap: ColorMap, text: str): ...  # undocumented
+def buildMenuEntryAction(menu, name: str, source: str | ColorMap | None) -> None: ...  # undocumented
+def sorted_filenames(names: Iterable[str]) -> list[str]: ...  # undocumented
+def find_mpl_leftovers() -> list[str]: ...  # undocumented
+def buildCetSubMenu(menu, source: str | None, cet_type: str) -> None: ...  # undocumented
+def buildUserSubMenu(menu, userList: Iterable[_ColorMapSpecifier]) -> None: ...  # undocumented
+def preset_gradient_to_colormap(name: str) -> ColorMap: ...  # undocumented
 
 class ColorMapMenu(QtWidgets.QMenu):
     sigColorMapTriggered: Incomplete

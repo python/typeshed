@@ -13,6 +13,8 @@ __all__ = ["ProgressDialog"]
 class ProgressDialog(QtWidgets.QProgressDialog):
     allDialogs: ClassVar[list[ProgressDialog]]
     nestedLayout: Incomplete
+    # only set once another dialog is nested in this one
+    nestedVBox: Incomplete
     nested: bool
     disabled: bool
     busyCursor: bool

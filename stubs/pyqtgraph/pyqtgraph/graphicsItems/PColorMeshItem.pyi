@@ -1,23 +1,35 @@
+# Qt base classes come from `pyqtgraph.Qt`, which typeshed cannot resolve; see README.md.
+# pyright: reportUntypedBaseClass=false
+
+import enum
 from _typeshed import Incomplete
 from collections.abc import Sequence
 from typing import Any
 
+import numpy as np
 from numpy.typing import NDArray
 
 from ..colormap import ColorMap
+from ..Qt import QtCore
 from .GraphicsObject import GraphicsObject
 
 __all__ = ["PColorMeshItem"]
+
+class DirtyFlag(enum.Flag):
+    XY = 1
+    Z = 2
+    LUT = 4
+    DIM = 8
 
 class QuadInstances:
     nrows: int
     ncols: int
     pointsarray: Incomplete
     def __init__(self) -> None: ...
-    polys: list[Incomplete]
+    polys: NDArray[np.object_]
     def resize(self, nrows: int, ncols: int) -> None: ...
     def ndarray(self) -> NDArray[Any]: ...
-    def instances(self) -> list[Incomplete]: ...
+    def instances(self) -> NDArray[np.object_]: ...
 
 class PColorMeshItem(GraphicsObject):
     sigLevelsChanged: Incomplete
@@ -27,6 +39,7 @@ class PColorMeshItem(GraphicsObject):
     x: Incomplete
     y: Incomplete
     z: NDArray[Any] | None
+    glstate: OpenGLState | None
     edgecolors: Incomplete
     antialiasing: bool
     levels: tuple[float, float] | None
@@ -45,7 +58,8 @@ class PColorMeshItem(GraphicsObject):
     def setColorMap(self, cmap: ColorMap) -> None: ...
     def enableAutoLevels(self) -> None: ...
     def disableAutoLevels(self) -> None: ...
-    def paint(self, p, *args) -> None: ...
+    def paint(self, painter, opt, widget) -> None: ...
+    def paintGL(self, widget) -> None: ...
     def width(self) -> float: ...
     def height(self) -> float: ...
     def dataBounds(
@@ -53,3 +67,22 @@ class PColorMeshItem(GraphicsObject):
     ) -> tuple[float, float] | tuple[None, None]: ...
     def pixelPadding(self) -> float: ...
     def boundingRect(self): ...
+
+class OpenGLState(QtCore.QObject):
+    VERT_SRC_COMPAT: str
+    FRAG_SRC_COMPAT: str
+    VERT_SRC: str
+    FRAG_SRC: str
+    context: Incomplete
+    render_cache: Incomplete
+    m_vao: Incomplete
+    m_vbo_pos: Incomplete
+    m_vbo_lum: Incomplete
+    m_vbo_ind: Incomplete
+    m_texture: Incomplete
+    flat_shading: bool
+    def __init__(self, parent) -> None: ...
+    def setup(self, context) -> None: ...
+    def cleanup(self) -> None: ...
+    def setTextureLut(self, lut) -> None: ...
+    def dataChange(self, dirtyFlags: DirtyFlag) -> None: ...

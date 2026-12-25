@@ -13,6 +13,7 @@ class RunOptions:
     ON_CHANGING: ClassVar[Literal["changing"]]
 
 class InteractiveFunction:
+    __name__: str
     __qualname__: str
     parameters: dict[str, Parameter]
     extra: dict[str, Any]
@@ -52,8 +53,8 @@ class Interactor:
         *,
         ignores: Sequence[str] | None = None,
         runOptions: str | Sequence[str] | type[PARAM_UNSET] = ...,
-        parent: Parameter | None | type[PARAM_UNSET] = ...,
-        titleFormat: str | Callable[[str], str] | None | type[PARAM_UNSET] = ...,
+        parent: Parameter | type[PARAM_UNSET] | None = ...,
+        titleFormat: str | Callable[[str], str] | type[PARAM_UNSET] | None = ...,
         nest: bool | type[PARAM_UNSET] = ...,
         runActionTemplate: Mapping[str, Any] | type[PARAM_UNSET] = ...,
         existOk: bool | type[PARAM_UNSET] = ...,
@@ -66,8 +67,8 @@ class Interactor:
         *,
         ignores: Sequence[str] | None = None,
         runOptions: str | Sequence[str] | type[PARAM_UNSET] = ...,
-        parent: Parameter | None | type[PARAM_UNSET] = ...,
-        titleFormat: str | Callable[[str], str] | None | type[PARAM_UNSET] = ...,
+        parent: Parameter | type[PARAM_UNSET] | None = ...,
+        titleFormat: str | Callable[[str], str] | type[PARAM_UNSET] | None = ...,
         nest: bool | type[PARAM_UNSET] = ...,
         runActionTemplate: Mapping[str, Any] | type[PARAM_UNSET] = ...,
         existOk: bool | type[PARAM_UNSET] = ...,

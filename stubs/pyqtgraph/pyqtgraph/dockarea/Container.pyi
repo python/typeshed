@@ -2,8 +2,7 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from typing import Literal, TypedDict
-from typing_extensions import TypeAlias
+from typing import Literal, TypeAlias, TypedDict, type_check_only
 
 from ..Qt import QtWidgets
 from .Dock import Dock, DockLabel
@@ -11,9 +10,11 @@ from .DockArea import DockArea
 
 __all__ = ["Container", "HContainer", "VContainer", "TContainer"]
 
+@type_check_only
 class _SplitContainerState(TypedDict):
     sizes: list[int]
 
+@type_check_only
 class _TabContainerState(TypedDict):
     index: int
 

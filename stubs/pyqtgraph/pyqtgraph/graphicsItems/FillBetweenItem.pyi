@@ -12,8 +12,9 @@ class FillBetweenItem(QtWidgets.QGraphicsPathItem):
     curves: list[PlotDataItem | PlotCurveItem] | None
     def __init__(
         self,
-        curve1: PlotDataItem | PlotCurveItem,
-        curve2: PlotDataItem | PlotCurveItem,
+        # Either both or neither of the curves must be given.
+        curve1: PlotDataItem | PlotCurveItem | None,
+        curve2: PlotDataItem | PlotCurveItem | None,
         brush: _BrushArg = None,
         pen: _PenArg = None,
         fillRule: QtCore.Qt.FillRule = ...,
