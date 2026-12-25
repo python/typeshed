@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterable, Mapping
-from typing import Any, Generic, TypeVar
-from typing_extensions import Self, assert_type
+from typing import Any, Generic, TypeVar, overload
+from typing_extensions import NotRequired, Self, TypedDict, assert_type
 
 ###################################################################
 # Note: tests for `dict.update()` are in `check_MutableMapping.py`.
@@ -22,6 +22,7 @@ assert_type(dict(arg=1), dict[str, int])
 
 _KT = TypeVar("_KT")
 _VT = TypeVar("_VT")
+_T = TypeVar("_T")
 
 
 class KeysAndGetItem(Generic[_KT, _VT]):
@@ -75,85 +76,122 @@ assert_type(d_any["key"], Any)
 assert_type(d_any.get("key"), Any | None)
 assert_type(d_any.get("key", None), Any | None)
 assert_type(d_any.get("key", any_value), Any)
-assert_type(d_any.get("key", str_value), Any)
-assert_type(d_any.get("key", int_value), Any)
+assert_type(d_any.get("key", str_value), Any | str)
+assert_type(d_any.get("key", int_value), Any | int)
 
 assert_type(d_str["key"], str)
 assert_type(d_str.get("key"), str | None)
 assert_type(d_str.get("key", None), str | None)
-# Pyright infers str | None here.
-assert_type(d_str.get("key", any_value), str | Any)  # pyright: ignore[reportAssertTypeFailure]
+# Pyright has str instead of Any here
+assert_type(d_str.get("key", any_value), str | Any)
 assert_type(d_str.get("key", str_value), str)
 assert_type(d_str.get("key", int_value), str | int)
 
 # Now with context!
 result: str
 result = d_any["key"]
-result = d_any.get("key")  # type: ignore[assignment]
-result = d_any.get("key", None)  # type: ignore[assignment]
-result = d_any.get("key", any_value)
-result = d_any.get("key", str_value)
-result = d_any.get("key", int_value)
+result = d_any.get("key")  # type: ignore  # type: ignore[unused-ignore]
+result = d_any.get("key", None)  # type: ignore[arg-type]
+result = d_any.get("key", any_value)  # OK
+result = d_any.get("key", str_value)  # OK
+result = d_any.get("key", int_value)  # type: ignore[arg-type]
 
 result = d_str["key"]
-result = d_str.get("key")  # type: ignore[assignment]
-result = d_str.get("key", None)  # type: ignore[assignment]
-# Pyright has str | None here, see https://github.com/microsoft/pyright/discussions/9570
-result = d_str.get("key", any_value)  # pyright: ignore[reportAssignmentType]
+result = d_str.get("key")  # type: ignore  # type: ignore[unused-ignore]
+result = d_str.get("key", None)  # type: ignore[arg-type]
+result = d_str.get("key", any_value)
 result = d_str.get("key", str_value)
 result = d_str.get("key", int_value)  # type: ignore[arg-type]
 
 
-# Return values also make things weird
-
-# Pyright doesn't have a version of no-any-return,
-# and mypy doesn't have a type: ignore that pyright will ignore.
-# def test1() -> str:
-#     return d_any["key"]  # mypy: ignore[no-any-return]
+def test1() -> str:
+    # yields Any
+    return d_any["key"]  # mypy: ignore[no-any-return]
 
 
 def test2() -> str:
-    return d_any.get("key")  # type: ignore[return-value]
+    # yields Any | None
+    return d_any.get("key")  # type: ignore  # type: ignore[unused-ignore]
 
 
-# def test3() -> str:
-#     return d_any.get("key", None)  # mypy: ignore[no-any-return]
-#
-#
-# def test4() -> str:
-#     return d_any.get("key", any_value)  # mypy: ignore[no-any-return]
-#
-#
-# def test5() -> str:
-#     return d_any.get("key", str_value)  # mypy: ignore[no-any-return]
-#
-#
-# def test6() -> str:
-#     return d_any.get("key", int_value)  # mypy: ignore[no-any-return]
+def test3() -> str:
+    # yields Any | None
+    return d_any.get("key", None)  # type: ignore  # type: ignore[unused-ignore]
+
+
+def test4() -> str:
+    # yields Any
+    return d_any.get("key", any_value)  # mypy: ignore[no-any-return]
+
+
+def test5() -> str:
+    # yields Any | str
+    return d_any.get("key", str_value)
+
+
+def test6() -> str:
+    # yields Any | int
+    return d_any.get("key", int_value)  # type: ignore
 
 
 def test7() -> str:
+    # yields str
     return d_str["key"]
 
 
 def test8() -> str:
-    return d_str.get("key")  # type: ignore[return-value]
+    # yields str | None
+    return d_str.get("key")  # type: ignore  # type: ignore[unused-ignore]
 
 
 def test9() -> str:
-    return d_str.get("key", None)  # type: ignore[return-value]
+    # yields str | None
+    return d_str.get("key", None)  # type: ignore[arg-type]
 
 
 def test10() -> str:
-    return d_str.get("key", any_value)  # pyright: ignore[reportReturnType]
+    # yields str | Any
+    return d_str.get("key", any_value)
 
 
 def test11() -> str:
+    # yields str
     return d_str.get("key", str_value)
 
 
 def test12() -> str:
+    # yields str | int
     return d_str.get("key", int_value)  # type: ignore[arg-type]
+
+
+class DictSubclassGetOverload(dict[_KT, _VT]):
+    # this common overload pattern should be compatible with the dict.get signature
+
+    @overload  # mypy: ignore[override]
+    def get(self, key: _KT, /) -> _VT | None: ...
+    @overload
+    def get(self, key: _KT, default: _T, /) -> _VT | _T: ...
+    def get(self, key: _KT, default: _T = None, /) -> _VT | _T:  # mypy: ignore[assignment]
+        return super().get(key, default)
+
+
+class SubConfig(TypedDict):
+    name: NotRequired[str]
+    value: NotRequired[int]
+
+
+class Config(TypedDict):
+    optional: NotRequired[SubConfig]
+
+
+def check_match(d: Config) -> int:
+    # pattern d.get(key, {}) is common.
+    return d.get("optional", {}).get("value", 0)
+
+
+def check_mismatch(d: Config) -> str:
+    # pattern d.get(key, {}) is common.
+    return d.get("optional", {}).get("name", 0)  # type: ignore
 
 
 # Tests for `dict.__(r)or__`.
