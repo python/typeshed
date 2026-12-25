@@ -127,10 +127,10 @@ class Duration(_message.Message, _well_known_types.Duration):
     to +999,999,999 inclusive.
     """
     def __init__(self, *, seconds: _builtins.int | None = ..., nanos: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["nanos", b"nanos", "seconds", b"seconds"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["nanos", b"nanos", "seconds", b"seconds"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Duration: _TypeAlias = Duration  # noqa: Y015
+Global___Duration: _TypeAlias = Duration

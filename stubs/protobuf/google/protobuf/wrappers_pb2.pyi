@@ -79,13 +79,13 @@ class DoubleValue(_message.Message):
     value: _builtins.float
     """The double value."""
     def __init__(self, *, value: _builtins.float | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DoubleValue: _TypeAlias = DoubleValue  # noqa: Y015
+Global___DoubleValue: _TypeAlias = DoubleValue
 
 @_typing.final
 class FloatValue(_message.Message):
@@ -103,13 +103,13 @@ class FloatValue(_message.Message):
     value: _builtins.float
     """The float value."""
     def __init__(self, *, value: _builtins.float | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FloatValue: _TypeAlias = FloatValue  # noqa: Y015
+Global___FloatValue: _TypeAlias = FloatValue
 
 @_typing.final
 class Int64Value(_message.Message):
@@ -127,13 +127,13 @@ class Int64Value(_message.Message):
     value: _builtins.int
     """The int64 value."""
     def __init__(self, *, value: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Int64Value: _TypeAlias = Int64Value  # noqa: Y015
+Global___Int64Value: _TypeAlias = Int64Value
 
 @_typing.final
 class UInt64Value(_message.Message):
@@ -151,13 +151,13 @@ class UInt64Value(_message.Message):
     value: _builtins.int
     """The uint64 value."""
     def __init__(self, *, value: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___UInt64Value: _TypeAlias = UInt64Value  # noqa: Y015
+Global___UInt64Value: _TypeAlias = UInt64Value
 
 @_typing.final
 class Int32Value(_message.Message):
@@ -175,13 +175,13 @@ class Int32Value(_message.Message):
     value: _builtins.int
     """The int32 value."""
     def __init__(self, *, value: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Int32Value: _TypeAlias = Int32Value  # noqa: Y015
+Global___Int32Value: _TypeAlias = Int32Value
 
 @_typing.final
 class UInt32Value(_message.Message):
@@ -199,13 +199,13 @@ class UInt32Value(_message.Message):
     value: _builtins.int
     """The uint32 value."""
     def __init__(self, *, value: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___UInt32Value: _TypeAlias = UInt32Value  # noqa: Y015
+Global___UInt32Value: _TypeAlias = UInt32Value
 
 @_typing.final
 class BoolValue(_message.Message):
@@ -223,13 +223,13 @@ class BoolValue(_message.Message):
     value: _builtins.bool
     """The bool value."""
     def __init__(self, *, value: _builtins.bool | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BoolValue: _TypeAlias = BoolValue  # noqa: Y015
+Global___BoolValue: _TypeAlias = BoolValue
 
 @_typing.final
 class StringValue(_message.Message):
@@ -247,13 +247,13 @@ class StringValue(_message.Message):
     value: _builtins.str
     """The string value."""
     def __init__(self, *, value: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___StringValue: _TypeAlias = StringValue  # noqa: Y015
+Global___StringValue: _TypeAlias = StringValue
 
 @_typing.final
 class BytesValue(_message.Message):
@@ -271,10 +271,10 @@ class BytesValue(_message.Message):
     value: _builtins.bytes
     """The bytes value."""
     def __init__(self, *, value: _builtins.bytes | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BytesValue: _TypeAlias = BytesValue  # noqa: Y015
+Global___BytesValue: _TypeAlias = BytesValue
