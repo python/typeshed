@@ -4,7 +4,7 @@ from typing import ClassVar
 from xml.etree.ElementTree import Element
 
 from markdown.blockparser import BlockParser
-from markdown.blockprocessors import BlockProcessor
+from markdown.blockprocessors import BlockProcessor, ReferenceProcessor
 from markdown.core import Markdown
 from markdown.extensions import Extension
 from markdown.inlinepatterns import InlineProcessor
@@ -71,3 +71,6 @@ class FootnotePostprocessor(Postprocessor):
     def __init__(self, footnotes: FootnoteExtension) -> None: ...
 
 def makeExtension(**kwargs) -> FootnoteExtension: ...
+
+class FootnoteReferenceProcessor(ReferenceProcessor):
+    RE: ClassVar[Pattern[str]]
