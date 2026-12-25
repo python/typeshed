@@ -26,7 +26,7 @@ CONVERSION_FLAG_RE: Final[Pattern[str]]
 WIDTH_RE: Final[Pattern[str]]
 PRECISION_RE: Final[Pattern[str]]
 LENGTH_RE: Final[Pattern[str]]
-VALID_CONVERSIONS: frozenset[str]
+VALID_CONVERSIONS: Final[frozenset[str]]
 
 _FormatType: TypeAlias = tuple[str | None, str | None, str | None, str | None, str]
 _PercentFormat: TypeAlias = tuple[str, _FormatType | None]
