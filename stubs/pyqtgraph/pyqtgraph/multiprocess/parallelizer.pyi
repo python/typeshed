@@ -1,5 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Iterable, Iterator, Sequence
+from typing import Any
 
 class CanceledError(Exception): ...
 
@@ -15,9 +16,9 @@ class Parallelize:
         tasks: Iterable[Incomplete] | None = None,
         workers: int | None = None,
         block: bool = True,
-        progressDialog=None,
+        progressDialog: str | dict[str, Any] | None = None,
         randomReseed: bool = True,
-        # Picklable objects or proxies to share with the workers; each becomes an attribute of the `Tasker`.
+        # Objects shared with the workers by proxy; each becomes an attribute of the `Tasker`.
         **kwds,
     ) -> None: ...
     proc: Incomplete

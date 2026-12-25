@@ -9,10 +9,10 @@ from .functions import _ColorArg
 
 __all__ = ["ColorMap"]
 
-# `ColorMap.CLIP`/`REPEAT`/`MIRROR`/`DIVERGING`, or the matching `enumMap` key.
-_MappingMode: TypeAlias = Literal[1, 2, 3, 4, "clip", "repeat", "mirror", "diverging"]
-# `ColorMap.BYTE`/`FLOAT`/`QCOLOR`, or the matching `enumMap` key.
-_ReturnMode: TypeAlias = Literal[1, 2, 3, "byte", "float", "qcolor"]
+# `ColorMap.CLIP`/`REPEAT`/`MIRROR`/`DIVERGING`, or the matching `enumMap` key in any case.
+_MappingMode: TypeAlias = int | str
+# `ColorMap.BYTE`/`FLOAT`/`QCOLOR`, or the matching `enumMap` key in any case.
+_ReturnMode: TypeAlias = int | str
 _Source: TypeAlias = Literal["matplotlib", "colorcet"]
 
 def listMaps(source: _Source | None = None) -> list[str]: ...
@@ -26,20 +26,12 @@ def get(name: str, source: _Source, skipCache: bool = False) -> ColorMap | Maybe
 def getFromMatplotlib(name: str) -> ColorMap | MaybeNone: ...
 def getFromColorcet(name: str) -> ColorMap | MaybeNone: ...
 def makeHslCycle(
-    hue: float | tuple[float, float] = 0.0,
-    saturation: float | tuple[float, float] = 1.0,
-    lightness: float | tuple[float, float] = 0.5,
+    hue: float | Sequence[float] = 0.0,
+    saturation: float | Sequence[float] = 1.0,
+    lightness: float | Sequence[float] = 0.5,
     steps: int = 36,
 ) -> ColorMap: ...
-def makeMonochrome(
-    color: (
-        Literal["neutral", "warm", "cool", "green", "amber", "blue", "red", "pink", "lavender"]
-        | float
-        | tuple[float]
-        | tuple[float, float]
-        | tuple[float, float, float, float]
-    ) = "neutral",
-) -> ColorMap: ...
+def makeMonochrome(color: str | float | Sequence[float] = "neutral") -> ColorMap: ...
 def modulatedBarData(length: int = 768, width: int = 32) -> NDArray[np.float64]: ...
 
 class ColorMap:
@@ -54,10 +46,10 @@ class ColorMap:
     QCOLOR: ClassVar[Literal[3]]
     enumMap: ClassVar[dict[str, int]]
     name: str
-    pos: NDArray[np.float64]
+    pos: NDArray[Any]
     color: NDArray[np.float64]
     mapping_mode: int
-    stopsCache: dict[int, tuple[NDArray[np.float64], NDArray[Any]]]
+    stopsCache: dict[int, tuple[NDArray[Any], NDArray[Any]]]
     def __init__(
         self,
         pos: ArrayLike | None,
@@ -92,7 +84,7 @@ class ColorMap:
         width: float = 1.0,
     ): ...
     def getColors(self, mode: _ReturnMode = 1): ...
-    def getStops(self, mode: _ReturnMode = 1) -> tuple[NDArray[np.float64], Incomplete]: ...
+    def getStops(self, mode: _ReturnMode = 1) -> tuple[NDArray[Any], Incomplete]: ...
 
     @overload
     def getLookupTable(

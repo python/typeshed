@@ -1,7 +1,7 @@
 import subprocess
 import threading
 from _typeshed import Incomplete, StrPath
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import Any, Literal
 
 from .remoteproxy import ClosedError as ClosedError, NoResultError as NoResultError, RemoteEventHandler
@@ -22,7 +22,7 @@ class Process(RemoteEventHandler):
         wrapStdout: bool | None = None,
         pyqtapis: Mapping[str, int] | None = None,
     ) -> None: ...
-    def join(self, timeout: float = 10) -> None: ...
+    def join(self, timeout: float | None = 10) -> None: ...
     def debugMsg(self, msg: str, *args: object) -> None: ...
 
 def startEventLoop(name: str, port: int, authkey: bytes, ppid: int, debug: int = False) -> None: ...  # undocumented
@@ -31,9 +31,13 @@ class ForkedProcess(RemoteEventHandler):
     hasJoined: bool
     isParent: bool
     forkedProxies: dict[str, Incomplete]
-    childPid: int | None
+    childPid: int
     def __init__(
-        self, name: str | None = None, target: int = 0, preProxy: Mapping[str, Any] | None = None, randomReseed: bool = True
+        self,
+        name: str | None = None,
+        target: Callable[[], object] | Literal[0] | None = 0,
+        preProxy: Mapping[str, Any] | None = None,
+        randomReseed: bool = True,
     ) -> None: ...
     def eventLoop(self) -> None: ...
     def join(self, timeout: float = 10) -> None: ...

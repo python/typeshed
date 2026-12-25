@@ -14,7 +14,7 @@ class BinOpNode(CtrlNode):
     # The name of the method called on input A, or several names to try in order.
     fn: str | tuple[str, ...]
     def __init__(self, name: str, fn: str | tuple[str, ...]) -> None: ...
-    def process(self, **args) -> dict[str, Any]: ...  # type: ignore[override]
+    def process(self, **args) -> dict[str, Any]: ...
 
 class AbsNode(UniOpNode):
     nodeName: ClassVar[str]
