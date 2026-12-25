@@ -1,7 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Mapping, Sequence
-from typing import Any, Literal
-from typing_extensions import TypeAlias
+from typing import Any, Literal, TypeAlias
 
 from ..AxisItem import AxisItem
 from ..ColorBarItem import ColorBarItem

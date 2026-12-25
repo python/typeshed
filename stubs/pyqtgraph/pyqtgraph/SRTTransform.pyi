@@ -2,8 +2,7 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from typing import TypedDict
-from typing_extensions import TypeAlias
+from typing import TypeAlias, TypedDict
 
 import numpy as np
 from numpy.typing import NDArray

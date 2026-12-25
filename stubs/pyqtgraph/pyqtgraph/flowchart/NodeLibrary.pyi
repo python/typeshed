@@ -1,7 +1,7 @@
 from _typeshed import Incomplete
 from collections import OrderedDict
 from collections.abc import Sequence
-from typing_extensions import TypeGuard
+from typing import TypeGuard
 
 from .Node import Node
 

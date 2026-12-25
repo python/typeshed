@@ -1,6 +1,5 @@
 from collections.abc import Sequence
-from typing import Any, Literal
-from typing_extensions import TypeAlias
+from typing import Any, Literal, TypeAlias
 
 from numpy.typing import ArrayLike, NDArray
 

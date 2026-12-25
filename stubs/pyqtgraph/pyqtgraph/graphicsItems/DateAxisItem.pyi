@@ -2,8 +2,7 @@ from _typeshed import Incomplete
 from collections import OrderedDict
 from collections.abc import Sequence
 from datetime import datetime
-from typing import Literal, Protocol
-from typing_extensions import TypeAlias
+from typing import Literal, Protocol, TypeAlias
 
 import numpy as np
 from numpy.typing import NDArray

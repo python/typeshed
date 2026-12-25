@@ -3,8 +3,7 @@
 
 from _typeshed import Incomplete
 from collections.abc import Mapping
-from typing import Literal
-from typing_extensions import TypeAlias
+from typing import Literal, TypeAlias
 
 from OpenGL.GL import *  # type: ignore[import-not-found, import-untyped]  # pyright: ignore[reportMissingImports]
 

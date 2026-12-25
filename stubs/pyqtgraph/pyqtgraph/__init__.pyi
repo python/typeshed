@@ -1,6 +1,5 @@
 from _typeshed import Incomplete, StrPath
-from typing import Literal, NoReturn
-from typing_extensions import TypeAlias
+from typing import Literal, NoReturn, TypeAlias
 
 from .colormap import *
 from .colors import palette as palette

@@ -1,7 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Callable, Mapping, Sequence
-from typing import Any, TypeVar
-from typing_extensions import TypeAlias
+from typing import Any, TypeAlias, TypeVar
 
 from ...WidgetGroup import WidgetGroup
 from ..Node import Node

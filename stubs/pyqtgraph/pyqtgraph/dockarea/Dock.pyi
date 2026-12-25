@@ -2,8 +2,7 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from typing import Literal, overload
-from typing_extensions import TypeAlias
+from typing import Literal, TypeAlias, overload
 
 from ..Qt import QtWidgets
 from ..widgets.VerticalLabel import VerticalLabel
@@ -44,10 +43,12 @@ class Dock(QtWidgets.QWidget):
         label: DockLabel | None = None,
         **kargs,
     ) -> None: ...
+
     @overload
     def implements(self, name: None = None) -> list[str]: ...
     @overload
     def implements(self, name: str) -> bool: ...
+
     def setStretch(self, x: float | None = None, y: float | None = None) -> None: ...
     def stretch(self) -> tuple[float, float]: ...
     def hideTitleBar(self) -> None: ...

@@ -1,7 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Iterable
-from typing import Literal
-from typing_extensions import TypeAlias
+from typing import Literal, TypeAlias
 
 from ..colormap import ColorMap
 from ..functions import _BrushArg, _PenArg

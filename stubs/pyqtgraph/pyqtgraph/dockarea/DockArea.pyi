@@ -2,8 +2,7 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from typing import Any, Literal, TypedDict
-from typing_extensions import TypeAlias
+from typing import Any, Literal, TypeAlias, TypedDict
 from weakref import WeakValueDictionary
 
 from ..Qt import QtWidgets

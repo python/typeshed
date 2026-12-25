@@ -1,5 +1,4 @@
-from typing import Literal, TypedDict
-from typing_extensions import TypeAlias
+from typing import Literal, TypeAlias, TypedDict
 
 __all__ = ["Gradients"]
 

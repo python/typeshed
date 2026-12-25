@@ -3,8 +3,7 @@ import weakref
 from _typeshed import ReadableBuffer
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from multiprocessing.connection import Connection
-from typing import Any, ClassVar, Literal
-from typing_extensions import TypeAlias
+from typing import Any, ClassVar, Literal, TypeAlias
 
 _CallSync: TypeAlias = Literal["off", "sync", "async"]
 _ReturnType: TypeAlias = Literal["proxy", "value", "auto"]

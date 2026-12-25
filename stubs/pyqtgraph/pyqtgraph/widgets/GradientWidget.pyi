@@ -1,6 +1,5 @@
 from _typeshed import Incomplete
-from typing import Literal
-from typing_extensions import TypeAlias
+from typing import Literal, TypeAlias
 
 from ..graphicsItems.GradientEditorItem import GradientEditorItem
 from .GraphicsView import GraphicsView

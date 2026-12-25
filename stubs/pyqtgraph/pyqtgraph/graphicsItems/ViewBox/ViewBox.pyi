@@ -1,7 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Iterator, Sequence
-from typing import Any, ClassVar, Literal
-from typing_extensions import TypeAlias
+from typing import Any, ClassVar, Literal, TypeAlias
 from weakref import WeakKeyDictionary, WeakValueDictionary
 
 from ...functions import _ColorArg, _PenArg
@@ -65,10 +64,12 @@ class ViewBox(GraphicsWidget):
         invertX: bool = False,
         defaultPadding: float = 0.02,
     ) -> None: ...
+
     @property
     def rbScaleBox(self): ...
     @rbScaleBox.setter
     def rbScaleBox(self, scaleBox) -> None: ...
+
     def getAspectRatio(self) -> float: ...
     def register(self, name: str) -> None: ...
     def unregister(self) -> None: ...

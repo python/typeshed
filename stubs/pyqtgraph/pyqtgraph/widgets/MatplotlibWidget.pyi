@@ -13,10 +13,12 @@ class MatplotlibWidget(QtWidgets.QWidget):
     parent_default: ClassVar[None]
     figsize_default: ClassVar[tuple[float, float]]
     dpi_default: ClassVar[int]
+
     @typing.overload
     def __init__(self, figsize: tuple[float, float] = (5.0, 4.0), dpi: int = 100, parent=None) -> None: ...
     @typing.overload
     def __init__(self, parent=None, figsize: tuple[float, float] = (5.0, 4.0), dpi: int = 100) -> None: ...
+
     fig: Incomplete  # matplotlib.figure.Figure
     canvas: Incomplete  # matplotlib.backends.backend_qtagg.FigureCanvasQTAgg
     toolbar: Incomplete  # matplotlib.backends.backend_qtagg.NavigationToolbar2QT

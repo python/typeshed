@@ -1,7 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Sequence
-from typing import Literal, TypedDict
-from typing_extensions import TypeAlias
+from typing import Literal, TypeAlias, TypedDict
 
 import numpy as np
 from numpy.typing import NDArray

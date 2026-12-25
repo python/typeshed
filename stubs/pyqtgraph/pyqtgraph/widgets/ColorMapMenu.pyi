@@ -3,8 +3,7 @@
 
 from _typeshed import Incomplete
 from collections.abc import Sequence
-from typing import NamedTuple
-from typing_extensions import TypeAlias
+from typing import NamedTuple, TypeAlias
 
 from ..colormap import ColorMap
 from ..Qt import QtWidgets

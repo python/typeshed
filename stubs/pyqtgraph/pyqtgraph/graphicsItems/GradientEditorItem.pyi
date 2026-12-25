@@ -4,8 +4,7 @@
 import weakref
 from _typeshed import Incomplete
 from collections.abc import Callable, Sequence
-from typing import Any, Literal, TypeVar
-from typing_extensions import TypeAlias
+from typing import Any, Literal, TypeAlias, TypeVar
 
 import numpy as np
 from numpy.typing import NDArray

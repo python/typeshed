@@ -3,8 +3,8 @@
 
 from _typeshed import Incomplete
 from collections.abc import Iterator, Sequence
-from typing import Literal
-from typing_extensions import Self, TypeAlias
+from typing import Literal, TypeAlias
+from typing_extensions import Self
 
 from .Qt import QtCore
 

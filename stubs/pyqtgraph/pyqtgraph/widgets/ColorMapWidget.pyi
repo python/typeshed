@@ -1,7 +1,6 @@
 from _typeshed import Incomplete
 from collections.abc import Callable, Mapping, Sequence
-from typing import Any, ClassVar, Literal
-from typing_extensions import TypeAlias
+from typing import Any, ClassVar, Literal, TypeAlias
 
 from numpy.typing import NDArray
 
