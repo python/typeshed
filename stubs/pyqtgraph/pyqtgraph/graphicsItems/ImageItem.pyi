@@ -17,7 +17,7 @@ class ImageItem(GraphicsObject):
     image: NDArray[Any] | MaybeNone
     qimage: Incomplete
     paintMode: Incomplete
-    levels: NDArray[Any] | None
+    levels: NDArray[Any] | MaybeNone
     lut: NDArray[Any] | Callable[..., NDArray[Any]] | None
     autoDownsample: bool
     axisOrder: Literal["row-major", "col-major"]

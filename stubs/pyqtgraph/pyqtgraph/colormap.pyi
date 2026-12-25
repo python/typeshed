@@ -49,7 +49,7 @@ class ColorMap:
     pos: NDArray[Any]
     color: NDArray[np.float64]
     mapping_mode: int
-    stopsCache: dict[int, tuple[NDArray[Any], NDArray[Any]]]
+    stopsCache: dict[int, tuple[NDArray[Any], Incomplete]]  # colors are a list of QColor in QCOLOR mode
     def __init__(
         self,
         pos: ArrayLike | None,

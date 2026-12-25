@@ -6,7 +6,7 @@ from typing import TypeGuard
 from .Node import Node
 
 # `nodeTree` nests one level per path component, with node classes as leaves.
-def isNodeClass(cls: type) -> TypeGuard[type[Node]]: ...
+def isNodeClass(cls: object) -> TypeGuard[type[Node]]: ...
 
 class NodeLibrary:
     nodeList: OrderedDict[str, type[Node]]

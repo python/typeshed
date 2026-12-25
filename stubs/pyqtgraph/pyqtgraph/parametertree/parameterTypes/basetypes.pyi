@@ -65,7 +65,8 @@ class GroupParameterItem(ParameterItem):
 class GroupParameter(Parameter):
     itemClass: type[GroupParameterItem]
     sigAddNew: Incomplete
-    def addNew(self, typ: str | None = None) -> None: ...
+    # Called with the selected entry of `addList`, or without arguments if there is none.
+    addNew: Callable[..., None]
     def setAddList(self, vals: Sequence[str]) -> None: ...
 
 class Emitter(QtCore.QObject):

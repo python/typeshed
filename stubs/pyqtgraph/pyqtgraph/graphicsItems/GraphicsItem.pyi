@@ -2,7 +2,7 @@ from _typeshed import Incomplete
 from collections import OrderedDict
 from collections.abc import Mapping
 from typing import Any
-from xml.etree.ElementTree import Element
+from xml.dom.minidom import Element
 
 from ..Point import Point
 from ..widgets.GraphicsView import GraphicsView

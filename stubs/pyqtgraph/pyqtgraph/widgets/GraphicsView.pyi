@@ -1,7 +1,7 @@
 # Qt base classes come from `pyqtgraph.Qt`, which typeshed cannot resolve; see README.md.
 # pyright: reportUntypedBaseClass=false
 
-from _typeshed import Incomplete
+from _typeshed import Incomplete, MaybeNone
 
 from ..functions import _BrushArg
 from ..graphicsItems.ImageItem import ImageItem
@@ -25,7 +25,7 @@ class GraphicsView(QtWidgets.QGraphicsView):
     range: Incomplete
     autoPixelRange: bool
     currentItem: Incomplete
-    sceneObj: GraphicsScene | None
+    sceneObj: GraphicsScene | MaybeNone
     centralWidget: Incomplete
     centralLayout: Incomplete
     mouseEnabled: bool

@@ -74,7 +74,7 @@ _ColorArg: TypeAlias = (
     str  # a single-letter name from `Colors`, an SVG keyword, or "#RGB"/"#RGBA"/"#RRGGBB"/"#RRGGBBAA"
     | int  # index into the `intColor` palette
     | float  # greyscale, 0.0-1.0
-    | tuple[int, int]  # (index, hues), as passed to `intColor`
+    | tuple[float, float]  # (index, hues), as passed to `intColor`
     | tuple[int, int, int]
     | tuple[int, int, int, int]
     | Sequence[int]
@@ -162,9 +162,9 @@ def colorDistance(colors: Sequence[Incomplete], metric: str = "CIE76") -> NDArra
 def colorTuple(c) -> tuple[int, int, int, int]: ...
 def colorStr(c) -> str: ...
 def intColor(
-    index: int,
-    hues: int = 9,
-    values: int = 1,
+    index: float,
+    hues: float = 9,
+    values: float = 1,
     maxValue: int = 255,
     minValue: int = 150,
     maxHue: int = 360,
