@@ -92,12 +92,7 @@ class ColorMap:
     ) -> list[Incomplete]: ...  # list of QColor
     @overload
     def getLookupTable(
-        self,
-        start: float = 0.0,
-        stop: float = 1.0,
-        nPts: int = 512,
-        alpha: bool | None = None,
-        mode: Literal[1, 2, "byte", "float"] = 1,
+        self, start: float = 0.0, stop: float = 1.0, nPts: int = 512, alpha: bool | None = None, mode: _ReturnMode = 1
     ) -> NDArray[Any]: ...
 
     def usesAlpha(self) -> bool: ...
