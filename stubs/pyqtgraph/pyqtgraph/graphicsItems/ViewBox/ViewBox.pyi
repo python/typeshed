@@ -1,7 +1,9 @@
 from _typeshed import Incomplete
-from collections.abc import Iterator, Sequence
+from collections.abc import Collection, Iterator, Sequence
 from typing import Any, ClassVar, Literal, TypeAlias
 from weakref import WeakKeyDictionary, WeakValueDictionary
+
+from numpy.typing import NDArray
 
 from ...functions import _ColorArg, _PenArg
 from ...Point import Point, _PointLike
@@ -104,8 +106,8 @@ class ViewBox(GraphicsWidget):
     def setRange(
         self,
         rect=None,
-        xRange: _Range | None = None,
-        yRange: _Range | None = None,
+        xRange: Collection[float] | None = None,
+        yRange: Collection[float] | None = None,
         padding: float | None = None,
         update: bool = True,
         disableAutoRange: bool = True,
@@ -117,7 +119,7 @@ class ViewBox(GraphicsWidget):
     def setLimits(self, **kwds) -> None: ...
     def scaleBy(
         self,
-        s: Sequence[float] | Point | None = None,
+        s: Sequence[float | None] | Point | NDArray[Any] | None = None,
         center: _PointLike | None = None,
         x: float | None = None,
         y: float | None = None,
@@ -154,7 +156,7 @@ class ViewBox(GraphicsWidget):
     def xInverted(self) -> bool: ...
     def setBorder(self, *args: _PenArg, **kwds) -> None: ...
     def setDefaultPadding(self, padding: float = 0.02) -> None: ...
-    def setAspectLocked(self, lock: bool = True, ratio: float | None = 1) -> None: ...
+    def setAspectLocked(self, lock: bool | float = True, ratio: float | None = 1) -> None: ...
     def childTransform(self): ...
     def mapToView(self, obj): ...
     def mapFromView(self, obj): ...

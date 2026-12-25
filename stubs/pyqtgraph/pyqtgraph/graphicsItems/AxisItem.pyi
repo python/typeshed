@@ -1,5 +1,5 @@
 from _typeshed import Incomplete
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from typing import Literal
 
 from ..functions import _PenArg
@@ -13,7 +13,7 @@ class AxisItem(GraphicsWidget):
     picture: Incomplete
     orientation: Literal["left", "right", "top", "bottom"]
     style: dict[str, Incomplete]
-    textWidth: int
+    textWidth: float
     textHeight: int
     fixedWidth: float | None
     fixedHeight: float | None
@@ -29,7 +29,7 @@ class AxisItem(GraphicsWidget):
     grid: bool | int
     def __init__(
         self,
-        orientation: Literal["left", "right", "top", "bottom"],
+        orientation: str,  # "left", "right", "top" or "bottom"
         pen: _PenArg = None,
         textPen: _PenArg = None,
         tickPen: _PenArg = None,
@@ -98,7 +98,7 @@ class AxisItem(GraphicsWidget):
     def setTickDensity(self, density: float = 1.0) -> None: ...
     # A list of tick levels, each a list of `(value, label)` pairs; `None`
     # restores automatic tick generation.
-    def setTicks(self, ticks: Sequence[Sequence[tuple[float, str]]] | None) -> None: ...
+    def setTicks(self, ticks: Collection[Collection[tuple[float, str]]] | None) -> None: ...
     def setTickSpacing(
         self, major: float | None = None, minor: float | None = None, levels: Sequence[tuple[float, float]] | None = None
     ) -> None: ...

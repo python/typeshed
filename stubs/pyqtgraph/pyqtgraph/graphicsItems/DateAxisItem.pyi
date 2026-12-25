@@ -2,7 +2,7 @@ from _typeshed import Incomplete
 from collections import OrderedDict
 from collections.abc import Sequence
 from datetime import datetime
-from typing import Literal, Protocol, TypeAlias, type_check_only
+from typing import Protocol, type_check_only
 
 import numpy as np
 from numpy.typing import NDArray
@@ -51,7 +51,7 @@ class TickSpec:
 
 class ZoomLevel:
     tickSpecs: Sequence[TickSpec]
-    utcOffset: int | None
+    utcOffset: float | None
     exampleText: str
     def __init__(self, tickSpecs: Sequence[TickSpec], exampleText: str) -> None: ...
     def extendTimeRangeForSpacing(self, spacing: int, minVal: float, maxVal: float) -> tuple[float, float]: ...
@@ -68,20 +68,19 @@ MS_ZOOM_LEVEL: ZoomLevel  # undocumented
 
 def fromSecsSinceEpoch(timestamp: float): ...  # undocumented
 def calculateUtcOffset(timestamp: float) -> int: ...  # undocumented
-def getPreferredOffsetFromUtc(timestamp: float, preferred_offset: int | None = None) -> int: ...  # undocumented
-def adjustTimestampToPreferredUtcOffset(timestamp: float, offest: int | None = None) -> float: ...  # undocumented
+def getPreferredOffsetFromUtc(timestamp: float, preferred_offset: float | None = None) -> int: ...  # undocumented
+def adjustTimestampToPreferredUtcOffset(timestamp: float, offest: float | None = None) -> float: ...  # undocumented
 def offsetToLocalHour(timestamp: float) -> int: ...  # undocumented
 def applyOffsetFromUtc(timestamp: float) -> int: ...  # undocumented
-def applyOffsetToUtc(timestamp: float, preferred_offset: int | None = None) -> int: ...  # undocumented
-
-_Orientation: TypeAlias = Literal["left", "right", "top", "bottom"]
+def applyOffsetToUtc(timestamp: float, preferred_offset: float | None = None) -> int: ...  # undocumented
 
 class DateAxisItem(AxisItem):
-    # The offset from UTC in seconds, or `None` to use the local time zone.
-    utcOffset: int | None
+    # Seconds to add to local time to get UTC, as in `time.timezone` (negative east of
+    # Greenwich), or `None` to use the local time zone.
+    utcOffset: float | None
     zoomLevels: OrderedDict[float, ZoomLevel]
     autoSIPrefix: bool
-    def __init__(self, orientation: _Orientation = "bottom", utcOffset: int | None = None, **kwargs) -> None: ...
+    def __init__(self, orientation: str = "bottom", utcOffset: float | None = None, **kwargs) -> None: ...
     def tickStrings(self, values: Sequence[float], scale: float, spacing: float) -> list[str]: ...
     def tickValues(self, minVal: float, maxVal: float, size: float) -> list[tuple[float, Sequence[float]]]: ...
     zoomLevel: ZoomLevel

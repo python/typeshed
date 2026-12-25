@@ -2,12 +2,15 @@ from _typeshed import Incomplete
 
 from .GraphicsObject import GraphicsObject
 from .PlotCurveItem import PlotCurveItem
+from .PlotDataItem import PlotDataItem
 
 __all__ = ["CurvePoint", "CurveArrow"]
 
 class CurvePoint(GraphicsObject):
-    curve: Incomplete  # weakref.ref[PlotCurveItem]
-    def __init__(self, curve: PlotCurveItem, index: int = 0, pos: float | None = None, rotate: bool = True) -> None: ...
+    curve: Incomplete  # weakref.ref[PlotCurveItem | PlotDataItem]
+    def __init__(
+        self, curve: PlotCurveItem | PlotDataItem, index: int = 0, pos: float | None = None, rotate: bool = True
+    ) -> None: ...
     # `pos` is a fraction of the curve length, not a coordinate pair.
     def setPos(self, pos: float) -> None: ...
     def setIndex(self, index: int) -> None: ...
@@ -21,5 +24,5 @@ class CurvePoint(GraphicsObject):
 class CurveArrow(CurvePoint):
     arrow: Incomplete
     # Accepts any keyword accepted by `ArrowItem.setStyle`.
-    def __init__(self, curve: PlotCurveItem, index: int = 0, pos: float | None = None, **opts) -> None: ...
+    def __init__(self, curve: PlotCurveItem | PlotDataItem, index: int = 0, pos: float | None = None, **opts) -> None: ...
     def setStyle(self, **opts) -> None: ...

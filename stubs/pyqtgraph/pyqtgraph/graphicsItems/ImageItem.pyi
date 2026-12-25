@@ -1,4 +1,4 @@
-from _typeshed import Incomplete, StrPath
+from _typeshed import Incomplete, MaybeNone, StrPath
 from collections.abc import Callable, Sequence
 from typing import Any, Literal
 
@@ -14,7 +14,7 @@ class ImageItem(GraphicsObject):
     sigImageChanged: Incomplete
     sigRemoveRequested: Incomplete
     menu: Incomplete
-    image: NDArray[Any] | None
+    image: NDArray[Any] | MaybeNone
     qimage: Incomplete
     paintMode: Incomplete
     levels: NDArray[Any] | None
@@ -33,7 +33,7 @@ class ImageItem(GraphicsObject):
     def boundingRect(self): ...
     def setAutoLevels(self, bState: bool) -> None: ...
     def setLevels(self, levels: ArrayLike | None, update: bool = True) -> None: ...
-    def getLevels(self) -> NDArray[Any] | None: ...
+    def getLevels(self) -> NDArray[Any] | MaybeNone: ...
     def setColorMap(self, colorMap: ColorMap | str) -> None: ...
     def getColorMap(self) -> ColorMap | None: ...
     def setLookupTable(self, lut: ArrayLike | Callable[..., NDArray[Any]] | None, update: bool = True) -> None: ...
@@ -59,7 +59,7 @@ class ImageItem(GraphicsObject):
     # `perChannel=True`.
     def getHistogram(
         self,
-        bins: int | str | NDArray[Any] = "auto",
+        bins: int | str | Sequence[float] | NDArray[Any] = "auto",
         step: int | tuple[int, int] | Literal["auto"] = "auto",
         perChannel: bool = False,
         targetImageSize: int = 200,

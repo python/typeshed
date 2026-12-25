@@ -1,6 +1,9 @@
 from _typeshed import Incomplete
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from typing import Any, Literal, TypeAlias
+
+import numpy as np
+from numpy.typing import NDArray
 
 from ..AxisItem import AxisItem
 from ..ColorBarItem import ColorBarItem
@@ -12,10 +15,11 @@ from ..ViewBox.ViewBox import ViewBox, _LinkableView
 
 __all__ = ["PlotItem"]
 
-_AxisName: TypeAlias = Literal["left", "bottom", "right", "top"]
+# "left", "bottom", "right" or "top".
+_AxisName: TypeAlias = str
 # `ViewBox.XAxis`, `YAxis` or `XYAxes`.
 _Axis: TypeAlias = Literal[0, 1, 2]
-_Range: TypeAlias = Sequence[float]
+_Range: TypeAlias = Collection[float]
 
 class PlotItem(GraphicsWidget):
     sigRangeChanged: Incomplete
@@ -50,7 +54,7 @@ class PlotItem(GraphicsWidget):
         self,
         parent=None,
         name: str | None = None,
-        labels: Mapping[str, str | tuple[str, str]] | None = None,
+        labels: Mapping[str, str | Sequence[str | None]] | None = None,
         title: str | None = None,
         viewBox: ViewBox | None = None,
         axisItems: Mapping[str, AxisItem] | None = None,
@@ -100,7 +104,7 @@ class PlotItem(GraphicsWidget):
         self, ds: int | None = None, auto: bool | None = None, mode: Literal["subsample", "mean", "peak"] | None = None
     ) -> None: ...
     def updateDownsampling(self) -> None: ...
-    def downsampleMode(self) -> tuple[int, bool, str]: ...
+    def downsampleMode(self) -> tuple[int, bool, Literal["subsample", "mean", "peak"]]: ...
     def setClipToView(self, clip: bool) -> None: ...
     def clipToViewMode(self) -> bool: ...
     def updateDecimation(self) -> None: ...
@@ -127,9 +131,9 @@ class PlotItem(GraphicsWidget):
     def hideAxis(self, axis: _AxisName) -> None: ...
     def showAxes(
         self,
-        selection: bool | Sequence[bool],
+        selection: bool | Sequence[bool | None] | NDArray[np.bool_],
         showValues: bool | Sequence[bool | None] | None = True,
-        size: bool | float | Sequence[float] = False,
+        size: float | Sequence[float | None] | None = False,
     ) -> None: ...
     def hideButtons(self) -> None: ...
     def showButtons(self) -> None: ...
@@ -169,4 +173,4 @@ class PlotItem(GraphicsWidget):
     def invertY(self, b: bool = True) -> None: ...
     def invertX(self, b: bool = True) -> None: ...
     def setDefaultPadding(self, padding: float = 0.02) -> None: ...
-    def setAspectLocked(self, lock: bool = True, ratio: float | None = 1) -> None: ...
+    def setAspectLocked(self, lock: bool | float = True, ratio: float | None = 1) -> None: ...

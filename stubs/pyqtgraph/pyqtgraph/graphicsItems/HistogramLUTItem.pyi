@@ -1,6 +1,7 @@
 from _typeshed import Incomplete
 from collections.abc import Sequence
-from typing import Literal, TypeAlias, TypedDict, type_check_only
+from typing import Any, Literal, TypeAlias, TypedDict, type_check_only
+from typing_extensions import NotRequired
 
 import numpy as np
 from numpy.typing import NDArray
@@ -11,6 +12,7 @@ from .GradientEditorItem import GradientEditorItem, _GradientState
 from .GraphicsWidget import GraphicsWidget
 from .ImageItem import ImageItem
 from .LinearRegionItem import LinearRegionItem
+from .NonUniformImage import NonUniformImage
 from .PlotCurveItem import PlotCurveItem
 from .ViewBox.ViewBox import ViewBox
 
@@ -22,7 +24,7 @@ _LevelMode: TypeAlias = Literal["mono", "rgba"]
 class _HistogramLUTState(TypedDict):
     gradient: _GradientState
     levels: tuple[float, float] | list[tuple[float, float]]
-    mode: _LevelMode
+    mode: NotRequired[_LevelMode]
 
 class HistogramLUTItem(GraphicsWidget):
     sigLookupTableChanged: Incomplete
@@ -44,7 +46,7 @@ class HistogramLUTItem(GraphicsWidget):
     plot: PlotCurveItem
     def __init__(
         self,
-        image: ImageItem | None = None,
+        image: ImageItem | NonUniformImage | None = None,
         fillHistogram: bool = True,
         levelMode: _LevelMode = "mono",
         gradientPosition: Literal["left", "right", "top", "bottom"] = "right",
@@ -56,7 +58,7 @@ class HistogramLUTItem(GraphicsWidget):
     def getHistogramRange(self) -> list[float]: ...
     def autoHistogramRange(self) -> None: ...
     def disableAutoHistogramRange(self) -> None: ...
-    def setImageItem(self, img: ImageItem) -> None: ...
+    def setImageItem(self, img: ImageItem | NonUniformImage) -> None: ...
     def viewRangeChanged(self) -> None: ...
     def gradientChanged(self) -> None: ...
     # None in 'rgba' level mode.
@@ -65,7 +67,7 @@ class HistogramLUTItem(GraphicsWidget):
     def regionChanging(self) -> None: ...
     def imageChanged(self, autoLevel: bool = False, autoRange: bool = False) -> None: ...
     # A `(min, max)` pair in 'mono' mode, one such pair per channel in 'rgba' mode.
-    def getLevels(self) -> tuple[float, float] | list[tuple[float, float]]: ...
+    def getLevels(self) -> tuple[float, float] | Any: ...
     def setLevels(
         self, min: float | None = None, max: float | None = None, rgba: Sequence[Sequence[float]] | None = None
     ) -> None: ...
