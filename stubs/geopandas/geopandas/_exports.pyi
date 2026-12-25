@@ -4,7 +4,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 from geopandas.io.arrow import _read_feather as read_feather, _read_parquet as read_parquet
-from geopandas.io.file import _list_layers as list_layers, _read_file as read_file
+from geopandas.io.file import _list_layers as list_layers, _read_file as read_file, _read_file_info as read_file_info
 from geopandas.io.sql import _read_postgis as read_postgis
 
 __all__ = [
@@ -14,6 +14,7 @@ __all__ = [
     "read_parquet",
     "read_postgis",
     "list_layers",
+    "read_file_info",
     # Modules for interactive use
     "np",
     "pd",
