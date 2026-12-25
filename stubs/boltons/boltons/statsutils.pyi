@@ -26,7 +26,9 @@ class Stats:
         self, data: list[float | int], default: float | int = 0.0, *, use_copy: Literal[False], is_sorted: bool = False
     ) -> None: ...
     @overload
-    def __init__(self, data: list[float | int], default: float | int, use_copy: Literal[False], is_sorted: bool = False) -> None: ...
+    def __init__(
+        self, data: list[float | int], default: float | int, use_copy: Literal[False], is_sorted: bool = False
+    ) -> None: ...
     @overload
     def __init__(
         self, data: Iterable[float | int], default: float | int = 0.0, use_copy: Literal[True] = True, is_sorted: bool = False
