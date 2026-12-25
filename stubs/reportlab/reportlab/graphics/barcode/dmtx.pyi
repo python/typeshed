@@ -55,9 +55,9 @@ class DataMatrix(Barcode, _DMTXCheck):
     def recalc(self) -> None: ...
     @property
     def matrix(self): ...
-    @property  # type: ignore[misc]  # TODO: for mypy < 1.16
+    @property  # type: ignore[misc]
     def width(self): ...  # type: ignore[override]
-    @property  # type: ignore[misc]  # TODO: for mypy < 1.16
+    @property  # type: ignore[misc]
     def height(self): ...  # type: ignore[override]
     @property
     def cellWidth(self): ...
