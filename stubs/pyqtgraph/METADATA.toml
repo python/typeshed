@@ -13,3 +13,15 @@ ignore-missing-stub = true
 # PyOpenGL for `pyqtgraph.opengl`, matplotlib for the matplotlib exporter and
 # widget, and jupyter_rfb for `pyqtgraph.jupyter`.
 stubtest-dependencies = ["PyQt6", "PyOpenGL", "matplotlib", "jupyter_rfb"]
+# Shared libraries that the PyQt6 wheels expect from the system: OpenGL to
+# import `QtGui`, and the xcb ones to create a `QApplication` under Xvfb.
+apt-dependencies = [
+    "libegl1",
+    "libgl1",
+    "libxcb-cursor0",
+    "libxcb-icccm4",
+    "libxcb-keysyms1",
+    "libxcb-randr0",
+    "libxcb-shape0",
+    "libxkbcommon-x11-0",
+]
