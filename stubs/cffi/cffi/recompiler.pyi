@@ -12,53 +12,63 @@ FREE_THREADED_BUILD: Final[int | None]
 USE_LIMITED_API: Final[bool]
 
 class GlobalExpr:
-    name: Incomplete
-    address: Incomplete
-    type_op: Incomplete
-    size: Incomplete
-    check_value: Incomplete
-    def __init__(self, name, address, type_op, size: int = 0, check_value: int = 0) -> None: ...
+    name: str
+    address: str
+    type_op: CffiOp
+    size: int | str
+    check_value: int | None
+    def __init__(self, name: str, address: str, type_op: CffiOp, size: int | str = 0, check_value: int | None = 0) -> None: ...
     def as_c_expr(self) -> str: ...
     def as_python_expr(self) -> str: ...
 
 class FieldExpr:
-    name: Incomplete
-    field_offset: Incomplete
-    field_size: Incomplete
-    fbitsize: Incomplete
-    field_type_op: Incomplete
-    def __init__(self, name, field_offset, field_size, fbitsize, field_type_op) -> None: ...
+    name: str
+    field_offset: str
+    field_size: str
+    fbitsize: int
+    field_type_op: CffiOp
+    def __init__(self, name: str, field_offset: str, field_size: str, fbitsize: int, field_type_op: CffiOp) -> None: ...
     def as_c_expr(self) -> str: ...
     def as_python_expr(self) -> None: ...
     def as_field_python_expr(self) -> str: ...
 
 class StructUnionExpr:
-    name: Incomplete
-    type_index: Incomplete
-    flags: Incomplete
-    size: Incomplete
-    alignment: Incomplete
-    comment: Incomplete
-    first_field_index: Incomplete
-    c_fields: Incomplete
-    def __init__(self, name, type_index, flags, size, alignment, comment, first_field_index, c_fields) -> None: ...
+    name: str
+    type_index: int
+    flags: str
+    size: str
+    alignment: int | str
+    comment: str | None
+    first_field_index: int
+    c_fields: list[FieldExpr]
+    def __init__(
+        self,
+        name: str,
+        type_index: int,
+        flags: str,
+        size: str,
+        alignment: int | str,
+        comment: str | None,
+        first_field_index: int,
+        c_fields: list[FieldExpr],
+    ) -> None: ...
     def as_c_expr(self) -> str: ...
     def as_python_expr(self) -> str: ...
 
 class EnumExpr:
-    name: Incomplete
-    type_index: Incomplete
-    size: Incomplete
-    signed: Incomplete
-    allenums: Incomplete
-    def __init__(self, name, type_index, size, signed, allenums) -> None: ...
+    name: str
+    type_index: int
+    size: int | str
+    signed: int | str
+    allenums: str
+    def __init__(self, name: str, type_index: int, size: int | str, signed: int | str, allenums: str) -> None: ...
     def as_c_expr(self) -> str: ...
     def as_python_expr(self) -> str: ...
 
 class TypenameExpr:
-    name: Incomplete
-    type_index: Incomplete
-    def __init__(self, name, type_index) -> None: ...
+    name: str
+    type_index: int
+    def __init__(self, name: str, type_index: int) -> None: ...
     def as_c_expr(self) -> str: ...
     def as_python_expr(self) -> str: ...
 
