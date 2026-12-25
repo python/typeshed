@@ -1,12 +1,13 @@
 from _typeshed import Incomplete, Unused
-from typing import ClassVar, Literal
-from typing_extensions import TypeAlias
+from typing import ClassVar, Literal, TypeAlias
 
 from openpyxl.chart.axis import ChartLines, NumericAxis, SeriesAxis, TextAxis
 from openpyxl.chart.label import DataLabelList
+from openpyxl.chart.series import Series
 from openpyxl.descriptors.base import Alias, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
 from openpyxl.descriptors.nested import NestedBool, NestedNoneSet, NestedSet, _NestedNoneSetParam
+from openpyxl.descriptors.sequence import Sequence
 
 from ..xml._functions_overloads import _HasTagAndGet
 from ._3d import _3DBase
@@ -21,7 +22,7 @@ class _BarChartBase(ChartBase):
     type: Alias
     grouping: NestedSet[_BarChartBaseGrouping]
     varyColors: NestedBool[Literal[True]]
-    ser: Incomplete
+    ser: Sequence[list[Series]]
     dLbls: Typed[DataLabelList, Literal[True]]
     dataLabels: Alias
     __elements__: ClassVar[tuple[str, ...]]
@@ -30,7 +31,7 @@ class _BarChartBase(ChartBase):
         barDir: _HasTagAndGet[_BarChartBaseBarDir] | _BarChartBaseBarDir = "col",
         grouping: _HasTagAndGet[_BarChartBaseGrouping] | _BarChartBaseGrouping = "clustered",
         varyColors: _HasTagAndGet[_ConvertibleToBool | None] | _ConvertibleToBool | None = None,
-        ser=(),
+        ser: list[Series] | tuple[Series, ...] = (),
         dLbls: DataLabelList | None = None,
         **kw,
     ) -> None: ...
@@ -52,12 +53,7 @@ class BarChart(_BarChartBase):
     __elements__: ClassVar[tuple[str, ...]]
     legend: Incomplete
     def __init__(
-        self,
-        gapWidth: int = 150,
-        overlap: Incomplete | None = None,
-        serLines: ChartLines | None = None,
-        extLst: Unused = None,
-        **kw,
+        self, gapWidth: int = 150, overlap=None, serLines: ChartLines | None = None, extLst: Unused = None, **kw
     ) -> None: ...
 
 class BarChart3D(_BarChartBase, _3DBase):

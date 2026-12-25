@@ -1,7 +1,13 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from collections.abc import Callable
+from typing import Any, Literal
+from weakref import ReferenceType
 
-def register_reset(func: Callable[[], Callable[[], object] | None]) -> None: ...
+__all__ = ("_reset", "register_reset")
+
+def register_reset(
+    func: Callable[[], Callable[[], object] | None], callback: Callable[[ReferenceType[Any]], object] | None = None
+) -> None: ...
 def _reset() -> None: ...
 
 allowTableBoundsErrors: int
@@ -10,7 +16,7 @@ defaultEncoding: str
 defaultGraphicsFontName: str
 pageCompression: int
 useA85: int
-defaultPageSize: tuple[float, float]
+defaultPageSize: tuple[FloatInt, FloatInt]
 defaultImageCaching: int
 warnOnMissingFontGlyphs: int
 verbose: int
@@ -24,9 +30,9 @@ eps_ttf_embed_uid: int
 overlapAttachedSpace: int
 longTableOptimize: int
 autoConvertEncoding: int
-_FUZZ: float
+_FUZZ: FloatInt
 wrapA85: int
-fsEncodings: Incomplete
+fsEncodings: tuple[Literal["utf8"], Literal["cp1252"], Literal["cp430"]]
 odbc_driver: str
 platypus_link_underline: int
 canvas_basefontname: str
@@ -39,7 +45,6 @@ ttfAsciiReadable: int
 pdfMultiLine: int
 pdfComments: int
 debug: int
-rtlSupport: int
 listWrapOnFakeWidth: int
 underlineWidth: str
 underlineOffset: str
@@ -50,8 +55,8 @@ strikeGap: str
 decimalSymbol: str
 errorOnDuplicatePageLabelPage: int
 autoGenerateMissingTTFName: int
-allowTTFSubsetting: Incomplete
-spaceShrinkage: float
+allowTTFSubsetting: list[str]
+spaceShrinkage: FloatInt
 hyphenationLang: str
 uriWasteReduce: int
 embeddedHyphenation: int
@@ -59,13 +64,15 @@ hyphenationMinWordLength: int
 reserveTTFNotdef: int
 documentLang: Incomplete
 encryptionStrength: int
-trustedHosts: Incomplete
-trustedSchemes: Incomplete
+trustedHosts: list[str] | None
+trustedSchemes: list[str]
 renderPMBackend: str
 xmlParser: str
 textPaths: str
 toColorCanUse: str
-defCWRF: float
-T1SearchPath: Incomplete
-TTFSearchPath: Incomplete
-CMapSearchPath: Incomplete
+defCWRF: FloatInt
+unShapedFontGlob: list[str] | None
+std14Embed: bool
+T1SearchPath: list[str]
+TTFSearchPath: list[str]
+CMapSearchPath: list[str]

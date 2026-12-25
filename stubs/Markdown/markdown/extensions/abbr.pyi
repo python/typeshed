@@ -19,9 +19,10 @@ class AbbrTreeprocessor(Treeprocessor):
     RE: Pattern[str] | None
     abbrs: dict[str, str]
     def __init__(self, md: Markdown | None = None, abbrs: dict[str, str] | None = None) -> None: ...
+    def create_element(self, title: str, text: str, tail: str) -> Element: ...
     def iter_element(self, el: Element, parent: Element | None = None) -> None: ...
 
-# Techinically it is the same type as `AbbrPreprocessor` just not deprecated.
+# Technically it is the same type as `AbbrPreprocessor` just not deprecated.
 class AbbrBlockprocessor(BlockProcessor):
     RE: ClassVar[Pattern[str]]
     abbrs: dict[str, str]

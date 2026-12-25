@@ -1,4 +1,4 @@
-from _typeshed import OptExcInfo, StrOrBytesPath, SupportsFlush, SupportsWrite
+from _typeshed import FloatInt, OptExcInfo, StrOrBytesPath, SupportsFlush, SupportsWrite
 from _typeshed.wsgi import WSGIApplication, WSGIEnvironment
 from collections.abc import Callable, Container, Iterable, Iterator
 from http.client import HTTPMessage
@@ -22,12 +22,23 @@ class _LogOutputStream(SupportsFlush, SupportsWrite[str], Protocol):
     def writelines(self, lines: Iterable[str], /) -> None: ...
 
 class Input:
+    __slots__ = (
+        "rfile",
+        "content_length",
+        "socket",
+        "position",
+        "chunked_input",
+        "chunk_length",
+        "_chunked_input_error",
+        "send_100_continue_enabled",
+    )
     rfile: BufferedReader
     content_length: int | None
     socket: _GeventSocket | None
     position: int
     chunked_input: bool
     chunk_length: int
+    send_100_continue_enabled: bool
     def __init__(
         self, rfile: BufferedReader, content_length: int | None, socket: _GeventSocket | None = None, chunked_input: bool = False
     ) -> None: ...
@@ -41,10 +52,12 @@ class Input:
 class OldMessage(HTTPMessage):
     status: str
     def __init__(self) -> None: ...
+
     @overload
     def getheader(self, name: str, default: None = None) -> str | None: ...
     @overload
     def getheader(self, name: str, default: _T) -> str | _T: ...
+
     @property
     def headers(self) -> Iterator[str]: ...
     @property
@@ -59,8 +72,8 @@ class WSGIHandler:
     provided_date: str | None
     provided_content_length: str | None
     close_connection: bool
-    time_start: float
-    time_finish: float
+    time_start: FloatInt
+    time_finish: FloatInt
     headers_sent: bool
     response_use_chunked: bool
     connection_upgraded: bool
@@ -101,6 +114,7 @@ class WSGIHandler:
     def get_environ(self) -> WSGIEnvironment: ...
 
 class LoggingLogAdapter:
+    __slots__ = ("_logger", "_level")
     def __init__(self, logger: Logger, level: int = 20) -> None: ...
     def write(self, msg: str) -> None: ...
     def flush(self) -> None: ...
@@ -109,9 +123,11 @@ class LoggingLogAdapter:
     def __setattr__(self, name: str, value: object) -> None: ...
     def __delattr__(self, name: str) -> None: ...
 
-class Environ(WSGIEnvironment): ...
+class Environ(WSGIEnvironment):
+    __slots__ = ()
 
 class SecureEnviron(Environ):
+    __slots__ = ("secure_repr", "whitelist_keys", "print_masked_keys")
     default_secure_repr: ClassVar[bool]
     default_whitelist_keys: ClassVar[Container[str]]
     default_print_masked_keys: ClassVar[bool]
@@ -129,6 +145,7 @@ class WSGIServer(StreamServer):
     secure_environ_class: type[SecureEnviron]
     base_env: WSGIEnvironment
     application: WSGIApplication
+
     @overload
     def __init__(
         self,
@@ -168,6 +185,7 @@ class WSGIServer(StreamServer):
         suppress_ragged_eofs: bool = True,
         ciphers: str = ...,
     ) -> None: ...
+
     environ: WSGIEnvironment
     def set_environ(self, environ: WSGIEnvironment | None = None) -> None: ...
     max_accept: int

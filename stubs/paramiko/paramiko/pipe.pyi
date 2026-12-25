@@ -1,10 +1,12 @@
 from _typeshed import HasFileno
-from typing import Protocol
+from typing import Protocol, type_check_only
 
+@type_check_only
 class _BasePipe(Protocol):
     def clear(self) -> None: ...
     def set(self) -> None: ...
 
+@type_check_only
 class _Pipe(_BasePipe, HasFileno, Protocol):
     def close(self) -> None: ...
     def set_forever(self) -> None: ...

@@ -27,7 +27,7 @@ def join(split_command: Iterable[str]) -> str: ...
 def quote(s: str) -> str: ...
 
 # TODO: Make generic over infile once PEP 696 is implemented.
-class shlex(Iterable[str]):
+class shlex:
     commenters: str
     wordchars: str
     whitespace: str
@@ -37,7 +37,7 @@ class shlex(Iterable[str]):
     whitespace_split: bool
     infile: str | None
     instream: _ShlexInstream
-    source: str
+    source: str | None
     debug: int
     lineno: int
     token: str
