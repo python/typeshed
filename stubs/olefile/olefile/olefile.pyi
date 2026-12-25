@@ -5,8 +5,7 @@ import logging
 import traceback
 from _typeshed import StrOrBytesPath
 from collections.abc import Sequence
-from os import PathLike
-from typing import IO, AnyStr, Generic, TypeAlias
+from typing import IO, AnyStr, Generic, TypeAlias, TypedDict, overload, type_check_only
 from typing_extensions import Self
 
 __date__: str
@@ -45,7 +44,7 @@ __all__ = [
 
 UINT32: str
 
-DEFAULT_PATH_ENCODING: str | None
+DEFAULT_PATH_ENCODING: None
 
 def get_logger(name: str, level: int = 51) -> logging.Logger: ...
 
@@ -134,18 +133,76 @@ def filetime2datetime(filetime: int) -> datetime.datetime: ...
 class OleFileError(IOError): ...
 class NotOleFileError(OleFileError): ...
 
+_Property: TypeAlias = int | str | bytes | bool | datetime.datetime | None
+_PropertyValue: TypeAlias = list[_Property] | _Property
+
+@type_check_only
+class _UserDefinedProperty(TypedDict):
+    property_name: str
+    value: _Property
+
 class OleMetadata:
     SUMMARY_ATTRIBS: list[str]
     DOCSUM_ATTRIBS: list[str]
+    # The types depend on the property types stored in the file, None if the property is missing.
+    codepage: _PropertyValue
+    title: _PropertyValue
+    subject: _PropertyValue
+    author: _PropertyValue
+    keywords: _PropertyValue
+    comments: _PropertyValue
+    template: _PropertyValue
+    last_saved_by: _PropertyValue
+    revision_number: _PropertyValue
+    total_edit_time: _PropertyValue
+    last_printed: _PropertyValue
+    create_time: _PropertyValue
+    last_saved_time: _PropertyValue
+    num_pages: _PropertyValue
+    num_words: _PropertyValue
+    num_chars: _PropertyValue
+    thumbnail: _PropertyValue
+    creating_application: _PropertyValue
+    security: _PropertyValue
+    codepage_doc: _PropertyValue
+    category: _PropertyValue
+    presentation_target: _PropertyValue
+    bytes: _PropertyValue
+    lines: _PropertyValue
+    paragraphs: _PropertyValue
+    slides: _PropertyValue
+    notes: _PropertyValue
+    hidden_slides: _PropertyValue
+    mm_clips: _PropertyValue
+    scale_crop: _PropertyValue
+    heading_pairs: _PropertyValue
+    titles_of_parts: _PropertyValue
+    manager: _PropertyValue
+    company: _PropertyValue
+    links_dirty: _PropertyValue
+    chars_with_spaces: _PropertyValue
+    unused: _PropertyValue
+    shared_doc: _PropertyValue
+    link_base: _PropertyValue
+    hlinks: _PropertyValue
+    hlinks_changed: _PropertyValue
+    version: _PropertyValue
+    dig_sig: _PropertyValue
+    content_type: _PropertyValue
+    content_status: _PropertyValue
+    language: _PropertyValue
+    doc_version: _PropertyValue
 
     def __init__(self) -> None: ...
     def parse_properties(self, ole_file: OleFileIO[AnyStr]) -> None: ...
     def dump(self) -> None: ...
 
 class OleFileIONotClosed(RuntimeWarning):
-    def __init__(self, stack_of_open: traceback.FrameSummary | None = None) -> None: ...
+    stack_of_open: traceback.StackSummary | None
+    def __init__(self, stack_of_open: traceback.StackSummary | None = None) -> None: ...
 
 class OleStream(io.BytesIO):
+    size: int
     def __init__(
         self,
         fp: IO[bytes],
@@ -153,7 +210,7 @@ class OleStream(io.BytesIO):
         size: int,
         offset: int,
         sectorsize: int,
-        fat: list[int],
+        fat: Sequence[int],
         filesize: int,
         olefileio: OleFileIO[AnyStr],
     ) -> None: ...
@@ -175,33 +232,55 @@ class OleDirectoryEntry(Generic[AnyStr]):
     def getmtime(self) -> datetime.datetime | None: ...
     def getctime(self) -> datetime.datetime | None: ...
 
-_Property: TypeAlias = int | str | bytes | bool | None
-
 class OleFileIO(Generic[AnyStr]):
+    parsing_issues: list[tuple[type[Exception], str]]
+    metadata: OleMetadata | None
     root: OleDirectoryEntry[AnyStr] | None
 
+    # Stream and storage names are str, unless they are encoded with path_encoding.
+    @overload
     def __init__(
-        self,
-        filename: IO[bytes] | AnyStr | PathLike[AnyStr] | None = None,
+        self: OleFileIO[str],
+        filename: IO[bytes] | StrOrBytesPath | None = None,
         raise_defects: int = 40,
         write_mode: bool = False,
         debug: bool = False,
-        path_encoding: str | None = DEFAULT_PATH_ENCODING,  # noqa: Y011
+        path_encoding: None = None,
     ) -> None: ...
+    @overload
+    def __init__(
+        self: OleFileIO[bytes],
+        filename: IO[bytes] | StrOrBytesPath | None = None,
+        raise_defects: int = 40,
+        write_mode: bool = False,
+        debug: bool = False,
+        *,
+        path_encoding: str,
+    ) -> None: ...
+    @overload
+    def __init__(
+        self: OleFileIO[bytes],
+        filename: IO[bytes] | StrOrBytesPath | None,
+        raise_defects: int,
+        write_mode: bool,
+        debug: bool,
+        path_encoding: str,
+    ) -> None: ...
+
     def __del__(self) -> None: ...
     def __enter__(self) -> Self: ...
     def __exit__(self, *args: object) -> None: ...
     def _raise_defect(
         self, defect_level: int, message: str, exception_type: type[Exception] = OleFileError  # noqa: Y011
     ) -> None: ...
-    def _decode_utf16_str(self, utf16_str: bytes, errors: str = "replace") -> str | bytes: ...
-    def open(self, filename: IO[bytes] | AnyStr | PathLike[AnyStr], write_mode: bool = False) -> None: ...
+    def _decode_utf16_str(self, utf16_str: bytes, errors: str = "replace") -> AnyStr: ...
+    def open(self, filename: IO[bytes] | StrOrBytesPath, write_mode: bool = False) -> None: ...
     def close(self) -> None: ...
     def _close(self, warn: bool = False) -> None: ...
     def _check_duplicate_stream(self, first_sect: int, minifat: bool = False) -> None: ...
     def dumpfat(self, fat: Sequence[int], firstindex: int = 0) -> None: ...
     def dumpsect(self, sector: bytes, firstindex: int = 0) -> None: ...
-    def sect2array(self, sect: bytes) -> Sequence[int]: ...
+    def sect2array(self, sect: bytes) -> array.array[int]: ...
     def loadfat_sect(self, sect: bytes | array.array[int]) -> int | None: ...
     def loadfat(self, header: bytes) -> None: ...
     def loadminifat(self) -> None: ...
@@ -221,29 +300,29 @@ class OleFileIO(Generic[AnyStr]):
         storages: bool = False,
     ) -> None: ...
     def listdir(self, streams: bool = True, storages: bool = False) -> list[list[AnyStr]]: ...
-    def _find(self, filename: str | Sequence[str]) -> int: ...
+    def _find(self, filename: str | Sequence[AnyStr]) -> int: ...
     def openstream(self, filename: AnyStr | Sequence[AnyStr]) -> OleStream: ...
     def _write_mini_stream(self, entry: OleDirectoryEntry[AnyStr], data_to_write: bytes) -> None: ...
-    def write_stream(self, stream_name: str | Sequence[str], data: bytes) -> None: ...
+    def write_stream(self, stream_name: str | Sequence[AnyStr], data: bytes) -> None: ...
     def get_type(self, filename: AnyStr | Sequence[AnyStr]) -> bool | int: ...
     def getclsid(self, filename: AnyStr | Sequence[AnyStr]) -> str: ...
     def getmtime(self, filename: AnyStr | Sequence[AnyStr]) -> datetime.datetime | None: ...
     def getctime(self, filename: AnyStr | Sequence[AnyStr]) -> datetime.datetime | None: ...
     def exists(self, filename: AnyStr | Sequence[AnyStr]) -> bool: ...
     def get_size(self, filename: AnyStr | Sequence[AnyStr]) -> int: ...
-    def get_rootentry_name(self) -> bytes: ...
+    def get_rootentry_name(self) -> AnyStr: ...
     def getproperties(
         self, filename: AnyStr | Sequence[AnyStr], convert_time: bool = False, no_conversion: list[int] | None = None
-    ) -> dict[int, list[_Property] | _Property]: ...
+    ) -> dict[int, _PropertyValue]: ...
     def _parse_property(
         self, s: bytes, offset: int, property_id: int, property_type: int, convert_time: bool, no_conversion: list[int]
-    ) -> list[_Property] | _Property: ...
+    ) -> _PropertyValue: ...
     def _parse_property_basic(
         self, s: bytes, offset: int, property_id: int, property_type: int, convert_time: bool, no_conversion: list[int]
     ) -> tuple[_Property, int]: ...
     def get_metadata(self) -> OleMetadata: ...
     def get_userdefined_properties(
         self, filename: AnyStr | Sequence[AnyStr], convert_time: bool = False, no_conversion: list[int] | None = None
-    ) -> list[dict[str, bytes | int | None]]: ...
+    ) -> list[_UserDefinedProperty]: ...
 
 def main() -> None: ...
