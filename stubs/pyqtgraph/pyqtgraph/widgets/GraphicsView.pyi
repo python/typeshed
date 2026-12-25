@@ -1,9 +1,9 @@
 # Qt base classes come from `pyqtgraph.Qt`, which typeshed cannot resolve; see README.md.
 # pyright: reportUntypedBaseClass=false
 
-from _typeshed import Incomplete
+from _typeshed import Incomplete, MaybeNone
 
-from ..functions import _ColorArg
+from ..functions import _BrushArg
 from ..graphicsItems.ImageItem import ImageItem
 from ..GraphicsScene.GraphicsScene import GraphicsScene
 from ..Point import Point, _PointLike
@@ -20,20 +20,20 @@ class GraphicsView(QtWidgets.QGraphicsView):
     lastFileDir: str | None
     closed: bool
     lockedViewports: list[GraphicsView]
-    lastMousePos: Point | None
+    lastMousePos: Incomplete | None  # QPointF
     aspectLocked: bool
     range: Incomplete
     autoPixelRange: bool
     currentItem: Incomplete
-    sceneObj: GraphicsScene | None
+    sceneObj: GraphicsScene | MaybeNone
     centralWidget: Incomplete
     centralLayout: Incomplete
     mouseEnabled: bool
     scaleCenter: bool
     clickAccepted: bool
-    def __init__(self, parent=None, useOpenGL: bool | None = None, background: _ColorArg = "default") -> None: ...
+    def __init__(self, parent=None, useOpenGL: bool | None = None, background: _BrushArg = "default") -> None: ...
     def setAntialiasing(self, aa: bool) -> None: ...
-    def setBackground(self, background: _ColorArg) -> None: ...
+    def setBackground(self, background: _BrushArg) -> None: ...
     def paintEvent(self, ev) -> None: ...
     def render(self, *args, **kwds): ...
     def close(self) -> None: ...

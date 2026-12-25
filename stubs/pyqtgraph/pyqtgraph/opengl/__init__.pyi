@@ -1,4 +1,4 @@
-from . import shaders as shaders
+from . import GLGraphicsItem as GLGraphicsItem, shaders as shaders
 from .GLViewWidget import GLViewWidget as GLViewWidget
 from .items.GLAxisItem import *
 from .items.GLBarGraphItem import *

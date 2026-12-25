@@ -2,7 +2,7 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from typing import Any
 
 import numpy as np
@@ -34,7 +34,7 @@ class ScatterPlotWidget(QtWidgets.QSplitter):
     mouseOverField: str | None
     scatterPlot: PlotDataItem | None
     selectionScatter: PlotDataItem | None
-    selectedIndices: Sequence[int]
+    selectedIndices: Collection[int]
     style: dict[str, Any]
     def __init__(self, parent=None) -> None: ...
     fields: dict[str, Mapping[str, Any]]
@@ -46,7 +46,7 @@ class ScatterPlotWidget(QtWidgets.QSplitter):
     filteredIndices: NDArray[np.intp] | None
     # `data` must be a numpy record array
     def setData(self, data: NDArray[Any]) -> None: ...
-    def setSelectedIndices(self, inds: Sequence[int]) -> None: ...
+    def setSelectedIndices(self, inds: Collection[int]) -> None: ...
     # `points` are `SpotItem`s as emitted by `sigScatterPlotClicked`
     def setSelectedPoints(self, points) -> None: ...
     def fieldSelectionChanged(self) -> None: ...

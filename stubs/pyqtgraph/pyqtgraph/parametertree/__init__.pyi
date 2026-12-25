@@ -1,5 +1,4 @@
-from pyqtgraph.parametertree import parameterTypes
-
+from . import parameterTypes as parameterTypes
 from .interactive import (
     InteractiveFunction as InteractiveFunction,
     Interactor as Interactor,

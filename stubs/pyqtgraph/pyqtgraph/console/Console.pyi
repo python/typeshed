@@ -6,14 +6,24 @@ from types import FrameType
 from typing import Any
 
 from ..Qt import QtWidgets
+from .CmdInput import CmdInput
+from .exception_widget import ExceptionHandlerWidget
+from .repl_widget import ReplWidget
 
 class ConsoleWidget(QtWidgets.QWidget):
     localNamespace: dict[str, Any]
     editor: str | None
-    output: Incomplete
-    input: Incomplete
+    layout: Incomplete  # QtWidgets.QGridLayout
+    splitter: Incomplete  # QtWidgets.QSplitter
+    repl: ReplWidget
+    output: Incomplete  # QtWidgets.QTextEdit
+    input: CmdInput
+    historyList: Incomplete  # QtWidgets.QListWidget
+    historyBtn: Incomplete  # QtWidgets.QPushButton
+    excHandler: ExceptionHandlerWidget
+    exceptionBtn: Incomplete  # QtWidgets.QPushButton
     historyFile: StrPath | None
-    currentTraceback: Incomplete
+    currentTraceback: Incomplete | None
     def __init__(
         self,
         parent=None,
@@ -21,6 +31,7 @@ class ConsoleWidget(QtWidgets.QWidget):
         historyFile: StrPath | None = None,
         text: str | None = None,
         editor: str | None = None,
+        allowNonGuiExecution: bool = False,
     ) -> None: ...
     def catchAllExceptions(self, catch: bool = True) -> None: ...
     def catchNextException(self, catch: bool = True) -> None: ...

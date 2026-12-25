@@ -5,12 +5,13 @@ from pstats import Stats
 from threading import Thread
 from types import CodeType, FrameType, TracebackType
 from typing import Any, ClassVar, Literal, TextIO, TypeVar
-from typing_extensions import Self
+from typing_extensions import ParamSpec, Self
 from weakref import ReferenceType, WeakValueDictionary
 
 from .Qt import QT_LIB as QT_LIB
 from .util.mutex import Mutex
 
+_P = ParamSpec("_P")
 _F = TypeVar("_F", bound=Callable[..., Any])
 
 @contextlib.contextmanager
@@ -26,7 +27,7 @@ class Tracer:
     def start(self) -> None: ...
     def frameInfo(self, fr: FrameType) -> str: ...
 
-def warnOnException(func: _F) -> _F: ...
+def warnOnException(func: Callable[_P, object]) -> Callable[_P, None]: ...
 def getExc(indent: int = 4, prefix: str = "|  ", skip: int = 1) -> str: ...
 def printExc(msg: str = "", indent: int = 4, prefix: str = "|") -> None: ...
 def printTrace(msg: str = "", indent: int = 4, prefix: str = "|") -> None: ...
@@ -65,7 +66,7 @@ class Profiler:
     # qualified names of the functions whose profilers are enabled.
     _profilers: ClassVar[list[str]]
     _depth: ClassVar[int]
-    _msgs: ClassVar[list[tuple[str, tuple[Incomplete, ...]]]]  # maps {format string: args}
+    _msgs: ClassVar[list[tuple[str, tuple[Incomplete, ...]]]]  # (format string, args) pairs
     # Set on the class to disable every profiler, or on an instance to disable just that one.
     disable: bool
 
@@ -154,7 +155,7 @@ class ThreadTrace:
     def start(self, interval: float | None = None) -> None: ...
     def run(self) -> None: ...
 
-def threadName(threadId: int | None = None) -> str: ...
+def threadName(threadId: int | None = None) -> Thread | str: ...
 
 class ThreadColor:
     colors: ClassVar[dict[Thread, int]]

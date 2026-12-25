@@ -3,7 +3,6 @@ from collections.abc import Sequence
 from typing import Any
 
 from numpy.typing import NDArray
-from OpenGL.GL import *  # type: ignore[import-not-found, import-untyped]  # pyright: ignore[reportMissingImports]
 
 from ..GLGraphicsItem import GLGraphicsItem
 
@@ -14,8 +13,12 @@ class GLTextItem(GLGraphicsItem):
     color: Incomplete
     text: str
     font: Incomplete
+    alignment: Incomplete
     # Takes the `setData()` keys plus 'glOptions'.
     def __init__(self, parentItem: GLGraphicsItem | None = None, **kwds) -> None: ...
-    # Accepted keys: 'pos', 'color', 'text', 'font'.
+    # Accepted keys: 'pos', 'color', 'text', 'font', 'alignment'.
     def setData(self, **kwds) -> None: ...
     def paint(self) -> None: ...
+    def compute_projection(self): ...
+    # Shifts the given `QPointF` in place and returns it.
+    def align_text(self, pos): ...

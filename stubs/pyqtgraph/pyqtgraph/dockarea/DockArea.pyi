@@ -1,12 +1,12 @@
 # Qt base classes come from `pyqtgraph.Qt`, which typeshed cannot resolve; see README.md.
 # pyright: reportUntypedBaseClass=false
 
-from _typeshed import Incomplete
-from typing import Any, Literal, TypeAlias, TypedDict
+from _typeshed import Incomplete, MaybeNone
+from typing import Any, Literal, TypeAlias, TypedDict, type_check_only
 from weakref import WeakValueDictionary
 
 from ..Qt import QtWidgets
-from .Container import Container, _InsertPos, _SplitContainerState, _TabContainerState
+from .Container import Container, SplitContainer, TContainer, _InsertPos, _SplitContainerState, _TabContainerState
 from .Dock import Dock
 
 # Where a new Dock goes relative to `relativeTo`.
@@ -20,6 +20,7 @@ _ContainerChildState: TypeAlias = tuple[
 ]
 _ChildState: TypeAlias = _DockChildState | _ContainerChildState
 
+@type_check_only
 class _AreaState(TypedDict):
     main: _ChildState | None
     # Each entry pairs a floating area's own state with its (x, y, w, h) geometry.
@@ -29,7 +30,7 @@ class DockArea(Container, QtWidgets.QWidget):
     dockdrop: Incomplete
     layout: Incomplete
     docks: WeakValueDictionary[str, Dock]
-    topContainer: Container | None
+    topContainer: SplitContainer | TContainer | MaybeNone  # None while the area is empty
     temporary: bool
     tempAreas: list[DockArea]
     home: DockArea | None
@@ -37,12 +38,14 @@ class DockArea(Container, QtWidgets.QWidget):
     def type(self) -> Literal["top"]: ...
     # Extra keyword arguments are passed to `Dock()` when `dock` is None.
     def addDock(
-        self, dock: Dock | None = None, position: _Position = "bottom", relativeTo: Dock | str | None = None, **kwds
+        self, dock: Dock | None = None, position: _Position = "bottom", relativeTo: Dock | Container | str | None = None, **kwds
     ) -> Dock: ...
     def moveDock(self, dock: Dock, position: _Position, neighbor: Dock | Container | None) -> None: ...
     def getContainer(self, obj: Dock | Container | None) -> Container | None: ...
-    def makeContainer(self, typ: Literal["vertical", "horizontal", "tab"]) -> Container: ...
-    def addContainer(self, typ: Literal["vertical", "horizontal", "tab"], obj: Dock | Container | None) -> Container: ...
+    def makeContainer(self, typ: Literal["vertical", "horizontal", "tab"]) -> SplitContainer | TContainer: ...
+    def addContainer(
+        self, typ: Literal["vertical", "horizontal", "tab"], obj: Dock | Container | None
+    ) -> SplitContainer | TContainer: ...
     def insert(self, new: Dock | Container | list[Dock | Container], pos: _InsertPos | None = None, neighbor=None) -> None: ...
     def count(self) -> int: ...
     def resizeEvent(self, ev) -> None: ...
@@ -53,7 +56,7 @@ class DockArea(Container, QtWidgets.QWidget):
     def childState(self, obj: Dock | Container) -> _ChildState: ...
     def restoreState(
         self,
-        state: _AreaState,
+        state: _AreaState | dict[str, Any],
         missing: Literal["error", "create", "ignore"] = "error",
         extra: Literal["bottom", "top", "left", "right", "above", "below", "float"] = "bottom",
     ) -> None: ...

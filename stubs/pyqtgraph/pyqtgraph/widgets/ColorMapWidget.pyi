@@ -15,7 +15,7 @@ class ColorMapWidget(ptree.ParameterTree):
     sigColorMapChanged: Incomplete
     params: ColorMapParameter
     # `ColorMapParameter.setFields` and `.map`, bound in `__init__`
-    setFields: Callable[[_FieldSpecs], None]
+    setFields: Callable[..., None]
     map: Callable[..., NDArray[Any]]
     def __init__(self, parent=None) -> None: ...
     def mapChanged(self) -> None: ...

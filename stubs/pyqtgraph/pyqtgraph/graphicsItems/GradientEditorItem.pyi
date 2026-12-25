@@ -4,7 +4,7 @@
 import weakref
 from _typeshed import Incomplete
 from collections.abc import Callable, Sequence
-from typing import Any, Literal, TypeAlias, TypeVar
+from typing import Any, Literal, TypeAlias, TypeVar, type_check_only
 
 import numpy as np
 from numpy.typing import NDArray
@@ -23,6 +23,7 @@ _Orientation: TypeAlias = Literal["left", "right", "top", "bottom"]
 
 # Same keys as a `GradientPresets` entry, plus the optional visibility flag
 # that `saveState` adds.
+@type_check_only
 class _GradientState(_GradientPreset, total=False):
     ticksVisible: bool
 

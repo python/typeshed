@@ -2,22 +2,31 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from collections.abc import Sequence
+from collections.abc import Iterable
 from typing import Any, Literal
 
 from numpy.typing import NDArray
 
 from ..colormap import ColorMap
 from ..graphicsItems.ImageItem import ImageItem
-from ..graphicsItems.PlotItem import PlotItem
+from ..graphicsItems.InfiniteLine import InfiniteLine
+from ..graphicsItems.LinearRegionItem import LinearRegionItem
+from ..graphicsItems.PlotDataItem import PlotDataItem
+from ..graphicsItems.PlotItem.PlotItem import PlotItem
 from ..graphicsItems.ROI import ROI
-from ..graphicsItems.ViewBox import ViewBox
+from ..graphicsItems.ViewBox.ViewBox import ViewBox
+from ..graphicsItems.VTickGroup import VTickGroup
+from ..GraphicsScene.GraphicsScene import GraphicsScene
+from ..Point import _PointLike
 from ..Qt import QtWidgets
+from ..SignalProxy import SignalProxy
+from ..widgets.HistogramLUTWidget import HistogramLUTWidget
+from ..widgets.PlotWidget import PlotWidget
 
 translate: Incomplete
 
 class PlotROI(ROI):
-    def __init__(self, size: float) -> None: ...
+    def __init__(self, size: _PointLike) -> None: ...
 
 class ImageView(QtWidgets.QWidget):
     sigTimeChanged: Incomplete
@@ -29,26 +38,26 @@ class ImageView(QtWidgets.QWidget):
     axes: dict[str, int | None]
     imageDisp: NDArray[Any] | None
     ui: Incomplete
-    scene: Incomplete
-    discreteTimeLine: Incomplete
+    scene: GraphicsScene
+    discreteTimeLine: bool
     ignoreTimeLine: bool
-    view: Incomplete
+    view: ViewBox | PlotItem
     menu: Incomplete
-    roi: Incomplete
-    normRoi: Incomplete
-    roiCurves: list[Incomplete]
-    timeLine: Incomplete
+    roi: ROI
+    normRoi: ROI
+    roiCurves: list[PlotDataItem]
+    timeLine: InfiniteLine
     imageItem: ImageItem
     currentIndex: int
-    frameTicks: Incomplete
-    keysPressed: Incomplete
+    frameTicks: VTickGroup
+    keysPressed: dict[Incomplete, int]
     playTimer: Incomplete
-    playRate: int
-    fps: int
-    lastPlayTime: int
-    normRgn: Incomplete
-    normProxy: Incomplete
-    noRepeatKeys: Incomplete
+    playRate: float
+    fps: float
+    lastPlayTime: float
+    normRgn: LinearRegionItem
+    normProxy: SignalProxy
+    noRepeatKeys: list[Incomplete]
     def __init__(
         self,
         parent=None,
@@ -61,17 +70,18 @@ class ImageView(QtWidgets.QWidget):
         normRoi: ROI | None = None,
         *args,
     ) -> None: ...
-    tVals: Incomplete
+    tVals: NDArray[Any]
     def setImage(
         self,
-        img: NDArray[Any],
+        img,  # ndarray, or an object with dtype, max, min, ndim, shape and size
         autoRange: bool = True,
         autoLevels: bool = True,
-        levels: Sequence[float] | None = None,
-        axes: dict[str, int] | None = None,
+        levels: Iterable[float] | None = None,
+        # {"t": 0, "x": 1, "y": 2}, or the axis names in order, e.g. ("t", "x", "y")
+        axes: dict[str, int] | dict[str, int | None] | list[str] | tuple[str, ...] | None = None,
         xvals: NDArray[Any] | None = None,
-        pos: Sequence[float] | None = None,
-        scale: Sequence[float] | None = None,
+        pos: Iterable[float] | None = None,
+        scale: Iterable[float] | None = None,
         transform=None,
         autoHistogramRange: bool = True,
         levelMode: Literal["mono", "rgba"] | None = None,
@@ -105,8 +115,8 @@ class ImageView(QtWidgets.QWidget):
     def timeIndex(self, slider) -> tuple[int, float]: ...
     def getView(self) -> ViewBox | PlotItem: ...
     def getImageItem(self) -> ImageItem: ...
-    def getRoiPlot(self) -> PlotItem: ...
-    def getHistogramWidget(self): ...
+    def getRoiPlot(self) -> PlotWidget: ...
+    def getHistogramWidget(self) -> HistogramLUTWidget: ...
     def export(self, fileName: str) -> None: ...
     def exportClicked(self) -> None: ...
     normAction: Incomplete
@@ -115,6 +125,6 @@ class ImageView(QtWidgets.QWidget):
     def menuClicked(self) -> None: ...
     def setColorMap(self, colormap: ColorMap) -> None: ...
     def setPredefinedGradient(self, name: str) -> None: ...
-    # Inherited from ViewBox:
-    def addItem(self, item, ignoreBounds: bool = False) -> None: ...
+    # Bound from `self.view` in `__init__`:
+    def addItem(self, item, *args, **kwargs) -> None: ...
     def removeItem(self, item) -> None: ...

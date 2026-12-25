@@ -1,5 +1,6 @@
 from _typeshed import Incomplete
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterable, Iterator, Sequence
+from typing import Any
 
 class CanceledError(Exception): ...
 
@@ -7,16 +8,17 @@ class Parallelize:
     showProgress: bool
     progressDlg: Incomplete
     workers: int
-    tasks: Sequence[Incomplete]
+    tasks: list[Incomplete]
     reseed: bool
     kwds: dict[str, Incomplete]
     def __init__(
         self,
-        tasks: Sequence[Incomplete] | None = None,
+        tasks: Iterable[Incomplete] | None = None,
         workers: int | None = None,
         block: bool = True,
-        progressDialog=None,
+        progressDialog: str | dict[str, Any] | None = None,
         randomReseed: bool = True,
+        # Objects shared with the workers by proxy; each becomes an attribute of the `Tasker`.
         **kwds,
     ) -> None: ...
     proc: Incomplete
@@ -39,3 +41,5 @@ class Tasker:
     def __iter__(self) -> Iterator[Incomplete]: ...
     def process(self) -> None: ...
     def numWorkers(self) -> int: ...
+    # The extra keyword arguments given to `Parallelize`, e.g. `results`.
+    def __getattr__(self, name: str): ...

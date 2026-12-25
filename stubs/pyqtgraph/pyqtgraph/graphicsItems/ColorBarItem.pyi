@@ -1,6 +1,8 @@
 from _typeshed import Incomplete
-from collections.abc import Iterable
-from typing import Literal, TypeAlias
+from collections.abc import Iterable, Sequence
+from typing import Any, Literal, TypeAlias
+
+from numpy.typing import NDArray
 
 from ..colormap import ColorMap
 from ..functions import _BrushArg, _PenArg
@@ -22,6 +24,8 @@ class ColorBarItem(PlotItem):
     values: tuple[float, float]
     rounding: float
     horizontal: bool
+    lo_prv: float
+    hi_prv: float
     lo_lim: float | None
     hi_lim: float | None
     colorMapMenu: bool | ColorMapMenu
@@ -32,12 +36,12 @@ class ColorBarItem(PlotItem):
     region_changed_enable: bool
     def __init__(
         self,
-        values: tuple[float, float] | None = None,
+        values: Sequence[float] | None = None,
         width: float = 25,
         colorMap: ColorMap | str | None = None,
         label: str | None = None,
         interactive: bool = True,
-        limits: tuple[float | None, float | None] | None = None,
+        limits: Sequence[float | None] | None = None,
         rounding: float = 1,
         orientation: Literal["horizontal", "h", "vertical", "v"] = "vertical",
         pen: _PenArg = "w",
@@ -51,7 +55,7 @@ class ColorBarItem(PlotItem):
     def colorMap(self) -> ColorMap | None: ...
     def setLevels(
         self,
-        values: tuple[float | None, float | None] | None = None,
+        values: Sequence[float | None] | NDArray[Any] | None = None,
         low: float | None = None,
         high: float | None = None,
         update_items: bool = True,

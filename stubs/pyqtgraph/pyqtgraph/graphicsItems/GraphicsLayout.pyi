@@ -3,8 +3,8 @@ from _typeshed import Incomplete
 from ..functions import _PenArg
 from .GraphicsWidget import GraphicsWidget
 from .LabelItem import LabelItem
-from .PlotItem import PlotItem
-from .ViewBox import ViewBox
+from .PlotItem.PlotItem import PlotItem
+from .ViewBox.ViewBox import ViewBox
 
 __all__ = ["GraphicsLayout"]
 

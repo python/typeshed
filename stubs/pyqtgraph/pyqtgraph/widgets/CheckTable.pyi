@@ -3,13 +3,14 @@
 
 from _typeshed import Incomplete
 from collections.abc import Sequence
-from typing import TypedDict
+from typing import TypedDict, type_check_only
 
 from ..Qt import QtWidgets
 from .VerticalLabel import VerticalLabel
 
 __all__ = ["CheckTable"]
 
+@type_check_only
 class _CheckTableState(TypedDict):
     cols: Sequence[str]
     # one entry per row: the row name followed by one bool per column

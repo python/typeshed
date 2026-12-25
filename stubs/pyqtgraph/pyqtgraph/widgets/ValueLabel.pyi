@@ -11,8 +11,15 @@ class ValueLabel(QtWidgets.QLabel):
     suffix: str
     siPrefix: bool
     formatStr: str
+    suffixPower: float
     def __init__(
-        self, parent=None, suffix: str = "", siPrefix: bool = False, averageTime: float = 0, formatStr: str | None = None
+        self,
+        parent=None,
+        suffix: str = "",
+        siPrefix: bool = False,
+        averageTime: float = 0,
+        formatStr: str | None = None,
+        suffixPower: float = 1,
     ) -> None: ...
     def setValue(self, value: float) -> None: ...
     def setFormatStr(self, text: str) -> None: ...

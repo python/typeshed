@@ -1,3 +1,4 @@
+from _typeshed import Incomplete
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -13,6 +14,7 @@ class SliderParameterItem(WidgetParameterItem):
     span: NDArray[Any]
     charSpan: np.char.chararray[Any, np.dtype[np.bytes_]]
     emitter: Emitter
+    sliderLabel: Incomplete  # QLabel
     sigChanging: Any
     def __init__(self, param: Parameter, depth: int) -> None: ...
     def updateDisplayLabel(self, value=None) -> None: ...

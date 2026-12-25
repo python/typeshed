@@ -1,7 +1,7 @@
 import contextlib
 import inspect
-from collections.abc import Callable, Generator, Iterable, Mapping, Sequence
-from typing import Any, ClassVar, Literal
+from collections.abc import Callable, Collection, Generator, Iterable, Mapping
+from typing import Any, ClassVar, Literal, overload
 
 from .Parameter import Parameter
 
@@ -13,6 +13,7 @@ class RunOptions:
     ON_CHANGING: ClassVar[Literal["changing"]]
 
 class InteractiveFunction:
+    __name__: str
     __qualname__: str
     parameters: dict[str, Parameter]
     extra: dict[str, Any]
@@ -34,7 +35,7 @@ class InteractiveFunction:
     def reconnect(self) -> bool: ...
 
 class Interactor:
-    runOptions: str | Sequence[str]
+    runOptions: str | Collection[str]
     parent: Parameter | None
     titleFormat: str | Callable[[str], str] | None
     nest: bool
@@ -46,33 +47,66 @@ class Interactor:
     def setOpts(self, **opts) -> dict[str, Any]: ...
     @contextlib.contextmanager
     def optsContext(self, **opts) -> Generator[None]: ...
+
+    @overload
     def interact(
         self,
         function: Callable[..., Any] | InteractiveFunction,
         *,
-        ignores: Sequence[str] | None = None,
-        runOptions: str | Sequence[str] | type[PARAM_UNSET] = ...,
+        ignores: Iterable[str] | None = None,
+        runOptions: str | Collection[str] | type[PARAM_UNSET] = ...,
+        parent: Parameter | type[PARAM_UNSET] | None = ...,
+        titleFormat: str | Callable[[str], str] | type[PARAM_UNSET] | None = ...,
+        nest: Literal[False],
+        runActionTemplate: Mapping[str, Any] | type[PARAM_UNSET] = ...,
+        existOk: bool | type[PARAM_UNSET] = ...,
+        **overrides,
+    ) -> list[Parameter]: ...
+    @overload
+    def interact(
+        self,
+        function: Callable[..., Any] | InteractiveFunction,
+        *,
+        ignores: Iterable[str] | None = None,
+        runOptions: str | Collection[str] | type[PARAM_UNSET] = ...,
         parent: Parameter | type[PARAM_UNSET] | None = ...,
         titleFormat: str | Callable[[str], str] | type[PARAM_UNSET] | None = ...,
         nest: bool | type[PARAM_UNSET] = ...,
         runActionTemplate: Mapping[str, Any] | type[PARAM_UNSET] = ...,
         existOk: bool | type[PARAM_UNSET] = ...,
         **overrides,
-    ) -> Parameter | list[Parameter]: ...
+    ) -> Parameter | Any: ...
+
     # `__call__` is `functools.wraps(interact)`-ed, so it has the same signature.
+    @overload
     def __call__(
         self,
         function: Callable[..., Any] | InteractiveFunction,
         *,
-        ignores: Sequence[str] | None = None,
-        runOptions: str | Sequence[str] | type[PARAM_UNSET] = ...,
+        ignores: Iterable[str] | None = None,
+        runOptions: str | Collection[str] | type[PARAM_UNSET] = ...,
+        parent: Parameter | type[PARAM_UNSET] | None = ...,
+        titleFormat: str | Callable[[str], str] | type[PARAM_UNSET] | None = ...,
+        nest: Literal[False],
+        runActionTemplate: Mapping[str, Any] | type[PARAM_UNSET] = ...,
+        existOk: bool | type[PARAM_UNSET] = ...,
+        **overrides,
+    ) -> list[Parameter]: ...
+    @overload
+    def __call__(
+        self,
+        function: Callable[..., Any] | InteractiveFunction,
+        *,
+        ignores: Iterable[str] | None = None,
+        runOptions: str | Collection[str] | type[PARAM_UNSET] = ...,
         parent: Parameter | type[PARAM_UNSET] | None = ...,
         titleFormat: str | Callable[[str], str] | type[PARAM_UNSET] | None = ...,
         nest: bool | type[PARAM_UNSET] = ...,
         runActionTemplate: Mapping[str, Any] | type[PARAM_UNSET] = ...,
         existOk: bool | type[PARAM_UNSET] = ...,
         **overrides,
-    ) -> Parameter | list[Parameter]: ...
+    ) -> Parameter | Any: ...
+
     def decorate(self, **kwargs) -> Callable[[Callable[..., Any] | InteractiveFunction], InteractiveFunction]: ...
     def resolveAndHookupParameterChild(
         self, functionGroup: Parameter | None, childOpts: Mapping[str, Any], interactiveFunction: InteractiveFunction

@@ -1,8 +1,8 @@
-from _typeshed import Incomplete
+from _typeshed import Incomplete, MaybeNone
 from collections import OrderedDict
 from collections.abc import Sequence
 from datetime import datetime
-from typing import Literal, Protocol, TypeAlias
+from typing import Protocol, type_check_only
 
 import numpy as np
 from numpy.typing import NDArray
@@ -27,6 +27,7 @@ SEC_PER_YEAR: float  # undocumented
 
 def utcfromtimestamp(timestamp: float) -> datetime: ...  # undocumented
 
+@type_check_only
 class _Stepper(Protocol):
     # Returns the first tick at or after `val` when `first` is True, otherwise
     # the tick following `val`; `inf` once `val` leaves the representable range.
@@ -50,9 +51,11 @@ class TickSpec:
 
 class ZoomLevel:
     tickSpecs: Sequence[TickSpec]
-    utcOffset: float
+    utcOffset: float | None
     exampleText: str
     def __init__(self, tickSpecs: Sequence[TickSpec], exampleText: str) -> None: ...
+    def extendTimeRangeForSpacing(self, spacing: float, minVal: float, maxVal: float) -> tuple[float, float]: ...
+    def moveTicksToLocalTimeCoords(self, ticks: NDArray[np.float64], spacing: int, skipFactor: int) -> NDArray[np.float64]: ...
     # A list of `(average spacing, tick positions)` pairs.
     def tickValues(self, minVal: float, maxVal: float, minSpc: float) -> list[tuple[float, list[float]]]: ...
 
@@ -63,17 +66,23 @@ HOUR_MINUTE_ZOOM_LEVEL: ZoomLevel  # undocumented
 HMS_ZOOM_LEVEL: ZoomLevel  # undocumented
 MS_ZOOM_LEVEL: ZoomLevel  # undocumented
 
-def getOffsetFromUtc() -> int: ...  # undocumented
-
-_Orientation: TypeAlias = Literal["left", "right", "top", "bottom"]
+def fromSecsSinceEpoch(timestamp: float): ...  # undocumented
+def calculateUtcOffset(timestamp: float) -> int: ...  # undocumented
+def getPreferredOffsetFromUtc(timestamp: float, preferred_offset: float | None = None) -> int: ...  # undocumented
+def adjustTimestampToPreferredUtcOffset(timestamp: float, offest: float | None = None) -> float: ...  # undocumented
+def offsetToLocalHour(timestamp: float) -> int: ...  # undocumented
+def applyOffsetFromUtc(timestamp: float) -> int: ...  # undocumented
+def applyOffsetToUtc(timestamp: float, preferred_offset: float | None = None) -> int: ...  # undocumented
 
 class DateAxisItem(AxisItem):
-    utcOffset: float
+    # Seconds to add to local time to get UTC, as in `time.timezone` (negative east of
+    # Greenwich), or `None` to use the local time zone.
+    utcOffset: float | None
     zoomLevels: OrderedDict[float, ZoomLevel]
     autoSIPrefix: bool
-    def __init__(self, orientation: _Orientation = "bottom", utcOffset: float | None = None, **kwargs) -> None: ...
+    def __init__(self, orientation: str = "bottom", utcOffset: float | None = None, **kwargs) -> None: ...
     def tickStrings(self, values: Sequence[float], scale: float, spacing: float) -> list[str]: ...
-    def tickValues(self, minVal: float, maxVal: float, size: float) -> list[tuple[float, Sequence[float]]]: ...
+    def tickValues(self, minVal: float, maxVal: float, size: float) -> list[tuple[float | MaybeNone, Sequence[float]]]: ...
     zoomLevel: ZoomLevel
     minSpacing: float
     def setZoomLevelForDensity(self, density: float) -> None: ...

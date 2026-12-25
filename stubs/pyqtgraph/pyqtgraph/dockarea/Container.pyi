@@ -1,8 +1,8 @@
 # Qt base classes come from `pyqtgraph.Qt`, which typeshed cannot resolve; see README.md.
 # pyright: reportUntypedBaseClass=false
 
-from _typeshed import Incomplete
-from typing import Literal, TypeAlias, TypedDict
+from _typeshed import Incomplete, MaybeNone
+from typing import Literal, TypeAlias, TypedDict, type_check_only
 
 from ..Qt import QtWidgets
 from .Dock import Dock, DockLabel
@@ -10,9 +10,11 @@ from .DockArea import DockArea
 
 __all__ = ["Container", "HContainer", "VContainer", "TContainer"]
 
+@type_check_only
 class _SplitContainerState(TypedDict):
     sizes: list[int]
 
+@type_check_only
 class _TabContainerState(TypedDict):
     index: int
 
@@ -23,7 +25,7 @@ class Container:
     area: DockArea | None
     stretches: Incomplete
     def __init__(self, area: DockArea | None) -> None: ...
-    def container(self) -> Container | None: ...
+    def container(self) -> Container | MaybeNone: ...
     def containerChanged(self, c: Container | None) -> None: ...
     def type(self) -> str | None: ...
     def insert(self, new: Dock | Container | list[Dock | Container], pos: _InsertPos | None = None, neighbor=None) -> None: ...

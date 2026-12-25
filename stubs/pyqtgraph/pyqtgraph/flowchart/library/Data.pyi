@@ -5,25 +5,26 @@ from _typeshed import Incomplete
 from collections.abc import Callable, Mapping
 from typing import Any, ClassVar
 
+import numpy as np
+from numpy.typing import NDArray
+
 from ...graphicsItems.LinearRegionItem import LinearRegionItem
 from ...Qt import QtWidgets
 from ...widgets.TreeWidget import TreeWidget
 from ..Node import Node
 from ..Terminal import Terminal
 from .common import CtrlNode
-from .functions import _ArrayOrMeta
 
 class ColumnSelectNode(Node):
     nodeName: ClassVar[str]
     columns: set[str]
     columnList: Incomplete  # QListWidget
-    # An index for a record array, or a MetaArray axis index or name.
-    axis: int | str
+    axis: int
     def __init__(self, name: str) -> None: ...
-    # Returns one entry per selected column.
-    def process(self, In: _ArrayOrMeta, display: bool = True) -> dict[str, Any]: ...  # type: ignore[override]
+    # `In` must have named fields. Returns one entry per selected column.
+    def process(self, In: NDArray[np.void], display: bool = True) -> dict[str, Any]: ...
     def ctrlWidget(self): ...
-    def updateList(self, data: _ArrayOrMeta) -> None: ...
+    def updateList(self, data: NDArray[np.void]) -> None: ...
     def itemChanged(self, item) -> None: ...  # `item` is a QListWidgetItem
     def saveState(self) -> dict[str, Any]: ...
     def restoreState(self, state: Mapping[str, Any]) -> None: ...
@@ -36,7 +37,7 @@ class RegionSelectNode(CtrlNode):
     def displayToggled(self, b: bool) -> None: ...
     def movableToggled(self, b: bool) -> None: ...
     # Keys: "selected", "widget" and "region".
-    def process(self, data=None, display: bool = True) -> dict[str, Any]: ...  # type: ignore[override]
+    def process(self, data=None, display: bool = True) -> dict[str, Any]: ...
     def rgnChanged(self, item: LinearRegionItem) -> None: ...
 
 class TextEdit(QtWidgets.QTextEdit):
@@ -80,22 +81,22 @@ class ColumnJoinNode(Node):
 class Mean(CtrlNode):
     nodeName: ClassVar[str]
     uiTemplate: Incomplete
-    def processData(self, data: _ArrayOrMeta): ...
+    def processData(self, data: NDArray[Any]): ...
 
 class Max(CtrlNode):
     nodeName: ClassVar[str]
     uiTemplate: Incomplete
-    def processData(self, data: _ArrayOrMeta): ...
+    def processData(self, data: NDArray[Any]): ...
 
 class Min(CtrlNode):
     nodeName: ClassVar[str]
     uiTemplate: Incomplete
-    def processData(self, data: _ArrayOrMeta): ...
+    def processData(self, data: NDArray[Any]): ...
 
 class Stdev(CtrlNode):
     nodeName: ClassVar[str]
     uiTemplate: Incomplete
-    def processData(self, data: _ArrayOrMeta): ...
+    def processData(self, data: NDArray[Any]): ...
 
 class Index(CtrlNode):
     nodeName: ClassVar[str]
@@ -112,4 +113,4 @@ class Slice(CtrlNode):
 class AsType(CtrlNode):
     nodeName: ClassVar[str]
     uiTemplate: Incomplete
-    def processData(self, data: _ArrayOrMeta): ...
+    def processData(self, data: NDArray[Any]): ...

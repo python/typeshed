@@ -15,7 +15,7 @@ class DataFilterWidget(ptree.ParameterTree):
     params: DataFilterParameter
     # `DataFilterParameter.setFields`, `.generateMask`, `.filterData` and
     # `.describe`, bound in `__init__`
-    setFields: Callable[[_FieldSpecs], None]
+    setFields: Callable[..., None]
     generateMask: Callable[..., NDArray[np.bool_]]
     filterData: Callable[..., Any]
     describe: Callable[[], list[str]]
@@ -39,6 +39,7 @@ class DataFilterParameter(ptree.types.GroupParameter):
 class RangeFilterItem(ptree.types.SimpleParameter):
     fieldName: str
     units: str
+    unitPower: float
     def __init__(self, name: str, opts: Mapping[str, Any]) -> None: ...
     def generateMask(self, data, mask: NDArray[np.bool_]) -> NDArray[np.bool_]: ...
     def describe(self) -> str: ...

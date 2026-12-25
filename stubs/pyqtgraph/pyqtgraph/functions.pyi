@@ -4,10 +4,12 @@
 import re
 from _typeshed import Incomplete
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Any, Literal, TypeAlias, TypeVar, overload
+from decimal import Decimal
+from typing import Any, Literal, TypeAlias, TypedDict, TypeVar, overload
 from typing_extensions import Self
 
 import numpy as np
+from numpy import clip as clip_array
 from numpy.typing import ArrayLike, DTypeLike, NDArray
 
 from .Qt import QtGui
@@ -72,7 +74,7 @@ _ColorArg: TypeAlias = (
     str  # a single-letter name from `Colors`, an SVG keyword, or "#RGB"/"#RGBA"/"#RRGGBB"/"#RRGGBBAA"
     | int  # index into the `intColor` palette
     | float  # greyscale, 0.0-1.0
-    | tuple[int, int]  # (index, hues), as passed to `intColor`
+    | tuple[float, float]  # (index, hues), as passed to `intColor`
     | tuple[int, int, int]
     | tuple[int, int, int, int]
     | Sequence[int]
@@ -89,10 +91,32 @@ Colors: dict[str, Incomplete]  # undocumented
 SI_PREFIXES: str  # undocumented
 SI_PREFIXES_ASCII: str  # undocumented
 SI_PREFIX_EXPONENTS: dict[str, int]  # undocumented
-FLOAT_REGEX: re.Pattern[str]  # undocumented
+FLOAT_REGEX_COMMA: re.Pattern[str]  # undocumented
+FLOAT_REGEX_PERIOD: re.Pattern[str]  # undocumented
 INT_REGEX: re.Pattern[str]  # undocumented
 
-def siScale(x: float, minVal: float = 1e-25, allowUnicode: bool = True) -> tuple[float, str]: ...
+class HueKeywordArgs(TypedDict):
+    hues: int
+    values: int
+    maxValue: int
+    minValue: int
+    maxHue: int
+    minHue: int
+    sat: int
+    alpha: int
+
+color_like: TypeAlias = (  # noqa: Y042
+    str
+    | float
+    | tuple[int, int, int]
+    | tuple[int, int, int, int]
+    | tuple[float, float, float]
+    | tuple[float, float, float, float]
+    | tuple[int, HueKeywordArgs]
+    | Incomplete  # QColor
+)
+
+def siScale(x: float | Decimal, minVal: float = 1e-25, allowUnicode: bool = True, power: float = 1) -> tuple[float, str]: ...
 def siFormat(
     x: float,
     precision: int = 3,
@@ -101,15 +125,27 @@ def siFormat(
     error: float | None = None,
     minVal: float = 1e-25,
     allowUnicode: bool = True,
+    power: float = 1,
 ) -> str: ...
 def siParse(s: str, regex: re.Pattern[str] = ..., suffix: str | None = None) -> tuple[str, str, str]: ...
 
+# Applying a negative exponent divides, so an `int` becomes a `float`.
+# Other number types, such as `decimal.Decimal`, are preserved.
 @overload
-def siEval(s: str, typ: Callable[[str], _T], regex: re.Pattern[str] = ..., suffix: str | None = None) -> _T: ...
+def siEval(
+    s: str, typ: Callable[[str], float] = ..., regex: re.Pattern[str] = ..., suffix: str | None = None, unitPower: float = 1
+) -> float: ...
 @overload
-def siEval(s: str, typ: Callable[[str], float] = ..., regex: re.Pattern[str] = ..., suffix: str | None = None) -> float: ...
+def siEval(
+    s: str, typ: Callable[[str], _T], regex: re.Pattern[str] = ..., suffix: str | None = None, unitPower: float = 1
+) -> _T: ...
 
-def siApply(val: _T, siprefix: str) -> _T: ...
+@overload
+def siApply(val: float, siprefix: str, unitPower: float = 1) -> float: ...
+@overload
+def siApply(val: _T, siprefix: str, unitPower: float = 1) -> _T: ...
+
+def float_regex_for_locale(locale=...) -> re.Pattern[str]: ...  # locale: QtCore.QLocale
 
 class Color(QtGui.QColor):
     def __init__(self, *args: _ColorArg) -> None: ...
@@ -126,9 +162,9 @@ def colorDistance(colors: Sequence[Incomplete], metric: str = "CIE76") -> NDArra
 def colorTuple(c) -> tuple[int, int, int, int]: ...
 def colorStr(c) -> str: ...
 def intColor(
-    index: int,
-    hues: int = 9,
-    values: int = 1,
+    index: float,
+    hues: float = 9,
+    values: float = 1,
     maxValue: int = 255,
     minValue: int = 150,
     maxHue: int = 360,
@@ -141,7 +177,7 @@ def makeArrowPath(
     headLen: float = 20,
     headWidth: float | None = None,
     tipAngle: float = 20,
-    tailLen: float = 20,
+    tailLen: float | None = 20,
     tailWidth: float = 3,
     baseAngle: float = 0,
 ): ...
@@ -173,41 +209,70 @@ def affineSlice(
     returnCoords: Literal[False] = False,
     **kargs,
 ) -> NDArray[Any]: ...
+@overload
+def affineSlice(
+    data: NDArray[Any],
+    shape: Sequence[int],
+    origin: ArrayLike,
+    vectors: ArrayLike,
+    axes: Sequence[int],
+    order: int = 1,
+    returnCoords: bool = False,
+    **kargs,
+) -> Any: ...
 
 def interweaveArrays(*args: NDArray[Any]) -> NDArray[Any]: ...
-def interpolateArray(data: NDArray[Any], x: ArrayLike, default: float = 0.0, order: int = 1) -> NDArray[Any]: ...
+def interpolateArray(data: NDArray[Any], x: NDArray[Any], default: float = 0.0, order: int = 1) -> NDArray[Any]: ...
 def subArray(data: ArrayLike, offset: int, shape: Sequence[int], stride: Sequence[int]) -> NDArray[Any]: ...
 def transformToArray(tr) -> NDArray[np.float64]: ...
 def transformCoordinates(tr, coords: NDArray[Any], transpose: bool = False) -> NDArray[Any]: ...
-def solve3DTransform(points1: ArrayLike, points2: ArrayLike) -> NDArray[np.float64]: ...
-def solveBilinearTransform(points1: ArrayLike, points2: ArrayLike) -> NDArray[np.float64]: ...
+
+# Points are given as four `Vector`s or as an array of shape (4, 3).
+def solve3DTransform(
+    points1: Sequence[Incomplete] | NDArray[Any], points2: Sequence[Incomplete] | NDArray[Any]
+) -> NDArray[np.float64]: ...
+
+# Points are given as four `Point`s or QPointFs.
+def solveBilinearTransform(points1: Sequence[Incomplete], points2: Sequence[Incomplete]) -> NDArray[np.float64]: ...
 def clip_scalar(val: _T, vmin: _T, vmax: _T) -> _T: ...
-
-# Replaced by `numpy.clip` when running against numpy >= 1.25
-clip_array: Incomplete
-
 def rescaleData(
-    data: NDArray[Any], scale: float, offset: float, dtype: DTypeLike | None = None, clip: tuple[float, float] | None = None
+    data: NDArray[Any],
+    scale: float,
+    offset: float,
+    dtype: DTypeLike | None = None,
+    clip: Sequence[float] | NDArray[Any] | None = None,
 ) -> NDArray[Any]: ...
-def applyLookupTable(data: NDArray[Any], lut: NDArray[Any]) -> NDArray[Any]: ...
+def applyLookupTable(data: NDArray[Any], lut: ArrayLike) -> NDArray[Any]: ...
 def makeRGBA(*args, **kwds) -> tuple[NDArray[np.ubyte], bool]: ...
 def makeARGB(
     data: NDArray[Any],
-    lut: NDArray[Any] | None = None,
+    lut: ArrayLike | None = None,
     levels: ArrayLike | None = None,
     scale: float | None = None,
     useRGBA: bool = False,
     maskNans: bool = True,
     output: NDArray[Any] | None = None,
 ) -> tuple[NDArray[np.ubyte], bool]: ...
+def ndarray_to_qimage(arr: NDArray[Any], fmt): ...  # undocumented
 def makeQImage(imgData: NDArray[Any], alpha: bool | None = None, copy: bool = True, transpose: bool = True): ...
-def imageToArray(img, copy: bool = False, transpose: bool = True) -> NDArray[np.ubyte]: ...
-def colorToAlpha(data: NDArray[Any], color: ArrayLike) -> NDArray[np.ubyte]: ...
+def ndarray_from_qimage(qimg) -> NDArray[Any]: ...  # undocumented
+def imageToArray(img, copy: bool = False, transpose: bool = True) -> NDArray[Any]: ...
+def colorToAlpha(data: NDArray[Any], color: NDArray[Any]) -> NDArray[np.ubyte]: ...
 def gaussianFilter(data: NDArray[Any], sigma: float | Sequence[float]) -> NDArray[Any]: ...
 def downsample(
-    data: NDArray[Any], n: int, axis: int | Sequence[int] = 0, xvals: str = "subsample"
-): ...  # ndarray, or MetaArray when given one
-def arrayToQPath(x: NDArray[Any], y: NDArray[Any], connect: str | NDArray[Any] = "all", finiteCheck: bool = True): ...
+    data: NDArray[Any],
+    n: int | Sequence[int],
+    axis: int | Sequence[int] = 0,
+    xvals: str = "subsample",
+    *,
+    nanPolicy: Literal["propagate", "omit"] = "propagate",
+) -> NDArray[Any]: ...
+def arrayToQPath(
+    x: NDArray[Any], y: NDArray[Any], connect: Literal["all", "pairs", "finite"] | NDArray[Any] = "all", finiteCheck: bool = True
+): ...
+def ndarray_from_qpolygonf(polyline) -> NDArray[np.float64]: ...  # undocumented
+def create_qpolygonf(size: int): ...  # undocumented
+def arrayToQPolygonF(x: NDArray[Any], y: NDArray[Any]): ...  # undocumented
 
 @overload
 def isocurve(data: NDArray[Any], level: float, connected: bool = False, extendToEdge: bool = False, *, path: Literal[True]): ...
@@ -215,8 +280,10 @@ def isocurve(data: NDArray[Any], level: float, connected: bool = False, extendTo
 def isocurve(
     data: NDArray[Any], level: float, connected: bool = False, extendToEdge: bool = False, path: Literal[False] = False
 ) -> list[Incomplete]: ...
+@overload
+def isocurve(data: NDArray[Any], level: float, connected: bool = False, extendToEdge: bool = False, path: bool = False): ...
 
-def traceImage(image: NDArray[Any], values: ArrayLike, smooth: float = 0.5) -> list[Incomplete]: ...
+def traceImage(image: NDArray[Any], values: NDArray[Any], smooth: float = 0.5) -> list[Incomplete]: ...  # list of QPainterPath
 def isosurface(data: NDArray[Any], level: float) -> tuple[NDArray[np.float32], NDArray[np.uint32]]: ...
 def invertQTransform(tr): ...
 def pseudoScatter(
