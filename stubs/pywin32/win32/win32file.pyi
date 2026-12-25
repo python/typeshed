@@ -1,6 +1,6 @@
 from _typeshed import Incomplete, ReadableBuffer, WriteableBuffer
 from socket import socket
-from typing import TypeVar, overload
+from typing import Literal, TypeVar, overload
 from typing_extensions import deprecated
 
 import _win32typing
@@ -25,7 +25,21 @@ def CreateFile(
     hTemplateFile: int | None,
     /,
 ) -> _win32typing.PyHANDLE: ...
-def CreateIoCompletionPort(handle: int, existing: int, completionKey, numThreads, /) -> int: ...
+
+@overload
+def CreateIoCompletionPort(
+    handle: _win32typing.PyHANDLE | int,
+    existing: _win32typing.PyHANDLE | Literal[0] | None,
+    completionKey: int,
+    numThreads: int,
+    /,
+) -> _win32typing.PyHANDLE: ...
+# Returns an int if `existing` is non-zero, or a new PyHANDLE if `existing` is 0
+@overload
+def CreateIoCompletionPort(
+    handle: _win32typing.PyHANDLE | int, existing: int, completionKey: int, numThreads: int, /
+) -> _win32typing.PyHANDLE | int: ...
+
 def CreateMailslot(Name, MaxMessageSize, ReadTimeout, SecurityAttributes: _win32typing.PySECURITY_ATTRIBUTES, /) -> int: ...
 def GetMailslotInfo(Mailslot: int, /) -> tuple[Incomplete, Incomplete, Incomplete, Incomplete]: ...
 def SetMailslotInfo(Mailslot: int, ReadTimeout, /) -> None: ...
