@@ -38,7 +38,7 @@ class SSHClient(ClosingContextManager):
         username: str | None = None,
         password: str | None = None,
         pkey: PKey | None = None,
-        key_filename: str | None = None,
+        key_filename: str | Iterable[str] | None = None,
         timeout: FloatInt | None = None,
         allow_agent: bool = True,
         look_for_keys: bool = True,
