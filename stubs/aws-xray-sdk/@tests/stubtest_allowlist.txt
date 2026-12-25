@@ -1,6 +1,10 @@
 aws_xray_sdk.core.models.subsegment.subsegment_decorator
 aws_xray_sdk.core.sampling.connector.ServiceConnector.fetch_sampling_rules
 
+# The `wrapped`, `instance`, `args` and `kwargs` parameters are filled in by wrapt when it's used as a decorator:
+aws_xray_sdk.core.async_recorder.AsyncSubsegmentContextManager.__call__
+aws_xray_sdk.core.models.subsegment.SubsegmentContextManager.__call__
+
 # Inconsistency because `context_missing` param can be passed in *args or **kwargs:
 aws_xray_sdk.core.async_context.AsyncContext.__init__
 

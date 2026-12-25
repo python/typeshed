@@ -1,5 +1,6 @@
+from collections.abc import Iterable
 from logging import Logger
-from traceback import StackSummary
+from traceback import FrameSummary
 from typing import TypedDict, type_check_only
 from typing_extensions import NotRequired
 
@@ -25,5 +26,5 @@ class Throwable:
     type: str
     remote: bool
     stack: list[_StackInfo] | None
-    def __init__(self, exception: Exception, stack: StackSummary, remote: bool = False) -> None: ...
+    def __init__(self, exception: BaseException, stack: Iterable[FrameSummary] | None, remote: bool = False) -> None: ...
     def to_dict(self) -> _ThrowableAttrs: ...
