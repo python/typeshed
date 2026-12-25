@@ -1,6 +1,6 @@
 import datetime
 from _typeshed import Incomplete
-from collections.abc import Iterable, Mapping
+from collections.abc import Generator, Iterable, Mapping
 from typing import Any, Literal, TypeAlias, TypedDict, overload, type_check_only
 from typing_extensions import NotRequired
 
@@ -15,7 +15,7 @@ from ..types import ContainerConfig, EndpointConfig, HostConfig, NetworkingConfi
 @type_check_only
 class _RestartPolicy(TypedDict):
     MaximumRetryCount: NotRequired[int]
-    Name: NotRequired[Literal["always", "on-failure"]]
+    Name: NotRequired[Literal["no", "always", "unless-stopped", "on-failure"]]
 
 @type_check_only
 class _HasId(TypedDict):
@@ -242,7 +242,7 @@ class ContainerApiMixin:
         mac_address: str | None = None,
     ) -> EndpointConfig: ...
     def diff(self, container: _Container) -> list[dict[Incomplete, Incomplete]]: ...
-    def export(self, container: _Container, chunk_size: int | None = 2097152): ...
+    def export(self, container: _Container, chunk_size: int | None = 2097152) -> Generator[bytes]: ...
     def get_archive(
         self, container: _Container, path, chunk_size: int | None = 2097152, encode_stream: bool = False
     ) -> tuple[Incomplete, Incomplete]: ...
@@ -299,7 +299,28 @@ class ContainerApiMixin:
     def resize(self, container: _Container, height: int, width: int) -> None: ...
     def restart(self, container: _Container, timeout: int = 10) -> None: ...
     def start(self, container: _Container) -> None: ...
-    def stats(self, container: _Container, decode: bool | None = None, stream: bool = True, one_shot: bool | None = None): ...
+
+    @overload
+    def stats(
+        self,
+        container: _Container,
+        decode: Literal[False] | None = None,
+        stream: Literal[True] = True,
+        one_shot: Literal[False] | None = None,
+    ) -> Generator[bytes]: ...
+    @overload
+    def stats(
+        self, container: _Container, decode: Literal[True], stream: Literal[True] = True, one_shot: Literal[False] | None = None
+    ) -> Generator[dict[str, Any]]: ...
+    @overload
+    def stats(
+        self, container: _Container, decode: Literal[False] | None = None, *, stream: Literal[False], one_shot: bool | None = None
+    ) -> dict[str, Any]: ...
+    @overload
+    def stats(
+        self, container: _Container, decode: bool | None = None, stream: bool = True, one_shot: bool | None = None
+    ) -> Generator[bytes] | Generator[dict[str, Any]] | dict[str, Any]: ...
+
     def stop(self, container: _Container, timeout: int | None = None) -> None: ...
     def top(self, container: _Container, ps_args: str | None = None) -> _TopResult: ...
     def unpause(self, container: _Container) -> None: ...
