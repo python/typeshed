@@ -1,6 +1,6 @@
 from _typeshed import Incomplete
-from collections.abc import Mapping, Sequence
-from typing import Literal, TypeAlias
+from collections.abc import Collection, Mapping, Sequence
+from typing import TypeAlias
 
 from ..functions import _BrushArg
 from ..graphicsItems.AxisItem import AxisItem
@@ -11,8 +11,7 @@ from .GraphicsView import GraphicsView
 __all__ = ["PlotWidget"]
 
 # `ViewBox.XAxis`, `YAxis` or `XYAxes`.
-_Axis: TypeAlias = Literal[0, 1, 2]
-_Range: TypeAlias = Sequence[float]
+_Range: TypeAlias = Collection[float]
 
 class PlotWidget(GraphicsView):
     sigRangeChanged: Incomplete
@@ -27,7 +26,7 @@ class PlotWidget(GraphicsView):
     def saveState(self) -> dict[str, Incomplete]: ...
     def restoreState(self, state: Mapping[str, Incomplete]) -> None: ...
     def getPlotItem(self) -> PlotItem: ...
-    # Inherited from PlotItem:
+    # Bound from `self.plotItem` in `__init__`:
     def setAxisItems(self, axisItems: Mapping[str, AxisItem] | None = None) -> None: ...
     def addItem(self, item, *args, **kargs) -> None: ...  # type: ignore[override]
     def removeItem(self, item) -> None: ...
@@ -55,12 +54,12 @@ class PlotWidget(GraphicsView):
     def setLimits(self, **kwds) -> None: ...
     def enableAutoRange(
         self,
-        axis: _Axis | str | None = None,
+        axis: int | str | None = None,
         enable: bool | float = True,
         x: bool | float | None = None,
         y: bool | float | None = None,
     ) -> None: ...
-    def disableAutoRange(self, axis: _Axis | str | None = None) -> None: ...
+    def disableAutoRange(self, axis: int | str | None = None) -> None: ...
     def setXLink(self, view: _LinkableView | None) -> None: ...
     def setYLink(self, view: _LinkableView | None) -> None: ...
     def setAspectLocked(self, lock: bool | float = True, ratio: float | None = 1) -> None: ...

@@ -46,8 +46,7 @@ class EventProxy(QtCore.QObject):
 
 class SimpleParameter(Parameter):
     # `type` is one of "int", "float", "bool", "str", "color", "colormap".
-    @property
-    def itemClass(self) -> type[ParameterItem]: ...
+    itemClass: type[ParameterItem]
 
 class GroupParameterItem(ParameterItem):
     addItem: Incomplete

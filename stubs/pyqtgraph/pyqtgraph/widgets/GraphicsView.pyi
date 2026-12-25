@@ -20,7 +20,7 @@ class GraphicsView(QtWidgets.QGraphicsView):
     lastFileDir: str | None
     closed: bool
     lockedViewports: list[GraphicsView]
-    lastMousePos: Point | None
+    lastMousePos: Incomplete | None  # QPointF
     aspectLocked: bool
     range: Incomplete
     autoPixelRange: bool

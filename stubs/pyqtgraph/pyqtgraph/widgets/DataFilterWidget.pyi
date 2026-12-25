@@ -15,7 +15,7 @@ class DataFilterWidget(ptree.ParameterTree):
     params: DataFilterParameter
     # `DataFilterParameter.setFields`, `.generateMask`, `.filterData` and
     # `.describe`, bound in `__init__`
-    setFields: Callable[[_FieldSpecs], None]
+    setFields: Callable[..., None]
     generateMask: Callable[..., NDArray[np.bool_]]
     filterData: Callable[..., Any]
     describe: Callable[[], list[str]]

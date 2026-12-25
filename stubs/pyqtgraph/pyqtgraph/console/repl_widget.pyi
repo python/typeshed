@@ -9,7 +9,7 @@ from typing import Any, Literal, TypeAlias
 from ..Qt import QtCore, QtWidgets
 from .CmdInput import CmdInput
 
-_TextStyle: TypeAlias = Literal["command", "output", "error"]
+_TextStyle: TypeAlias = Literal["command", "output", "output_first_line"]
 
 class ReplWidget(QtWidgets.QWidget):
     sigCommandEntered: Incomplete

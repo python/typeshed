@@ -1,12 +1,12 @@
 from collections import OrderedDict
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping
 from typing import Any, TypeAlias
 
 from ..Parameter import Parameter
 from .basetypes import WidgetParameterItem
 
 # `limits` is either a sequence of values (stringified for display) or a {label: value} mapping.
-_Limits: TypeAlias = Sequence[Any] | Mapping[str, Any]
+_Limits: TypeAlias = Collection[Any] | Mapping[str, Any]
 
 class ListParameterItem(WidgetParameterItem):
     targetValue: Any

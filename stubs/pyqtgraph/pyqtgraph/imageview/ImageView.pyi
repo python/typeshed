@@ -2,7 +2,7 @@
 # pyright: reportUntypedBaseClass=false
 
 from _typeshed import Incomplete
-from collections.abc import Sequence
+from collections.abc import Iterable
 from typing import Any, Literal
 
 from numpy.typing import NDArray
@@ -17,6 +17,7 @@ from ..graphicsItems.ROI import ROI
 from ..graphicsItems.ViewBox.ViewBox import ViewBox
 from ..graphicsItems.VTickGroup import VTickGroup
 from ..GraphicsScene.GraphicsScene import GraphicsScene
+from ..Point import _PointLike
 from ..Qt import QtWidgets
 from ..SignalProxy import SignalProxy
 from ..widgets.HistogramLUTWidget import HistogramLUTWidget
@@ -25,7 +26,7 @@ from ..widgets.PlotWidget import PlotWidget
 translate: Incomplete
 
 class PlotROI(ROI):
-    def __init__(self, size: float) -> None: ...
+    def __init__(self, size: _PointLike) -> None: ...
 
 class ImageView(QtWidgets.QWidget):
     sigTimeChanged: Incomplete
@@ -72,15 +73,15 @@ class ImageView(QtWidgets.QWidget):
     tVals: NDArray[Any]
     def setImage(
         self,
-        img: NDArray[Any],
+        img,  # ndarray, or an object with dtype, max, min, ndim, shape and size
         autoRange: bool = True,
         autoLevels: bool = True,
-        levels: Sequence[float] | None = None,
+        levels: Iterable[float] | None = None,
         # {"t": 0, "x": 1, "y": 2}, or the axis names in order, e.g. ("t", "x", "y")
-        axes: dict[str, int] | list[str] | tuple[str, ...] | None = None,
+        axes: dict[str, int] | dict[str, int | None] | list[str] | tuple[str, ...] | None = None,
         xvals: NDArray[Any] | None = None,
-        pos: Sequence[float] | None = None,
-        scale: Sequence[float] | None = None,
+        pos: Iterable[float] | None = None,
+        scale: Iterable[float] | None = None,
         transform=None,
         autoHistogramRange: bool = True,
         levelMode: Literal["mono", "rgba"] | None = None,
@@ -124,6 +125,6 @@ class ImageView(QtWidgets.QWidget):
     def menuClicked(self) -> None: ...
     def setColorMap(self, colormap: ColorMap) -> None: ...
     def setPredefinedGradient(self, name: str) -> None: ...
-    # Inherited from ViewBox:
-    def addItem(self, item, ignoreBounds: bool = False) -> None: ...
+    # Bound from `self.view` in `__init__`:
+    def addItem(self, item, *args, **kwargs) -> None: ...
     def removeItem(self, item) -> None: ...

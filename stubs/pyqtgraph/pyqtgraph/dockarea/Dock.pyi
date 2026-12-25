@@ -1,13 +1,14 @@
 # Qt base classes come from `pyqtgraph.Qt`, which typeshed cannot resolve; see README.md.
 # pyright: reportUntypedBaseClass=false
 
-from _typeshed import Incomplete
+from _typeshed import Incomplete, MaybeNone
 from builtins import float as _float  # `Dock.float()` shadows the builtin
+from collections.abc import Sequence
 from typing import Literal, TypeAlias, overload
 
 from ..Qt import QtWidgets
 from ..widgets.VerticalLabel import VerticalLabel
-from .Container import Container
+from .Container import Container, SplitContainer, TContainer
 from .DockArea import DockArea
 
 _Orientation: TypeAlias = Literal["vertical", "horizontal"]
@@ -19,7 +20,7 @@ class Dock(QtWidgets.QWidget):
     area: DockArea | None
     label: DockLabel
     labelHidden: bool
-    # If False, the dock is no longer allowed to move the label.
+    # If False, the dock is not allowed to move the label.
     moveLabel: bool
     autoOrient: bool
     orientation: _Orientation
@@ -37,7 +38,7 @@ class Dock(QtWidgets.QWidget):
         self,
         name: str,
         area: DockArea | None = None,
-        size: tuple[_float, _float] = (10, 10),
+        size: Sequence[_float] = (10, 10),
         widget=None,
         hideTitle: bool = False,
         autoOrientation: bool = True,
@@ -64,7 +65,7 @@ class Dock(QtWidgets.QWidget):
     drag: Incomplete
     def startDrag(self) -> None: ...
     def float(self) -> None: ...
-    def container(self) -> Container | None: ...
+    def container(self) -> SplitContainer | TContainer | MaybeNone: ...  # None until the dock is placed
     def containerChanged(self, c: Container | None) -> None: ...
     def raiseDock(self) -> None: ...
     def close(self) -> None: ...

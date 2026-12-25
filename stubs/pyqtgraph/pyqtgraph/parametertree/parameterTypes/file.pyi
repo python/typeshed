@@ -9,8 +9,8 @@ def popupFilePicker(
     parent=None,
     windowTitle: str = "",
     nameFilter: str = "",
-    directory: StrPath | None = None,
-    selectFile: StrPath | None = None,
+    directory=None,  # str or QDir
+    selectFile: str | None = None,
     relativeTo: StrPath | None = None,
     **kwargs,
 ) -> str | list[str] | None: ...
@@ -26,6 +26,6 @@ class FileParameterItem(StrParameterItem):
 
 class FileParameter(Parameter):
     itemClass: type[FileParameterItem]
-    # `**opts` adds the `popupFilePicker` options -- parent, winTitle, nameFilter, directory,
+    # `**opts` adds the `popupFilePicker` options -- windowTitle, nameFilter, directory,
     # selectFile, relativeTo and any QFileDialog enum -- to the standard Parameter options.
     def __init__(self, **opts) -> None: ...

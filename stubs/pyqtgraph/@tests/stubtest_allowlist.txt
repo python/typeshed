@@ -270,7 +270,7 @@ pyqtgraph.widgets.TreeWidget.TreeWidgetItem
 pyqtgraph.widgets.ValueLabel.ValueLabel
 pyqtgraph.widgets.VerticalLabel.VerticalLabel
 
-# PlotWidget, GraphicsLayoutWidget and ImageView forward a fixed list of
+# PlotWidget, both GraphicsLayoutWidgets and ImageView forward a fixed list of
 # methods to the PlotItem/GraphicsLayout/ImageItem they wrap by assigning
 # bound methods onto the instance in `__init__`, and PlotItem builds its
 # ViewBox wrappers with a `(*args, **kwargs)` closure. Instances therefore
@@ -282,6 +282,16 @@ pyqtgraph.graphicsItems.PlotItem.PlotItem.PlotItem.viewRange
 pyqtgraph.graphicsItems.PlotItem.PlotItem.PlotItem.viewRect
 pyqtgraph.imageview.ImageView.ImageView.addItem
 pyqtgraph.imageview.ImageView.ImageView.removeItem
+pyqtgraph.jupyter.GraphicsView.GraphicsLayoutWidget.addItem
+pyqtgraph.jupyter.GraphicsView.GraphicsLayoutWidget.addLabel
+pyqtgraph.jupyter.GraphicsView.GraphicsLayoutWidget.addLayout
+pyqtgraph.jupyter.GraphicsView.GraphicsLayoutWidget.clear
+pyqtgraph.jupyter.GraphicsView.GraphicsLayoutWidget.getItem
+pyqtgraph.jupyter.GraphicsView.GraphicsLayoutWidget.itemIndex
+pyqtgraph.jupyter.GraphicsView.GraphicsLayoutWidget.nextCol
+pyqtgraph.jupyter.GraphicsView.GraphicsLayoutWidget.nextColumn
+pyqtgraph.jupyter.GraphicsView.GraphicsLayoutWidget.nextRow
+pyqtgraph.jupyter.GraphicsView.GraphicsLayoutWidget.removeItem
 pyqtgraph.widgets.GraphicsLayoutWidget.GraphicsLayoutWidget.addLabel
 pyqtgraph.widgets.GraphicsLayoutWidget.GraphicsLayoutWidget.addLayout
 pyqtgraph.widgets.GraphicsLayoutWidget.GraphicsLayoutWidget.addPlot
@@ -343,3 +353,9 @@ pyqtgraph.multiprocess.parallelizer.Tasker.__getattr__
 # Inherited from `QGraphicsItem`. PyQt exposes it as a builtin method object,
 # which stubtest reads as a classmethod.
 pyqtgraph.graphicsItems.GraphicsWidget.GraphicsWidget.scene
+
+# Read-only properties at runtime, but subclasses are meant to override them
+# with a plain class attribute, which type checkers reject for a property.
+pyqtgraph.parametertree.Parameter.Parameter.itemClass
+pyqtgraph.parametertree.parameterTypes.basetypes.SimpleParameter.itemClass
+pyqtgraph.parametertree.parameterTypes.checklist.BoolOrRadioParameter.itemClass
