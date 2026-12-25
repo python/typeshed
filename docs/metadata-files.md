@@ -62,7 +62,7 @@ This has the following keys:
   to.
 * `ignore-missing-stub` (default: `false`): When set to `true`, this will add
   the `--ignore-missing-stub` option to the stubtest call. See
-  [tests/README.md](./tests/README.md) for more information. In most cases,
+  [tests/README.md](../tests/README.md) for more information. In most cases,
   this field should be identical to `partial-stub`.
 * `stubtest-dependencies` (default: `[]`): A list of Python packages that need
   to be installed for stubtest to run successfully. These packages are installed
