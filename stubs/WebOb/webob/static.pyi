@@ -28,11 +28,11 @@ class FileIter:
 
 class DirectoryApp:
     path: StrPath
-    index_page: str
+    index_page: str | None
     hide_index_with_redirect: bool
     fileapp_kw: dict[str, Any]
     def __init__(
-        self, path: StrPath, index_page: str = "index.html", hide_index_with_redirect: bool = False, **kw: Any
+        self, path: StrPath, index_page: str | None = "index.html", hide_index_with_redirect: bool = False, **kw: Any
     ) -> None: ...
     def make_fileapp(self, path: StrPath) -> FileApp: ...
     @wsgify
