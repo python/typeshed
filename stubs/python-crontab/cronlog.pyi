@@ -3,6 +3,7 @@ from codecs import StreamReaderWriter
 from collections.abc import Generator, Iterator
 from datetime import datetime
 from types import TracebackType
+from typing import Any
 from typing_extensions import Self
 
 MATCHER: str
@@ -27,10 +28,11 @@ class CronLog(LogReader):
     user: str | None
     def __init__(self, filename: StrOrBytesPath = "/var/log/syslog", user: str | None = None) -> None: ...
     def for_program(self, command: str) -> ProgramLog: ...
-    def __iter__(self) -> dict[str, str | None]: ...  # type: ignore[override]
+    # Values are strings, except for "date", which is a datetime.
+    def __iter__(self) -> Generator[dict[str, Any]]: ...  # type: ignore[override]
 
 class ProgramLog:
     log: CronLog
     command: str
     def __init__(self, log: CronLog, command: str) -> None: ...
-    def __iter__(self) -> dict[str, str | None]: ...
+    def __iter__(self) -> Generator[dict[str, Any]]: ...
