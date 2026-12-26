@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import os
+from pathlib import Path
 from typing_extensions import assert_type
 
 from docutils import nodes
+from docutils.utils import new_document
 
 
 # Well-known attributes with stable types have `Literal`-keyed overloads.
@@ -19,6 +22,19 @@ def attributes(node: nodes.Element) -> None:
     assert_type(node["highlight_args"], object)
     assert_type(node.get("highlight_args"), object)
     assert_type(node.setdefault("highlight_args"), object)
+
+
+# "source" holds whatever path object it was given; docutils does not convert it to `str`.
+def source_attribute(node: nodes.Element) -> None:
+    assert_type(node["source"], "str | os.PathLike[str]")
+    assert_type(node.get("source"), "str | os.PathLike[str] | None")
+    assert_type(node.get("source", ""), "str | os.PathLike[str]")
+    assert_type(node.get("source", 0), "str | os.PathLike[str] | int")
+
+
+for doc in (new_document("chapter.rst"), new_document(Path("chapter.rst"))):
+    os.fspath(doc["source"]).endswith(".rst")
+    doc["source"].endswith(".rst")  # type: ignore[union-attr]
 
 
 # Visitor methods should be overridable with any return type.

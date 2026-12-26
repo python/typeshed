@@ -20,7 +20,9 @@ _N = TypeVar("_N", bound=Node)
 # Attributes that are always initialised as lists of strings on every `Element`:
 _BasicListAttribute: TypeAlias = Literal["ids", "classes", "names", "dupnames"]
 _ListAttribute: TypeAlias = Literal[_BasicListAttribute, "backrefs"]
-_StrAttribute: TypeAlias = Literal["refuri", "refid", "refname", "uri", "alt", "format", "xml:space", "title", "source"]
+_StrAttribute: TypeAlias = Literal["refuri", "refid", "refname", "uri", "alt", "format", "xml:space", "title"]
+# Usually a `str`, but e.g. `new_document()` and `Reporter` store the path they are given without converting it.
+_PathAttribute: TypeAlias = Literal["source"]
 _IntAttribute: TypeAlias = Literal["level", "morecols", "morerows", "cols", "start", "scale", "line"]
 _ElementLikeType: TypeAlias = type[Element | Text | Body | Bibliographic | Inline]
 _ContentModelCategory: TypeAlias = _ElementLikeType | tuple[_ElementLikeType, ...]
@@ -179,6 +181,8 @@ class Element(Node):
     @overload
     def __getitem__(self, key: _StrAttribute) -> str: ...
     @overload
+    def __getitem__(self, key: _PathAttribute) -> StrPath: ...
+    @overload
     def __getitem__(self, key: _IntAttribute) -> int: ...
     @overload
     def __getitem__(self, key: str) -> object: ...
@@ -212,6 +216,10 @@ class Element(Node):
     def get(self, key: _StrAttribute) -> str | None: ...
     @overload
     def get(self, key: _StrAttribute, failobj: _T) -> str | _T: ...
+    @overload
+    def get(self, key: _PathAttribute) -> StrPath | None: ...
+    @overload
+    def get(self, key: _PathAttribute, failobj: _T) -> StrPath | _T: ...
     @overload
     def get(self, key: _IntAttribute) -> int | None: ...
     @overload
