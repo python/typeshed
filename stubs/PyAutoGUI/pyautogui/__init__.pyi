@@ -1,5 +1,5 @@
 import contextlib
-from _typeshed import ConvertibleToInt, FloatInt
+from _typeshed import ConvertibleToInt
 from collections.abc import Callable, Iterable, Sequence
 from datetime import datetime
 from typing import Final, NamedTuple, ParamSpec, SupportsIndex, SupportsInt, TypeAlias, TypeVar
@@ -43,8 +43,8 @@ LOG_SCREENSHOTS: bool
 LOG_SCREENSHOTS_LIMIT: int | None
 # https://pyautogui.readthedocs.io/en/latest/index.html#fail-safes
 FAILSAFE: bool
-PAUSE: FloatInt
-DARWIN_CATCH_UP_TIME: FloatInt
+PAUSE: float | int
+DARWIN_CATCH_UP_TIME: float | int
 FAILSAFE_POINTS: list[tuple[int, int]]
 # https://pyautogui.readthedocs.io/en/latest/mouse.htmln#mouse-movement
 MINIMUM_DURATION: float | int
@@ -66,8 +66,8 @@ class Size(NamedTuple):
     width: int
     height: int
 
-def getPointOnLine(x1: FloatInt, y1: FloatInt, x2: FloatInt, y2: FloatInt, n: FloatInt) -> tuple[float, float]: ...
-def linear(n: FloatInt) -> float: ...
+def getPointOnLine(x1: float | int, y1: float | int, x2: float | int, y2: float | int, n: float | int) -> tuple[float, float]: ...
+def linear(n: float | int) -> float: ...
 def position(x: int | None = None, y: int | None = None) -> Point: ...
 def size() -> Size: ...
 
@@ -79,8 +79,8 @@ def mouseDown(
     y: SupportsInt | None = None,
     # Docstring says `button` can also be `int`, but `.lower()` is called unconditionally in `_normalizeButton()`
     button: str = "primary",
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
@@ -89,8 +89,8 @@ def mouseUp(
     y: SupportsInt | None = None,
     # Docstring says `button` can also be `int`, but `.lower()` is called unconditionally in `_normalizeButton()`
     button: str = "primary",
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
@@ -98,79 +98,79 @@ def click(
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
     clicks: SupportsIndex = 1,
-    interval: FloatInt = 0.0,
+    interval: float | int = 0.0,
     # Docstring says `button` can also be `int`, but `.lower()` is called unconditionally in `_normalizeButton()`
     button: str = "primary",
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
 def leftClick(
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
-    interval: FloatInt = 0.0,
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    interval: float | int = 0.0,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
 def rightClick(
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
-    interval: FloatInt = 0.0,
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    interval: float | int = 0.0,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
 def middleClick(
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
-    interval: FloatInt = 0.0,
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    interval: float | int = 0.0,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
 def doubleClick(
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
-    interval: FloatInt = 0.0,
+    interval: float | int = 0.0,
     # Docstring says `button` can also be `int`, but `.lower()` is called unconditionally in `_normalizeButton()`
     button: str = "left",
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
 def tripleClick(
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
-    interval: FloatInt = 0.0,
+    interval: float | int = 0.0,
     # Docstring says `button` can also be `int`, but `.lower()` is called unconditionally in `_normalizeButton()`
     button: str = "left",
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
 def scroll(
-    clicks: FloatInt,
+    clicks: float | int,
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
 def hscroll(
-    clicks: FloatInt,
+    clicks: float | int,
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
 def vscroll(
-    clicks: FloatInt,
+    clicks: float | int,
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
     logScreenshot: bool | None = None,
@@ -179,16 +179,16 @@ def vscroll(
 def moveTo(
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     logScreenshot: bool = False,
     _pause: bool = True,
 ) -> None: ...
 def moveRel(
     xOffset: _NormalizeableXArg | None = None,
     yOffset: SupportsInt | None = None,
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     logScreenshot: bool = False,
     _pause: bool = True,
 ) -> None: ...
@@ -198,8 +198,8 @@ move = moveRel
 def dragTo(
     x: _NormalizeableXArg | None = None,
     y: SupportsInt | None = None,
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     # Docstring says `button` can also be `int`, but `.lower()` is called unconditionally in `_normalizeButton()`
     button: str = "primary",
     logScreenshot: bool | None = None,
@@ -209,8 +209,8 @@ def dragTo(
 def dragRel(
     xOffset: _NormalizeableXArg | None = 0,
     yOffset: SupportsInt | None = 0,
-    duration: FloatInt = 0.0,
-    tween: Callable[[FloatInt], float] = ...,
+    duration: float | int = 0.0,
+    tween: Callable[[float], float] = ...,
     # Docstring says `button` can also be `int`, but `.lower()` is called unconditionally in `_normalizeButton()`
     button: str = "primary",
     logScreenshot: bool | None = None,
@@ -226,7 +226,7 @@ def keyUp(key: str, logScreenshot: bool | None = None, _pause: bool = True) -> N
 def press(
     keys: str | Iterable[str],
     presses: SupportsIndex = 1,
-    interval: FloatInt = 0.0,
+    interval: float | int = 0.0,
     logScreenshot: bool | None = None,
     _pause: bool = True,
 ) -> None: ...
@@ -234,18 +234,18 @@ def hold(
     keys: str | Iterable[str], logScreenshot: bool | None = None, _pause: bool = True
 ) -> contextlib._GeneratorContextManager[None]: ...
 def typewrite(
-    message: str | Sequence[str], interval: FloatInt = 0.0, logScreenshot: bool | None = None, _pause: bool = True
+    message: str | Sequence[str], interval: float | int = 0.0, logScreenshot: bool | None = None, _pause: bool = True
 ) -> None: ...
 
 write = typewrite
 
-def hotkey(*args: str, logScreenshot: bool | None = None, interval: FloatInt = 0.0) -> None: ...
+def hotkey(*args: str, logScreenshot: bool | None = None, interval: float | int = 0.0) -> None: ...
 
 shortcut = hotkey
 
 def failSafeCheck() -> None: ...
 def displayMousePosition(xOffset: float | int = 0, yOffset: float | int = 0) -> None: ...
-def sleep(seconds: FloatInt) -> None: ...
+def sleep(seconds: float | int) -> None: ...
 def countdown(seconds: SupportsIndex) -> None: ...
 def run(commandStr: str, _ssCount: Sequence[int] | None = None) -> None: ...
 def printInfo(dontPrint: bool = False) -> str: ...
