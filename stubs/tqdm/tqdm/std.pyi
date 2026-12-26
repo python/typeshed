@@ -56,7 +56,7 @@ class tqdm(Comparable, Generic[_T]):
         unit_scale: bool | FloatInt | None = False,
         rate: FloatInt | None = None,
         bar_format: str | None = None,
-        postfix: str | Mapping[str, object] | None = None,
+        postfix: object = None,
         unit_divisor: float | int | None = 1000,
         initial: float | int | None = 0,
         colour: str | None = None,
