@@ -50,7 +50,7 @@ class ModuleFinder:
     def find_head_package(self, parent: Module, name: str) -> tuple[Module, str]: ...  # undocumented
     def load_tail(self, q: Module, tail: str) -> Module: ...  # undocumented
     def ensure_fromlist(self, m: Module, fromlist: Iterable[str], recursive: int = 0) -> None: ...  # undocumented
-    def find_all_submodules(self, m: Module) -> Iterable[str]: ...  # undocumented
+    def find_all_submodules(self, m: Module) -> Iterable[str] | None: ...  # undocumented
     def import_module(self, partname: str, fqname: str, parent: Module) -> Module | None: ...  # undocumented
     def load_module(self, fqname: str, fp: IO[str], pathname: str, file_info: tuple[str, str, str]) -> Module: ...  # undocumented
     def scan_opcodes(self, co: CodeType) -> Iterator[tuple[str, tuple[Any, ...]]]: ...  # undocumented
