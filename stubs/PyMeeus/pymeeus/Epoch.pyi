@@ -17,8 +17,8 @@ class Epoch:
     def __init__(
         self,
         year: int,
-        month: int,
-        day: int,
+        month: int | str,
+        day: float | int,
         /,
         *time: FloatInt,
         leap_seconds: float | int = 0,
@@ -44,8 +44,8 @@ class Epoch:
     def set(
         self,
         year: int,
-        month: int,
-        day: int,
+        month: int | str,
+        day: float | int,
         /,
         *time: FloatInt,
         leap_seconds: float | int = 0,
@@ -77,11 +77,11 @@ class Epoch:
     @overload
     @staticmethod
     def check_input_date(
-        year: int, month: int, day: int, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
+        year: int, month: int | str, day: float | int, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
     ) -> Epoch: ...
 
     @staticmethod
-    def is_julian(year: int, month: int, day: int) -> bool: ...
+    def is_julian(year: int, month: int, day: float | int) -> bool: ...
     def julian(self) -> bool: ...
 
     @overload
@@ -95,7 +95,7 @@ class Epoch:
     def is_leap(year: FloatInt) -> bool: ...
     def leap(self) -> bool: ...
     @staticmethod
-    def get_doy(yyyy: int, mm: int, dd: int) -> float: ...
+    def get_doy(yyyy: int, mm: int, dd: float | int) -> float: ...
     def doy(self) -> float: ...
     @staticmethod
     def doy2date(year: int, doy: FloatInt) -> tuple[int, int, float]: ...
