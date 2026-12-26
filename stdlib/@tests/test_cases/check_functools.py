@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from functools import cache, cached_property, lru_cache, singledispatchmethod, update_wrapper, wraps
-from typing import Callable, ParamSpec, TypeVar
-from typing_extensions import assert_type
+from typing import Any, Callable, Generic, ParamSpec, TypeVar, overload
+from typing_extensions import Self, assert_type
 
 P = ParamSpec("P")
 T_co = TypeVar("T_co", covariant=True)
@@ -53,6 +53,58 @@ def check_update_wrapper() -> None:
     updated = update_wrapper(wrapper, wrapped)
     assert_type(updated(text="parrot"), int)
     assert_type(updated.__wrapped__(3), None)
+
+    class LazyProperty(Generic[T_co]):
+        def __init__(self, fget: Callable[[Any], T_co]) -> None:
+            self.fget = fget
+            update_wrapper(self, fget)
+
+        @overload
+        def __get__(self, obj: None, cls: type[Any], /) -> Self: ...
+        @overload
+        def __get__(self, obj: object, cls: type[Any] | None = None, /) -> T_co: ...
+        def __get__(self, obj: object | None, cls: type[Any] | None = None, /) -> T_co | Self:
+            if obj is None:
+                return self
+            return self.fget(obj)
+
+    class Owner:
+        @LazyProperty
+        def value(self) -> int:
+            return 42
+
+    assert_type(Owner().value, int)
+    assert_type(Owner.value, LazyProperty[int])
+    assert_type(update_wrapper(Owner.value, wrapped), LazyProperty[int])
+
+    class RequiredOwnerDescriptor:
+        def __get__(self, instance: Owner | None, owner: type[Owner]) -> int:
+            return 0
+
+    assert_type(update_wrapper(RequiredOwnerDescriptor(), wrapped), RequiredOwnerDescriptor)
+
+    class SetOnlyDescriptor:
+        def __set__(self, instance: Owner, value: int) -> None: ...
+
+    assert_type(update_wrapper(SetOnlyDescriptor(), wrapped), SetOnlyDescriptor)
+
+    class DeleteOnlyDescriptor:
+        def __delete__(self, instance: Owner) -> None: ...
+
+    assert_type(update_wrapper(DeleteOnlyDescriptor(), wrapped), DeleteOnlyDescriptor)
+
+    class CallableDescriptor:
+        def __call__(self, *, text: str) -> int:
+            return len(text)
+
+        def __get__(self, obj: object | None, cls: type[Any] | None = None, /) -> Self:
+            return self
+
+    updated_callable_desc = update_wrapper(CallableDescriptor(), wrapped)
+    assert_type(updated_callable_desc(text="parrot"), int)
+    assert_type(updated_callable_desc.__wrapped__(3), None)
+
+    update_wrapper(42, wrapped)  # type: ignore
 
 
 def check_wraps_method() -> None:
