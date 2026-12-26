@@ -1,4 +1,4 @@
-from _typeshed import SupportsRead
+from _typeshed import ReadableBuffer, SupportsRead
 from typing import Final
 from xml.dom.expatbuilder import ExpatBuilder as _ExpatBuilder, Namespaces as _Namespaces
 from xml.dom.minidom import Document
@@ -45,5 +45,9 @@ def parse(
     forbid_external: bool = True,
 ) -> Document: ...
 def parseString(
-    string: str, namespaces: bool = True, forbid_dtd: bool = False, forbid_entities: bool = True, forbid_external: bool = True
+    string: str | ReadableBuffer,
+    namespaces: bool = True,
+    forbid_dtd: bool = False,
+    forbid_entities: bool = True,
+    forbid_external: bool = True,
 ) -> Document: ...
