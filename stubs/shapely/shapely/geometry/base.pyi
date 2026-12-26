@@ -12,6 +12,7 @@ from ..constructive import BufferCapStyle, BufferJoinStyle
 from ..coords import CoordinateSequence
 from ..lib import Geometry
 from .collection import GeometryCollection
+from .multipolygon import MultiPolygon
 from .point import Point
 from .polygon import Polygon
 
@@ -149,7 +150,7 @@ class BaseGeometry(Geometry):
         *,
         quadsegs: int | None = None,  # deprecated
         resolution: int | None = None,  # deprecated
-    ) -> Polygon: ...
+    ) -> Polygon | MultiPolygon: ...
     def simplify(self, tolerance: FloatInt, preserve_topology: bool = True) -> BaseGeometry: ...
     def normalize(self) -> BaseGeometry: ...
 
