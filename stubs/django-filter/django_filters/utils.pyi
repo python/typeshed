@@ -25,9 +25,9 @@ class RenameAttributesBase(type):
 def try_dbfield(
     fn: Callable[[models.Field[Any, Any]], Any], field_class: type[models.Field[Any, Any]]
 ) -> Any: ...  # Generic field operation
-def get_all_model_fields(model: type[Model]) -> dict[str, models.Field[Any, Any]]: ...  # Fields vary by model definition
-def get_model_field(model: type[Model], field_name: str) -> models.Field[Any, Any]: ...  # Field type unknown at static time
-def get_field_parts(model: type[Model], field_name: str) -> list[models.Field[Any, Any]]: ...  # Relationship fields vary
+def get_all_model_fields(model: type[Model]) -> list[str]: ...
+def get_model_field(model: type[Model], field_name: str) -> models.Field[Any, Any] | None: ...
+def get_field_parts(model: type[Model], field_name: str) -> list[models.Field[Any, Any]] | None: ...  # Relationship fields vary
 def resolve_field(
     model_field: models.Field[Any, Any], lookup_expr: str
 ) -> tuple[models.Field[Any, Any], str]: ...  # Generic field resolution
