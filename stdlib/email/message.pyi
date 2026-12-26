@@ -153,7 +153,7 @@ class Message(Generic[_HeaderT_co, _HeaderParamT_contra]):
     def set_param(
         self,
         param: str,
-        value: str,
+        value: _ParamType,
         header: str = "Content-Type",
         requote: bool = True,
         charset: str | None = None,
