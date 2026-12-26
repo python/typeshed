@@ -39,7 +39,7 @@ following keys are supported:
   cases.
 * `upstream-repository` (recommended): The URL of the upstream repository.
 * `obsolete-since` (optional): This table is part of our process for
-  [removing obsolete third-party libraries](#third-party-library-removal-policy).
+  [removing obsolete third-party libraries](../CONTRIBUTING.md#third-party-library-removal-policy).
   It contains the first version of the corresponding library that ships
   its own `py.typed` file, and the date when that version was released.
 * `no-longer-updated` (optional): This field is set to `true` before removing
