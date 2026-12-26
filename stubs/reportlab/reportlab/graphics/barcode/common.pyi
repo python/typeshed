@@ -51,7 +51,7 @@ class I2of5(Barcode):
     lquiet: Incomplete
     rquiet: Incomplete
     stop: int
-    def __init__(self, value: str = "", **args) -> None: ...
+    def __init__(self, value: str | int = "", **args) -> None: ...
     valid: int
     validated: Incomplete
     def validate(self): ...
@@ -71,7 +71,7 @@ class MSI(Barcode):
     quiet: int
     lquiet: Incomplete
     rquiet: Incomplete
-    def __init__(self, value: str = "", **args) -> None: ...
+    def __init__(self, value: str | int = "", **args) -> None: ...
     valid: int
     validated: Incomplete
     def validate(self): ...
@@ -93,7 +93,7 @@ class Codabar(Barcode):
     quiet: int
     lquiet: Incomplete
     rquiet: Incomplete
-    def __init__(self, value: str = "", **args) -> None: ...
+    def __init__(self, value: str | int = "", **args) -> None: ...
     valid: int
     Valid: int
     validated: Incomplete
@@ -116,7 +116,7 @@ class Code11(Barcode):
     quiet: int
     lquiet: Incomplete
     rquiet: Incomplete
-    def __init__(self, value: str = "", **args) -> None: ...
+    def __init__(self, value: str | int = "", **args) -> None: ...
     valid: int
     Valid: int
     validated: Incomplete
