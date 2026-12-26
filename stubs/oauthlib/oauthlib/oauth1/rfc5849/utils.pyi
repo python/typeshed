@@ -1,16 +1,16 @@
 from collections.abc import Callable, Iterable
-from typing import Final, TypeVar
+from typing import Concatenate, Final, ParamSpec, TypeVar
 
 _T = TypeVar("_T")
+_P = ParamSpec("_P")
+_R = TypeVar("_R")
 
 UNICODE_ASCII_CHARACTER_SET: Final[str]
 
 def filter_params(
-    target: Callable[[dict[str, object] | Iterable[tuple[str, object]], _T], object],
-) -> Callable[[list[str], _T], object]: ...
-def filter_oauth_params(
-    params: dict[str, object] | Iterable[tuple[str, object]],
-) -> list[str]: ...  # we don't care about second (object) part
+    target: Callable[Concatenate[list[tuple[str, _T]], _P], _R],
+) -> Callable[Concatenate[dict[str, _T] | Iterable[tuple[str, _T]], _P], _R]: ...
+def filter_oauth_params(params: dict[str, _T] | Iterable[tuple[str, _T]]) -> list[tuple[str, _T]]: ...
 def escape(u: str) -> str: ...
 def unescape(u: str) -> str: ...
 def parse_keqv_list(l: list[str]) -> dict[str, str]: ...
