@@ -1,6 +1,6 @@
 from collections.abc import Mapping
 
-from .common import PostProcessor
+from .common import PostProcessor as PostProcessor
 
 _default_pps: Mapping[str, type[PostProcessor]]
 

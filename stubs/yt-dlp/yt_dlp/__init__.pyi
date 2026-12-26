@@ -4,6 +4,7 @@ from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
 from typing import Any, Literal, NamedTuple, Protocol, TypedDict, type_check_only
 from typing_extensions import NotRequired
 
+from . import postprocessor as postprocessor, utils as utils
 from .extractor import gen_extractors, list_extractors
 from .networking.impersonate import ImpersonateTarget
 from .YoutubeDL import YoutubeDL
