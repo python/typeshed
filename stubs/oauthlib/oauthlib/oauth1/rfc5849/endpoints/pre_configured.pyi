@@ -1,3 +1,4 @@
+from ..request_validator import RequestValidator
 from . import (
     AccessTokenEndpoint as AccessTokenEndpoint,
     AuthorizationEndpoint as AuthorizationEndpoint,
@@ -6,4 +7,4 @@ from . import (
 )
 
 class WebApplicationServer(RequestTokenEndpoint, AuthorizationEndpoint, AccessTokenEndpoint, ResourceEndpoint):
-    def __init__(self, request_validator) -> None: ...
+    def __init__(self, request_validator: RequestValidator) -> None: ...

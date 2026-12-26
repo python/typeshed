@@ -1,16 +1,18 @@
-from _typeshed import Incomplete
+from oauthlib.common import Request
 
 class OAuth1Error(Exception):
-    error: Incomplete
+    error: str | None
     description: str
-    uri: Incomplete
-    status_code: Incomplete
-    def __init__(self, description=None, uri=None, status_code: int = 400, request=None) -> None: ...
-    def in_uri(self, uri): ...
+    uri: str | None
+    status_code: int
+    def __init__(
+        self, description: str | None = None, uri: str | None = None, status_code: int = 400, request: Request | None = None
+    ) -> None: ...
+    def in_uri(self, uri: str) -> str: ...
     @property
-    def twotuples(self): ...
+    def twotuples(self) -> list[tuple[str, str | None]]: ...
     @property
-    def urlencoded(self): ...
+    def urlencoded(self) -> str: ...
 
 class InsecureTransportError(OAuth1Error):
     error: str
