@@ -76,7 +76,7 @@ class Reporter:
         source: StrPath | None = ...,
         line: int | None = ...,
         **kwargs: object,  # additional attributes of the system_message node
-    ) -> nodes.system_message: ...
+    ) -> nodes.system_message | None: ...
     def info(
         self,
         message: str | Exception,

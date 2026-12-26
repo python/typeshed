@@ -1,6 +1,7 @@
 import ctypes
 import sys
 from _ctypes import _CData
+from _typeshed import FloatInt
 from collections.abc import Callable, Iterable, Sequence
 from ctypes import _SimpleCData, c_char
 from logging import Logger, _Level as _LoggingLevel
@@ -8,8 +9,9 @@ from multiprocessing import popen_fork, popen_forkserver, popen_spawn_posix, pop
 from multiprocessing.managers import SyncManager
 from multiprocessing.pool import Pool as _Pool
 from multiprocessing.process import BaseProcess
-from multiprocessing.sharedctypes import Synchronized, SynchronizedArray, SynchronizedString
+from multiprocessing.sharedctypes import Synchronized, SynchronizedArray, SynchronizedBase, SynchronizedString
 from typing import Any, ClassVar, Literal, TypeAlias, TypeVar, overload
+from typing_extensions import Self
 
 if sys.platform != "win32":
     from multiprocessing.connection import Connection
@@ -56,7 +58,7 @@ class BaseContext:
         def Pipe(self, duplex: bool = True) -> tuple[PipeConnection[Any, Any], PipeConnection[Any, Any]]: ...
 
     def Barrier(
-        self, parties: int, action: Callable[..., object] | None = None, timeout: float | None = None
+        self, parties: int, action: Callable[..., object] | None = None, timeout: FloatInt | None = None
     ) -> synchronize.Barrier: ...
     def BoundedSemaphore(self, value: int = 1) -> synchronize.BoundedSemaphore: ...
     def Condition(self, lock: _LockLike | None = None) -> synchronize.Condition: ...
@@ -90,9 +92,9 @@ class BaseContext:
         self, typecode_or_type: type[_SimpleCData[_T]], *args: Any, lock: Literal[True] | _LockLike = True
     ) -> Synchronized[_T]: ...
     @overload
-    def Value(self, typecode_or_type: type[_CT], *args: Any, lock: Literal[False]) -> Synchronized[_CT]: ...
+    def Value(self, typecode_or_type: type[_CT], *args: Any, lock: Literal[False]) -> _CT: ...
     @overload
-    def Value(self, typecode_or_type: type[_CT], *args: Any, lock: Literal[True] | _LockLike = True) -> Synchronized[_CT]: ...
+    def Value(self, typecode_or_type: type[_CT], *args: Any, lock: Literal[True] | _LockLike = True) -> SynchronizedBase[_CT]: ...
     @overload
     def Value(self, typecode_or_type: str, *args: Any, lock: Literal[True] | _LockLike = True) -> Synchronized[Any]: ...
     @overload
@@ -100,11 +102,15 @@ class BaseContext:
 
     @overload
     def Array(
-        self, typecode_or_type: type[_SimpleCData[_T]], size_or_initializer: int | Sequence[Any], *, lock: Literal[False]
-    ) -> SynchronizedArray[_T]: ...
+        self, typecode_or_type: type[_CT], size_or_initializer: int | Sequence[Any], *, lock: Literal[False]
+    ) -> ctypes.Array[_CT]: ...
     @overload
     def Array(
-        self, typecode_or_type: type[c_char], size_or_initializer: int | Sequence[Any], *, lock: Literal[True] | _LockLike = True
+        self,
+        typecode_or_type: type[c_char] | Literal["c"],
+        size_or_initializer: int | Sequence[Any],
+        *,
+        lock: Literal[True] | _LockLike = True,
     ) -> SynchronizedString: ...
     @overload
     def Array(
@@ -136,7 +142,7 @@ class BaseContext:
         def set_forkserver_preload(self, module_names: list[str]) -> None: ...
 
     @overload
-    def get_context(self, method: None = None) -> DefaultContext: ...
+    def get_context(self, method: None = None) -> Self: ...
     @overload
     def get_context(self, method: Literal["spawn"]) -> SpawnContext: ...
     if sys.platform != "win32":
@@ -175,7 +181,30 @@ class DefaultContext(BaseContext):
     else:
         def __init__(self, context: BaseContext) -> None: ...
 
-    def get_start_method(self, allow_none: bool = False) -> str: ...
+    if sys.platform != "win32":
+        @overload  # type: ignore[override]
+        def get_context(self, method: None = None) -> SpawnContext | ForkContext | ForkServerContext: ...
+        @overload
+        def get_context(self, method: Literal["spawn"]) -> SpawnContext: ...
+        @overload
+        def get_context(self, method: Literal["fork"]) -> ForkContext: ...
+        @overload
+        def get_context(self, method: Literal["forkserver"]) -> ForkServerContext: ...
+        @overload
+        def get_context(self, method: str) -> BaseContext: ...
+    else:
+        @overload  # type: ignore[override]
+        def get_context(self, method: None = None) -> SpawnContext: ...
+        @overload
+        def get_context(self, method: Literal["spawn"]) -> SpawnContext: ...
+        @overload
+        def get_context(self, method: str) -> BaseContext: ...
+
+    @overload
+    def get_start_method(self, allow_none: Literal[False] = False) -> str: ...
+    @overload
+    def get_start_method(self, allow_none: bool) -> str | None: ...
+
     def get_all_start_methods(self) -> list[str]: ...
 
 _default_context: DefaultContext

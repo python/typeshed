@@ -1,6 +1,6 @@
 import ssl
 import sys
-from _typeshed import ReadableBuffer, StrOrBytesPath, SupportsItems, SupportsRead
+from _typeshed import FloatInt, ReadableBuffer, StrOrBytesPath, SupportsItems, SupportsRead
 from collections.abc import Callable, Iterable, Mapping, MutableMapping, Sequence
 from email.message import Message
 from http.client import HTTPConnection, HTTPMessage, HTTPResponse
@@ -61,7 +61,11 @@ _DataType: TypeAlias = ReadableBuffer | SupportsRead[bytes] | Iterable[bytes] | 
 
 if sys.version_info >= (3, 13):
     def urlopen(
-        url: str | Request, data: _DataType | None = None, timeout: float | None = ..., *, context: ssl.SSLContext | None = None
+        url: str | Request,
+        data: _DataType | None = None,
+        timeout: FloatInt | None = ...,
+        *,
+        context: ssl.SSLContext | None = None,
     ) -> _UrlopenRet: ...
 
 else:
@@ -69,7 +73,7 @@ else:
     def urlopen(
         url: str | Request,
         data: _DataType | None = None,
-        timeout: float | None = ...,
+        timeout: FloatInt | None = ...,
         *,
         cafile: None = None,
         capath: None = None,
@@ -84,7 +88,7 @@ else:
     def urlopen(
         url: str | Request,
         data: _DataType | None = None,
-        timeout: float | None = ...,
+        timeout: FloatInt | None = ...,
         *,
         cafile: StrOrBytesPath | None = None,
         capath: StrOrBytesPath | None = None,
@@ -138,7 +142,7 @@ class Request:
     unredirected_hdrs: dict[str, str]
     unverifiable: bool
     method: str | None
-    timeout: float | None  # Undocumented, only set after __init__() by OpenerDirector.open()
+    timeout: FloatInt | None  # Undocumented, only set after __init__() by OpenerDirector.open()
     def __init__(
         self,
         url: str,
@@ -167,7 +171,7 @@ class Request:
 class OpenerDirector:
     addheaders: list[tuple[str, str]]
     def add_handler(self, handler: BaseHandler) -> None: ...
-    def open(self, fullurl: str | Request, data: _DataType = None, timeout: float | None = ...) -> _UrlopenRet: ...
+    def open(self, fullurl: str | Request, data: _DataType = None, timeout: FloatInt | None = ...) -> _UrlopenRet: ...
     def error(self, proto: str, *args: Any) -> _UrlopenRet: ...
     def close(self) -> None: ...
 
@@ -234,7 +238,7 @@ class AbstractBasicAuthHandler:
     passwd: HTTPPasswordMgr
     add_password: Callable[[str, str | Sequence[str], str, str], None]
     def __init__(self, password_mgr: HTTPPasswordMgr | None = None) -> None: ...
-    def http_error_auth_reqed(self, authreq: str, host: str, req: Request, headers: HTTPMessage) -> None: ...
+    def http_error_auth_reqed(self, authreq: str, host: str, req: Request, headers: HTTPMessage) -> _UrlopenRet | None: ...
     def http_request(self, req: Request) -> Request: ...  # undocumented
     def http_response(self, req: Request, response: HTTPResponse) -> HTTPResponse: ...  # undocumented
     def https_request(self, req: Request) -> Request: ...  # undocumented
@@ -252,7 +256,7 @@ class ProxyBasicAuthHandler(AbstractBasicAuthHandler, BaseHandler):
 class AbstractDigestAuthHandler:
     def __init__(self, passwd: HTTPPasswordMgr | None = None) -> None: ...
     def reset_retry_count(self) -> None: ...
-    def http_error_auth_reqed(self, auth_header: str, host: str, req: Request, headers: HTTPMessage) -> None: ...
+    def http_error_auth_reqed(self, auth_header: str, host: str, req: Request, headers: HTTPMessage) -> _UrlopenRet | None: ...
     def retry_http_digest_auth(self, req: Request, auth: str) -> _UrlopenRet | None: ...
     def get_cnonce(self, nonce: str) -> str: ...
     def get_authorization(self, req: Request, chal: Mapping[str, str]) -> str | None: ...
@@ -275,7 +279,7 @@ class _HTTPConnectionProtocol(Protocol):
         /,
         *,
         port: int | None = ...,
-        timeout: float = ...,
+        timeout: FloatInt = ...,
         source_address: tuple[str, int] | None = ...,
         blocksize: int = ...,
     ) -> HTTPConnection: ...
@@ -318,7 +322,7 @@ class DataHandler(BaseHandler):
 
 class ftpwrapper:  # undocumented
     def __init__(
-        self, user: str, passwd: str, host: str, port: int, dirs: str, timeout: float | None = None, persistent: bool = True
+        self, user: str, passwd: str, host: str, port: int, dirs: str, timeout: FloatInt | None = None, persistent: bool = True
     ) -> None: ...
     def close(self) -> None: ...
     def endtransfer(self) -> None: ...
@@ -330,11 +334,11 @@ class ftpwrapper:  # undocumented
 class FTPHandler(BaseHandler):
     def ftp_open(self, req: Request) -> addinfourl: ...
     def connect_ftp(
-        self, user: str, passwd: str, host: str, port: int, dirs: str, timeout: float
+        self, user: str, passwd: str, host: str, port: int, dirs: str, timeout: FloatInt
     ) -> ftpwrapper: ...  # undocumented
 
 class CacheFTPHandler(FTPHandler):
-    def setTimeout(self, t: float) -> None: ...
+    def setTimeout(self, t: FloatInt) -> None: ...
     def setMaxConns(self, m: int) -> None: ...
     def check_cache(self) -> None: ...  # undocumented
     def clear_cache(self) -> None: ...  # undocumented

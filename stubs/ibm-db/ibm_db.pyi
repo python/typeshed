@@ -1,3 +1,4 @@
+from _typeshed import ReadableBuffer
 from typing import Any, Final, final, overload
 from typing_extensions import Self
 
@@ -119,6 +120,10 @@ SQL_ATTR_CURRENT_PACKAGE_SET: Final[int]
 SQL_ATTR_DATE_FMT: Final[int]
 SQL_ATTR_DATE_SEP: Final[int]
 SQL_ATTR_DB2EXPLAIN: Final[int]
+SQL_ATTR_DB2ZLOAD_BEGIN: Final[int]
+SQL_ATTR_DB2ZLOAD_END: Final[int]
+SQL_ATTR_DB2ZLOAD_LOADSTMT: Final[int]
+SQL_ATTR_DB2ZLOAD_UTILITYID: Final[int]
 SQL_ATTR_DB2_APPLICATION_HANDLE: Final[int]
 SQL_ATTR_DB2_APPLICATION_ID: Final[int]
 SQL_ATTR_DB2_SQLERRP: Final[int]
@@ -147,6 +152,9 @@ SQL_ATTR_MAPCHAR: Final[int]
 SQL_ATTR_MAXBLKEXT: Final[int]
 SQL_ATTR_MAX_LOB_BLOCK_SIZE: Final[int]
 SQL_ATTR_NETWORK_STATISTICS: Final[int]
+SQL_ATTR_OTEL_BAGGAGE: Final[int]
+SQL_ATTR_OTEL_TRACEPARENT: Final[int]
+SQL_ATTR_OTEL_TRACESTATE: Final[int]
 SQL_ATTR_OVERRIDE_CHARACTER_CODEPAGE: Final[int]
 SQL_ATTR_OVERRIDE_CODEPAGE: Final[int]
 SQL_ATTR_OVERRIDE_PRIMARY_AFFINITY: Final[int]
@@ -179,6 +187,8 @@ SQL_ATTR_TIME_SEP: Final[int]
 SQL_ATTR_TRUSTED_CONTEXT_ACCESSTOKEN: Final[int]
 SQL_ATTR_USER_REGISTRY_NAME: Final[int]
 SQL_ATTR_WCHARTYPE: Final[int]
+SQL_DIAG_DB2ZLOAD_LOAD_MSGS: Final[int]
+SQL_DIAG_DB2ZLOAD_RETCODE: Final[int]
 
 @final
 class IBM_DBClientInfo:
@@ -369,3 +379,7 @@ def tables(
     table_type: str | None = ...,
     /,
 ) -> IBM_DBStatement | bool: ...
+def zload_begin(stmt: IBM_DBStatement, load_stmt: str, utility_id: str | None = None, /) -> bool: ...
+def zload_end(stmt: IBM_DBStatement, /) -> bool: ...
+def zload_get_diag(stmt: IBM_DBStatement, /) -> dict[str, int | str | None]: ...
+def zload_put_data(stmt: IBM_DBStatement, data: ReadableBuffer, /) -> bool: ...

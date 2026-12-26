@@ -1,7 +1,7 @@
 from _typeshed import Incomplete, Unused
 from abc import ABC
 from collections.abc import Iterable, Iterator, Mapping, Set as AbstractSet
-from typing import Generic, Literal, TypeVar, overload
+from typing import Any, Generic, Literal, TypeVar, overload
 from typing_extensions import Self
 
 from networkx.classes.graph import Graph, _Edge, _EdgeData, _NBunch, _Node, _NodeData
@@ -43,32 +43,57 @@ class NodeView(Mapping[_Node, _NodeData], AbstractSet[_Node], Generic[_Node, _No
     def __contains__(self, n: object) -> bool: ...
 
     @overload
-    def __call__(self, data: Literal[False] = False, default=None) -> Self: ...
+    def __call__(self, data: Literal[False] = False) -> Self: ...
     @overload
-    def __call__(self, data: Literal[True] | str, default=None) -> NodeDataView[_Node, _NodeData, _EdgeData]: ...
+    def __call__(self, data: Literal[True]) -> NodeDataView[_Node, _NodeData]: ...
+    @overload
+    def __call__(self, data: str, default: _U | None = None) -> NodeDataView[_Node, _U]: ...
 
     @overload
-    def data(self, data: Literal[False], default=None) -> Self: ...
+    def data(self, data: Literal[False]) -> Self: ...
     @overload
-    def data(self, data: Literal[True] | str = True, default=None) -> NodeDataView[_Node, _NodeData, _EdgeData]: ...
+    def data(self, data: Literal[True] = True) -> NodeDataView[_Node, _NodeData]: ...
+    @overload
+    def data(self, data: str, default: _U | None = None) -> NodeDataView[_Node, _U]: ...
 
-class NodeDataView(AbstractSet[_Node], Generic[_Node, _NodeData, _EdgeData]):
+class NodeDataView(AbstractSet[_Node], Generic[_Node, _D]):
     __slots__ = ("_nodes", "_data", "_default")
-    def __init__(self, nodedict: _NodeData, data: bool | str = False, default=None) -> None: ...
+    def __init__(self, nodedict: Mapping[_Node, Mapping[str, Any]], data: bool | str = False, default: Any = None) -> None: ...
     def __len__(self) -> int: ...
-    def __iter__(self) -> Iterator[tuple[_Node, _NodeData]]: ...  # type: ignore[override]
+    def __iter__(self) -> Iterator[tuple[_Node, _D]]: ...  # type: ignore[override]
     def __contains__(self, n: object) -> bool: ...
-    def __getitem__(self, n: _Node) -> _NodeData | Incomplete: ...
+    def __getitem__(self, n: _Node) -> _D: ...
+
+_StrViewT = TypeVar("_StrViewT", bound=DiDegreeView[str, Any, Any])
 
 class DiDegreeView(Generic[_Node, _NodeData, _EdgeData]):
     def __init__(
         self, G: Graph[_Node, _NodeData, _EdgeData], nbunch: _NBunch[_Node] = None, weight: bool | str | None = None
     ) -> None: ...
 
-    @overload  # Use this overload first in case _Node=str, since `str` matches `Iterable[str]`
-    def __call__(self, nbunch: _Node, weight: bool | str | None = None) -> int: ...  # type: ignore[overload-overlap]
+    # At runtime, `__call__` is roughly equivalent to:
+    # match nbunch:
+    #     case None: => view
+    #     case node if node in self._nodes: => degree
+    #     case other: => view
+    #
+    # If the node type is itself iterable, such as str, an unrestricted,
+    # unweighted degree_view("foo") returns:
+    # - An int if "foo" is a node.
+    # - A view over whichever of "f" and "o" are nodes, if "foo" is absent.
+    # - An empty view if none of "foo", "f", or "o" is a node.
+
     @overload
-    def __call__(self, nbunch: Iterable[_Node] | None = None, weight: bool | str | None = None) -> Self: ...
+    def __call__(self, nbunch: None = None, weight: bool | str | None = None) -> Self: ...  # type: ignore[overload-overlap]
+    # this overload ensures type checkers return the union rather than Any for the string case.
+    # possibly in the future, replace with intersection type ``nbunch: _Node & Iterable[_Node]``
+    @overload
+    def __call__(self: _StrViewT, nbunch: str, weight: bool | str | None = None) -> int | _StrViewT: ...
+    # Mypy needs matching self types to select the string overload when the view contains Any.
+    @overload
+    def __call__(self: Self, nbunch: _Node, weight: bool | str | None = None) -> int: ...  # type: ignore[redundant-self]
+    @overload
+    def __call__(self, nbunch: Iterable[_Node], weight: bool | str | None = None) -> Self: ...
 
     def __getitem__(self, n: _Node) -> int: ...
     def __iter__(self) -> Iterator[tuple[_Node, int]]: ...
