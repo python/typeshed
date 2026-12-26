@@ -1,5 +1,5 @@
 from _collections_abc import Generator, dict_keys
-from _typeshed import Incomplete, ReadableBuffer
+from _typeshed import Incomplete, MaybeNone, ReadableBuffer
 from collections.abc import Collection
 from types import TracebackType
 from typing import Any, Literal, TypeAlias
@@ -38,7 +38,7 @@ class Connection:
     version: Incomplete
     auto_referrals: Incomplete
     request: _Request
-    response: _Response | None
+    response: _Response | MaybeNone
     result: _Result
     bound: bool
     listening: bool
@@ -79,7 +79,7 @@ class Connection:
     post_send_search: Incomplete
     def __init__(
         self,
-        server: Server | str | _ServerSequence | ServerPool,
+        server: Server | str | _ServerSequence | ServerPool | None,
         user: str | None = None,
         password: str | None = None,
         auto_bind: Literal["DEFAULT", "NONE", "NO_TLS", "TLS_BEFORE_BIND", "TLS_AFTER_BIND"] | bool = "DEFAULT",
