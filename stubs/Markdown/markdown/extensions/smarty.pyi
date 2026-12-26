@@ -5,6 +5,7 @@ from markdown import inlinepatterns, util
 from markdown.core import Markdown
 from markdown.extensions import Extension
 from markdown.inlinepatterns import HtmlInlineProcessor
+from markdown.treeprocessors import InlineProcessor
 
 punctClass: str
 endOfWordClass: str
@@ -42,3 +43,7 @@ class SmartyExtension(Extension):
     inlinePatterns: util.Registry[inlinepatterns.Pattern]
 
 def makeExtension(**kwargs) -> SmartyExtension: ...
+
+class SmartyInlineProcessor(InlineProcessor):
+    def __init__(self, md: Markdown, closing_quotes: dict[str, str]) -> None: ...
+    def run(self, tree: Element, ancestors: list[str] | None = None) -> Element: ...

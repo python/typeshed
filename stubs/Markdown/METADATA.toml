@@ -1,2 +1,2 @@
-version = "~=3.11.4"
+version = "~=3.11.5"
 upstream-repository = "https://github.com/Python-Markdown/markdown"
