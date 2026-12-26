@@ -8,7 +8,6 @@ select = Y
 extend-ignore = Y011,Y014,Y015,Y041,Y090,Y091
 per-file-ignores =
   # Generated protobuf files:
-  # Y015: mypy-protobuf aliases TypeAlias and Literal with private names.
   # Y021: Include docstrings
   # Y023: Alias typing as typing_extensions
   # Y026: Have implicit type aliases
