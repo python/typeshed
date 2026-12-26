@@ -1,9 +1,10 @@
 from _typeshed import Incomplete, SupportsWrite
 from collections.abc import Iterable
-from typing import TypeVar
+from typing import Any, TypeVar, overload
 
 from pygments.formatter import Formatter
 from pygments.lexer import Lexer
+from pygments.style import Style
 from pygments.token import _TokenType
 
 _T = TypeVar("_T", str, bytes)
@@ -25,6 +26,41 @@ class LatexFormatter(Formatter[_T]):
     left: Incomplete
     right: Incomplete
     envname: Incomplete
+
+    @overload
+    def __init__(
+        self: LatexFormatter[str],
+        *,
+        style: type[Style] | str = "default",
+        full: bool = False,
+        title: str = "",
+        encoding: None = None,
+        outencoding: None = None,
+        **options: Any,  # formatter-specific options
+    ) -> None: ...
+    @overload
+    def __init__(
+        self: LatexFormatter[bytes],
+        *,
+        style: type[Style] | str = "default",
+        full: bool = False,
+        title: str = "",
+        encoding: str,
+        outencoding: None = None,
+        **options: Any,  # formatter-specific options
+    ) -> None: ...
+    @overload
+    def __init__(
+        self: LatexFormatter[bytes],
+        *,
+        style: type[Style] | str = "default",
+        full: bool = False,
+        title: str = "",
+        encoding: None = None,
+        outencoding: str,
+        **options: Any,  # formatter-specific options
+    ) -> None: ...
+
     def get_style_defs(self, arg: str = ""): ...
     def format_unencoded(self, tokensource: Iterable[tuple[_TokenType, str]], outfile: SupportsWrite[str]) -> None: ...
 
