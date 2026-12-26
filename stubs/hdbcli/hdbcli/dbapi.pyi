@@ -139,7 +139,7 @@ def Binary(data: ReadableBuffer) -> memoryview: ...
 
 Decimal = decimal.Decimal
 
-NUMBER: type[int | float | complex]
+NUMBER: type[complex | float | int]
 DATETIME: type[date | time | datetime]
 STRING = str
 BINARY = memoryview
