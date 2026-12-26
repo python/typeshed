@@ -1,10 +1,9 @@
-from collections.abc import Hashable
-from typing import TypeVar
+from typing import Any, TypeVar
 
 from networkx.classes.graph import Graph, _Node
 from networkx.utils.backends import _dispatchable
 
-_G = TypeVar("_G", bound=Graph[Hashable])
+_G = TypeVar("_G", bound=Graph[Any, Any, Any])
 
 __all__ = ["complement", "reverse"]
 

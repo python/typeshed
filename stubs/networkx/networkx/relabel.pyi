@@ -1,5 +1,5 @@
 from collections.abc import Callable, Hashable, Mapping
-from typing import Literal, TypeVar, overload
+from typing import Any, Literal, TypeVar, overload
 
 from networkx.classes.digraph import DiGraph
 from networkx.classes.graph import Graph
@@ -25,7 +25,7 @@ def relabel_nodes(G: Graph[_X], mapping: Mapping[_X, _Y] | Callable[[_X], _Y], c
 
 @_dispatchable
 def convert_node_labels_to_integers(
-    G: Graph[Hashable],
+    G: Graph[Any, Any, Any],
     first_label: int = 0,
     ordering: Literal["default", "sorted", "increasing degree", "decreasing degree"] = "default",
     label_attribute: str | None = None,
