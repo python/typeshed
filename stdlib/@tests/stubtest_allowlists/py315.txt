@@ -148,6 +148,11 @@ sys.last_exc  # Not always defined.
 types.SimpleNamespace.__delattr__
 types.SimpleNamespace.__setattr__
 
+# `FrameLocalsProxy` cannot be resized, so these two raise `AttributeError` at runtime.
+# They are declared as `NoReturn` so that calling them is flagged by type checkers.
+types.FrameLocalsProxyType.clear
+types.FrameLocalsProxyType.popitem
+
 # These only exist to give a better error message if you try to subclass an instance.
 typing.ParamSpec.__mro_entries__
 typing.ParamSpecArgs.__mro_entries__
