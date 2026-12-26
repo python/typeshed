@@ -1,9 +1,9 @@
 {
     "$schema": "https://raw.githubusercontent.com/microsoft/pyright/main/packages/vscode-pyright/schemas/pyrightconfig.schema.json",
+    "extends": "./pyrightconfig.base.json",
     "typeshedPath": ".",
     "include": [
-        "stdlib",
-        "stubs",
+        "stdlib"
     ],
     "exclude": [
         // Stubs that don't work in all Python versions
