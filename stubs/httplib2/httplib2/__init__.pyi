@@ -2,9 +2,10 @@ import builtins
 import email.message
 import http.client
 import re
+from _hashlib import HASH
 from _ssl import _PasswordType
-from _typeshed import ConvertibleToFloat, ConvertibleToInt, Incomplete, MaybeNone, StrOrBytesPath
-from collections.abc import Generator
+from _typeshed import ConvertibleToFloat, ConvertibleToInt, Incomplete, MaybeNone, StrOrBytesPath, StrPath
+from collections.abc import Callable, Generator
 from ssl import _SSLMethod
 from typing import Any, ClassVar, Final, Literal, TypeVar, overload
 from typing_extensions import Self
@@ -58,10 +59,10 @@ NORMALIZE_SPACE: Final[re.Pattern[str]]
 USE_WWW_AUTH_STRICT_PARSING: Final[int]
 
 class Authentication:
-    path: Incomplete
-    host: Incomplete
-    credentials: Incomplete
-    http: Incomplete
+    path: str
+    host: str
+    credentials: tuple[str, str]
+    http: Http
     def __init__(self, credentials, host, request_uri: str, headers, response, content, http) -> None: ...
     def depth(self, request_uri: str) -> int: ...
     def inscope(self, host: str, request_uri: str) -> bool: ...
@@ -80,17 +81,17 @@ class BasicAuthentication(Authentication):
     def request(self, method, request_uri, headers, content) -> None: ...
 
 class DigestAuthentication(Authentication):
-    challenge: Incomplete
-    A1: Incomplete
+    challenge: dict[str, str | int]
+    A1: str
     def __init__(self, credentials, host, request_uri, headers, response, content, http) -> None: ...
     def request(self, method, request_uri, headers, content, cnonce=None): ...
     def response(self, response, content) -> bool: ...
 
 class HmacDigestAuthentication(Authentication):
-    challenge: Incomplete
-    hashmod: Incomplete
-    pwhashmod: Incomplete
-    key: Incomplete
+    challenge: dict[str, str]
+    hashmod: Callable[..., HASH]
+    pwhashmod: Callable[..., HASH]
+    key: str
     __author__: ClassVar[str]
     def __init__(self, credentials, host, request_uri, headers, response, content, http) -> None: ...
     def request(self, method, request_uri, headers, content) -> None: ...
@@ -106,21 +107,22 @@ class GoogleLoginAuthentication(Authentication):
     def request(self, method, request_uri, headers, content) -> None: ...
 
 class FileCache:
-    cache: Incomplete
-    safe: Incomplete
+    cache: StrPath
+    safe: Callable[[str], str]
     def __init__(self, cache, safe=...) -> None: ...
     def get(self, key): ...
     def set(self, key, value) -> None: ...
     def delete(self, key) -> None: ...
 
 class Credentials:
-    credentials: Incomplete
+    credentials: list[tuple[str, str, str]]
     def __init__(self) -> None: ...
     def add(self, name, password, domain: str = "") -> None: ...
     def clear(self) -> None: ...
     def iter(self, domain) -> Generator[tuple[str, str]]: ...
 
 class KeyCerts(Credentials):
+    credentials: list[tuple[str, StrOrBytesPath, StrOrBytesPath, _PasswordType | None]]  # type: ignore[assignment]
     def add(self, key, cert, domain, password) -> None: ...  # type: ignore[override]
     def iter(self, domain) -> Generator[tuple[str, str, str]]: ...  # type: ignore[override]
 
