@@ -2,7 +2,7 @@ import random
 from _typeshed import Incomplete
 from collections.abc import Iterable, Iterator
 from types import ModuleType
-from typing import TypeAlias
+from typing import TypeAlias, TypeVar
 
 import numpy
 from networkx.classes.graph import Graph, _Node
@@ -24,6 +24,8 @@ __all__ = [
     "_clear_cache",
 ]
 
+_T = TypeVar("_T")
+
 _RandomNumberGenerator: TypeAlias = (
     ModuleType | random.Random | numpy.random.RandomState | numpy.random.Generator | PythonRandomInterface
 )
@@ -32,7 +34,7 @@ _RandomState: TypeAlias = int | _RandomNumberGenerator | None
 def flatten(obj, result=None): ...
 def make_list_of_ints(sequence): ...
 def dict_to_numpy_array(d, mapping=None): ...
-def arbitrary_element(iterable: Iterable[Incomplete]) -> Iterable[Incomplete]: ...
+def arbitrary_element(iterable: Iterable[_T]) -> _T: ...
 def pairwise(iterable: Iterable[Incomplete], cyclic: bool = False) -> Iterator[Incomplete]: ...
 def groups(many_to_one): ...
 def create_random_state(random_state=None): ...
