@@ -179,7 +179,7 @@ def draw_networkx_nodes(  # keep in sync with _DrawNetworkxKwds above
     nodelist: Collection[_Node] | None = None,
     node_size: float | int | Collection[FloatInt] = 300,
     node_color: ColorType | Collection[ColorType] | Collection[FloatInt] = "#1f78b4",
-    node_shape: str = "o",
+    node_shape: str | list[str] = "o",
     alpha: FloatInt | Collection[FloatInt] | None = None,
     cmap: str | Colormap | None = None,
     vmin: FloatInt | None = None,
