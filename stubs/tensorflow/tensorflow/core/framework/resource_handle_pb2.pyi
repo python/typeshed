@@ -46,9 +46,9 @@ class ResourceHandleProto(_message.Message):
         def __init__(
             self, *, dtype: _types_pb2.DataType.ValueType | None = ..., shape: _tensor_shape_pb2.TensorShapeProto | None = ...
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "shape", b"shape"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "shape", b"shape"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -86,7 +86,7 @@ class ResourceHandleProto(_message.Message):
         maybe_type_name: _builtins.str | None = ...,
         dtypes_and_shapes: _abc.Iterable[Global___ResourceHandleProto.DtypeAndShape] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "container",
@@ -101,8 +101,8 @@ class ResourceHandleProto(_message.Message):
         b"maybe_type_name",
         "name",
         b"name",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ResourceHandleProto: _TypeAlias = ResourceHandleProto  # noqa: Y015
+Global___ResourceHandleProto: _TypeAlias = ResourceHandleProto

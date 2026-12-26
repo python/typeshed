@@ -55,7 +55,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _Syntax:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _SyntaxEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Syntax.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -75,7 +75,7 @@ SYNTAX_PROTO3: Syntax.ValueType  # 1
 """Syntax `proto3`."""
 SYNTAX_EDITIONS: Syntax.ValueType  # 2
 """Syntax `editions`."""
-Global___Syntax: _TypeAlias = Syntax  # noqa: Y015
+Global___Syntax: _TypeAlias = Syntax
 
 @_typing.final
 class Type(_message.Message):
@@ -129,7 +129,7 @@ class Type(_message.Message):
         syntax: Global___Syntax.ValueType | None = ...,
         edition: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["source_context", b"source_context"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["source_context", b"source_context"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "edition",
@@ -146,11 +146,11 @@ class Type(_message.Message):
         b"source_context",
         "syntax",
         b"syntax",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Type: _TypeAlias = Type  # noqa: Y015
+Global___Type: _TypeAlias = Type
 
 @_typing.final
 class Field(_message.Message):
@@ -166,7 +166,7 @@ class Field(_message.Message):
 
     class _Kind:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _KindEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[Field._Kind.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -253,7 +253,7 @@ class Field(_message.Message):
 
     class _Cardinality:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _CardinalityEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[Field._Cardinality.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -328,7 +328,7 @@ class Field(_message.Message):
         json_name: _builtins.str | None = ...,
         default_value: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "cardinality",
@@ -351,11 +351,11 @@ class Field(_message.Message):
         b"packed",
         "type_url",
         b"type_url",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Field: _TypeAlias = Field  # noqa: Y015
+Global___Field: _TypeAlias = Field
 
 @_typing.final
 class Enum(_message.Message):
@@ -403,7 +403,7 @@ class Enum(_message.Message):
         syntax: Global___Syntax.ValueType | None = ...,
         edition: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["source_context", b"source_context"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["source_context", b"source_context"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "edition",
@@ -418,11 +418,11 @@ class Enum(_message.Message):
         b"source_context",
         "syntax",
         b"syntax",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Enum: _TypeAlias = Enum  # noqa: Y015
+Global___Enum: _TypeAlias = Enum
 
 @_typing.final
 class EnumValue(_message.Message):
@@ -454,13 +454,13 @@ class EnumValue(_message.Message):
         number: _builtins.int | None = ...,
         options: _abc.Iterable[Global___Option] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "number", b"number", "options", b"options"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "number", b"number", "options", b"options"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___EnumValue: _TypeAlias = EnumValue  # noqa: Y015
+Global___EnumValue: _TypeAlias = EnumValue
 
 @_typing.final
 class Option(_message.Message):
@@ -491,10 +491,10 @@ class Option(_message.Message):
         """
 
     def __init__(self, *, name: _builtins.str | None = ..., value: _any_pb2.Any | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Option: _TypeAlias = Option  # noqa: Y015
+Global___Option: _TypeAlias = Option

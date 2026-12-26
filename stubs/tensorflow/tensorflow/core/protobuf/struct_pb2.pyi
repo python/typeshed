@@ -183,7 +183,7 @@ class StructuredValue(_message.Message):
         b"tuple_value",
         "type_spec_value",
         b"type_spec_value",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bool_value",
@@ -220,7 +220,7 @@ class StructuredValue(_message.Message):
         b"tuple_value",
         "type_spec_value",
         b"type_spec_value",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal[
         "none_value",
@@ -239,11 +239,11 @@ class StructuredValue(_message.Message):
         "named_tuple_value",
         "tensor_value",
         "numpy_value",
-    ]  # noqa: Y015
-    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]  # noqa: Y015
+    ]
+    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_kind) -> _WhichOneofReturnType_kind | None: ...
 
-Global___StructuredValue: _TypeAlias = StructuredValue  # noqa: Y015
+Global___StructuredValue: _TypeAlias = StructuredValue
 
 @_typing.final
 class NoneValue(_message.Message):
@@ -252,13 +252,13 @@ class NoneValue(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     def __init__(self) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _Never
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___NoneValue: _TypeAlias = NoneValue  # noqa: Y015
+Global___NoneValue: _TypeAlias = NoneValue
 
 @_typing.final
 class ListValue(_message.Message):
@@ -270,13 +270,13 @@ class ListValue(_message.Message):
     @_builtins.property
     def values(self) -> _containers.RepeatedCompositeFieldContainer[Global___StructuredValue]: ...
     def __init__(self, *, values: _abc.Iterable[Global___StructuredValue] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["values", b"values"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["values", b"values"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ListValue: _TypeAlias = ListValue  # noqa: Y015
+Global___ListValue: _TypeAlias = ListValue
 
 @_typing.final
 class TupleValue(_message.Message):
@@ -288,13 +288,13 @@ class TupleValue(_message.Message):
     @_builtins.property
     def values(self) -> _containers.RepeatedCompositeFieldContainer[Global___StructuredValue]: ...
     def __init__(self, *, values: _abc.Iterable[Global___StructuredValue] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["values", b"values"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["values", b"values"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TupleValue: _TypeAlias = TupleValue  # noqa: Y015
+Global___TupleValue: _TypeAlias = TupleValue
 
 @_typing.final
 class DictValue(_message.Message):
@@ -314,9 +314,9 @@ class DictValue(_message.Message):
         @_builtins.property
         def value(self) -> Global___StructuredValue: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___StructuredValue | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -324,13 +324,13 @@ class DictValue(_message.Message):
     @_builtins.property
     def fields(self) -> _containers.MessageMap[_builtins.str, Global___StructuredValue]: ...
     def __init__(self, *, fields: _abc.Mapping[_builtins.str, Global___StructuredValue] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["fields", b"fields"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["fields", b"fields"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DictValue: _TypeAlias = DictValue  # noqa: Y015
+Global___DictValue: _TypeAlias = DictValue
 
 @_typing.final
 class PairValue(_message.Message):
@@ -344,13 +344,13 @@ class PairValue(_message.Message):
     @_builtins.property
     def value(self) -> Global___StructuredValue: ...
     def __init__(self, *, key: _builtins.str | None = ..., value: Global___StructuredValue | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___PairValue: _TypeAlias = PairValue  # noqa: Y015
+Global___PairValue: _TypeAlias = PairValue
 
 @_typing.final
 class NamedTupleValue(_message.Message):
@@ -364,13 +364,13 @@ class NamedTupleValue(_message.Message):
     @_builtins.property
     def values(self) -> _containers.RepeatedCompositeFieldContainer[Global___PairValue]: ...
     def __init__(self, *, name: _builtins.str | None = ..., values: _abc.Iterable[Global___PairValue] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "values", b"values"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "values", b"values"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___NamedTupleValue: _TypeAlias = NamedTupleValue  # noqa: Y015
+Global___NamedTupleValue: _TypeAlias = NamedTupleValue
 
 @_typing.final
 class TensorSpecProto(_message.Message):
@@ -392,13 +392,13 @@ class TensorSpecProto(_message.Message):
         shape: _tensor_shape_pb2.TensorShapeProto | None = ...,
         dtype: _types_pb2.DataType.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "name", b"name", "shape", b"shape"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "name", b"name", "shape", b"shape"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TensorSpecProto: _TypeAlias = TensorSpecProto  # noqa: Y015
+Global___TensorSpecProto: _TypeAlias = TensorSpecProto
 
 @_typing.final
 class BoundedTensorSpecProto(_message.Message):
@@ -428,15 +428,15 @@ class BoundedTensorSpecProto(_message.Message):
         minimum: _tensor_pb2.TensorProto | None = ...,
         maximum: _tensor_pb2.TensorProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["maximum", b"maximum", "minimum", b"minimum", "shape", b"shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["maximum", b"maximum", "minimum", b"minimum", "shape", b"shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "dtype", b"dtype", "maximum", b"maximum", "minimum", b"minimum", "name", b"name", "shape", b"shape"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BoundedTensorSpecProto: _TypeAlias = BoundedTensorSpecProto  # noqa: Y015
+Global___BoundedTensorSpecProto: _TypeAlias = BoundedTensorSpecProto
 
 @_typing.final
 class TypeSpecProto(_message.Message):
@@ -446,7 +446,7 @@ class TypeSpecProto(_message.Message):
 
     class _TypeSpecClass:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _TypeSpecClassEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[TypeSpecProto._TypeSpecClass.ValueType], _builtins.type
@@ -534,7 +534,7 @@ class TypeSpecProto(_message.Message):
         type_spec_class_name: _builtins.str | None = ...,
         num_flat_components: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["type_state", b"type_state"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["type_state", b"type_state"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "num_flat_components",
@@ -545,8 +545,8 @@ class TypeSpecProto(_message.Message):
         b"type_spec_class_name",
         "type_state",
         b"type_state",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TypeSpecProto: _TypeAlias = TypeSpecProto  # noqa: Y015
+Global___TypeSpecProto: _TypeAlias = TypeSpecProto

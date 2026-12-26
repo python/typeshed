@@ -39,10 +39,10 @@ class NamedTensorProto(_message.Message):
         """
 
     def __init__(self, *, name: _builtins.str | None = ..., tensor: _tensor_pb2.TensorProto | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor", b"tensor"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor", b"tensor"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "tensor", b"tensor"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "tensor", b"tensor"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___NamedTensorProto: _TypeAlias = NamedTensorProto  # noqa: Y015
+Global___NamedTensorProto: _TypeAlias = NamedTensorProto

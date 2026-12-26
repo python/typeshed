@@ -41,9 +41,9 @@ class KernelDef(_message.Message):
         def __init__(
             self, *, name: _builtins.str | None = ..., allowed_values: _attr_value_pb2.AttrValue | None = ...
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["allowed_values", b"allowed_values"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["allowed_values", b"allowed_values"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["allowed_values", b"allowed_values", "name", b"name"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["allowed_values", b"allowed_values", "name", b"name"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -85,7 +85,7 @@ class KernelDef(_message.Message):
         label: _builtins.str | None = ...,
         priority: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "constraint",
@@ -100,11 +100,11 @@ class KernelDef(_message.Message):
         b"op",
         "priority",
         b"priority",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___KernelDef: _TypeAlias = KernelDef  # noqa: Y015
+Global___KernelDef: _TypeAlias = KernelDef
 
 @_typing.final
 class KernelList(_message.Message):
@@ -116,10 +116,10 @@ class KernelList(_message.Message):
     @_builtins.property
     def kernel(self) -> _containers.RepeatedCompositeFieldContainer[Global___KernelDef]: ...
     def __init__(self, *, kernel: _abc.Iterable[Global___KernelDef] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["kernel", b"kernel"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["kernel", b"kernel"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___KernelList: _TypeAlias = KernelList  # noqa: Y015
+Global___KernelList: _TypeAlias = KernelList

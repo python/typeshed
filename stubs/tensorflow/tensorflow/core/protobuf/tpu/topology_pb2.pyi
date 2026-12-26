@@ -27,7 +27,7 @@ class TPUHardwareFeature(_message.Message):
 
     class _EmbeddingFeature:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _EmbeddingFeatureEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[TPUHardwareFeature._EmbeddingFeature.ValueType], _builtins.type
@@ -73,15 +73,15 @@ class TPUHardwareFeature(_message.Message):
         embedding_feature: Global___TPUHardwareFeature.EmbeddingFeature.ValueType | None = ...,
         num_embedding_devices_per_chip: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "embedding_feature", b"embedding_feature", "num_embedding_devices_per_chip", b"num_embedding_devices_per_chip"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TPUHardwareFeature: _TypeAlias = TPUHardwareFeature  # noqa: Y015
+Global___TPUHardwareFeature: _TypeAlias = TPUHardwareFeature
 
 @_typing.final
 class TopologyProto(_message.Message):
@@ -129,7 +129,7 @@ class TopologyProto(_message.Message):
         device_coordinates: _abc.Iterable[_builtins.int] | None = ...,
         tpu_hardware_feature: Global___TPUHardwareFeature | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["tpu_hardware_feature", b"tpu_hardware_feature"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["tpu_hardware_feature", b"tpu_hardware_feature"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "device_coordinates",
@@ -142,8 +142,8 @@ class TopologyProto(_message.Message):
         b"num_tpu_devices_per_task",
         "tpu_hardware_feature",
         b"tpu_hardware_feature",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TopologyProto: _TypeAlias = TopologyProto  # noqa: Y015
+Global___TopologyProto: _TypeAlias = TopologyProto

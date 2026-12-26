@@ -44,7 +44,7 @@ class MemAllocatorStats(_message.Message):
         largest_alloc_size: _builtins.int | None = ...,
         fragmentation_metric: _builtins.float | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bytes_in_use",
@@ -57,11 +57,11 @@ class MemAllocatorStats(_message.Message):
         b"num_allocs",
         "peak_bytes_in_use",
         b"peak_bytes_in_use",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemAllocatorStats: _TypeAlias = MemAllocatorStats  # noqa: Y015
+Global___MemAllocatorStats: _TypeAlias = MemAllocatorStats
 
 @_typing.final
 class MemChunk(_message.Message):
@@ -98,7 +98,7 @@ class MemChunk(_message.Message):
         in_use: _builtins.bool | None = ...,
         step_id: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "action_count",
@@ -119,11 +119,11 @@ class MemChunk(_message.Message):
         b"size",
         "step_id",
         b"step_id",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemChunk: _TypeAlias = MemChunk  # noqa: Y015
+Global___MemChunk: _TypeAlias = MemChunk
 
 @_typing.final
 class BinSummary(_message.Message):
@@ -148,7 +148,7 @@ class BinSummary(_message.Message):
         total_chunks_in_use: _builtins.int | None = ...,
         total_chunks_in_bin: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bin",
@@ -161,11 +161,11 @@ class BinSummary(_message.Message):
         b"total_chunks_in_bin",
         "total_chunks_in_use",
         b"total_chunks_in_use",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BinSummary: _TypeAlias = BinSummary  # noqa: Y015
+Global___BinSummary: _TypeAlias = BinSummary
 
 @_typing.final
 class SnapShot(_message.Message):
@@ -176,13 +176,13 @@ class SnapShot(_message.Message):
     action_count: _builtins.int
     size: _builtins.int
     def __init__(self, *, action_count: _builtins.int | None = ..., size: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["action_count", b"action_count", "size", b"size"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["action_count", b"action_count", "size", b"size"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SnapShot: _TypeAlias = SnapShot  # noqa: Y015
+Global___SnapShot: _TypeAlias = SnapShot
 
 @_typing.final
 class MemoryDump(_message.Message):
@@ -211,7 +211,7 @@ class MemoryDump(_message.Message):
         snap_shot: _abc.Iterable[Global___SnapShot] | None = ...,
         stats: Global___MemAllocatorStats | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["stats", b"stats"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["stats", b"stats"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allocator_name",
@@ -224,8 +224,8 @@ class MemoryDump(_message.Message):
         b"snap_shot",
         "stats",
         b"stats",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemoryDump: _TypeAlias = MemoryDump  # noqa: Y015
+Global___MemoryDump: _TypeAlias = MemoryDump

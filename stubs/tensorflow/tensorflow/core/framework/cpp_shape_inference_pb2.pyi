@@ -47,9 +47,9 @@ class CppShapeInferenceResult(_message.Message):
             dtype: _types_pb2.DataType.ValueType | None = ...,
             type: _full_type_pb2.FullTypeDef | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape", "type", b"type"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape", "type", b"type"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "shape", b"shape", "type", b"type"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "shape", b"shape", "type", b"type"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -72,9 +72,9 @@ class CppShapeInferenceResult(_message.Message):
             is_set: _builtins.bool | None = ...,
             shape_and_type: _abc.Iterable[Global___CppShapeInferenceResult.HandleShapeAndType] | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["is_set", b"is_set", "shape_and_type", b"shape_and_type"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["is_set", b"is_set", "shape_and_type", b"shape_and_type"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -90,13 +90,13 @@ class CppShapeInferenceResult(_message.Message):
         shape: _tensor_shape_pb2.TensorShapeProto | None = ...,
         handle_data: Global___CppShapeInferenceResult.HandleData | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["handle_data", b"handle_data", "shape", b"shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["handle_data", b"handle_data", "shape", b"shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["handle_data", b"handle_data", "shape", b"shape"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["handle_data", b"handle_data", "shape", b"shape"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CppShapeInferenceResult: _TypeAlias = CppShapeInferenceResult  # noqa: Y015
+Global___CppShapeInferenceResult: _TypeAlias = CppShapeInferenceResult
 
 @_typing.final
 class CppShapeInferenceInputsNeeded(_message.Message):
@@ -114,12 +114,12 @@ class CppShapeInferenceInputsNeeded(_message.Message):
         input_tensors_needed: _abc.Iterable[_builtins.int] | None = ...,
         input_tensors_as_shapes_needed: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "input_tensors_as_shapes_needed", b"input_tensors_as_shapes_needed", "input_tensors_needed", b"input_tensors_needed"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CppShapeInferenceInputsNeeded: _TypeAlias = CppShapeInferenceInputsNeeded  # noqa: Y015
+Global___CppShapeInferenceInputsNeeded: _TypeAlias = CppShapeInferenceInputsNeeded

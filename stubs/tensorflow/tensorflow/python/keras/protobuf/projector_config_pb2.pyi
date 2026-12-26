@@ -36,15 +36,13 @@ class SpriteMetadata(_message.Message):
     def __init__(
         self, *, image_path: _builtins.str | None = ..., single_image_dim: _abc.Iterable[_builtins.int] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "image_path", b"image_path", "single_image_dim", b"single_image_dim"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["image_path", b"image_path", "single_image_dim", b"single_image_dim"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SpriteMetadata: _TypeAlias = SpriteMetadata  # noqa: Y015
+Global___SpriteMetadata: _TypeAlias = SpriteMetadata
 
 @_typing.final
 class EmbeddingInfo(_message.Message):
@@ -81,7 +79,7 @@ class EmbeddingInfo(_message.Message):
         sprite: Global___SpriteMetadata | None = ...,
         tensor_path: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["sprite", b"sprite"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["sprite", b"sprite"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bookmarks_path",
@@ -96,11 +94,11 @@ class EmbeddingInfo(_message.Message):
         b"tensor_path",
         "tensor_shape",
         b"tensor_shape",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___EmbeddingInfo: _TypeAlias = EmbeddingInfo  # noqa: Y015
+Global___EmbeddingInfo: _TypeAlias = EmbeddingInfo
 
 @_typing.final
 class ProjectorConfig(_message.Message):
@@ -124,7 +122,7 @@ class ProjectorConfig(_message.Message):
         embeddings: _abc.Iterable[Global___EmbeddingInfo] | None = ...,
         model_checkpoint_dir: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "embeddings",
@@ -133,8 +131,8 @@ class ProjectorConfig(_message.Message):
         b"model_checkpoint_dir",
         "model_checkpoint_path",
         b"model_checkpoint_path",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ProjectorConfig: _TypeAlias = ProjectorConfig  # noqa: Y015
+Global___ProjectorConfig: _TypeAlias = ProjectorConfig

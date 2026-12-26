@@ -32,13 +32,13 @@ class ResourceDtypeAndShape(_message.Message):
     def __init__(
         self, *, dtype: _types_pb2.DataType.ValueType | None = ..., shape: _tensor_shape_pb2.TensorShapeProto | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "shape", b"shape"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "shape", b"shape"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ResourceDtypeAndShape: _TypeAlias = ResourceDtypeAndShape  # noqa: Y015
+Global___ResourceDtypeAndShape: _TypeAlias = ResourceDtypeAndShape
 
 @_typing.final
 class RemoteTensorHandle(_message.Message):
@@ -78,7 +78,7 @@ class RemoteTensorHandle(_message.Message):
         dtype: _types_pb2.DataType.ValueType | None = ...,
         resource_dtypes_and_shapes: _abc.Iterable[Global___ResourceDtypeAndShape] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "device",
@@ -93,8 +93,8 @@ class RemoteTensorHandle(_message.Message):
         b"output_num",
         "resource_dtypes_and_shapes",
         b"resource_dtypes_and_shapes",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RemoteTensorHandle: _TypeAlias = RemoteTensorHandle  # noqa: Y015
+Global___RemoteTensorHandle: _TypeAlias = RemoteTensorHandle

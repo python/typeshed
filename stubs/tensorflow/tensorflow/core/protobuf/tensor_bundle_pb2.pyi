@@ -42,7 +42,7 @@ class BundleHeaderProto(_message.Message):
 
     class _Endianness:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _EndiannessEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[BundleHeaderProto._Endianness.ValueType], _builtins.type
@@ -79,15 +79,15 @@ class BundleHeaderProto(_message.Message):
         endianness: Global___BundleHeaderProto.Endianness.ValueType | None = ...,
         version: _versions_pb2.VersionDef | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["version", b"version"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["version", b"version"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "endianness", b"endianness", "num_shards", b"num_shards", "version", b"version"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BundleHeaderProto: _TypeAlias = BundleHeaderProto  # noqa: Y015
+Global___BundleHeaderProto: _TypeAlias = BundleHeaderProto
 
 @_typing.final
 class BundleEntryProto(_message.Message):
@@ -136,7 +136,7 @@ class BundleEntryProto(_message.Message):
         crc32c: _builtins.int | None = ...,
         slices: _abc.Iterable[_tensor_slice_pb2.TensorSliceProto] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "crc32c",
@@ -153,8 +153,8 @@ class BundleEntryProto(_message.Message):
         b"size",
         "slices",
         b"slices",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BundleEntryProto: _TypeAlias = BundleEntryProto  # noqa: Y015
+Global___BundleEntryProto: _TypeAlias = BundleEntryProto

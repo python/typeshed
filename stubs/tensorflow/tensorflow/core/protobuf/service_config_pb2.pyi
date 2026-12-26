@@ -116,7 +116,7 @@ class DispatcherConfig(_message.Message):
         worker_timeout_ms: _builtins.int | None = ...,
         worker_max_concurrent_snapshots: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "client_timeout_ms",
@@ -143,11 +143,11 @@ class DispatcherConfig(_message.Message):
         b"worker_max_concurrent_snapshots",
         "worker_timeout_ms",
         b"worker_timeout_ms",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DispatcherConfig: _TypeAlias = DispatcherConfig  # noqa: Y015
+Global___DispatcherConfig: _TypeAlias = DispatcherConfig
 
 @_typing.final
 class WorkerConfig(_message.Message):
@@ -247,7 +247,7 @@ class WorkerConfig(_message.Message):
         snapshot_max_chunk_size_bytes: _builtins.int | None = ...,
         shutdown_quiet_period_ms: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "cross_trainer_cache_size_bytes",
@@ -276,8 +276,8 @@ class WorkerConfig(_message.Message):
         b"worker_address",
         "worker_tags",
         b"worker_tags",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___WorkerConfig: _TypeAlias = WorkerConfig  # noqa: Y015
+Global___WorkerConfig: _TypeAlias = WorkerConfig

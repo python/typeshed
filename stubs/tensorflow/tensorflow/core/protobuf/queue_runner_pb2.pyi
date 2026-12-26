@@ -56,7 +56,7 @@ class QueueRunnerDef(_message.Message):
         cancel_op_name: _builtins.str | None = ...,
         queue_closed_exception_types: _abc.Iterable[_error_codes_pb2.Code.ValueType] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "cancel_op_name",
@@ -69,8 +69,8 @@ class QueueRunnerDef(_message.Message):
         b"queue_closed_exception_types",
         "queue_name",
         b"queue_name",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___QueueRunnerDef: _TypeAlias = QueueRunnerDef  # noqa: Y015
+Global___QueueRunnerDef: _TypeAlias = QueueRunnerDef

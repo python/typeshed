@@ -22,7 +22,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _TensorDebugMode:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _TensorDebugModeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_TensorDebugMode.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -127,7 +127,7 @@ REDUCE_INF_NAN_THREE_SLOTS: TensorDebugMode.ValueType  # 8
 - the 3rd element is nan if any element of the tensor is nan, or zero
   otherwise.
 """
-Global___TensorDebugMode: _TypeAlias = TensorDebugMode  # noqa: Y015
+Global___TensorDebugMode: _TypeAlias = TensorDebugMode
 
 @_typing.final
 class DebugEvent(_message.Message):
@@ -228,7 +228,7 @@ class DebugEvent(_message.Message):
         b"stack_frame_with_id",
         "what",
         b"what",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "debug_metadata",
@@ -255,7 +255,7 @@ class DebugEvent(_message.Message):
         b"wall_time",
         "what",
         b"what",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_what: _TypeAlias = _typing.Literal[
         "debug_metadata",
@@ -267,11 +267,11 @@ class DebugEvent(_message.Message):
         "graph_execution_trace",
         "graph_id",
         "debugged_device",
-    ]  # noqa: Y015
-    _WhichOneofArgType_what: _TypeAlias = _typing.Literal["what", b"what"]  # noqa: Y015
+    ]
+    _WhichOneofArgType_what: _TypeAlias = _typing.Literal["what", b"what"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_what) -> _WhichOneofReturnType_what | None: ...
 
-Global___DebugEvent: _TypeAlias = DebugEvent  # noqa: Y015
+Global___DebugEvent: _TypeAlias = DebugEvent
 
 @_typing.final
 class DebugMetadata(_message.Message):
@@ -301,15 +301,15 @@ class DebugMetadata(_message.Message):
         file_version: _builtins.str | None = ...,
         tfdbg_run_id: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "file_version", b"file_version", "tensorflow_version", b"tensorflow_version", "tfdbg_run_id", b"tfdbg_run_id"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DebugMetadata: _TypeAlias = DebugMetadata  # noqa: Y015
+Global___DebugMetadata: _TypeAlias = DebugMetadata
 
 @_typing.final
 class SourceFile(_message.Message):
@@ -337,15 +337,13 @@ class SourceFile(_message.Message):
         host_name: _builtins.str | None = ...,
         lines: _abc.Iterable[_builtins.str] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "file_path", b"file_path", "host_name", b"host_name", "lines", b"lines"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["file_path", b"file_path", "host_name", b"host_name", "lines", b"lines"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SourceFile: _TypeAlias = SourceFile  # noqa: Y015
+Global___SourceFile: _TypeAlias = SourceFile
 
 @_typing.final
 class StackFrameWithId(_message.Message):
@@ -367,13 +365,13 @@ class StackFrameWithId(_message.Message):
     def __init__(
         self, *, id: _builtins.str | None = ..., file_line_col: _graph_debug_info_pb2.GraphDebugInfo.FileLineCol | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["file_line_col", b"file_line_col"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["file_line_col", b"file_line_col"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["file_line_col", b"file_line_col", "id", b"id"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["file_line_col", b"file_line_col", "id", b"id"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___StackFrameWithId: _TypeAlias = StackFrameWithId  # noqa: Y015
+Global___StackFrameWithId: _TypeAlias = StackFrameWithId
 
 @_typing.final
 class CodeLocation(_message.Message):
@@ -398,15 +396,13 @@ class CodeLocation(_message.Message):
     def __init__(
         self, *, host_name: _builtins.str | None = ..., stack_frame_ids: _abc.Iterable[_builtins.str] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "host_name", b"host_name", "stack_frame_ids", b"stack_frame_ids"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["host_name", b"host_name", "stack_frame_ids", b"stack_frame_ids"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CodeLocation: _TypeAlias = CodeLocation  # noqa: Y015
+Global___CodeLocation: _TypeAlias = CodeLocation
 
 @_typing.final
 class GraphOpCreation(_message.Message):
@@ -462,7 +458,7 @@ class GraphOpCreation(_message.Message):
         code_location: Global___CodeLocation | None = ...,
         output_tensor_ids: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["code_location", b"code_location"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["code_location", b"code_location"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "code_location",
@@ -483,11 +479,11 @@ class GraphOpCreation(_message.Message):
         b"op_type",
         "output_tensor_ids",
         b"output_tensor_ids",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphOpCreation: _TypeAlias = GraphOpCreation  # noqa: Y015
+Global___GraphOpCreation: _TypeAlias = GraphOpCreation
 
 @_typing.final
 class DebuggedGraph(_message.Message):
@@ -531,7 +527,7 @@ class DebuggedGraph(_message.Message):
         instrumented_graph_def: _builtins.bytes | None = ...,
         outer_context_id: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "graph_id",
@@ -546,11 +542,11 @@ class DebuggedGraph(_message.Message):
         b"original_graph_def",
         "outer_context_id",
         b"outer_context_id",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DebuggedGraph: _TypeAlias = DebuggedGraph  # noqa: Y015
+Global___DebuggedGraph: _TypeAlias = DebuggedGraph
 
 @_typing.final
 class DebuggedDevice(_message.Message):
@@ -569,13 +565,13 @@ class DebuggedDevice(_message.Message):
     TODO(cais): Test the uniqueness guarantee in multi-host settings.
     """
     def __init__(self, *, device_name: _builtins.str | None = ..., device_id: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["device_id", b"device_id", "device_name", b"device_name"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["device_id", b"device_id", "device_name", b"device_name"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DebuggedDevice: _TypeAlias = DebuggedDevice  # noqa: Y015
+Global___DebuggedDevice: _TypeAlias = DebuggedDevice
 
 @_typing.final
 class Execution(_message.Message):
@@ -647,7 +643,7 @@ class Execution(_message.Message):
         code_location: Global___CodeLocation | None = ...,
         output_tensor_device_ids: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["code_location", b"code_location"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["code_location", b"code_location"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "code_location",
@@ -668,11 +664,11 @@ class Execution(_message.Message):
         b"tensor_debug_mode",
         "tensor_protos",
         b"tensor_protos",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Execution: _TypeAlias = Execution  # noqa: Y015
+Global___Execution: _TypeAlias = Execution
 
 @_typing.final
 class GraphExecutionTrace(_message.Message):
@@ -725,7 +721,7 @@ class GraphExecutionTrace(_message.Message):
         tensor_proto: _tensor_pb2.TensorProto | None = ...,
         device_name: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_proto", b"tensor_proto"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_proto", b"tensor_proto"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "device_name",
@@ -740,8 +736,8 @@ class GraphExecutionTrace(_message.Message):
         b"tensor_proto",
         "tfdbg_context_id",
         b"tfdbg_context_id",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphExecutionTrace: _TypeAlias = GraphExecutionTrace  # noqa: Y015
+Global___GraphExecutionTrace: _TypeAlias = GraphExecutionTrace

@@ -21,7 +21,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _NodeClass:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _NodeClassEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_NodeClass.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -43,11 +43,11 @@ KNOWN_RATIO: NodeClass.ValueType  # 3
 ASYNC_KNOWN_RATIO: NodeClass.ValueType  # 4
 UNKNOWN_RATIO: NodeClass.ValueType  # 5
 ASYNC_UNKNOWN_RATIO: NodeClass.ValueType  # 6
-Global___NodeClass: _TypeAlias = NodeClass  # noqa: Y015
+Global___NodeClass: _TypeAlias = NodeClass
 
 class _AutotuneAlgorithm:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _AutotuneAlgorithmEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_AutotuneAlgorithm.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -65,7 +65,7 @@ HILL_CLIMB: AutotuneAlgorithm.ValueType  # 1
 GRADIENT_DESCENT: AutotuneAlgorithm.ValueType  # 2
 MAX_PARALLELISM: AutotuneAlgorithm.ValueType  # 3
 STAGE_BASED: AutotuneAlgorithm.ValueType  # 4
-Global___AutotuneAlgorithm: _TypeAlias = AutotuneAlgorithm  # noqa: Y015
+Global___AutotuneAlgorithm: _TypeAlias = AutotuneAlgorithm
 
 @_typing.final
 class ModelProto(_message.Message):
@@ -117,7 +117,7 @@ class ModelProto(_message.Message):
                 max: _builtins.float | None = ...,
                 tunable: _builtins.bool | None = ...,
             ) -> None: ...
-            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _Never
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
             _ClearFieldArgType: _TypeAlias = _typing.Literal[
                 "max",
@@ -132,7 +132,7 @@ class ModelProto(_message.Message):
                 b"tunable",
                 "value",
                 b"value",
-            ]  # noqa: Y015
+            ]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -217,7 +217,7 @@ class ModelProto(_message.Message):
             ratio: _builtins.float | None = ...,
             memory_ratio: _builtins.float | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "autotune",
@@ -254,7 +254,7 @@ class ModelProto(_message.Message):
             b"ratio",
             "record_metrics",
             b"record_metrics",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -268,9 +268,9 @@ class ModelProto(_message.Message):
         @_builtins.property
         def value(self) -> Global___ModelProto.Node: ...
         def __init__(self, *, key: _builtins.int | None = ..., value: Global___ModelProto.Node | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -302,7 +302,7 @@ class ModelProto(_message.Message):
             ram_budget: _builtins.int | None = ...,
             model_input_time: _builtins.float | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "algorithm",
@@ -313,7 +313,7 @@ class ModelProto(_message.Message):
             b"model_input_time",
             "ram_budget",
             b"ram_budget",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -347,7 +347,7 @@ class ModelProto(_message.Message):
         optimization_params: Global___ModelProto.OptimizationParams | None = ...,
         gap_times: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["optimization_params", b"optimization_params"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["optimization_params", b"optimization_params"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "dataset_name",
@@ -362,8 +362,8 @@ class ModelProto(_message.Message):
         b"optimization_params",
         "output",
         b"output",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ModelProto: _TypeAlias = ModelProto  # noqa: Y015
+Global___ModelProto: _TypeAlias = ModelProto

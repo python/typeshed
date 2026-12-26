@@ -54,7 +54,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _NullValue:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _NullValueEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_NullValue.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -75,7 +75,7 @@ class NullValue(_NullValue, metaclass=_NullValueEnumTypeWrapper):
 
 NULL_VALUE: NullValue.ValueType  # 0
 """Null value."""
-Global___NullValue: _TypeAlias = NullValue  # noqa: Y015
+Global___NullValue: _TypeAlias = NullValue
 
 @_typing.final
 class Struct(_message.Message, _well_known_types.Struct):
@@ -106,9 +106,9 @@ class Struct(_message.Message, _well_known_types.Struct):
         @_builtins.property
         def value(self) -> Global___Value: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___Value | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -118,13 +118,13 @@ class Struct(_message.Message, _well_known_types.Struct):
         """Unordered map of dynamically typed values."""
 
     def __init__(self, *, fields: _abc.Mapping[_builtins.str, Global___Value] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["fields", b"fields"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["fields", b"fields"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Struct: _TypeAlias = Struct  # noqa: Y015
+Global___Struct: _TypeAlias = Struct
 
 @_typing.final
 class Value(_message.Message):
@@ -189,7 +189,7 @@ class Value(_message.Message):
         b"string_value",
         "struct_value",
         b"struct_value",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bool_value",
@@ -206,15 +206,15 @@ class Value(_message.Message):
         b"string_value",
         "struct_value",
         b"struct_value",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal[
         "null_value", "number_value", "string_value", "bool_value", "struct_value", "list_value"
-    ]  # noqa: Y015
-    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]  # noqa: Y015
+    ]
+    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_kind) -> _WhichOneofReturnType_kind | None: ...
 
-Global___Value: _TypeAlias = Value  # noqa: Y015
+Global___Value: _TypeAlias = Value
 
 @_typing.final
 class ListValue(_message.Message, _well_known_types.ListValue):
@@ -228,10 +228,10 @@ class ListValue(_message.Message, _well_known_types.ListValue):
         """Repeated field of dynamically typed values."""
 
     def __init__(self, *, values: _abc.Iterable[Global___Value] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["values", b"values"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["values", b"values"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ListValue: _TypeAlias = ListValue  # noqa: Y015
+Global___ListValue: _TypeAlias = ListValue

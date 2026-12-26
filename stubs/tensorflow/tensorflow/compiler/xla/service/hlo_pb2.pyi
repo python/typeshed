@@ -40,7 +40,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _CustomCallSchedule:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _CustomCallScheduleEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_CustomCallSchedule.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -53,11 +53,11 @@ class CustomCallSchedule(_CustomCallSchedule, metaclass=_CustomCallScheduleEnumT
 SCHEDULE_NONE: CustomCallSchedule.ValueType  # 0
 SCHEDULE_LATEST: CustomCallSchedule.ValueType  # 1
 SCHEDULE_EARLIEST: CustomCallSchedule.ValueType  # 2
-Global___CustomCallSchedule: _TypeAlias = CustomCallSchedule  # noqa: Y015
+Global___CustomCallSchedule: _TypeAlias = CustomCallSchedule
 
 class _TriState:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _TriStateEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_TriState.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -70,11 +70,11 @@ class TriState(_TriState, metaclass=_TriStateEnumTypeWrapper): ...
 TRI_STATE_UNSPECIFIED: TriState.ValueType  # 0
 TRI_STATE_TRUE: TriState.ValueType  # 1
 TRI_STATE_FALSE: TriState.ValueType  # 2
-Global___TriState: _TypeAlias = TriState  # noqa: Y015
+Global___TriState: _TypeAlias = TriState
 
 class _ConvolutionKind:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _ConvolutionKindEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_ConvolutionKind.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -89,11 +89,11 @@ CONVOLUTION_KIND_UNSET: ConvolutionKind.ValueType  # 0
 CONVOLUTION_KIND_FPROP: ConvolutionKind.ValueType  # 1
 CONVOLUTION_KIND_DGRAD: ConvolutionKind.ValueType  # 2
 CONVOLUTION_KIND_WGRAD: ConvolutionKind.ValueType  # 3
-Global___ConvolutionKind: _TypeAlias = ConvolutionKind  # noqa: Y015
+Global___ConvolutionKind: _TypeAlias = ConvolutionKind
 
 class _CustomCallApiVersion:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _CustomCallApiVersionEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_CustomCallApiVersion.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -227,11 +227,11 @@ Example: (XLA runtime custom call)
 (1) xla/runtime/custom_call.h
 (2) xla/runtime/ffi/ffi.h
 """
-Global___CustomCallApiVersion: _TypeAlias = CustomCallApiVersion  # noqa: Y015
+Global___CustomCallApiVersion: _TypeAlias = CustomCallApiVersion
 
 class _Kind:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _KindEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Kind.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -254,7 +254,7 @@ MAY_ALIAS: Kind.ValueType  # 1
 """The buffers may or may not alias at runtime."""
 MUST_ALIAS: Kind.ValueType  # 2
 """The buffers must alias at runtime."""
-Global___Kind: _TypeAlias = Kind  # noqa: Y015
+Global___Kind: _TypeAlias = Kind
 
 @_typing.final
 class HloInstructionProto(_message.Message):
@@ -279,9 +279,9 @@ class HloInstructionProto(_message.Message):
         def __init__(
             self, *, start: _builtins.int | None = ..., limit: _builtins.int | None = ..., stride: _builtins.int | None = ...
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["limit", b"limit", "start", b"start", "stride", b"stride"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["limit", b"limit", "start", b"start", "stride", b"stride"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -788,7 +788,7 @@ class HloInstructionProto(_message.Message):
         b"triangular_solve_options",
         "window",
         b"window",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "all_reduce_id",
@@ -957,18 +957,16 @@ class HloInstructionProto(_message.Message):
         b"use_global_device_ids",
         "window",
         b"window",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_optional_cross_program_prefetch_index: _TypeAlias = _typing.Literal[
-        "cross_program_prefetch_index"
-    ]  # noqa: Y015
+    _WhichOneofReturnType_optional_cross_program_prefetch_index: _TypeAlias = _typing.Literal["cross_program_prefetch_index"]
     _WhichOneofArgType_optional_cross_program_prefetch_index: _TypeAlias = _typing.Literal[
         "optional_cross_program_prefetch_index", b"optional_cross_program_prefetch_index"
-    ]  # noqa: Y015
+    ]
     _WhichOneofReturnType_replica_group_list: _TypeAlias = _typing.Literal[
         "collective_device_list", "iota_collective_device_list", "mesh_axes_replica_group_list"
-    ]  # noqa: Y015
-    _WhichOneofArgType_replica_group_list: _TypeAlias = _typing.Literal["replica_group_list", b"replica_group_list"]  # noqa: Y015
+    ]
+    _WhichOneofArgType_replica_group_list: _TypeAlias = _typing.Literal["replica_group_list", b"replica_group_list"]
 
     @_typing.overload
     def WhichOneof(
@@ -979,7 +977,7 @@ class HloInstructionProto(_message.Message):
         self, oneof_group: _WhichOneofArgType_replica_group_list
     ) -> _WhichOneofReturnType_replica_group_list | None: ...
 
-Global___HloInstructionProto: _TypeAlias = HloInstructionProto  # noqa: Y015
+Global___HloInstructionProto: _TypeAlias = HloInstructionProto
 
 @_typing.final
 class HloComputationProto(_message.Message):
@@ -1027,7 +1025,7 @@ class HloComputationProto(_message.Message):
         is_fusion_computation: _builtins.bool | None = ...,
         execution_thread: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["program_shape", b"program_shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["program_shape", b"program_shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "execution_thread",
@@ -1044,11 +1042,11 @@ class HloComputationProto(_message.Message):
         b"program_shape",
         "root_id",
         b"root_id",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloComputationProto: _TypeAlias = HloComputationProto  # noqa: Y015
+Global___HloComputationProto: _TypeAlias = HloComputationProto
 
 @_typing.final
 class HloScheduleProto(_message.Message):
@@ -1066,9 +1064,9 @@ class HloScheduleProto(_message.Message):
         @_builtins.property
         def instruction_ids(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
         def __init__(self, *, instruction_ids: _abc.Iterable[_builtins.int] | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["instruction_ids", b"instruction_ids"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["instruction_ids", b"instruction_ids"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1084,9 +1082,9 @@ class HloScheduleProto(_message.Message):
         def __init__(
             self, *, key: _builtins.int | None = ..., value: Global___HloScheduleProto.InstructionSequence | None = ...
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1098,13 +1096,13 @@ class HloScheduleProto(_message.Message):
     def __init__(
         self, *, sequences: _abc.Mapping[_builtins.int, Global___HloScheduleProto.InstructionSequence] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["sequences", b"sequences"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["sequences", b"sequences"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloScheduleProto: _TypeAlias = HloScheduleProto  # noqa: Y015
+Global___HloScheduleProto: _TypeAlias = HloScheduleProto
 
 @_typing.final
 class HloInputOutputAliasProto(_message.Message):
@@ -1153,7 +1151,7 @@ class HloInputOutputAliasProto(_message.Message):
             parameter_shape_index: _abc.Iterable[_builtins.int] | None = ...,
             kind: Global___Kind.ValueType | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "kind",
@@ -1164,7 +1162,7 @@ class HloInputOutputAliasProto(_message.Message):
             b"parameter_number",
             "parameter_shape_index",
             b"parameter_shape_index",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1172,13 +1170,13 @@ class HloInputOutputAliasProto(_message.Message):
     @_builtins.property
     def entries(self) -> _containers.RepeatedCompositeFieldContainer[Global___HloInputOutputAliasProto.AliasEntryProto]: ...
     def __init__(self, *, entries: _abc.Iterable[Global___HloInputOutputAliasProto.AliasEntryProto] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["entries", b"entries"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["entries", b"entries"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloInputOutputAliasProto: _TypeAlias = HloInputOutputAliasProto  # noqa: Y015
+Global___HloInputOutputAliasProto: _TypeAlias = HloInputOutputAliasProto
 
 @_typing.final
 class HloBufferDonorProto(_message.Message):
@@ -1216,11 +1214,11 @@ class HloBufferDonorProto(_message.Message):
             parameter_number: _builtins.int | None = ...,
             parameter_shape_index: _abc.Iterable[_builtins.int] | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "parameter_number", b"parameter_number", "parameter_shape_index", b"parameter_shape_index"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1228,13 +1226,13 @@ class HloBufferDonorProto(_message.Message):
     @_builtins.property
     def entries(self) -> _containers.RepeatedCompositeFieldContainer[Global___HloBufferDonorProto.BufferDonorEntryProto]: ...
     def __init__(self, *, entries: _abc.Iterable[Global___HloBufferDonorProto.BufferDonorEntryProto] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["entries", b"entries"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["entries", b"entries"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloBufferDonorProto: _TypeAlias = HloBufferDonorProto  # noqa: Y015
+Global___HloBufferDonorProto: _TypeAlias = HloBufferDonorProto
 
 @_typing.final
 class CrossProgramPrefetch(_message.Message):
@@ -1254,15 +1252,13 @@ class CrossProgramPrefetch(_message.Message):
         index: _abc.Iterable[_builtins.int] | None = ...,
         offset: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "index", b"index", "offset", b"offset", "parameter", b"parameter"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["index", b"index", "offset", b"offset", "parameter", b"parameter"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CrossProgramPrefetch: _TypeAlias = CrossProgramPrefetch  # noqa: Y015
+Global___CrossProgramPrefetch: _TypeAlias = CrossProgramPrefetch
 
 @_typing.final
 class StackFrameIndexProto(_message.Message):
@@ -1313,7 +1309,7 @@ class StackFrameIndexProto(_message.Message):
             column: _builtins.int | None = ...,
             end_column: _builtins.int | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "column",
@@ -1328,7 +1324,7 @@ class StackFrameIndexProto(_message.Message):
             b"function_name_id",
             "line",
             b"line",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1347,11 +1343,11 @@ class StackFrameIndexProto(_message.Message):
         def __init__(
             self, *, file_location_id: _builtins.int | None = ..., parent_frame_id: _builtins.int | None = ...
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "file_location_id", b"file_location_id", "parent_frame_id", b"parent_frame_id"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1383,7 +1379,7 @@ class StackFrameIndexProto(_message.Message):
         file_locations: _abc.Iterable[Global___StackFrameIndexProto.FileLocation] | None = ...,
         stack_frames: _abc.Iterable[Global___StackFrameIndexProto.StackFrame] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "file_locations",
@@ -1394,11 +1390,11 @@ class StackFrameIndexProto(_message.Message):
         b"function_names",
         "stack_frames",
         b"stack_frames",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___StackFrameIndexProto: _TypeAlias = StackFrameIndexProto  # noqa: Y015
+Global___StackFrameIndexProto: _TypeAlias = StackFrameIndexProto
 
 @_typing.final
 class HloModuleProto(_message.Message):
@@ -1408,7 +1404,7 @@ class HloModuleProto(_message.Message):
 
     class _ProfileType:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ProfileTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[HloModuleProto._ProfileType.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -1477,7 +1473,7 @@ class HloModuleProto(_message.Message):
             original_changelist: _builtins.int | None = ...,
             changelist: _builtins.int | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "changelist",
@@ -1496,7 +1492,7 @@ class HloModuleProto(_message.Message):
             b"profile_type",
             "relative_speedup",
             b"relative_speedup",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1616,7 +1612,7 @@ class HloModuleProto(_message.Message):
         b"spmd_output_sharding",
         "stack_frame_index",
         b"stack_frame_index",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "buffer_donor",
@@ -1657,11 +1653,11 @@ class HloModuleProto(_message.Message):
         b"stack_frame_index",
         "use_auto_spmd_partitioning",
         b"use_auto_spmd_partitioning",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloModuleProto: _TypeAlias = HloModuleProto  # noqa: Y015
+Global___HloModuleProto: _TypeAlias = HloModuleProto
 
 @_typing.final
 class LogicalBufferProto(_message.Message):
@@ -1700,11 +1696,11 @@ class LogicalBufferProto(_message.Message):
             instruction_id: _builtins.int | None = ...,
             shape_index: _abc.Iterable[_builtins.int] | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "instruction_id", b"instruction_id", "instruction_name", b"instruction_name", "shape_index", b"shape_index"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1727,15 +1723,13 @@ class LogicalBufferProto(_message.Message):
         defined_at: Global___LogicalBufferProto.Location | None = ...,
         color: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["defined_at", b"defined_at"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["defined_at", b"defined_at"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "color", b"color", "defined_at", b"defined_at", "id", b"id", "size", b"size"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["color", b"color", "defined_at", b"defined_at", "id", b"id", "size", b"size"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___LogicalBufferProto: _TypeAlias = LogicalBufferProto  # noqa: Y015
+Global___LogicalBufferProto: _TypeAlias = LogicalBufferProto
 
 @_typing.final
 class BufferAllocationProto(_message.Message):
@@ -1767,11 +1761,11 @@ class BufferAllocationProto(_message.Message):
             size: _builtins.int | None = ...,
             element_type: _xla_data_pb2.PrimitiveType.ValueType | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "element_type", b"element_type", "logical_buffer_id", b"logical_buffer_id", "offset", b"offset", "size", b"size"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1817,7 +1811,7 @@ class BufferAllocationProto(_message.Message):
         color: _builtins.int | None = ...,
         assigned: _abc.Iterable[Global___BufferAllocationProto.Assigned] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "assigned",
@@ -1844,11 +1838,11 @@ class BufferAllocationProto(_message.Message):
         b"parameter_shape_index",
         "size",
         b"size",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BufferAllocationProto: _TypeAlias = BufferAllocationProto  # noqa: Y015
+Global___BufferAllocationProto: _TypeAlias = BufferAllocationProto
 
 @_typing.final
 class HeapSimulatorTrace(_message.Message):
@@ -1866,7 +1860,7 @@ class HeapSimulatorTrace(_message.Message):
 
         class _Kind:
             ValueType = _typing.NewType("ValueType", _builtins.int)
-            V: _TypeAlias = ValueType  # noqa: Y015
+            V: _TypeAlias = ValueType
 
         class _KindEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[HeapSimulatorTrace.Event._Kind.ValueType], _builtins.type):
             DESCRIPTOR: _descriptor.EnumDescriptor
@@ -1922,7 +1916,7 @@ class HeapSimulatorTrace(_message.Message):
             instruction_name: _builtins.str | None = ...,
             share_with_canonical_id: _builtins.int | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "buffer_id",
@@ -1935,7 +1929,7 @@ class HeapSimulatorTrace(_message.Message):
             b"kind",
             "share_with_canonical_id",
             b"share_with_canonical_id",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1953,7 +1947,7 @@ class HeapSimulatorTrace(_message.Message):
         whole_module_simulation: _builtins.bool | None = ...,
         buffer_allocation_index: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "buffer_allocation_index",
@@ -1962,11 +1956,11 @@ class HeapSimulatorTrace(_message.Message):
         b"events",
         "whole_module_simulation",
         b"whole_module_simulation",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HeapSimulatorTrace: _TypeAlias = HeapSimulatorTrace  # noqa: Y015
+Global___HeapSimulatorTrace: _TypeAlias = HeapSimulatorTrace
 
 @_typing.final
 class HloModuleGroupProto(_message.Message):
@@ -1984,13 +1978,13 @@ class HloModuleGroupProto(_message.Message):
     def __init__(
         self, *, name: _builtins.str | None = ..., hlo_modules: _abc.Iterable[Global___HloModuleProto] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["hlo_modules", b"hlo_modules", "name", b"name"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["hlo_modules", b"hlo_modules", "name", b"name"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloModuleGroupProto: _TypeAlias = HloModuleGroupProto  # noqa: Y015
+Global___HloModuleGroupProto: _TypeAlias = HloModuleGroupProto
 
 @_typing.final
 class BufferAssignmentProto(_message.Message):
@@ -2014,11 +2008,9 @@ class BufferAssignmentProto(_message.Message):
         def __init__(
             self, *, source_buffer_id: _builtins.int | None = ..., location: Global___LogicalBufferProto.Location | None = ...
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["location", b"location"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["location", b"location"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal[
-            "location", b"location", "source_buffer_id", b"source_buffer_id"
-        ]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["location", b"location", "source_buffer_id", b"source_buffer_id"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -2042,7 +2034,7 @@ class BufferAssignmentProto(_message.Message):
         buffer_allocations: _abc.Iterable[Global___BufferAllocationProto] | None = ...,
         heap_simulator_traces: _abc.Iterable[Global___HeapSimulatorTrace] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "buffer_aliases",
@@ -2053,11 +2045,11 @@ class BufferAssignmentProto(_message.Message):
         b"heap_simulator_traces",
         "logical_buffers",
         b"logical_buffers",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BufferAssignmentProto: _TypeAlias = BufferAssignmentProto  # noqa: Y015
+Global___BufferAssignmentProto: _TypeAlias = BufferAssignmentProto
 
 @_typing.final
 class HloProto(_message.Message):
@@ -2074,17 +2066,13 @@ class HloProto(_message.Message):
     def __init__(
         self, *, hlo_module: Global___HloModuleProto | None = ..., buffer_assignment: Global___BufferAssignmentProto | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "buffer_assignment", b"buffer_assignment", "hlo_module", b"hlo_module"
-    ]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["buffer_assignment", b"buffer_assignment", "hlo_module", b"hlo_module"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "buffer_assignment", b"buffer_assignment", "hlo_module", b"hlo_module"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["buffer_assignment", b"buffer_assignment", "hlo_module", b"hlo_module"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloProto: _TypeAlias = HloProto  # noqa: Y015
+Global___HloProto: _TypeAlias = HloProto
 
 @_typing.final
 class HloSnapshot(_message.Message):
@@ -2121,15 +2109,15 @@ class HloSnapshot(_message.Message):
         result: _xla_data_pb2.LiteralProto | None = ...,
         execution_platform: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["hlo", b"hlo", "result", b"result"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["hlo", b"hlo", "result", b"result"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "arguments", b"arguments", "execution_platform", b"execution_platform", "hlo", b"hlo", "result", b"result"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloSnapshot: _TypeAlias = HloSnapshot  # noqa: Y015
+Global___HloSnapshot: _TypeAlias = HloSnapshot
 
 @_typing.final
 class HloInputs(_message.Message):
@@ -2146,11 +2134,9 @@ class HloInputs(_message.Message):
         version: _builtins.int
         argument_size_bytes: _builtins.int
         def __init__(self, *, version: _builtins.int | None = ..., argument_size_bytes: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal[
-            "argument_size_bytes", b"argument_size_bytes", "version", b"version"
-        ]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["argument_size_bytes", b"argument_size_bytes", "version", b"version"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -2172,15 +2158,13 @@ class HloInputs(_message.Message):
         arguments: _abc.Iterable[_xla_data_pb2.LiteralProto] | None = ...,
         arguments_descriptors: _abc.Iterable[Global___HloInputs.LiteralDescriptor] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "arguments", b"arguments", "arguments_descriptors", b"arguments_descriptors"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["arguments", b"arguments", "arguments_descriptors", b"arguments_descriptors"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloInputs: _TypeAlias = HloInputs  # noqa: Y015
+Global___HloInputs: _TypeAlias = HloInputs
 
 @_typing.final
 class HloUnoptimizedSnapshot(_message.Message):
@@ -2203,15 +2187,15 @@ class HloUnoptimizedSnapshot(_message.Message):
         partitions: _abc.Iterable[Global___HloInputs] | None = ...,
         version: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["hlo_module", b"hlo_module"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["hlo_module", b"hlo_module"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "hlo_module", b"hlo_module", "partitions", b"partitions", "version", b"version"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloUnoptimizedSnapshot: _TypeAlias = HloUnoptimizedSnapshot  # noqa: Y015
+Global___HloUnoptimizedSnapshot: _TypeAlias = HloUnoptimizedSnapshot
 
 @_typing.final
 class HloModuleMetadataProto(_message.Message):
@@ -2258,7 +2242,7 @@ class HloModuleMetadataProto(_message.Message):
         partitioned_module_ids: _abc.Iterable[_builtins.int] | None = ...,
         pass_metadata: _abc.Iterable[Global___HloPassMetadata] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "canonical_module_id",
@@ -2271,11 +2255,11 @@ class HloModuleMetadataProto(_message.Message):
         b"partitioned_module_ids",
         "pass_metadata",
         b"pass_metadata",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloModuleMetadataProto: _TypeAlias = HloModuleMetadataProto  # noqa: Y015
+Global___HloModuleMetadataProto: _TypeAlias = HloModuleMetadataProto
 
 @_typing.final
 class HloPassMetadata(_message.Message):
@@ -2357,7 +2341,7 @@ class HloPassMetadata(_message.Message):
         custom_metadata: _any_pb2.Any | None = ...,
         kv_metrics: _abc.Iterable[_metrics_pb2.KeyValueMetric] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["custom_metadata", b"custom_metadata"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["custom_metadata", b"custom_metadata"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "custom_metadata",
@@ -2382,11 +2366,11 @@ class HloPassMetadata(_message.Message):
         b"pipeline_name",
         "start_timestamp_usec",
         b"start_timestamp_usec",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___HloPassMetadata: _TypeAlias = HloPassMetadata  # noqa: Y015
+Global___HloPassMetadata: _TypeAlias = HloPassMetadata
 
 @_typing.final
 class OriginalValueRecoveryTableProto(_message.Message):
@@ -2419,7 +2403,7 @@ class OriginalValueRecoveryTableProto(_message.Message):
             b"old_original_array",
             "recovery_module",
             b"recovery_module",
-        ]  # noqa: Y015
+        ]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "new_original_array",
@@ -2428,7 +2412,7 @@ class OriginalValueRecoveryTableProto(_message.Message):
             b"old_original_array",
             "recovery_module",
             b"recovery_module",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -2436,10 +2420,10 @@ class OriginalValueRecoveryTableProto(_message.Message):
     @_builtins.property
     def entries(self) -> _containers.RepeatedCompositeFieldContainer[Global___OriginalValueRecoveryTableProto.Entry]: ...
     def __init__(self, *, entries: _abc.Iterable[Global___OriginalValueRecoveryTableProto.Entry] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["entries", b"entries"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["entries", b"entries"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___OriginalValueRecoveryTableProto: _TypeAlias = OriginalValueRecoveryTableProto  # noqa: Y015
+Global___OriginalValueRecoveryTableProto: _TypeAlias = OriginalValueRecoveryTableProto

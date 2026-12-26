@@ -41,13 +41,13 @@ class AllocationRecord(_message.Message):
     alloc_bytes: _builtins.int
     """Number of bytes allocated, or de-allocated if negative."""
     def __init__(self, *, alloc_micros: _builtins.int | None = ..., alloc_bytes: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["alloc_bytes", b"alloc_bytes", "alloc_micros", b"alloc_micros"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["alloc_bytes", b"alloc_bytes", "alloc_micros", b"alloc_micros"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AllocationRecord: _TypeAlias = AllocationRecord  # noqa: Y015
+Global___AllocationRecord: _TypeAlias = AllocationRecord
 
 @_typing.final
 class AllocatorMemoryUsed(_message.Message):
@@ -83,7 +83,7 @@ class AllocatorMemoryUsed(_message.Message):
         allocation_records: _abc.Iterable[Global___AllocationRecord] | None = ...,
         allocator_bytes_in_use: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "allocation_records",
@@ -98,11 +98,11 @@ class AllocatorMemoryUsed(_message.Message):
         b"peak_bytes",
         "total_bytes",
         b"total_bytes",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AllocatorMemoryUsed: _TypeAlias = AllocatorMemoryUsed  # noqa: Y015
+Global___AllocatorMemoryUsed: _TypeAlias = AllocatorMemoryUsed
 
 @_typing.final
 class NodeOutput(_message.Message):
@@ -118,13 +118,13 @@ class NodeOutput(_message.Message):
     def __init__(
         self, *, slot: _builtins.int | None = ..., tensor_description: _tensor_description_pb2.TensorDescription | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_description", b"tensor_description"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_description", b"tensor_description"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["slot", b"slot", "tensor_description", b"tensor_description"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["slot", b"slot", "tensor_description", b"tensor_description"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___NodeOutput: _TypeAlias = NodeOutput  # noqa: Y015
+Global___NodeOutput: _TypeAlias = NodeOutput
 
 @_typing.final
 class MemoryStats(_message.Message):
@@ -170,7 +170,7 @@ class MemoryStats(_message.Message):
         device_persistent_memory_size: _builtins.int | None = ...,
         device_persistent_tensor_alloc_ids: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "device_persistent_memory_size",
@@ -185,11 +185,11 @@ class MemoryStats(_message.Message):
         b"persistent_tensor_alloc_ids",
         "temp_memory_size",
         b"temp_memory_size",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemoryStats: _TypeAlias = MemoryStats  # noqa: Y015
+Global___MemoryStats: _TypeAlias = MemoryStats
 
 @_typing.final
 class NodeExecStats(_message.Message):
@@ -263,7 +263,7 @@ class NodeExecStats(_message.Message):
         all_end_rel_nanos: _builtins.int | None = ...,
         scheduled_nanos: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["memory_stats", b"memory_stats"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["memory_stats", b"memory_stats"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "all_end_rel_micros",
@@ -300,11 +300,11 @@ class NodeExecStats(_message.Message):
         b"thread_id",
         "timeline_label",
         b"timeline_label",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___NodeExecStats: _TypeAlias = NodeExecStats  # noqa: Y015
+Global___NodeExecStats: _TypeAlias = NodeExecStats
 
 @_typing.final
 class DeviceStepStats(_message.Message):
@@ -319,9 +319,9 @@ class DeviceStepStats(_message.Message):
         key: _builtins.int
         value: _builtins.str
         def __init__(self, *, key: _builtins.int | None = ..., value: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -342,15 +342,15 @@ class DeviceStepStats(_message.Message):
         node_stats: _abc.Iterable[Global___NodeExecStats] | None = ...,
         thread_names: _abc.Mapping[_builtins.int, _builtins.str] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "device", b"device", "node_stats", b"node_stats", "thread_names", b"thread_names"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DeviceStepStats: _TypeAlias = DeviceStepStats  # noqa: Y015
+Global___DeviceStepStats: _TypeAlias = DeviceStepStats
 
 @_typing.final
 class StepStats(_message.Message):
@@ -360,10 +360,10 @@ class StepStats(_message.Message):
     @_builtins.property
     def dev_stats(self) -> _containers.RepeatedCompositeFieldContainer[Global___DeviceStepStats]: ...
     def __init__(self, *, dev_stats: _abc.Iterable[Global___DeviceStepStats] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["dev_stats", b"dev_stats"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["dev_stats", b"dev_stats"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___StepStats: _TypeAlias = StepStats  # noqa: Y015
+Global___StepStats: _TypeAlias = StepStats
