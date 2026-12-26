@@ -1,10 +1,22 @@
 from _typeshed import FloatInt, MaybeNone
-from collections.abc import Sequence
 from typing import Literal, SupportsIndex, overload
 from typing_extensions import Unpack
 
+import numpy as np
+
 from ._enum import ParamEnum
-from ._typing import ArrayLike, ArrayLikeSeq, GeoArray, OptGeoArrayLike, OptGeoArrayLikeSeq, OptGeoT, UFuncKwargs
+from ._typing import (
+    Array1D,
+    ArrayLike,
+    ArrayLike1D,
+    ArrayLike2D,
+    ArrayLikeSeq,
+    GeoArray,
+    OptGeoArrayLike,
+    OptGeoArrayLikeSeq,
+    OptGeoT,
+    UFuncKwargs,
+)
 from .geometry import GeometryCollection, LineString, MultiLineString, MultiPoint, MultiPolygon, Point, Polygon
 from .geometry.base import BaseGeometry, BaseMultipartGeometry
 from .lib import Geometry
@@ -67,6 +79,8 @@ def boundary(geometry: GeometryCollection | None, **kwargs: Unpack[UFuncKwargs])
 @overload
 def boundary(geometry: Geometry, **kwargs: Unpack[UFuncKwargs]) -> BaseMultipartGeometry | MaybeNone: ...
 @overload
+def boundary(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
+@overload
 def boundary(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 @overload
@@ -102,6 +116,28 @@ def buffer(
     single_sided: bool = False,
     **kwargs: Unpack[UFuncKwargs],
 ) -> Polygon | None: ...
+@overload
+def buffer(
+    geometry: Geometry | None,
+    distance: ArrayLike1D[FloatInt],
+    quad_segs: int = 8,
+    cap_style: BufferJoinStyle | Literal["round", "square", "flat"] = "round",
+    join_style: BufferJoinStyle | Literal["round", "mitre", "bevel"] = "round",
+    mitre_limit: FloatInt = 5.0,
+    single_sided: bool = False,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def buffer(
+    geometry: ArrayLike1D[Geometry | None],
+    distance: ArrayLike1D[FloatInt] | FloatInt,
+    quad_segs: int = 8,
+    cap_style: BufferJoinStyle | Literal["round", "square", "flat"] = "round",
+    join_style: BufferJoinStyle | Literal["round", "mitre", "bevel"] = "round",
+    mitre_limit: FloatInt = 5.0,
+    single_sided: bool = False,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
 @overload
 def buffer(
     geometry: OptGeoArrayLike,
@@ -154,6 +190,24 @@ def offset_curve(
 ) -> LineString | MultiLineString | None: ...
 @overload
 def offset_curve(
+    geometry: Geometry | None,
+    distance: ArrayLike1D[FloatInt],
+    quad_segs: SupportsIndex = 8,
+    join_style: BufferJoinStyle | Literal["round", "mitre", "bevel"] = "round",
+    mitre_limit: FloatInt = 5.0,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def offset_curve(
+    geometry: ArrayLike1D[Geometry | None],
+    distance: ArrayLike1D[FloatInt] | FloatInt,
+    quad_segs: SupportsIndex = 8,
+    join_style: BufferJoinStyle | Literal["round", "mitre", "bevel"] = "round",
+    mitre_limit: FloatInt = 5.0,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def offset_curve(
     geometry: OptGeoArrayLike,
     distance: ArrayLikeSeq[FloatInt],
     quad_segs: SupportsIndex = 8,
@@ -178,6 +232,8 @@ def centroid(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> None: ...
 @overload
 def centroid(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> Point | None: ...
 @overload
+def centroid(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
+@overload
 def centroid(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 @overload
@@ -192,6 +248,15 @@ def clip_by_rect(
 def clip_by_rect(
     geometry: Geometry | None, xmin: FloatInt, ymin: FloatInt, xmax: FloatInt, ymax: FloatInt, **kwargs: Unpack[UFuncKwargs]
 ) -> BaseGeometry | None: ...
+@overload
+def clip_by_rect(
+    geometry: ArrayLike1D[Geometry | None],
+    xmin: FloatInt,
+    ymin: FloatInt,
+    xmax: FloatInt,
+    ymax: FloatInt,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
 @overload
 def clip_by_rect(
     geometry: OptGeoArrayLikeSeq, xmin: FloatInt, ymin: FloatInt, xmax: FloatInt, ymax: FloatInt, **kwargs: Unpack[UFuncKwargs]
@@ -209,6 +274,10 @@ def concave_hull(
 ) -> BaseGeometry | None: ...
 @overload
 def concave_hull(
+    geometry: ArrayLike1D[Geometry | None], ratio: FloatInt = 0.0, allow_holes: bool = False, **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
+@overload
+def concave_hull(
     geometry: OptGeoArrayLikeSeq, ratio: FloatInt = 0.0, allow_holes: bool = False, **kwargs: Unpack[UFuncKwargs]
 ) -> GeoArray: ...
 
@@ -218,6 +287,8 @@ def convex_hull(geometry: Geometry, **kwargs: Unpack[UFuncKwargs]) -> BaseGeomet
 def convex_hull(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> None: ...
 @overload
 def convex_hull(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> BaseGeometry | None: ...
+@overload
+def convex_hull(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
 @overload
 def convex_hull(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
@@ -245,6 +316,24 @@ def delaunay_triangles(
 def delaunay_triangles(
     geometry: Geometry | None, tolerance: FloatInt = 0.0, only_edges: bool = False, **kwargs: Unpack[UFuncKwargs]
 ) -> GeometryCollection | MultiLineString | None: ...
+@overload
+def delaunay_triangles(
+    geometry: Geometry | None, tolerance: FloatInt, only_edges: ArrayLike1D[bool], **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
+@overload
+def delaunay_triangles(
+    geometry: Geometry | None,
+    tolerance: ArrayLike1D[FloatInt],
+    only_edges: ArrayLike1D[bool] | bool = False,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def delaunay_triangles(
+    geometry: ArrayLike1D[Geometry | None],
+    tolerance: ArrayLike1D[FloatInt] | FloatInt = 0.0,
+    only_edges: ArrayLike1D[bool] | bool = False,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
 @overload
 def delaunay_triangles(
     geometry: OptGeoArrayLike, tolerance: ArrayLike[FloatInt], only_edges: ArrayLikeSeq[bool], **kwargs: Unpack[UFuncKwargs]
@@ -279,6 +368,10 @@ def constrained_delaunay_triangles(geometry: None, **kwargs: Unpack[UFuncKwargs]
 @overload
 def constrained_delaunay_triangles(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> GeometryCollection | None: ...  # type: ignore[overload-overlap]
 @overload
+def constrained_delaunay_triangles(
+    geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
+@overload
 def constrained_delaunay_triangles(geometry: OptGeoArrayLikeSeq | OptGeoArrayLike, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 @overload
@@ -290,6 +383,8 @@ def envelope(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> None: ...
 @overload
 def envelope(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> BaseGeometry | None: ...
 @overload
+def envelope(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
+@overload
 def envelope(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 @overload
@@ -299,6 +394,8 @@ def extract_unique_points(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> None
 @overload
 def extract_unique_points(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> MultiPoint | None: ...
 @overload
+def extract_unique_points(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
+@overload
 def extract_unique_points(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 @overload
@@ -307,6 +404,8 @@ def build_area(geometry: Geometry, **kwargs: Unpack[UFuncKwargs]) -> BaseGeometr
 def build_area(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> None: ...
 @overload
 def build_area(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> BaseGeometry | None: ...
+@overload
+def build_area(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
 @overload
 def build_area(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
@@ -335,6 +434,22 @@ def make_valid(
     keep_collapsed: Literal[True] = True,
     **kwargs: Unpack[UFuncKwargs],
 ) -> BaseGeometry | None: ...
+@overload
+def make_valid(
+    geometry: ArrayLike1D[Geometry | None],
+    *,
+    method: Literal["linework"] = "linework",
+    keep_collapsed: Literal[True] = True,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def make_valid(
+    geometry: ArrayLike1D[Geometry | None],
+    *,
+    method: Literal["structure"],
+    keep_collapsed: bool = True,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
 @overload
 def make_valid(
     geometry: OptGeoArrayLikeSeq,
@@ -371,10 +486,14 @@ def minimum_clearance_line(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> Non
 @overload
 def minimum_clearance_line(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> Polygon | Point | None: ...
 @overload
+def minimum_clearance_line(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
+@overload
 def minimum_clearance_line(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 @overload
 def normalize(geometry: OptGeoT, **kwargs: Unpack[UFuncKwargs]) -> OptGeoT: ...
+@overload
+def normalize(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
 @overload
 def normalize(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
@@ -385,6 +504,8 @@ def point_on_surface(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> None: ...
 @overload
 def point_on_surface(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> Point | None: ...
 @overload
+def point_on_surface(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
+@overload
 def point_on_surface(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 @overload
@@ -394,23 +515,25 @@ def node(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> None: ...
 @overload
 def node(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> MultiLineString | None: ...
 @overload
+def node(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
+@overload
 def node(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 @overload
-def polygonize(geometries: Sequence[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> GeometryCollection: ...
+def polygonize(geometries: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> GeometryCollection: ...
 @overload
-def polygonize(geometries: Sequence[Sequence[Geometry | None]], **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
+def polygonize(geometries: ArrayLike2D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
 @overload
 def polygonize(geometries: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeometryCollection | GeoArray: ...
 
 @overload
 def polygonize_full(
-    geometries: Sequence[Geometry | None], **kwargs: Unpack[UFuncKwargs]
+    geometries: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]
 ) -> tuple[GeometryCollection, GeometryCollection, GeometryCollection, GeometryCollection]: ...
 @overload
 def polygonize_full(
-    geometries: Sequence[Sequence[Geometry | None]], **kwargs: Unpack[UFuncKwargs]
-) -> tuple[GeoArray, GeoArray, GeoArray, GeoArray]: ...
+    geometries: ArrayLike2D[Geometry | None], **kwargs: Unpack[UFuncKwargs]
+) -> tuple[Array1D[np.object_], Array1D[np.object_], Array1D[np.object_], Array1D[np.object_]]: ...
 @overload
 def polygonize_full(
     geometries: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]
@@ -423,16 +546,30 @@ def polygonize_full(
 def remove_repeated_points(geometry: OptGeoT, tolerance: FloatInt = 0.0, **kwargs: Unpack[UFuncKwargs]) -> OptGeoT: ...
 @overload
 def remove_repeated_points(
+    geometry: ArrayLike1D[Geometry | None], tolerance: FloatInt = 0.0, **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
+@overload
+def remove_repeated_points(
     geometry: OptGeoArrayLikeSeq, tolerance: FloatInt = 0.0, **kwargs: Unpack[UFuncKwargs]
 ) -> GeoArray: ...
 
 @overload
 def reverse(geometry: OptGeoT, **kwargs: Unpack[UFuncKwargs]) -> OptGeoT: ...
 @overload
+def reverse(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
+@overload
 def reverse(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 @overload
 def segmentize(geometry: OptGeoT, max_segment_length: FloatInt, **kwargs: Unpack[UFuncKwargs]) -> OptGeoT: ...
+@overload
+def segmentize(
+    geometry: Geometry | None, max_segment_length: ArrayLike1D[FloatInt], **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
+@overload
+def segmentize(
+    geometry: ArrayLike1D[Geometry | None], max_segment_length: ArrayLike1D[FloatInt] | FloatInt, **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
 @overload
 def segmentize(
     geometry: OptGeoArrayLike, max_segment_length: ArrayLikeSeq[FloatInt], **kwargs: Unpack[UFuncKwargs]
@@ -448,6 +585,17 @@ def simplify(
 ) -> OptGeoT: ...
 @overload
 def simplify(
+    geometry: Geometry | None, tolerance: ArrayLike1D[FloatInt], preserve_topology: bool = True, **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
+@overload
+def simplify(
+    geometry: ArrayLike1D[Geometry | None],
+    tolerance: ArrayLike1D[FloatInt] | FloatInt,
+    preserve_topology: bool = True,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def simplify(
     geometry: OptGeoArrayLike, tolerance: ArrayLikeSeq[FloatInt], preserve_topology: bool = True, **kwargs: Unpack[UFuncKwargs]
 ) -> GeoArray: ...
 @overload
@@ -461,6 +609,24 @@ def snap(geometry: OptGeoT, reference: Geometry, tolerance: FloatInt, **kwargs: 
 def snap(geometry: Geometry | None, reference: None, tolerance: FloatInt, **kwargs: Unpack[UFuncKwargs]) -> None: ...
 @overload
 def snap(
+    geometry: ArrayLike1D[Geometry | None],
+    reference: ArrayLike1D[Geometry | None] | Geometry | None,
+    tolerance: ArrayLike1D[FloatInt] | FloatInt,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def snap(
+    geometry: Geometry | None,
+    reference: ArrayLike1D[Geometry | None],
+    tolerance: ArrayLike1D[FloatInt] | FloatInt,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def snap(
+    geometry: Geometry | None, reference: Geometry | None, tolerance: ArrayLike1D[FloatInt], **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
+@overload
+def snap(
     geometry: OptGeoArrayLikeSeq, reference: OptGeoArrayLike, tolerance: ArrayLike[FloatInt], **kwargs: Unpack[UFuncKwargs]
 ) -> GeoArray: ...
 @overload
@@ -472,6 +638,16 @@ def snap(
     geometry: OptGeoArrayLike, reference: OptGeoArrayLike, tolerance: ArrayLikeSeq[FloatInt], **kwargs: Unpack[UFuncKwargs]
 ) -> GeoArray: ...
 
+@overload
+def split(
+    geometry: ArrayLike1D[Geometry | None],
+    splitter: ArrayLike1D[Geometry | None] | Geometry | None,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def split(
+    geometry: Geometry | None, splitter: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
 @overload
 def split(geometry: OptGeoArrayLikeSeq, splitter: OptGeoArrayLike, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 @overload
@@ -534,6 +710,51 @@ def voronoi_polygons(
     ordered: bool = False,
     **kwargs: Unpack[UFuncKwargs],
 ) -> GeometryCollection[Polygon] | LineString | MultiLineString | None: ...
+@overload
+def voronoi_polygons(
+    geometry: ArrayLike1D[Geometry | None],
+    tolerance: ArrayLike1D[FloatInt] | FloatInt = 0.0,
+    extend_to: ArrayLike1D[Geometry | None] | Geometry | None = None,
+    only_edges: ArrayLike1D[bool] | bool = False,
+    ordered: ArrayLike1D[bool] | bool = False,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def voronoi_polygons(
+    geometry: Geometry | None,
+    tolerance: ArrayLike1D[FloatInt],
+    extend_to: ArrayLike1D[Geometry | None] | Geometry | None = None,
+    only_edges: ArrayLike1D[bool] | bool = False,
+    ordered: ArrayLike1D[bool] | bool = False,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def voronoi_polygons(
+    geometry: Geometry | None,
+    tolerance: FloatInt,
+    extend_to: ArrayLike1D[Geometry | None],
+    only_edges: ArrayLike1D[bool] | bool = False,
+    ordered: ArrayLike1D[bool] | bool = False,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def voronoi_polygons(
+    geometry: Geometry | None,
+    tolerance: FloatInt,
+    extend_to: Geometry | None,
+    only_edges: ArrayLike1D[bool],
+    ordered: ArrayLike1D[bool] | bool = False,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def voronoi_polygons(
+    geometry: Geometry | None,
+    tolerance: FloatInt,
+    extend_to: Geometry | None,
+    only_edges: bool,
+    ordered: ArrayLike1D[bool],
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
 @overload  # `geometry` as sequence-like
 def voronoi_polygons(
     geometry: OptGeoArrayLikeSeq,
@@ -619,6 +840,8 @@ def oriented_envelope(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> None: ..
 @overload
 def oriented_envelope(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> BaseGeometry | None: ...
 @overload
+def oriented_envelope(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
+@overload
 def oriented_envelope(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 minimum_rotated_rectangle = oriented_envelope
@@ -634,12 +857,16 @@ def minimum_bounding_circle(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> No
 @overload
 def minimum_bounding_circle(geometry: Geometry | None, **kwargs: Unpack[UFuncKwargs]) -> Polygon | Point | None: ...
 @overload
+def minimum_bounding_circle(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
+@overload
 def minimum_bounding_circle(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 
 @overload
 def minimum_width(geometry: Geometry, **kwargs: Unpack[UFuncKwargs]) -> LineString: ...
 @overload
 def minimum_width(geometry: None, **kwargs: Unpack[UFuncKwargs]) -> None: ...
+@overload
+def minimum_width(geometry: ArrayLike1D[Geometry | None], **kwargs: Unpack[UFuncKwargs]) -> Array1D[np.object_]: ...
 @overload
 def minimum_width(geometry: OptGeoArrayLikeSeq, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
 @overload
@@ -657,6 +884,16 @@ def maximum_inscribed_circle(
 ) -> LineString | None: ...
 @overload
 def maximum_inscribed_circle(
+    geometry: ArrayLike1D[Geometry | None],
+    tolerance: ArrayLike1D[FloatInt] | FloatInt | None = None,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def maximum_inscribed_circle(
+    geometry: Geometry | None, tolerance: ArrayLike1D[FloatInt], **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
+@overload
+def maximum_inscribed_circle(
     geometry: OptGeoArrayLikeSeq, tolerance: ArrayLike[FloatInt] | None = None, **kwargs: Unpack[UFuncKwargs]
 ) -> GeoArray: ...
 @overload
@@ -666,5 +903,9 @@ def maximum_inscribed_circle(
 
 @overload
 def orient_polygons(geometry: OptGeoT, *, exterior_cw: bool = False, **kwargs: Unpack[UFuncKwargs]) -> OptGeoT: ...
+@overload
+def orient_polygons(
+    geometry: ArrayLike1D[Geometry | None], *, exterior_cw: bool = False, **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.object_]: ...
 @overload
 def orient_polygons(geometry: OptGeoArrayLikeSeq, *, exterior_cw: bool = False, **kwargs: Unpack[UFuncKwargs]) -> GeoArray: ...
