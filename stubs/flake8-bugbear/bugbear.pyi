@@ -2,13 +2,15 @@ import argparse
 import ast
 import sys
 import tokenize
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from logging import Logger
 from typing import Any, ClassVar, Final, Literal, NamedTuple, Protocol
 
 __version__: Final[str]
 LOG: Logger
 CONTEXTFUL_NODES: Final[tuple[type[ast.AST], ...]]
+B030_RUNTIME_HANDLERS: Final[tuple[type[ast.AST], ...]]
+B048_OTHER_ARGUMENTS: Final[tuple[type[ast.AST], ...]]
 FUNCTION_NODES: Final[tuple[type[ast.AST], ...]]
 EAGER_COMPREHENSION_NODES: Final[tuple[type[ast.AST], ...]]
 FUNCTIONS_WITHOUT_SIDE_EFFECTS: Final[tuple[str, ...]]
@@ -18,6 +20,10 @@ B018_RAISING_BLOCKS: Final[tuple[type[ast.stmt], ...]]
 B908_pytest_functions: Final[set[str]]
 B908_unittest_methods: Final[set[str]]
 B902_default_decorators: Final[set[str]]
+B048_PARAMETERS: Final[set[str]]
+BUILTIN_EXCEPTION_NAMES: frozenset[str]
+B042_NON_EXCEPTION_BASES: frozenset[str]
+B042_EXCEPTION_SUFFIXES: tuple[Literal["Exception"], Literal["Error"], Literal["Warning"], Literal["ExceptionGroup"]]
 
 class Context(NamedTuple):
     node: ast.AST
@@ -224,7 +230,9 @@ class B909Checker(ast.NodeVisitor):
     key: str | None
     check_subscript_assignments: bool
     mutations: dict[int, list[ast.Assign | ast.AnnAssign | ast.AugAssign | ast.Delete | ast.Call]]
-    def __init__(self, name: str, key: str | None, *, check_subscript_assignments: bool = True) -> None: ...
+    def __init__(
+        self, name: str, key: str | None, *, is_builtin: Callable[[ast.Name], bool], check_subscript_assignments: bool = True
+    ) -> None: ...
     def visit_Assign(self, node: ast.Assign) -> None: ...
     def visit_AnnAssign(self, node: ast.AnnAssign) -> None: ...
     def visit_AugAssign(self, node: ast.AugAssign) -> None: ...
@@ -275,7 +283,6 @@ class B020NameFinder(NameFinder):
     def visit_GeneratorExp(self, node: ast.GeneratorExp) -> None: ...
     def visit_ListComp(self, node: ast.ListComp) -> None: ...
     def visit_DictComp(self, node: ast.DictComp) -> None: ...
-    def visit_comprehension(self, node: ast.comprehension) -> None: ...
     def visit_Lambda(self, node: ast.Lambda) -> None: ...
 
 class B020AttributeFinder(B020NameFinder):
@@ -292,7 +299,6 @@ B008_IMMUTABLE_CALLS: Final[set[str]]
 B040_HANDLED_EXCEPTION_CALLS: Final[set[tuple[str, str]]]
 B040_HANDLED_EXCEPTION_NAMES: Final[set[str]]
 B014_REDUNDANT_EXCEPTIONS: Final[dict[Literal["OSError", "ValueError"], set[str]]]
-B019_CACHES: Final[set[str]]
 B049_DESCRIPTORS: Final[set[str]]
 B049_PROPERTY_ACCESSORS: Final[set[str]]
 B902_IMPLICIT_CLASSMETHODS: Final[set[str]]
