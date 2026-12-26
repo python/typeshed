@@ -4,6 +4,7 @@ respect-type-ignore-comments = false
 allowed-unresolved-imports = [
     "branca",
     "folium",
+    "jupyter_rfb",
     "pydot",
     "pygraphviz.**",
     "scipy.**",
