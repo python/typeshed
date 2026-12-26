@@ -20,7 +20,7 @@ def mean_obliquity(
 ) -> Angle: ...
 @overload
 def mean_obliquity(
-    year: int, month: int | str, day: FloatInt, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
+    year: int, month: int | str, day: float | int, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
 ) -> Angle: ...
 
 @overload
@@ -34,7 +34,7 @@ def true_obliquity(
 ) -> Angle: ...
 @overload
 def true_obliquity(
-    year: int, month: int | str, day: FloatInt, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
+    year: int, month: int | str, day: float | int, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
 ) -> Angle: ...
 
 @overload
@@ -48,7 +48,7 @@ def nutation_longitude(
 ) -> Angle: ...
 @overload
 def nutation_longitude(
-    year: int, month: int | str, day: FloatInt, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
+    year: int, month: int | str, day: float | int, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
 ) -> Angle: ...
 
 @overload
@@ -62,7 +62,7 @@ def nutation_obliquity(
 ) -> Angle: ...
 @overload
 def nutation_obliquity(
-    year: int, month: int | str, day: FloatInt, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
+    year: int, month: int | str, day: float | int, /, *, leap_seconds: float | int = 0, local: bool = False, utc: bool = False
 ) -> Angle: ...
 
 def precession_equatorial(
