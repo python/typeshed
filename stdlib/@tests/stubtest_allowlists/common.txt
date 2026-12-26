@@ -469,11 +469,6 @@ unittest.runner._WritelnDecorator.write  # Methods that come from __getattr__() 
 urllib.response.addbase.write  # Methods that come from __getattr__() at runtime
 urllib.response.addbase.writelines  # Methods that come from __getattr__() at runtime
 
-# common proxy protocol handlers to ProxyHandler
-urllib.request.ProxyHandler.http_open
-urllib.request.ProxyHandler.https_open
-urllib.request.ProxyHandler.ftp_open
-
 (hashlib.__all__)?  # scrypt depends on how OpenSSL was built.
 (pydoc.Doc.getdocloc)?  # Runtime default is an installation-specific stdlib path.
 
