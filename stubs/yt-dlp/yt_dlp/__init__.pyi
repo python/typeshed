@@ -6,6 +6,7 @@ from typing_extensions import NotRequired
 
 from .extractor import gen_extractors, list_extractors
 from .networking.impersonate import ImpersonateTarget
+from .utils._utils import NO_DEFAULT
 from .YoutubeDL import YoutubeDL
 
 __all__ = ["YoutubeDL", "gen_extractors", "list_extractors", "main", "parse_options"]
@@ -19,6 +20,16 @@ class _LoggerProtocol(Protocol):  # noqa: Y046
     def error(self, message: str) -> None: ...
     def stdout(self, message: str) -> None: ...
     def stderr(self, message: str) -> None: ...
+
+@type_check_only
+class _ParamsLogger(Protocol):
+    def debug(self, message: str, /) -> object: ...
+    def warning(self, message: str, /) -> object: ...
+    def error(self, message: str, /) -> object: ...
+
+@type_check_only
+class _MatchFilter(Protocol):
+    def __call__(self, info_dict: Mapping[str, Any], /, *, incomplete: bool) -> str | type[NO_DEFAULT] | None: ...
 
 @type_check_only
 class _RetrySleepFunctions(TypedDict, total=False):
@@ -210,7 +221,7 @@ class _YoutubeDLOptions(TypedDict, total=False):
     force_keyframes_at_cuts: bool | None
     list_thumbnails: str | None
     playlist_items: str | None
-    match_filter: NotRequired[Callable[[Mapping[str, Any], bool], str | None] | Callable[[Mapping[str, Any]], str | None] | None]
+    match_filter: NotRequired[_MatchFilter | Callable[[Mapping[str, Any]], str | type[NO_DEFAULT] | None] | None]
     color: _Color | None
     ffmpeg_location: str | None
     hls_prefer_native: bool | None
@@ -229,7 +240,7 @@ class _YoutubeDLOptions(TypedDict, total=False):
     geo_bypass_ip_block: str | None
     useid: bool | None
     compat_opts: dict[str, Any] | None
-    logger: _LoggerProtocol
+    logger: _ParamsLogger
     post_hooks: Iterable[Callable[[Incomplete], object]]
     # Undocumented fields below.
     _deprecation_warnings: Collection[str] | None
