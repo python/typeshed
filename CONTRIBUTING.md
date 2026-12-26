@@ -388,6 +388,10 @@ erases context during review. We will squash commits when the pull request is me
 This way, your pull request will appear as a single commit in our git history, even
 if it consisted of several smaller commits.
 
+To ease the review workload for maintainers, contributors are limited to
+three simultaneous open pull requests. Maintainers may exempt
+contributors with a track record of thoughtful contributions from this limit at their discretion.
+
 ## Third-party library removal policy
 
 Third-party stubs are generally removed from typeshed when one of the
