@@ -36,7 +36,7 @@ class _InfoDict(TypedDict, total=False):
     uploader: str | None
     license: str | None
     creators: list[str] | None
-    timestamp: int | float | None
+    timestamp: float | int | None
     upload_date: Incomplete
     release_timestamp: Incomplete
     release_date: Incomplete

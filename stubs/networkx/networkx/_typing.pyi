@@ -6,7 +6,7 @@ from typing_extensions import TypeVar
 
 import numpy as np
 
-Scalar: TypeAlias = bool | int | float | complex | str | bytes | np.generic
+Scalar: TypeAlias = bool | complex | float | int | str | bytes | np.generic
 _ScalarT = TypeVar("_ScalarT", bound=Scalar)
 _GenericT = TypeVar("_GenericT", bound=np.generic)
 _GenericT_co = TypeVar("_GenericT_co", bound=np.generic, covariant=True)
