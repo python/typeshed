@@ -7,7 +7,7 @@ from ._enum import ParamEnum
 from ._typing import ArrayLike, ArrayLikeSeq, GeoArray, OptGeoArrayLike, OptGeoArrayLikeSeq, OptGeoT, UFuncKwargs
 from .geometry import GeometryCollection, LineString, MultiLineString, MultiPoint, MultiPolygon, Point, Polygon
 from .geometry.base import BaseGeometry, BaseMultipartGeometry
-from .multipolygon import MultiPolygon
+from ..multipolygon import MultiPolygon
 from .lib import Geometry
 
 __all__ = [
