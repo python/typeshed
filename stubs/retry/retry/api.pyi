@@ -1,11 +1,15 @@
 from _typeshed import IdentityFunction
 from collections.abc import Callable, Sequence
 from logging import Logger
-from typing import Any, TypeVar
+from typing import Any, Protocol, TypeVar, type_check_only
 
 _R = TypeVar("_R")
 
 logging_logger: Logger
+
+@type_check_only
+class _SupportsWarning(Protocol):
+    def warning(self, msg: str, error: Exception, delay: float, /) -> object: ...
 
 def retry_call(
     f: Callable[..., _R],
@@ -17,7 +21,7 @@ def retry_call(
     max_delay: float | int | None = None,
     backoff: float | int = 1,
     jitter: tuple[float | int, float | int] | float | int = 0,
-    logger: Logger | None = ...,
+    logger: _SupportsWarning | None = ...,
 ) -> _R: ...
 def retry(
     exceptions: type[Exception] | tuple[type[Exception], ...] = ...,
@@ -26,5 +30,5 @@ def retry(
     max_delay: float | int | None = None,
     backoff: float | int = 1,
     jitter: tuple[float | int, float | int] | float | int = 0,
-    logger: Logger | None = ...,
+    logger: _SupportsWarning | None = ...,
 ) -> IdentityFunction: ...
