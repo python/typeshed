@@ -1,6 +1,0 @@
-version = "0.19.*"
-upstream-repository = "https://sourceforge.net/p/ruamel-yaml/code/"
-obsolete-since = {version = "0.15.99", date = "2019-07-12"}
-
-[tool.stubtest]
-stubtest-dependencies = ["configobj"]
