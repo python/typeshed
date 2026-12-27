@@ -31,7 +31,7 @@ class Node:
     children: Sequence[Node]
     # TODO: `parent` is actually `Element | None``, but `None`` only happens rarely,
     #       i.e. for synthetic nodes (or `document`, where it is overridden).
-    #       See https://github.com/python/typeshed/blob/main/CONTRIBUTING.md#the-any-trick
+    #       See https://typing.python.org/en/latest/guides/writing_stubs.html#the-any-trick
     parent: Element | MaybeNone
     source: str | None
     line: int | None
