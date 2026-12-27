@@ -7,6 +7,7 @@ from ._enum import ParamEnum
 from ._typing import ArrayLike, ArrayLikeSeq, GeoArray, OptGeoArrayLike, OptGeoArrayLikeSeq, OptGeoT, UFuncKwargs
 from .geometry import GeometryCollection, LineString, MultiLineString, MultiPoint, MultiPolygon, Point, Polygon
 from .geometry.base import BaseGeometry, BaseMultipartGeometry
+from .multipolygon import MultiPolygon
 from .lib import Geometry
 
 __all__ = [
@@ -79,7 +80,7 @@ def buffer(
     mitre_limit: FloatInt = 5.0,
     single_sided: bool = False,
     **kwargs: Unpack[UFuncKwargs],
-) -> Polygon: ...
+) -> Polygon | MultiPolygon: ...
 @overload
 def buffer(
     geometry: None,
@@ -101,7 +102,7 @@ def buffer(
     mitre_limit: FloatInt = 5.0,
     single_sided: bool = False,
     **kwargs: Unpack[UFuncKwargs],
-) -> Polygon | None: ...
+) -> Polygon | MultiPolygon | None: ...
 @overload
 def buffer(
     geometry: OptGeoArrayLike,
