@@ -18,7 +18,7 @@ from _typeshed import (
     Unused,
 )
 from collections import deque
-from collections.abc import Callable, Collection, Hashable, Iterable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Collection, Container, Hashable, Iterable, Iterator, Mapping, Sequence
 from datetime import date, datetime, timedelta
 from email.message import Message
 from functools import cache
@@ -501,7 +501,7 @@ def determine_protocol(info_dict: _InfoDict) -> str: ...
 def render_table(
     header_row: Iterable[str], data: Iterable[str], delim: bool = False, extra_gap: int = 0, hide_empty: bool = False
 ) -> str: ...
-def match_str(filter_str: str, dct: Mapping[str, Any], incomplete: bool = False) -> bool: ...
+def match_str(filter_str: str, dct: Mapping[str, Any], incomplete: bool | Container[str] = False) -> bool: ...
 def match_filter_func(
     filters: Collection[str] | str, breaking_filters: Collection[str] | str | None = None
 ) -> Callable[..., str | type[NO_DEFAULT] | None]: ...

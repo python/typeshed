@@ -29,7 +29,7 @@ class _ParamsLogger(Protocol):
 
 @type_check_only
 class _MatchFilter(Protocol):
-    def __call__(self, info_dict: Mapping[str, Any], /, *, incomplete: bool) -> str | type[NO_DEFAULT] | None: ...
+    def __call__(self, info_dict: Mapping[str, Any], /, *, incomplete: bool | set[str]) -> str | type[NO_DEFAULT] | None: ...
 
 @type_check_only
 class _RetrySleepFunctions(TypedDict, total=False):
