@@ -1,10 +1,11 @@
+from _typeshed import StrPath
 from collections.abc import Callable
 from pathlib import Path
 from typing import BinaryIO, TypeAlias
 
 __all__ = ["ZipAppError", "create_archive", "get_interpreter"]
 
-_Path: TypeAlias = str | Path | BinaryIO
+_Path: TypeAlias = StrPath | BinaryIO
 
 class ZipAppError(ValueError): ...
 
