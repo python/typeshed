@@ -4,7 +4,7 @@ from collections.abc import Callable, Collection, Iterable, Iterator
 from contextlib import AbstractContextManager
 from subprocess import _CMD, _ENV, _FILE
 from types import TracebackType
-from typing import Any, Literal, Protocol, TypeAlias, overload, type_check_only
+from typing import Any, Literal, Protocol, TypeAlias, TypeVar, overload, type_check_only
 from typing_extensions import Self, deprecated
 
 from psutil._common import (
@@ -434,9 +434,11 @@ def pid_exists(pid: int) -> bool: ...
 
 process_iter: _ProcessIterCallable
 
+_ProcessT = TypeVar("_ProcessT", bound=Process)
+
 def wait_procs(
-    procs: Iterable[Process], timeout: float | int | None = None, callback: Callable[[Process], object] | None = None
-) -> tuple[list[Process], list[Process]]: ...
+    procs: Iterable[_ProcessT], timeout: float | int | None = None, callback: Callable[[_ProcessT], object] | None = None
+) -> tuple[list[_ProcessT], list[_ProcessT]]: ...
 def cpu_count(logical: bool = True) -> int | None: ...
 
 @overload

@@ -34,9 +34,9 @@ class NodeDef(_message.Message):
         @_builtins.property
         def value(self) -> _attr_value_pb2.AttrValue: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: _attr_value_pb2.AttrValue | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -74,11 +74,11 @@ class NodeDef(_message.Message):
             original_node_names: _abc.Iterable[_builtins.str] | None = ...,
             original_func_names: _abc.Iterable[_builtins.str] | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "original_func_names", b"original_func_names", "original_node_names", b"original_node_names"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -170,7 +170,7 @@ class NodeDef(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "experimental_debug_info", b"experimental_debug_info", "experimental_type", b"experimental_type"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "attr",
@@ -187,8 +187,8 @@ class NodeDef(_message.Message):
         b"name",
         "op",
         b"op",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___NodeDef: _TypeAlias = NodeDef  # noqa: Y015
+Global___NodeDef: _TypeAlias = NodeDef

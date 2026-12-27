@@ -60,8 +60,8 @@ class TableStyle:
     def getCommands(self) -> list[_TableCommand]: ...
 
 class ShadowStyle(NamedTuple):
-    dx: int | Incomplete = 10  # TODO: is either `int` or `float`
-    dy: int | Incomplete = -10  # TODO: is either `int` or `float`
+    dx: float | int = 10
+    dy: float | int = -10
     color0: _Color = "grey"
     color1: _Color = "white"
     nshades: int = 30

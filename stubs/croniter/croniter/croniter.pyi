@@ -253,28 +253,30 @@ class croniter(Generic[_R_co]):
     def expand(
         cls,
         expr_format: str,
-        hash_id: bytes | None = None,
+        hash_id: str | bytes | None = None,
         second_at_beginning: bool = False,
         from_timestamp: FloatInt | None = None,
         from_timestamp_tz: datetime.tzinfo | None = None,
         strict: bool = False,
         strict_year: int | Iterable[int] | None = None,
+        day_or: bool = True,
     ) -> tuple[list[ExpandedExpression], dict[int, set[int | Literal["l"]]]]: ...
     @classmethod
     def is_valid(
         cls,
         expression: str,
-        hash_id: bytes | None = None,
+        hash_id: str | bytes | None = None,
         encoding: str = "UTF-8",
         second_at_beginning: bool = False,
         strict: bool = False,
         strict_year: int | Iterable[int] | None = None,
+        day_or: bool = True,
     ) -> bool: ...
     @classmethod
     def match(
         cls,
         cron_expression: str,
-        testdate: FloatInt | datetime.datetime | None,
+        testdate: datetime.datetime,
         day_or: bool = True,
         second_at_beginning: bool = False,
         precision_in_seconds: int | None = None,

@@ -1,5 +1,4 @@
 import datetime
-from _typeshed import FloatInt
 from collections.abc import Mapping
 from typing import Any, Final, Literal, TypedDict, type_check_only
 
@@ -38,7 +37,7 @@ class _Settings(TypedDict, total=False):  # noqa: Y049
     PARSERS: list[Literal["timestamp", "relative-time", "custom-formats", "absolute-time", "no-spaces-time"]]
     DEFAULT_LANGUAGES: list[str]
     USE_GIVEN_LANGUAGE_ORDER: bool
-    LANGUAGE_DETECTION_CONFIDENCE_THRESHOLD: FloatInt
+    LANGUAGE_DETECTION_CONFIDENCE_THRESHOLD: float
     CACHE_SIZE_LIMIT: int
 
 def parse(

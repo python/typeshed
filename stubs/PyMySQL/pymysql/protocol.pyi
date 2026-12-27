@@ -44,16 +44,26 @@ class FieldDescriptorPacket(MysqlPacket):
     def get_column_length(self): ...
 
 class OKPacketWrapper:
+    packet: MysqlPacket
+    affected_rows: int | None
+    insert_id: int | None
+    server_status: int
+    warning_count: int
+    message: bytes
+    has_next: int
     def __init__(self, from_packet) -> None: ...
-    # TODO: add attrs from `from_packet`
     def __getattr__(self, key: str): ...
 
 class EOFPacketWrapper:
+    packet: MysqlPacket
+    warning_count: int
+    server_status: int
+    has_next: int
     def __init__(self, from_packet) -> None: ...
-    # TODO: add attrs from `from_packet`
     def __getattr__(self, key: str): ...
 
 class LoadLocalPacketWrapper:
+    packet: MysqlPacket
+    filename: bytes
     def __init__(self, from_packet) -> None: ...
-    # TODO: add attrs from `from_packet`
     def __getattr__(self, key: str): ...

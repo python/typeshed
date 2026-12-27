@@ -1,6 +1,6 @@
 import re
 from _typeshed import SupportsRichComparison
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable
 from typing import Any
 
 ESCAPE: re.Pattern[str]
@@ -52,7 +52,7 @@ class JSONEncoder:
     ) -> None: ...
     def encode(self, o: Any) -> str: ...
     def default(self, o: object) -> Any: ...  # returns a JSON-serializable object
-    def iterencode(self, o: Any) -> Iterator[str]: ...
+    def iterencode(self, o: Any) -> Iterable[str]: ...
 
 class JSONEncoderForHTML(JSONEncoder): ...
 

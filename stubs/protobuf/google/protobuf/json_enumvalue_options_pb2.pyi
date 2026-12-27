@@ -40,13 +40,13 @@ class JsonEnumValueOptions(_message.Message):
     }
     """
     def __init__(self, *, string: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["string", b"string"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["string", b"string"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["string", b"string"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["string", b"string"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___JsonEnumValueOptions: _TypeAlias = JsonEnumValueOptions  # noqa: Y015
+Global___JsonEnumValueOptions: _TypeAlias = JsonEnumValueOptions
 
 JSON_FIELD_NUMBER: _builtins.int
 json: _extension_dict._ExtensionFieldDescriptor[_descriptor_pb2.EnumValueOptions, Global___JsonEnumValueOptions]

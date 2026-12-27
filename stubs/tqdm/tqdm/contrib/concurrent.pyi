@@ -1,6 +1,6 @@
 import sys
 from _typeshed import FloatInt, SupportsWrite
-from collections.abc import Callable, Generator, Iterable, Mapping
+from collections.abc import Callable, Generator, Iterable
 from contextlib import contextmanager
 from multiprocessing.context import BaseContext
 from typing import Any, TypedDict, TypeVar, overload, type_check_only
@@ -42,7 +42,7 @@ class _TqdmCommonKwargs(TypedDict, total=False):
     bar_format: str | None
     initial: FloatInt
     position: int | None
-    postfix: Mapping[str, object] | str | None
+    postfix: object
     unit_divisor: FloatInt
     write_bytes: bool | None
     lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None

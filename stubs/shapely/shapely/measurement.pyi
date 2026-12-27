@@ -4,7 +4,7 @@ from typing import overload
 import numpy as np
 from numpy.typing import NDArray
 
-from ._typing import ArrayLike, ArrayLikeSeq, OptGeoArrayLike, OptGeoArrayLikeSeq
+from ._typing import Array1D, ArrayLike, ArrayLikeSeq, OptGeoArrayLike, OptGeoArrayLikeSeq
 from .lib import Geometry
 
 __all__ = [
@@ -32,7 +32,7 @@ def distance(a: OptGeoArrayLikeSeq, b: OptGeoArrayLike, **kwargs) -> NDArray[np.
 def distance(a: OptGeoArrayLike, b: OptGeoArrayLikeSeq, **kwargs) -> NDArray[np.float64]: ...
 
 def bounds(geometry: OptGeoArrayLike, **kwargs) -> NDArray[np.float64]: ...
-def total_bounds(geometry: OptGeoArrayLike, **kwargs) -> NDArray[np.float64]: ...
+def total_bounds(geometry: OptGeoArrayLike, **kwargs) -> Array1D[np.float64]: ...
 
 @overload
 def length(geometry: Geometry | None, **kwargs) -> np.float64: ...

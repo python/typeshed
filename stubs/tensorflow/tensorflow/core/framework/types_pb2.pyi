@@ -20,7 +20,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _DataType:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _DataTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_DataType.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -228,7 +228,7 @@ DT_UINT4_REF: DataType.ValueType  # 130
 DT_INT2_REF: DataType.ValueType  # 131
 DT_UINT2_REF: DataType.ValueType  # 132
 DT_FLOAT4_E2M1FN_REF: DataType.ValueType  # 133
-Global___DataType: _TypeAlias = DataType  # noqa: Y015
+Global___DataType: _TypeAlias = DataType
 
 @_typing.final
 class SerializedDType(_message.Message):
@@ -239,10 +239,10 @@ class SerializedDType(_message.Message):
     DATATYPE_FIELD_NUMBER: _builtins.int
     datatype: Global___DataType.ValueType
     def __init__(self, *, datatype: Global___DataType.ValueType | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["datatype", b"datatype"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["datatype", b"datatype"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SerializedDType: _TypeAlias = SerializedDType  # noqa: Y015
+Global___SerializedDType: _TypeAlias = SerializedDType

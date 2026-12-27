@@ -1,4 +1,5 @@
 import socket
+from contextlib import AbstractContextManager
 
 from gunicorn.http import Request
 from gunicorn.http2.connection import HTTP2ServerConnection
@@ -12,7 +13,7 @@ class AsyncWorker(base.Worker):
     worker_connections: int
     alive: bool
 
-    def timeout_ctx(self) -> None: ...
+    def timeout_ctx(self) -> AbstractContextManager[object]: ...
     def is_already_handled(self, respiter: object) -> bool: ...
     def handle(self, listener: socket.socket, client: socket.socket, addr: _AddressType) -> None: ...
     def handle_http2(

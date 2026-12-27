@@ -109,14 +109,12 @@ class GraphDef(_message.Message):
         library: _function_pb2.FunctionDefLibrary | None = ...,
         debug_info: _graph_debug_info_pb2.GraphDebugInfo | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "debug_info", b"debug_info", "library", b"library", "versions", b"versions"
-    ]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["debug_info", b"debug_info", "library", b"library", "versions", b"versions"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "debug_info", b"debug_info", "library", b"library", "node", b"node", "version", b"version", "versions", b"versions"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphDef: _TypeAlias = GraphDef  # noqa: Y015
+Global___GraphDef: _TypeAlias = GraphDef

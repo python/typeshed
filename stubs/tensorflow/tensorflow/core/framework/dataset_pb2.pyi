@@ -54,15 +54,15 @@ class CompressedComponentMetadata(_message.Message):
         tensor_shape: _tensor_shape_pb2.TensorShapeProto | None = ...,
         uncompressed_bytes: _abc.Iterable[_builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_shape", b"tensor_shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_shape", b"tensor_shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "dtype", b"dtype", "tensor_shape", b"tensor_shape", "uncompressed_bytes", b"uncompressed_bytes"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CompressedComponentMetadata: _TypeAlias = CompressedComponentMetadata  # noqa: Y015
+Global___CompressedComponentMetadata: _TypeAlias = CompressedComponentMetadata
 
 @_typing.final
 class CompressedElement(_message.Message):
@@ -91,15 +91,15 @@ class CompressedElement(_message.Message):
         component_metadata: _abc.Iterable[Global___CompressedComponentMetadata] | None = ...,
         version: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "component_metadata", b"component_metadata", "data", b"data", "version", b"version"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CompressedElement: _TypeAlias = CompressedElement  # noqa: Y015
+Global___CompressedElement: _TypeAlias = CompressedElement
 
 @_typing.final
 class UncompressedElement(_message.Message):
@@ -111,10 +111,10 @@ class UncompressedElement(_message.Message):
     @_builtins.property
     def components(self) -> _containers.RepeatedCompositeFieldContainer[_tensor_pb2.TensorProto]: ...
     def __init__(self, *, components: _abc.Iterable[_tensor_pb2.TensorProto] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["components", b"components"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["components", b"components"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___UncompressedElement: _TypeAlias = UncompressedElement  # noqa: Y015
+Global___UncompressedElement: _TypeAlias = UncompressedElement

@@ -39,13 +39,13 @@ class KeyValueMetric(_message.Message):
     key: _builtins.str
     value: _builtins.int
     def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___KeyValueMetric: _TypeAlias = KeyValueMetric  # noqa: Y015
+Global___KeyValueMetric: _TypeAlias = KeyValueMetric
 
 @_typing.final
 class PassMetrics(_message.Message):
@@ -91,9 +91,7 @@ class PassMetrics(_message.Message):
         custom_metrics: _any_pb2.Any | None = ...,
         kv_metrics: _abc.Iterable[Global___KeyValueMetric] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "custom_metrics", b"custom_metrics", "pass_duration", b"pass_duration"
-    ]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["custom_metrics", b"custom_metrics", "pass_duration", b"pass_duration"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "custom_metrics",
@@ -106,11 +104,11 @@ class PassMetrics(_message.Message):
         b"pass_duration",
         "pass_name",
         b"pass_name",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___PassMetrics: _TypeAlias = PassMetrics  # noqa: Y015
+Global___PassMetrics: _TypeAlias = PassMetrics
 
 @_typing.final
 class JobInfo(_message.Message):
@@ -189,7 +187,7 @@ class JobInfo(_message.Message):
         b"uid",
         "user",
         b"user",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "_cell",
@@ -224,24 +222,24 @@ class JobInfo(_message.Message):
         b"uid",
         "user",
         b"user",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__cell: _TypeAlias = _typing.Literal["cell"]  # noqa: Y015
-    _WhichOneofArgType__cell: _TypeAlias = _typing.Literal["_cell", b"_cell"]  # noqa: Y015
-    _WhichOneofReturnType__name: _TypeAlias = _typing.Literal["name"]  # noqa: Y015
-    _WhichOneofArgType__name: _TypeAlias = _typing.Literal["_name", b"_name"]  # noqa: Y015
-    _WhichOneofReturnType__process_id: _TypeAlias = _typing.Literal["process_id"]  # noqa: Y015
-    _WhichOneofArgType__process_id: _TypeAlias = _typing.Literal["_process_id", b"_process_id"]  # noqa: Y015
-    _WhichOneofReturnType__task_id: _TypeAlias = _typing.Literal["task_id"]  # noqa: Y015
-    _WhichOneofArgType__task_id: _TypeAlias = _typing.Literal["_task_id", b"_task_id"]  # noqa: Y015
-    _WhichOneofReturnType__task_uid: _TypeAlias = _typing.Literal["task_uid"]  # noqa: Y015
-    _WhichOneofArgType__task_uid: _TypeAlias = _typing.Literal["_task_uid", b"_task_uid"]  # noqa: Y015
-    _WhichOneofReturnType__thread_id: _TypeAlias = _typing.Literal["thread_id"]  # noqa: Y015
-    _WhichOneofArgType__thread_id: _TypeAlias = _typing.Literal["_thread_id", b"_thread_id"]  # noqa: Y015
-    _WhichOneofReturnType__uid: _TypeAlias = _typing.Literal["uid"]  # noqa: Y015
-    _WhichOneofArgType__uid: _TypeAlias = _typing.Literal["_uid", b"_uid"]  # noqa: Y015
-    _WhichOneofReturnType__user: _TypeAlias = _typing.Literal["user"]  # noqa: Y015
-    _WhichOneofArgType__user: _TypeAlias = _typing.Literal["_user", b"_user"]  # noqa: Y015
+    _WhichOneofReturnType__cell: _TypeAlias = _typing.Literal["cell"]
+    _WhichOneofArgType__cell: _TypeAlias = _typing.Literal["_cell", b"_cell"]
+    _WhichOneofReturnType__name: _TypeAlias = _typing.Literal["name"]
+    _WhichOneofArgType__name: _TypeAlias = _typing.Literal["_name", b"_name"]
+    _WhichOneofReturnType__process_id: _TypeAlias = _typing.Literal["process_id"]
+    _WhichOneofArgType__process_id: _TypeAlias = _typing.Literal["_process_id", b"_process_id"]
+    _WhichOneofReturnType__task_id: _TypeAlias = _typing.Literal["task_id"]
+    _WhichOneofArgType__task_id: _TypeAlias = _typing.Literal["_task_id", b"_task_id"]
+    _WhichOneofReturnType__task_uid: _TypeAlias = _typing.Literal["task_uid"]
+    _WhichOneofArgType__task_uid: _TypeAlias = _typing.Literal["_task_uid", b"_task_uid"]
+    _WhichOneofReturnType__thread_id: _TypeAlias = _typing.Literal["thread_id"]
+    _WhichOneofArgType__thread_id: _TypeAlias = _typing.Literal["_thread_id", b"_thread_id"]
+    _WhichOneofReturnType__uid: _TypeAlias = _typing.Literal["uid"]
+    _WhichOneofArgType__uid: _TypeAlias = _typing.Literal["_uid", b"_uid"]
+    _WhichOneofReturnType__user: _TypeAlias = _typing.Literal["user"]
+    _WhichOneofArgType__user: _TypeAlias = _typing.Literal["_user", b"_user"]
 
     @_typing.overload
     def WhichOneof(self, oneof_group: _WhichOneofArgType__cell) -> _WhichOneofReturnType__cell | None: ...
@@ -260,7 +258,7 @@ class JobInfo(_message.Message):
     @_typing.overload
     def WhichOneof(self, oneof_group: _WhichOneofArgType__user) -> _WhichOneofReturnType__user | None: ...
 
-Global___JobInfo: _TypeAlias = JobInfo  # noqa: Y015
+Global___JobInfo: _TypeAlias = JobInfo
 
 @_typing.final
 class TagMetric(_message.Message):
@@ -273,13 +271,13 @@ class TagMetric(_message.Message):
     key: _builtins.str
     value: _builtins.str
     def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TagMetric: _TypeAlias = TagMetric  # noqa: Y015
+Global___TagMetric: _TypeAlias = TagMetric
 
 @_typing.final
 class CompilationLogEntry(_message.Message):
@@ -289,7 +287,7 @@ class CompilationLogEntry(_message.Message):
 
     class _CompilationStage:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _CompilationStageEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[CompilationLogEntry._CompilationStage.ValueType], _builtins.type
@@ -365,9 +363,7 @@ class CompilationLogEntry(_message.Message):
         hlo_module_name: _builtins.str | None = ...,
         tag: _abc.Iterable[Global___TagMetric] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "duration", b"duration", "job_info", b"job_info", "timestamp", b"timestamp"
-    ]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["duration", b"duration", "job_info", b"job_info", "timestamp", b"timestamp"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "duration",
@@ -388,8 +384,8 @@ class CompilationLogEntry(_message.Message):
         b"task_index",
         "timestamp",
         b"timestamp",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CompilationLogEntry: _TypeAlias = CompilationLogEntry  # noqa: Y015
+Global___CompilationLogEntry: _TypeAlias = CompilationLogEntry

@@ -8,7 +8,7 @@ from google.protobuf.message import Message
 
 _T = TypeVar("_T")
 _K = TypeVar("_K", bound=bool | int | str)
-_ScalarV = TypeVar("_ScalarV", bound=bool | int | float | str | bytes)
+_ScalarV = TypeVar("_ScalarV", bound=bool | float | int | str | bytes)
 _MessageV = TypeVar("_MessageV", bound=Message)
 
 @type_check_only

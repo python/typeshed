@@ -32,7 +32,7 @@ class CompilationResultProto(_message.Message):
 
     class _ErrorCode:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ErrorCodeEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[CompilationResultProto._ErrorCode.ValueType], _builtins.type
@@ -65,7 +65,7 @@ class CompilationResultProto(_message.Message):
         hlo_protos: _abc.Iterable[_hlo_pb2.HloProto] | None = ...,
         error_code: Global___CompilationResultProto.ErrorCode.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "error_code",
@@ -76,8 +76,8 @@ class CompilationResultProto(_message.Message):
         b"status_code",
         "status_error_message",
         b"status_error_message",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CompilationResultProto: _TypeAlias = CompilationResultProto  # noqa: Y015
+Global___CompilationResultProto: _TypeAlias = CompilationResultProto
