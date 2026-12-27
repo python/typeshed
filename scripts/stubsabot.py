@@ -757,10 +757,11 @@ async def determine_action_no_error_handling(
         except aiohttp.ClientError as exc:
             diff_analysis_error = str(exc)
 
+    old_spec = stub_info.require_version_spec()
     return Update(
         distribution=stub_info.distribution,
-        old_version_spec=stub_info.version_spec,
-        new_version_spec=get_updated_version_spec(stub_info.version_spec, latest_version),
+        old_version_spec=old_spec,
+        new_version_spec=get_updated_version_spec(old_spec, latest_version),
         links=links,
         diff_analysis=diff_analysis,
         diff_analysis_error=diff_analysis_error,

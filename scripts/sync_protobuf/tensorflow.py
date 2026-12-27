@@ -17,7 +17,7 @@ from _utils import MYPY_PROTOBUF_VERSION, download_file, extract_archive, run_pr
 from ts_utils.metadata import read_metadata, update_metadata
 from ts_utils.paths import distribution_path
 
-PACKAGE_VERSION = read_metadata("tensorflow").version_spec.version
+PACKAGE_VERSION = read_metadata("tensorflow").require_version_spec().version
 
 STUBS_FOLDER = distribution_path("tensorflow").absolute()
 ARCHIVE_FILENAME = f"v{PACKAGE_VERSION}.zip"

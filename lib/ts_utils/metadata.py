@@ -22,7 +22,7 @@ else:
 
 import tomlkit
 from packaging.requirements import Requirement
-from packaging.specifiers import Specifier
+from packaging.specifiers import Specifier, SpecifierSet
 
 from .paths import PYPROJECT_PATH, STUBS_PATH, distribution_path
 
@@ -179,7 +179,7 @@ class StubMetadata:
     """
 
     distribution: Annotated[str, "The name of the distribution on PyPI"]
-    version_spec: Annotated[Specifier, "Upstream versions that the stubs are compatible with"]
+    version_spec: Annotated[Specifier | SpecifierSet, "Upstream versions that the stubs are compatible with"]
     dependencies: Annotated[list[Requirement], "The parsed dependencies as listed in METADATA.toml"]
     optional_dependencies: Annotated[list[Requirement], "The parsed optional dependencies as listed in METADATA.toml"]
     extra_description: str | None
@@ -191,6 +191,11 @@ class StubMetadata:
     partial_stub: Annotated[bool, "Whether this is a partial type stub package as per PEP 561."]
     stubtest_settings: StubtestSettings
     requires_python: Annotated[Specifier, "Versions of Python supported by the stub package"]
+
+    def require_version_spec(self) -> Specifier:
+        """Return the single specifier for operations that need an explicit upstream version."""
+        assert isinstance(self.version_spec, Specifier), f"{self.distribution} needs an explicit version, not '*'"
+        return self.version_spec
 
     @property
     def is_obsolete(self) -> bool:
@@ -245,6 +250,26 @@ class NoSuchStubError(ValueError):
     """Raise NoSuchStubError to indicate that a stubs/{distribution} directory doesn't exist."""
 
 
+def _parse_version_spec(distribution: str, version: str) -> Specifier | SpecifierSet:
+    """Represent a bare wildcard as an unconstrained requirement.
+
+    >>> spec = _parse_version_spec("tzdata", "*")
+    >>> "2026.1" in spec and "2027.2" in spec
+    True
+    >>> f"tzdata{spec}"
+    'tzdata'
+    >>> str(_parse_version_spec("tzdata", "2026.*"))
+    '==2026.*'
+    """
+    if version == "*":
+        return SpecifierSet()
+    if version[0].isdigit():
+        version = f"=={version}"
+    spec = Specifier(version)
+    assert spec.operator in {"==", "~="}, f"Invalid 'version' field in METADATA.toml for {distribution!r}"
+    return spec
+
+
 @functools.cache
 def read_metadata(distribution: str) -> StubMetadata:
     """Return an object describing the metadata of a stub as given in the METADATA.toml file.
@@ -271,11 +296,7 @@ def read_metadata(distribution: str) -> StubMetadata:
     assert "version" in data, f"Missing 'version' field in METADATA.toml for {distribution!r}"
     version = data.get("version")
     assert isinstance(version, str) and len(version) > 0, f"Invalid 'version' field in METADATA.toml for {distribution!r}"
-    # Check that the version spec parses
-    if version[0].isdigit():
-        version = f"=={version}"
-    version_spec = Specifier(version)
-    assert version_spec.operator in {"==", "~="}, f"Invalid 'version' field in METADATA.toml for {distribution!r}"
+    version_spec = _parse_version_spec(distribution, version)
 
     dependencies_s = data.get("dependencies", [])
     assert isinstance(dependencies_s, list)
