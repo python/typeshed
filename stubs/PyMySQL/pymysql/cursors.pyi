@@ -1,13 +1,14 @@
 import re
 from _typeshed import MaybeNone
-from collections.abc import Iterable, Iterator
-from typing import Any, ClassVar, TypeAlias, overload
+from collections.abc import Collection, Iterable, Iterator
+from typing import Any, ClassVar, TypeAlias, TypeVar, overload
 from typing_extensions import Self, deprecated
 
 from .connections import Connection
 
 RE_INSERT_VALUES: re.Pattern[str]
 _Args: TypeAlias = list[Any] | tuple[Any, ...] | dict[str, Any]
+_ProcArgsT = TypeVar("_ProcArgsT", bound=Collection[Any])
 
 class Cursor:
     max_stmt_length: ClassVar[int]
@@ -39,7 +40,12 @@ class Cursor:
     def execute(self, query: str, args: object) -> int: ...
 
     def executemany(self, query: str, args: Iterable[object]) -> int | None: ...
-    def callproc(self, procname: str, args: Iterable[Any] = ()) -> Any: ...
+
+    @overload
+    def callproc(self, procname: str) -> tuple[()]: ...
+    @overload
+    def callproc(self, procname: str, args: _ProcArgsT) -> _ProcArgsT: ...
+
     def scroll(self, value: int, mode: str = "relative") -> None: ...
     def __enter__(self) -> Self: ...
     def __exit__(self, *exc_info: object) -> None: ...
