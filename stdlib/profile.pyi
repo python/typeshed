@@ -5,9 +5,13 @@ from typing_extensions import Self
 
 __all__ = ["run", "runctx", "Profile"]
 
-def run(statement: str, filename: str | None = None, sort: str | int = -1) -> None: ...
+def run(statement: str, filename: StrOrBytesPath | None = None, sort: str | int = -1) -> None: ...
 def runctx(
-    statement: str, globals: dict[str, Any], locals: Mapping[str, Any], filename: str | None = None, sort: str | int = -1
+    statement: str,
+    globals: dict[str, Any],
+    locals: Mapping[str, Any],
+    filename: StrOrBytesPath | None = None,
+    sort: str | int = -1,
 ) -> None: ...
 
 _T = TypeVar("_T")
