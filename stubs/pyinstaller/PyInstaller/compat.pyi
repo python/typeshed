@@ -29,6 +29,7 @@ is_solar: Final[bool]
 is_aix: Final[bool]
 is_freebsd: Final[bool]
 is_openbsd: Final[bool]
+is_netbsd: Final[bool]
 is_hpux: Final[bool]
 is_unix: Final[bool]
 is_musl: Final[bool]
@@ -66,7 +67,7 @@ def unsetenv(name: str) -> None: ...
 def exec_command(
     *cmdargs: str, encoding: str | None = None, raise_enoent: bool | None = None, **kwargs: int | bool | Iterable[int] | None
 ) -> str: ...
-def exec_command_rc(*cmdargs: str, **kwargs: float | bool | Iterable[int] | None) -> int: ...
+def exec_command_rc(*cmdargs: str, **kwargs: float | int | bool | Iterable[int] | None) -> int: ...
 def exec_command_all(
     *cmdargs: str, encoding: str | None = None, **kwargs: int | bool | Iterable[int] | None
 ) -> tuple[int, str, str]: ...

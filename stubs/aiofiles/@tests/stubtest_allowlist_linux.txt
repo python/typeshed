@@ -1,2 +1,3 @@
-# This function gets the wrong signature from functools.wraps()
+# These functions get the wrong signature from functools.wraps()
 aiofiles.os.sendfile
+aiofiles.os.statvfs

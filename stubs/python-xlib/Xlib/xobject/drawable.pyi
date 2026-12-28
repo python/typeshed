@@ -158,7 +158,7 @@ class Window(Drawable):
         property: int,
         property_type: int,
         format: int,
-        data: Sequence[float] | Sequence[str],
+        data: Sequence[float | int] | Sequence[str],
         mode: int = 0,
         onerror: ErrorHandler[object] | None = None,
     ) -> None: ...

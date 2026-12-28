@@ -35,7 +35,11 @@ _IPAddress: TypeAlias = tuple[
 ]
 
 def create_socks_proxy_socket(
-    dest_addr: _Address, proxy_args: Mapping[str, Any], proxy_ip_addr: _IPAddress, timeout: float | None, source_address: _Address
+    dest_addr: _Address,
+    proxy_args: Mapping[str, Any],
+    proxy_ip_addr: _IPAddress,
+    timeout: float | int | None,
+    source_address: _Address,
 ) -> sockssocket: ...
 def create_connection(
     address: tuple[str, int],

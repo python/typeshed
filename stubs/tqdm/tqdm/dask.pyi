@@ -23,8 +23,12 @@ class _Callback:
     def unregister(self) -> None: ...
 
 class TqdmCallback(_Callback):
-    tqdm_class: type[Incomplete]
+    tqdm_class: Callable[..., Incomplete]
     def __init__(
-        self, start: Incomplete | None = ..., pretask: Incomplete | None = ..., tqdm_class: type[Incomplete] = ..., **tqdm_kwargs
+        self,
+        start: Incomplete | None = ...,
+        pretask: Incomplete | None = ...,
+        tqdm_class: Callable[..., Incomplete] = ...,
+        **tqdm_kwargs,
     ) -> None: ...
     def display(self) -> None: ...

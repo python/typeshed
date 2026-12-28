@@ -4,7 +4,7 @@ from typing_extensions import Self
 
 __tracebackhide__: bool
 
-_Numeric: TypeAlias = date | int | float
+_Numeric: TypeAlias = date | float | int
 
 class NumericMixin:
     def is_zero(self) -> Self: ...

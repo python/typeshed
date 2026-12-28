@@ -11,6 +11,14 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey as Ed25519PrivateKey,
     Ed25519PublicKey as Ed25519PublicKey,
 )
+from cryptography.hazmat.primitives.asymmetric.mldsa import (
+    MLDSA44PrivateKey as MLDSA44PrivateKey,
+    MLDSA44PublicKey as MLDSA44PublicKey,
+    MLDSA65PrivateKey as MLDSA65PrivateKey,
+    MLDSA65PublicKey as MLDSA65PublicKey,
+    MLDSA87PrivateKey as MLDSA87PrivateKey,
+    MLDSA87PublicKey as MLDSA87PublicKey,
+)
 from cryptography.hazmat.primitives.asymmetric.x448 import X448PrivateKey as X448PrivateKey, X448PublicKey as X448PublicKey
 from cryptography.hazmat.primitives.asymmetric.x25519 import (
     X25519PrivateKey as X25519PrivateKey,
@@ -22,11 +30,11 @@ _T = TypeVar("_T")
 
 class UnimplementedOKPCurveKey:
     @classmethod
-    def generate(cls) -> None: ...
+    def generate(cls): ...
     @classmethod
-    def from_public_bytes(cls, *args) -> None: ...
+    def from_public_bytes(cls, *args): ...
     @classmethod
-    def from_private_bytes(cls, *args) -> None: ...
+    def from_private_bytes(cls, *args): ...
 
 ImplementedOkpCurves: Sequence[str]
 priv_bytes: Callable[[bytes], X25519PrivateKey] | None
@@ -46,6 +54,20 @@ class _X25519_CURVE(NamedTuple):
 class _X448_CURVE(NamedTuple):
     pubkey: UnimplementedOKPCurveKey
     privkey: UnimplementedOKPCurveKey
+
+class UnimplementedAKPAlgorithm:
+    @classmethod
+    def generate(cls): ...
+    @classmethod
+    def from_public_bytes(cls, *args): ...
+    @classmethod
+    def from_seed_bytes(cls, *args): ...
+
+ImplementedAKPAlgorithms: Sequence[str]
+
+class _AKPAlg(NamedTuple):
+    pubkey: UnimplementedAKPAlgorithm
+    privkey: UnimplementedAKPAlgorithm
 
 _JWKKeyTypeSupported: TypeAlias = Literal["oct", "RSA", "EC", "OKP"]
 JWKTypesRegistry: dict[_JWKKeyTypeSupported, str]
@@ -71,6 +93,7 @@ _JWKOperationSupported: TypeAlias = Literal[
     "sign", "verify", "encrypt", "decrypt", "wrapKey", "unwrapKey", "deriveKey", "deriveBits"
 ]
 JWKOperationsRegistry: dict[_JWKOperationSupported, str]
+JWKOpAndUsePairs: dict[_JWKOperationSupported, _JWKUseSupported]
 JWKpycaCurveMap: dict[LiteralString, LiteralString]
 IANANamedInformationHashAlgorithmRegistry: dict[
     LiteralString,
@@ -208,6 +231,9 @@ class JWK(dict[str, Any]):
     def get_op_key(
         self, operation: str | None = None, arg: str | None = None
     ) -> str | rsa.RSAPrivateKey | rsa.RSAPublicKey | ec.EllipticCurvePrivateKey | ec.EllipticCurvePublicKey | None: ...
+    @classmethod
+    def generate_similar(cls, key: JWK) -> Self: ...
+    def get_generate_params(self) -> dict[str, Any]: ...
     def import_from_pyca(
         self,
         key: (
@@ -222,6 +248,7 @@ class JWK(dict[str, Any]):
             | Ed448PublicKey
             | X25519PublicKey
         ),
+        kid: str | None = None,
     ) -> None: ...
     def import_from_pem(self, data: bytes, password: bytes | None = None, kid: str | None = None) -> None: ...
 
@@ -276,3 +303,9 @@ class JWKSet(dict[Literal["keys"], set[JWK]]):
     def get_key(self, kid: str) -> JWK | None: ...
     def get_keys(self, kid: str) -> set[JWK]: ...
     def setdefault(self, key: str, default: _T | None = None) -> _T: ...
+
+class InvalidJWKAKPType(InvalidJWKType): ...
+
+InvalidJWKAKPAlgorithm = InvalidJWKAKPType
+InvalidAKPAlgorithm = InvalidJWKAKPType
+InvalidJWKAlgType = InvalidJWKAKPType

@@ -3,7 +3,7 @@ from __future__ import annotations
 import sys
 import types
 from collections import UserDict
-from typing import Any, Literal, TypeVar, Union
+from typing import Any, Literal, TypeVar
 from typing_extensions import assert_type
 
 _T = TypeVar("_T")
@@ -36,11 +36,11 @@ types.SimpleNamespace([[[], 2]])  # type: ignore
 mp = types.MappingProxyType({1: 2, 3: 4})
 mp.get("x")  # type: ignore
 item = mp.get(1)
-assert_type(item, Union[int, None])
+assert_type(item, int | None)
 item_2 = mp.get(2, 0)
 assert_type(item_2, int)
 item_3 = mp.get(3, "default")
-assert_type(item_3, Union[int, str])
+assert_type(item_3, int | str)
 # Default isn't accepted as a keyword argument.
 mp.get(4, default="default")  # type: ignore
 
@@ -62,6 +62,20 @@ class DCAtest:
         self._value = None
 
 
+# test: `types.FrameType.f_locals` (see #14584)
+frame_locals = sys._getframe().f_locals
+assert_type(dict(frame_locals), dict[str, Any])
+assert_type(frame_locals.copy(), dict[str, Any])  # PEP 667: the proxy's copy() is a dict
+frame_locals["key"] = 1
+if sys.version_info >= (3, 15):
+    assert_type(frame_locals, types.FrameLocalsProxyType | dict[str, Any])
+elif sys.version_info < (3, 13):
+    assert_type(frame_locals, dict[str, Any])
+if sys.version_info >= (3, 13):
+    # the proxy's update() takes no keyword arguments; in a function this raises TypeError
+    frame_locals.update(x=1)  # type: ignore
+
+
 # check that NotImplemented is treated as an "Any"
 x: int = NotImplemented
 
@@ -78,8 +92,10 @@ assert_type(types.EllipsisType(), types.EllipsisType)
 if sys.version_info >= (3, 11):
     union_type = int | list[_T]
 
+    # pyright and mypy infer different types here
     # ideally this would be `_SpecialForm` (Union)
-    assert_type(union_type | Literal[1], types.UnionType | Any)
+    assert_type(union_type | Literal[1], types.UnionType | Any)  # pyright: ignore[reportAssertTypeFailure]
+    # assert_type(union_type | Literal[1], types.UnionType | type[Literal[1]])  # this is what pyright infers
     # Both mypy and pyright special-case this operation,
     # but in different ways, so we just check that no error is emitted:
     _ = union_type[int]

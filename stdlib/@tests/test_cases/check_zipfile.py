@@ -26,8 +26,8 @@ class NonPathObj:
 
 
 class ReadableObj:
-    def seek(self, offset: int, whence: int = 0) -> int:
-        return 0
+    def seek(self, offset: int, whence: Literal[0, 1, 2] = 0) -> None:
+        pass
 
     def read(self, n: int | None = -1) -> bytes:
         return b"test"
@@ -39,9 +39,6 @@ class TellableObj:
 
 
 class WriteableObj:
-    def close(self) -> None:
-        pass
-
     def write(self, b: bytes) -> int:
         return len(b)
 
@@ -52,6 +49,11 @@ class WriteableObj:
 class ReadTellableObj(ReadableObj):
     def tell(self) -> int:
         return 0
+
+
+class MemberReader(ReadTellableObj):
+    def seekable(self) -> bool:
+        return True
 
 
 class SeekTellObj:
@@ -88,13 +90,18 @@ def write_zip(mode: Literal["r", "w", "x", "a"]) -> None:
     with zipfile.ZipFile(ReadableObj(), mode) as z:  # type: ignore
         z.writestr("test.txt", "test")
 
-    # Readable object should work for "r" mode.
-    with zipfile.ZipFile(ReadableObj(), "r") as z:
-        z.writestr("test.txt", "test")
+    # Reading the central directory requires tell().
+    zipfile.ZipFile(ReadableObj(), "r")  # type: ignore
+    # is_zipfile only checks the central directory. Opening a member also needs seekable().
+    zipfile.is_zipfile(ReadTellableObj())
+    zipfile.ZipFile(ReadTellableObj(), "r")  # type: ignore
+    with zipfile.ZipFile(MemberReader(), "r") as z:
+        z.read("test.txt")
 
-    # Readable/tellable object should work for "a" mode.
-    with zipfile.ZipFile(ReadTellableObj(), "a") as z:
-        z.writestr("test.txt", "test")
+    # Members can also be read in append mode.
+    zipfile.ZipFile(ReadTellableObj(), "a")  # type: ignore
+    with zipfile.ZipFile(MemberReader(), "a") as z:
+        z.namelist()
 
     # If it doesn't have 'tell' method, it should raise an error.
     with zipfile.ZipFile(ReadableObj(), "a") as z:  # type: ignore
@@ -117,7 +124,7 @@ def write_zip(mode: Literal["r", "w", "x", "a"]) -> None:
     with zipfile.ZipFile(WriteableObj(), mode) as z:  # type: ignore
         z.writestr("test.txt", "test")
 
-    # Writeable object should work for "w" mode.
+    # ZipFile does not close a caller-supplied stream.
     with zipfile.ZipFile(WriteableObj(), "w") as z:
         z.writestr("test.txt", "test")
 

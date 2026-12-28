@@ -3,13 +3,14 @@ import select
 from collections.abc import Callable, Sequence
 from logging import Logger
 from typing import ClassVar, Final, Literal, TypeAlias, TypedDict
+from typing_extensions import Self
 
 import pika.compat
 from pika.adapters.base_connection import BaseConnection
 from pika.adapters.utils.connection_workflow import AbstractAMQPConnectionWorkflow, AMQPConnectorException
 from pika.adapters.utils.nbio_interface import AbstractIOServices
 from pika.adapters.utils.selector_ioloop_adapter import AbstractSelectorIOLoop
-from pika.connection import Connection, Parameters
+from pika.connection import Parameters
 
 SELECT_ERROR_T: TypeAlias = OSError | IOError | InterruptedError | select.error
 
@@ -24,9 +25,9 @@ class SelectConnection(BaseConnection[IOLoop]):
     def __init__(
         self,
         parameters: Parameters | None = None,
-        on_open_callback: Callable[[Connection], object] | None = None,
-        on_open_error_callback: Callable[[Connection, BaseException], object] | None = None,
-        on_close_callback: Callable[[Connection, BaseException], object] | None = None,
+        on_open_callback: Callable[[Self], object] | None = None,
+        on_open_error_callback: Callable[[Self, BaseException], object] | None = None,
+        on_close_callback: Callable[[Self, BaseException], object] | None = None,
         custom_ioloop: IOLoop | AbstractIOServices | None = None,
         internal_connection_workflow: bool = True,
     ) -> None: ...
@@ -34,16 +35,16 @@ class SelectConnection(BaseConnection[IOLoop]):
     def create_connection(
         cls,
         connection_configs: Sequence[Parameters],
-        on_done: Callable[[Connection | AMQPConnectorException], object],
+        on_done: Callable[[Self | AMQPConnectorException], object],
         custom_ioloop: IOLoop | None = None,
         workflow: AbstractAMQPConnectionWorkflow | None = None,
     ) -> AbstractAMQPConnectionWorkflow: ...
 
 class _Timeout:
     __slots__ = ("deadline", "callback")
-    deadline: float
+    deadline: float | int
     callback: Callable[[], None]
-    def __init__(self, deadline: float, callback: Callable[[], None]) -> None: ...
+    def __init__(self, deadline: float | int, callback: Callable[[], None]) -> None: ...
     def __eq__(self, other: object) -> bool: ...
     def __ne__(self, other: object) -> bool: ...
     def __lt__(self, other: object) -> bool: ...
@@ -54,7 +55,7 @@ class _Timeout:
 class _Timer:
     def __init__(self) -> None: ...
     def close(self) -> None: ...
-    def call_later(self, delay: float, callback: Callable[[], None]) -> _Timeout: ...
+    def call_later(self, delay: float | int, callback: Callable[[], None]) -> _Timeout: ...
     def remove_timeout(self, timeout: _Timeout) -> None: ...
     def get_remaining_interval(self) -> float | None: ...
     def process_timeouts(self) -> None: ...
@@ -71,7 +72,7 @@ class IOLoop(AbstractSelectorIOLoop[_Timeout]):
     ERROR: Final[int]
     def __init__(self) -> None: ...
     def close(self) -> None: ...
-    def call_later(self, delay: float, callback: Callable[[], object]) -> _Timeout: ...
+    def call_later(self, delay: float | int, callback: Callable[[], object]) -> _Timeout: ...
     def remove_timeout(self, timeout_handle: _Timeout) -> None: ...
     def add_callback_threadsafe(self, callback: Callable[[], object]) -> None: ...
     add_callback = add_callback_threadsafe

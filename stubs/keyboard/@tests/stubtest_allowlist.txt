@@ -1,6 +1,7 @@
 # scan_code *should* never be None in real use. This is also according to docs.
 keyboard._keyboard_event.KeyboardEvent.scan_code
-# TODO: Should this be allowlisted?
+# This module is intended to be executed directly, not imported.
+# Using the keyboard library on Linux requires membership in a specific group.
 keyboard.__main__
 
 keyboard._canonical_names.basestring

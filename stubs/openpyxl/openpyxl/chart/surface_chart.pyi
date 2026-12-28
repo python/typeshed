@@ -2,10 +2,12 @@ from _typeshed import ConvertibleToInt, Incomplete
 from typing import ClassVar, Literal
 
 from openpyxl.chart.axis import NumericAxis, SeriesAxis, TextAxis
+from openpyxl.chart.series import Series
 from openpyxl.chart.shapes import GraphicalProperties
 from openpyxl.descriptors.base import Alias, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
 from openpyxl.descriptors.nested import NestedBool, NestedInteger
+from openpyxl.descriptors.sequence import Sequence
 from openpyxl.descriptors.serialisable import Serialisable
 
 from ..xml._functions_overloads import _HasTagAndGet
@@ -30,13 +32,13 @@ class BandFormatList(Serialisable):
 
 class _SurfaceChartBase(ChartBase):
     wireframe: NestedBool[Literal[True]]
-    ser: Incomplete
+    ser: Sequence[list[Series]]
     bandFmts: Typed[BandFormatList, Literal[True]]
     __elements__: ClassVar[tuple[str, ...]]
     def __init__(
         self,
         wireframe: _HasTagAndGet[_ConvertibleToBool | None] | _ConvertibleToBool | None = None,
-        ser=(),
+        ser: list[Series] | tuple[Series, ...] = (),
         bandFmts: BandFormatList | None = None,
         **kw,
     ) -> None: ...

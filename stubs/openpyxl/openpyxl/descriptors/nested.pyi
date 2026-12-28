@@ -200,15 +200,15 @@ class NestedNoneSet(Nested[_T | None], NoneSet[_T]):
 class NestedSet(Nested[_T], Set[_T]):
     def __init__(self, name: str | None = None, *, values: Iterable[_T]) -> None: ...
 
-class NestedMinMax(Nested[_M], MinMax[_M, _N]):  # type: ignore[misc]
+class NestedMinMax(Nested[_M], MinMax[_M, _N]):  # type: ignore[misc]  # pyrefly: ignore [inconsistent-inheritance]
     @overload
     def __init__(
         self: NestedMinMax[int, Literal[True]],
         *,
         expected_type: _ExpectedTypeParam[int],
         allow_none: Literal[True],
-        min: float,
-        max: float,
+        min: float | int,
+        max: float | int,
     ) -> None: ...
     @overload
     def __init__(
@@ -216,8 +216,8 @@ class NestedMinMax(Nested[_M], MinMax[_M, _N]):  # type: ignore[misc]
         *,
         expected_type: _ExpectedTypeParam[int],
         allow_none: Literal[False] = False,
-        min: float,
-        max: float,
+        min: float | int,
+        max: float | int,
     ) -> None: ...
     # mypy can't infer type from `expected_type = float` (pyright can), so we have to add extra overloads
     @overload
@@ -226,8 +226,8 @@ class NestedMinMax(Nested[_M], MinMax[_M, _N]):  # type: ignore[misc]
         *,
         expected_type: _ExpectedTypeParam[float] = ...,
         allow_none: Literal[True],
-        min: float,
-        max: float,
+        min: float | int,
+        max: float | int,
     ) -> None: ...
     @overload
     def __init__(
@@ -235,8 +235,8 @@ class NestedMinMax(Nested[_M], MinMax[_M, _N]):  # type: ignore[misc]
         *,
         expected_type: _ExpectedTypeParam[float] = ...,
         allow_none: Literal[False] = False,
-        min: float,
-        max: float,
+        min: float | int,
+        max: float | int,
     ) -> None: ...
 
     @overload
@@ -269,7 +269,7 @@ class NestedMinMax(Nested[_M], MinMax[_M, _N]):  # type: ignore[misc]
         value: _HasTagAndGet[ConvertibleToFloat] | ConvertibleToFloat,
     ) -> None: ...
 
-class EmptyTag(Nested[bool], Bool[_N]):  # type: ignore[misc]
+class EmptyTag(Nested[bool], Bool[_N]):  # type: ignore[misc]  # pyrefly: ignore [inconsistent-inheritance]
     @overload
     def __init__(self: EmptyTag[Literal[True]], name: str | None = None, *, allow_none: Literal[True]) -> None: ...
     @overload

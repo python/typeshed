@@ -7,7 +7,7 @@ from typing import Final, TypeAlias
 # _NBitBase: TypeAlias = numpy._typing.NBitBase
 # _NumericTypes: TypeAlias = int | float | Decimal | numpy.bool_ | numpy.floating[_NBitBase] | numpy.integer[_NBitBase]
 
-_NumericTypes: TypeAlias = int | float | Decimal
+_NumericTypes: TypeAlias = float | int | Decimal
 NUMERIC_TYPES: Final[tuple[type[_NumericTypes], ...]]
 
 NUMPY: Final[bool]

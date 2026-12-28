@@ -1,9 +1,10 @@
+from _typeshed import FloatInt
 from typing import overload
 
 import numpy as np
 from numpy.typing import NDArray
 
-from ._typing import ArrayLike, ArrayLikeSeq, OptGeoArrayLike, OptGeoArrayLikeSeq
+from ._typing import Array1D, ArrayLike, ArrayLikeSeq, OptGeoArrayLike, OptGeoArrayLikeSeq
 from .lib import Geometry
 
 __all__ = [
@@ -31,7 +32,7 @@ def distance(a: OptGeoArrayLikeSeq, b: OptGeoArrayLike, **kwargs) -> NDArray[np.
 def distance(a: OptGeoArrayLike, b: OptGeoArrayLikeSeq, **kwargs) -> NDArray[np.float64]: ...
 
 def bounds(geometry: OptGeoArrayLike, **kwargs) -> NDArray[np.float64]: ...
-def total_bounds(geometry: OptGeoArrayLike, **kwargs) -> NDArray[np.float64]: ...
+def total_bounds(geometry: OptGeoArrayLike, **kwargs) -> Array1D[np.float64]: ...
 
 @overload
 def length(geometry: Geometry | None, **kwargs) -> np.float64: ...
@@ -39,29 +40,33 @@ def length(geometry: Geometry | None, **kwargs) -> np.float64: ...
 def length(geometry: OptGeoArrayLikeSeq, **kwargs) -> NDArray[np.float64]: ...
 
 @overload
-def hausdorff_distance(a: Geometry | None, b: Geometry | None, densify: float | None = None, **kwargs) -> np.float64: ...
-@overload
-def hausdorff_distance(a: OptGeoArrayLike, b: OptGeoArrayLike, densify: ArrayLikeSeq[float], **kwargs) -> NDArray[np.float64]: ...
+def hausdorff_distance(a: Geometry | None, b: Geometry | None, densify: FloatInt | None = None, **kwargs) -> np.float64: ...
 @overload
 def hausdorff_distance(
-    a: OptGeoArrayLikeSeq, b: OptGeoArrayLike, densify: ArrayLike[float] | None = None, **kwargs
+    a: OptGeoArrayLike, b: OptGeoArrayLike, densify: ArrayLikeSeq[FloatInt], **kwargs
 ) -> NDArray[np.float64]: ...
 @overload
 def hausdorff_distance(
-    a: OptGeoArrayLike, b: OptGeoArrayLikeSeq, densify: ArrayLike[float] | None = None, **kwargs
+    a: OptGeoArrayLikeSeq, b: OptGeoArrayLike, densify: ArrayLike[FloatInt] | None = None, **kwargs
+) -> NDArray[np.float64]: ...
+@overload
+def hausdorff_distance(
+    a: OptGeoArrayLike, b: OptGeoArrayLikeSeq, densify: ArrayLike[FloatInt] | None = None, **kwargs
 ) -> NDArray[np.float64]: ...
 
 @overload
-def frechet_distance(a: Geometry | None, b: Geometry | None, densify: float | None = None, **kwargs) -> np.float64: ...
-@overload
-def frechet_distance(a: OptGeoArrayLike, b: OptGeoArrayLike, densify: ArrayLikeSeq[float], **kwargs) -> NDArray[np.float64]: ...
+def frechet_distance(a: Geometry | None, b: Geometry | None, densify: FloatInt | None = None, **kwargs) -> np.float64: ...
 @overload
 def frechet_distance(
-    a: OptGeoArrayLikeSeq, b: OptGeoArrayLike, densify: ArrayLike[float] | None = None, **kwargs
+    a: OptGeoArrayLike, b: OptGeoArrayLike, densify: ArrayLikeSeq[FloatInt], **kwargs
 ) -> NDArray[np.float64]: ...
 @overload
 def frechet_distance(
-    a: OptGeoArrayLike, b: OptGeoArrayLikeSeq, densify: ArrayLike[float] | None = None, **kwargs
+    a: OptGeoArrayLikeSeq, b: OptGeoArrayLike, densify: ArrayLike[FloatInt] | None = None, **kwargs
+) -> NDArray[np.float64]: ...
+@overload
+def frechet_distance(
+    a: OptGeoArrayLike, b: OptGeoArrayLikeSeq, densify: ArrayLike[FloatInt] | None = None, **kwargs
 ) -> NDArray[np.float64]: ...
 
 @overload

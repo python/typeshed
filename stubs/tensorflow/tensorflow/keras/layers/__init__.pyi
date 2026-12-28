@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from collections.abc import Callable, Iterable, Sequence
 from typing import Any, Generic, Literal, TypeAlias, TypeVar, overload, type_check_only
 from typing_extensions import Self
@@ -82,6 +82,7 @@ class Layer(tf.Module, Generic[_InputT_contra, _OutputT_co]):
 
     def add_weight(
         self,
+        *args,
         shape: Iterable[int | None] | None = None,
         initializer: _Initializer | None = None,
         dtype: DTypeLike | None = None,
@@ -89,9 +90,10 @@ class Layer(tf.Module, Generic[_InputT_contra, _OutputT_co]):
         autocast: bool = True,
         regularizer: _Regularizer = None,
         constraint: _Constraint = None,
-        aggregation: Literal["mean", "sum", "only_first_replica"] = "mean",
+        aggregation: Literal["none", "mean", "sum", "only_first_replica"] = "none",
+        overwrite_with_gradient: bool = False,
         name: str | None = None,
-    ) -> tf.Variable: ...
+    ): ...  # Keras 3 returns a backend Variable, which is not yet modeled here.
     def add_loss(self, loss: tf.Tensor | Sequence[tf.Tensor] | Callable[[], tf.Tensor]) -> None: ...
     def count_params(self) -> int: ...
     @property
@@ -134,7 +136,7 @@ class _IndexLookup(Layer[tf.Tensor, tf.Tensor]):
         mask_token: str | None,
         oov_token: str,
         vocabulary_dtype: Literal["int64", "string"],
-        vocabulary: str | None | TensorCompatible = None,
+        vocabulary: str | TensorCompatible | None = None,
         idf_weights: TensorCompatible | None = None,
         invert: bool = False,
         output_mode: Literal["int", "count", "multi_hot", "one_hot", "tf_idf"] = "int",
@@ -162,7 +164,7 @@ class StringLookup(_IndexLookup):
         num_oov_indices: int = 1,
         mask_token: str | None = None,
         oov_token: str = "[UNK]",
-        vocabulary: str | None | TensorCompatible = None,
+        vocabulary: str | TensorCompatible | None = None,
         idf_weights: TensorCompatible | None = None,
         invert: bool = False,
         output_mode: Literal["int", "count", "multi_hot", "one_hot", "tf_idf"] = "int",
@@ -170,6 +172,7 @@ class StringLookup(_IndexLookup):
         sparse: bool = False,
         encoding: str = "utf-8",
         name: str | None = None,
+        salt: int | tuple[int, int] | list[int] | None = None,
         *,
         # **kwargs passed to IndexLookup
         vocabulary_size: int | None = None,
@@ -188,13 +191,15 @@ class IntegerLookup(_IndexLookup):
         num_oov_indices: int = 1,
         mask_token: int | None = None,
         oov_token: int = -1,
-        vocabulary: str | None | TensorCompatible = None,
+        vocabulary: str | TensorCompatible | None = None,
         vocabulary_dtype: Literal["int64"] = "int64",
         idf_weights: TensorCompatible | None = None,
         invert: bool = False,
         output_mode: Literal["int", "count", "multi_hot", "one_hot", "tf_idf"] = "int",
         sparse: bool = False,
         pad_to_max_tokens: bool = False,
+        oov_method: Literal["floormod", "farmhash"] = "floormod",
+        salt: int | tuple[int, int] | list[int] | None = None,
         name: str | None = None,
         *,
         # **kwargs passed to IndexLookup
@@ -224,6 +229,8 @@ class Dense(Layer[tf.Tensor, tf.Tensor]):
         kernel_constraint: _Constraint = None,
         bias_constraint: _Constraint = None,
         lora_rank: int | None = None,
+        lora_alpha: int | None = None,
+        quantization_config=None,
         *,
         # **kwargs passed to Layer
         trainable: bool = True,
@@ -236,8 +243,8 @@ class BatchNormalization(Layer[tf.Tensor, tf.Tensor]):
     def __init__(
         self,
         axis: int = -1,
-        momentum: float = 0.99,
-        epsilon: float = 0.001,
+        momentum: FloatInt = 0.99,
+        epsilon: FloatInt = 0.001,
         center: bool = True,
         scale: bool = True,
         beta_initializer: _Initializer = "zeros",
@@ -248,6 +255,9 @@ class BatchNormalization(Layer[tf.Tensor, tf.Tensor]):
         gamma_regularizer: _Regularizer = None,
         beta_constraint: _Constraint = None,
         gamma_constraint: _Constraint = None,
+        renorm: bool = False,
+        renorm_clipping: dict[str, float] | None = None,
+        renorm_momentum: float = 0.99,
         synchronized: bool = False,
         *,
         # **kwargs passed to Layer
@@ -261,9 +271,9 @@ class BatchNormalization(Layer[tf.Tensor, tf.Tensor]):
 class ReLU(Layer[tf.Tensor, tf.Tensor]):
     def __init__(
         self,
-        max_value: float | None = None,
-        negative_slope: float | None = 0.0,
-        threshold: float | None = 0.0,
+        max_value: FloatInt | None = None,
+        negative_slope: FloatInt | None = 0.0,
+        threshold: FloatInt | None = 0.0,
         *,
         # **kwargs passed to Layer
         activity_regularizer: _Regularizer = None,
@@ -276,7 +286,7 @@ class ReLU(Layer[tf.Tensor, tf.Tensor]):
 class Dropout(Layer[tf.Tensor, tf.Tensor]):
     def __init__(
         self,
-        rate: float,
+        rate: FloatInt,
         noise_shape: TensorCompatible | Sequence[int | None] | None = None,
         seed: int | None = None,
         *,
@@ -299,6 +309,8 @@ class Embedding(Layer[tf.Tensor, tf.Tensor]):
         mask_zero: bool = False,
         weights=None,
         lora_rank: int | None = None,
+        lora_alpha: int | None = None,
+        quantization_config=None,
         *,
         input_length: int | None = None,
         # **kwargs passed to Layer
@@ -316,7 +328,7 @@ class Conv2D(Layer[tf.Tensor, tf.Tensor]):
         kernel_size: int | Iterable[int],
         strides: int | Iterable[int] = (1, 1),
         padding: Literal["valid", "same"] = "valid",
-        data_format: None | Literal["channels_last", "channels_first"] = None,
+        data_format: Literal["channels_last", "channels_first"] | None = None,
         dilation_rate: int | Iterable[int] = (1, 1),
         groups: int = 1,
         activation: _Activation = None,
@@ -354,10 +366,9 @@ class LayerNormalization(Layer[tf.Tensor, tf.Tensor]):
     def __init__(
         self,
         axis: int = -1,
-        epsilon: float = 0.001,
+        epsilon: FloatInt = 0.001,
         center: bool = True,
         scale: bool = True,
-        rms_scaling: bool = False,
         beta_initializer: _Initializer = "zeros",
         gamma_initializer: _Initializer = "ones",
         beta_regularizer: _Regularizer = None,
@@ -379,10 +390,12 @@ class MultiHeadAttention(Layer[Any, tf.Tensor]):
         num_heads: int,
         key_dim: int | None,
         value_dim: int | None = None,
-        dropout: float = 0.0,
+        dropout: FloatInt = 0.0,
         use_bias: bool = True,
         output_shape: tuple[int, ...] | None = None,
         attention_axes: tuple[int, ...] | None = None,
+        sliding_window: int | None = None,
+        flash_attention: bool | None = None,
         kernel_initializer: _Initializer = "glorot_uniform",
         bias_initializer: _Initializer = "zeros",
         kernel_regularizer: Regularizer | None = None,
@@ -390,6 +403,7 @@ class MultiHeadAttention(Layer[Any, tf.Tensor]):
         activity_regularizer: _Regularizer | None = None,
         kernel_constraint: _Constraint | None = None,
         bias_constraint: _Constraint | None = None,
+        use_gate: bool = False,
         seed: int | None = None,
         *,
         # **kwargs passed to Layer
@@ -436,7 +450,7 @@ class MultiHeadAttention(Layer[Any, tf.Tensor]):
 class GaussianDropout(Layer[tf.Tensor, tf.Tensor]):
     def __init__(
         self,
-        rate: float,
+        rate: FloatInt,
         seed: int | None = None,
         *,
         # **kwargs passed to Layer
@@ -450,7 +464,7 @@ class GaussianDropout(Layer[tf.Tensor, tf.Tensor]):
 class Activation(Layer[tf.Tensor, tf.Tensor]):
     def __init__(
         self,
-        activation: _Activation = None,
+        activation: _Activation,
         *,
         # **kwargs passed to Layer
         # **kwargs passed to Layer
@@ -482,13 +496,13 @@ class MaxPool2D(Layer[tf.Tensor, tf.Tensor]):
         strides: int | tuple[int, int] | None = None,
         padding: Literal["valid", "same"] = "valid",
         data_format: Literal["channels_last", "channels_first"] | None = None,
+        name: str | None = None,
         *,
         # **kwargs passed to Layer
         activity_regularizer: _Regularizer = None,
         trainable: bool = True,
         dtype: _LayerDtype | None = None,
         autocast: bool = True,
-        name: str | None = None,
     ) -> None: ...
 
 def __getattr__(name: str): ...  # incomplete module

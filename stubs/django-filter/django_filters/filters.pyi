@@ -1,5 +1,6 @@
+from collections import OrderedDict
 from collections.abc import Callable, Iterable
-from typing import Any
+from typing import Any, TypeAlias
 
 from django import forms
 from django.db.models import QuerySet
@@ -151,9 +152,11 @@ class TimeFilter(Filter):
 class DurationFilter(Filter):
     field_class: type[forms.DurationField]
 
+_QuerySetOrRequest: TypeAlias = QuerySet[Any] | Callable[[Any], QuerySet[Any]] | None
+
 class QuerySetRequestMixin:
-    queryset: QuerySet[Any] | None
-    def __init__(self, *, queryset: QuerySet[Any] | None) -> None: ...
+    queryset: _QuerySetOrRequest
+    def __init__(self, *, queryset: _QuerySetOrRequest) -> None: ...
     def get_request(self) -> Any: ...  # Request can be HttpRequest or other request types
     def get_queryset(self, request: Any) -> QuerySet[Any]: ...  # Request parameter accepts various request types
     @property
@@ -167,7 +170,7 @@ class ModelChoiceFilter(QuerySetRequestMixin, ChoiceFilter):
         lookup_expr: str | None = None,
         *,
         # Inherited from QuerySetRequestMixin
-        queryset: QuerySet[Any] | None = None,
+        queryset: _QuerySetOrRequest = None,
         # Inherited from ChoiceFilter
         null_value: Any = ...,  # Null value can be any type (None, empty string, etc.)
         # Inherited from Filter
@@ -186,7 +189,7 @@ class ModelMultipleChoiceFilter(QuerySetRequestMixin, MultipleChoiceFilter):
         lookup_expr: str | None = None,
         *,
         # Inherited from QuerySetRequestMixin
-        queryset: QuerySet[Any] | None = None,
+        queryset: _QuerySetOrRequest = None,
         # Inherited from MultipleChoiceFilter
         distinct: bool = True,  # Overrides distinct default
         conjoined: bool = False,
@@ -297,13 +300,13 @@ class OrderingFilter(BaseCSVFilter, ChoiceFilter):
     # from BaseCSVField.
     field_class: type[BaseCSVField]
     descending_fmt: str
-    param_map: dict[str, str] | None
+    param_map: dict[str, str]
     def __init__(
         self,
         field_name: str | None = None,
         lookup_expr: str | None = None,
         *,
-        fields: dict[str, str] | Iterable[str] | Iterable[tuple[str, str]] = ...,
+        fields: dict[str, str] | Iterable[str | tuple[str, str]] = ...,
         field_labels: dict[str, StrOrPromise] = ...,
         # Inherited from ChoiceFilter
         null_value: Any = ...,  # Null value can be any type (None, empty string, etc.)
@@ -317,7 +320,7 @@ class OrderingFilter(BaseCSVFilter, ChoiceFilter):
     def get_ordering_value(self, param: str) -> str: ...
     def filter(self, qs: QuerySet[Any], value: Any) -> QuerySet[Any]: ...
     @classmethod
-    def normalize_fields(cls, fields: Any) -> list[str]: ...
+    def normalize_fields(cls, fields: dict[str, str] | Iterable[str | tuple[str, str]]) -> OrderedDict[str, str]: ...
     def build_choices(self, fields: Any, labels: dict[str, StrOrPromise] | None) -> list[tuple[str, str]]: ...
 
 class FilterMethod:

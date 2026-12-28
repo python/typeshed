@@ -22,7 +22,7 @@ class BaseSvgQRModuleDrawer(QRModuleDrawer, metaclass=abc.ABCMeta):
     size_ratio: Decimal
     # kwargs are used to allow for subclasses with additional keyword arguments
     def __init__(self, *, size_ratio: Decimal = ..., **kwargs: Any) -> None: ...
-    box_delta: float
+    box_delta: Decimal
     box_size: Decimal
     box_half: Decimal
     def coords(self, box: Box) -> Coords: ...

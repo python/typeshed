@@ -18,7 +18,7 @@ class Packetizer(Protocol):
     TERMINATOR: bytes
     buffer: bytearray
     transport: ReaderThread[Self] | None
-    def handle_packet(self, packet: bytes) -> None: ...
+    def handle_packet(self, packet: bytearray) -> None: ...
 
 class FramedPacket(Protocol):
     START: bytes
@@ -32,6 +32,7 @@ class FramedPacket(Protocol):
 class LineReader(Packetizer):
     ENCODING: str
     UNICODE_HANDLING: str
+    def handle_packet(self, packet: bytes | bytearray) -> None: ...
     def handle_line(self, line: str) -> None: ...
     def write_line(self, text: str) -> None: ...
 

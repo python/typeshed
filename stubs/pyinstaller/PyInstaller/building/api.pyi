@@ -145,7 +145,7 @@ class EXE(Target):
         upx: bool = False,
         cdict: Mapping[str, bool] | None = None,
     ) -> None: ...
-    mtm: float
+    mtm: int
     def assemble(self) -> None: ...
 
 class COLLECT(Target):

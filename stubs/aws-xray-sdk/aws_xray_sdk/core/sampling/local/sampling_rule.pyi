@@ -11,7 +11,7 @@ class _Rule(TypedDict):
     http_method: NotRequired[str]
     url_path: NotRequired[str]
     fixed_target: NotRequired[int]
-    rate: NotRequired[float]
+    rate: NotRequired[float | int]
 
 class SamplingRule:
     FIXED_TARGET: ClassVar[str]

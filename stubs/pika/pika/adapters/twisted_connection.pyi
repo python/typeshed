@@ -5,6 +5,7 @@ from _typeshed import Incomplete
 from collections.abc import Callable, Iterable, Mapping
 from logging import Logger
 from typing import Generic, NamedTuple, TypeVar
+from typing_extensions import Self
 
 from pika import amqp_object
 from pika.adapters.utils.nbio_interface import AbstractTimerReference
@@ -12,14 +13,8 @@ from pika.channel import Channel
 from pika.connection import Connection, ConnectionParameters, Parameters
 from pika.exchange_type import ExchangeType
 from pika.spec import BasicProperties
-from twisted.internet.base import (  # type: ignore[import-not-found]  # pyright: ignore[reportMissingImports]
-    DelayedCall,
-    ReactorBase,
-)
-from twisted.internet.defer import (  # type: ignore[import-not-found]  # pyright: ignore[reportMissingImports]
-    Deferred,
-    DeferredQueue,
-)
+from twisted.internet.base import DelayedCall, ReactorBase  # type: ignore[import-not-found]  # pyright: ignore[reportMissingImports]
+from twisted.internet.defer import Deferred, DeferredQueue  # type: ignore[import-not-found]  # pyright: ignore[reportMissingImports]
 from twisted.internet.interfaces import ITransport  # type: ignore[import-not-found]  # pyright: ignore[reportMissingImports]
 from twisted.internet.protocol import Protocol  # type: ignore[import-not-found]  # pyright: ignore[reportMissingImports]
 from twisted.python.failure import Failure  # type: ignore[import-not-found]  # pyright: ignore[reportMissingImports]
@@ -137,9 +132,9 @@ class _TwistedConnectionAdapter(Connection):
     def __init__(
         self,
         parameters: Parameters | None,
-        on_open_callback: Callable[[Connection], object] | None,
-        on_open_error_callback: Callable[[Connection, BaseException], object] | None,
-        on_close_callback: Callable[[Connection, Exception], object] | None,
+        on_open_callback: Callable[[Self], object] | None,
+        on_open_error_callback: Callable[[Self, BaseException], object] | None,
+        on_close_callback: Callable[[Self, Exception], object] | None,
         custom_reactor: ReactorBase | None = None,
     ) -> None: ...
     def connection_made(self, transport: ITransport) -> None: ...

@@ -147,7 +147,8 @@ class _ExecutorManagerThread(Thread):
     def process_result_item(self, result_item: int | _ResultItem) -> None: ...
     def is_shutting_down(self) -> bool: ...
 
-    if sys.version_info >= (3, 15):
+    if sys.version_info >= (3, 14):
+        # bpe_message parameter added in 3.14.7
         def terminate_broken(self, cause: str, bpe_message: str | None = None) -> None: ...
     else:
         def terminate_broken(self, cause: str) -> None: ...
@@ -167,7 +168,7 @@ class BrokenProcessPool(BrokenExecutor): ...
 
 class ProcessPoolExecutor(Executor):
     _mp_context: BaseContext | None
-    _initializer: Callable[..., None] | None
+    _initializer: Callable[..., object] | None
     _initargs: tuple[Any, ...]
     _executor_manager_thread: _ThreadWakeup
     _processes: MutableMapping[int, Process]
