@@ -68,7 +68,7 @@ class ShadowStyle(NamedTuple):
 
 class Table(Flowable):
     ident: str | None
-    repeatRows: int | list[int] | tuple[int, ...]
+    repeatRows: int | Collection[int]
     repeatCols: int
     splitByRow: int
     splitInRow: int
