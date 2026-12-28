@@ -195,7 +195,7 @@ def main() -> None:
             pyright_testcases_returncode = 0
             pyright_testcases_skipped = True
         else:
-            print(pyright_result.stderr)
+            print(pyright_testcases_result.stderr)
             pyright_testcases_returncode = pyright_testcases_result.returncode
             pyright_testcases_skipped = False
 
