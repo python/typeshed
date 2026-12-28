@@ -26,7 +26,7 @@ class TPUEmbeddingConfiguration(_message.Message):
 
     class _Mode:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ModeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[TPUEmbeddingConfiguration._Mode.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -47,7 +47,7 @@ class TPUEmbeddingConfiguration(_message.Message):
 
     class _ShardingStrategy:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ShardingStrategyEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[TPUEmbeddingConfiguration._ShardingStrategy.ValueType], _builtins.type
@@ -108,7 +108,7 @@ class TPUEmbeddingConfiguration(_message.Message):
             num_features: _builtins.int | None = ...,
             optimization_parameters: _optimization_parameters_pb2.OptimizationParameters | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["optimization_parameters", b"optimization_parameters"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["optimization_parameters", b"optimization_parameters"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "dimension",
@@ -121,7 +121,7 @@ class TPUEmbeddingConfiguration(_message.Message):
             b"optimization_parameters",
             "vocabulary_size",
             b"vocabulary_size",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -156,11 +156,9 @@ class TPUEmbeddingConfiguration(_message.Message):
             table_id: _builtins.int | None = ...,
             input_shape: _abc.Iterable[_builtins.int] | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal[
-            "input_shape", b"input_shape", "name", b"name", "table_id", b"table_id"
-        ]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["input_shape", b"input_shape", "name", b"name", "table_id", b"table_id"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -199,7 +197,7 @@ class TPUEmbeddingConfiguration(_message.Message):
             use_manual_partitioning: _builtins.bool | None = ...,
             use_shardy_partitioner: _builtins.bool | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "enabled",
@@ -210,7 +208,7 @@ class TPUEmbeddingConfiguration(_message.Message):
             b"use_manual_partitioning",
             "use_shardy_partitioner",
             b"use_shardy_partitioner",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -307,7 +305,7 @@ class TPUEmbeddingConfiguration(_message.Message):
         feature_descriptor: _abc.Iterable[Global___TPUEmbeddingConfiguration.FeatureDescriptor] | None = ...,
         spmd_sharding: Global___TPUEmbeddingConfiguration.SpmdSharding | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["spmd_sharding", b"spmd_sharding"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["spmd_sharding", b"spmd_sharding"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "batch_size_per_tensor_core",
@@ -330,11 +328,11 @@ class TPUEmbeddingConfiguration(_message.Message):
         b"spmd_sharding",
         "table_descriptor",
         b"table_descriptor",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TPUEmbeddingConfiguration: _TypeAlias = TPUEmbeddingConfiguration  # noqa: Y015
+Global___TPUEmbeddingConfiguration: _TypeAlias = TPUEmbeddingConfiguration
 
 @_typing.final
 class TPUEmbeddingError(_message.Message):
@@ -345,10 +343,10 @@ class TPUEmbeddingError(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     def __init__(self) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _Never
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TPUEmbeddingError: _TypeAlias = TPUEmbeddingError  # noqa: Y015
+Global___TPUEmbeddingError: _TypeAlias = TPUEmbeddingError

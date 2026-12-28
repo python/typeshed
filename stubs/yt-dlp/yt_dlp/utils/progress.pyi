@@ -1,11 +1,9 @@
-from _typeshed import FloatInt
-
 class ProgressCalculator:
     SAMPLING_WINDOW: int
-    SAMPLING_RATE: FloatInt
+    SAMPLING_RATE: float
     GRACE_PERIOD: int
     downloaded: int
-    elapsed: FloatInt
+    elapsed: float | int
     speed: SmoothValue
     eta: SmoothValue
     def __init__(self, initial: int) -> None: ...
@@ -19,8 +17,8 @@ class ProgressCalculator:
     def update(self, size: int | None) -> None: ...
 
 class SmoothValue:
-    value: FloatInt | None
-    def __init__(self, initial: FloatInt | None, smoothing: FloatInt) -> None: ...
-    smooth: FloatInt | None
-    def set(self, value: FloatInt) -> None: ...
+    value: float | int | None
+    def __init__(self, initial: float | int | None, smoothing: float | int) -> None: ...
+    smooth: float | int | None
+    def set(self, value: float | int) -> None: ...
     def reset(self) -> None: ...

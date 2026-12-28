@@ -5,7 +5,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from ._enum import ParamEnum
-from ._typing import ArrayLike, GeoArray, GeoArrayLikeSeq, OptGeoArrayLike
+from ._typing import Array1D, ArrayLike, GeoArrayLikeSeq, OptGeoArrayLike
 from .lib import Geometry
 
 __all__ = ["STRtree"]
@@ -29,7 +29,7 @@ class STRtree:
     def __init__(self, geoms: GeoArrayLikeSeq, node_capacity: SupportsIndex = 10) -> None: ...
     def __len__(self) -> int: ...
     @property
-    def geometries(self) -> GeoArray: ...
+    def geometries(self) -> Array1D[np.object_]: ...
 
     @overload
     def query(
@@ -44,7 +44,7 @@ class STRtree:
     @overload
     def nearest(self, geometry: Geometry) -> np.int64 | MaybeNone: ...
     @overload
-    def nearest(self, geometry: GeoArrayLikeSeq) -> NDArray[np.int64] | MaybeNone: ...
+    def nearest(self, geometry: GeoArrayLikeSeq) -> Array1D[np.int64] | MaybeNone: ...
 
     @overload  # return_distance=False
     def query_nearest(
@@ -64,7 +64,7 @@ class STRtree:
         return_distance: Literal[True],
         exclusive: bool = False,
         all_matches: bool = True,
-    ) -> tuple[NDArray[np.int64], NDArray[np.float64]]: ...
+    ) -> tuple[NDArray[np.int64], Array1D[np.float64]]: ...
     @overload  # return_distance=True positional
     def query_nearest(
         self,
@@ -73,7 +73,7 @@ class STRtree:
         return_distance: Literal[True],
         exclusive: bool = False,
         all_matches: bool = True,
-    ) -> tuple[NDArray[np.int64], NDArray[np.float64]]: ...
+    ) -> tuple[NDArray[np.int64], Array1D[np.float64]]: ...
     @overload  # return_distance=bool fallback
     def query_nearest(
         self,
@@ -82,4 +82,4 @@ class STRtree:
         return_distance: bool = False,
         exclusive: bool = False,
         all_matches: bool = True,
-    ) -> NDArray[np.int64] | tuple[NDArray[np.int64], NDArray[np.float64]]: ...
+    ) -> NDArray[np.int64] | tuple[NDArray[np.int64], Array1D[np.float64]]: ...

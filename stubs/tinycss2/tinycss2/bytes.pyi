@@ -1,6 +1,6 @@
 from webencodings import Encoding
 
-from .ast import Node
+from .parser import _Rule
 
 def decode_stylesheet_bytes(
     css_bytes: bytes, protocol_encoding: str | None = None, environment_encoding: Encoding | None = None
@@ -11,4 +11,4 @@ def parse_stylesheet_bytes(
     environment_encoding: Encoding | None = None,
     skip_comments: bool = False,
     skip_whitespace: bool = False,
-) -> tuple[list[Node], Encoding]: ...
+) -> tuple[list[_Rule], Encoding]: ...

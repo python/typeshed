@@ -9,6 +9,7 @@ from .exceptions import (
     NonExistentTimeError as NonExistentTimeError,
     UnknownTimeZoneError as UnknownTimeZoneError,
 )
+from .lazy import LazyDict
 from .tzinfo import BaseTzInfo as BaseTzInfo, DstTzInfo, StaticTzInfo
 
 # Actually named UTC and then masked with a singleton with the same name
@@ -36,11 +37,14 @@ class _FixedOffset(BaseTzInfo):
 
 def FixedOffset(offset: int, _tzinfos: dict[int, _FixedOffset] = {}) -> _UTCclass | _FixedOffset: ...
 
+class _CountryTimezoneDict(LazyDict[list[str]]):
+    def __call__(self, iso3166_code: str) -> list[str]: ...
+
 all_timezones: list[str]
 all_timezones_set: set[str]
 common_timezones: list[str]
 common_timezones_set: set[str]
-country_timezones: Mapping[str, list[str]]
+country_timezones: _CountryTimezoneDict
 country_names: Mapping[str, str]
 ZERO: datetime.timedelta
 HOUR: datetime.timedelta

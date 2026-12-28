@@ -145,7 +145,7 @@ class Api(_message.Message):
         syntax: _type_pb2.Syntax.ValueType | None = ...,
         edition: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["source_context", b"source_context"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["source_context", b"source_context"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "edition",
@@ -164,11 +164,11 @@ class Api(_message.Message):
         b"syntax",
         "version",
         b"version",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Api: _TypeAlias = Api  # noqa: Y015
+Global___Api: _TypeAlias = Api
 
 @_typing.final
 class Method(_message.Message):
@@ -251,7 +251,7 @@ class Method(_message.Message):
         syntax: _type_pb2.Syntax.ValueType | None = ...,
         edition: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "edition",
@@ -270,11 +270,11 @@ class Method(_message.Message):
         b"response_type_url",
         "syntax",
         b"syntax",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Method: _TypeAlias = Method  # noqa: Y015
+Global___Method: _TypeAlias = Method
 
 @_typing.final
 class Mixin(_message.Message):
@@ -369,10 +369,10 @@ class Mixin(_message.Message):
     are rooted.
     """
     def __init__(self, *, name: _builtins.str | None = ..., root: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "root", b"root"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "root", b"root"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Mixin: _TypeAlias = Mixin  # noqa: Y015
+Global___Mixin: _TypeAlias = Mixin

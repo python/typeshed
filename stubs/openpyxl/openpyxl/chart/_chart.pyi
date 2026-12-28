@@ -7,6 +7,7 @@ from openpyxl.chart.shapes import GraphicalProperties
 from openpyxl.chart.title import TitleDescriptor
 from openpyxl.descriptors.base import Alias, Bool, Integer, MinMax, Set, Typed
 from openpyxl.descriptors.serialisable import Serialisable
+from openpyxl.drawing.spreadsheet_drawing import AbsoluteAnchor, OneCellAnchor, TwoCellAnchor
 from openpyxl.xml.functions import Element
 
 _ChartBaseDisplayBlanks: TypeAlias = Literal["span", "gap", "zero"]
@@ -27,7 +28,7 @@ class ChartBase(Serialisable):
     ser: Incomplete
     series: Alias
     title: TitleDescriptor
-    anchor: str
+    anchor: str | AbsoluteAnchor | OneCellAnchor | TwoCellAnchor
     width: int
     height: float | int
     style: MinMax[float, Literal[True]]

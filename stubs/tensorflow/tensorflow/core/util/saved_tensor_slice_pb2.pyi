@@ -71,15 +71,13 @@ class SavedSliceMeta(_message.Message):
         type: _types_pb2.DataType.ValueType | None = ...,
         slice: _abc.Iterable[_tensor_slice_pb2.TensorSliceProto] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "name", b"name", "shape", b"shape", "slice", b"slice", "type", b"type"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "shape", b"shape", "slice", b"slice", "type", b"type"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedSliceMeta: _TypeAlias = SavedSliceMeta  # noqa: Y015
+Global___SavedSliceMeta: _TypeAlias = SavedSliceMeta
 
 @_typing.final
 class SavedTensorSliceMeta(_message.Message):
@@ -104,13 +102,13 @@ class SavedTensorSliceMeta(_message.Message):
     def __init__(
         self, *, tensor: _abc.Iterable[Global___SavedSliceMeta] | None = ..., versions: _versions_pb2.VersionDef | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["versions", b"versions"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["versions", b"versions"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["tensor", b"tensor", "versions", b"versions"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["tensor", b"tensor", "versions", b"versions"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedTensorSliceMeta: _TypeAlias = SavedTensorSliceMeta  # noqa: Y015
+Global___SavedTensorSliceMeta: _TypeAlias = SavedTensorSliceMeta
 
 @_typing.final
 class SavedSlice(_message.Message):
@@ -146,13 +144,13 @@ class SavedSlice(_message.Message):
         slice: _tensor_slice_pb2.TensorSliceProto | None = ...,
         data: _tensor_pb2.TensorProto | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["data", b"data", "slice", b"slice"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["data", b"data", "slice", b"slice"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["data", b"data", "name", b"name", "slice", b"slice"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["data", b"data", "name", b"name", "slice", b"slice"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedSlice: _TypeAlias = SavedSlice  # noqa: Y015
+Global___SavedSlice: _TypeAlias = SavedSlice
 
 @_typing.final
 class SavedTensorSlices(_message.Message):
@@ -175,10 +173,10 @@ class SavedTensorSlices(_message.Message):
         """This exists in all but the first item of each checkpoint file."""
 
     def __init__(self, *, meta: Global___SavedTensorSliceMeta | None = ..., data: Global___SavedSlice | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["data", b"data", "meta", b"meta"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["data", b"data", "meta", b"meta"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["data", b"data", "meta", b"meta"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["data", b"data", "meta", b"meta"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedTensorSlices: _TypeAlias = SavedTensorSlices  # noqa: Y015
+Global___SavedTensorSlices: _TypeAlias = SavedTensorSlices

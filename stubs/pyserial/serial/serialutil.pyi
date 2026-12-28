@@ -1,8 +1,8 @@
 import io
 from _typeshed import ReadableBuffer, WriteableBuffer
 from abc import abstractmethod
-from collections.abc import Callable, Generator
-from typing import Any, Final
+from collections.abc import Callable, Generator, Iterable
+from typing import Any, Final, SupportsIndex, overload
 
 from serial.rs485 import RS485Settings
 
@@ -23,6 +23,13 @@ SIXBITS: Final = 6
 SEVENBITS: Final = 7
 EIGHTBITS: Final = 8
 PARITY_NAMES: dict[str, str]
+
+@overload
+def iterbytes(b: bytearray) -> Generator[bytearray]: ...
+@overload
+def iterbytes(b: bytes | memoryview[Any]) -> Generator[bytes]: ...
+
+def to_bytes(seq: ReadableBuffer | Iterable[SupportsIndex]) -> bytes: ...
 
 class SerialException(OSError): ...
 class SerialTimeoutException(SerialException): ...

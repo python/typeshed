@@ -32,13 +32,13 @@ class SavedMetadata(_message.Message):
         """
 
     def __init__(self, *, nodes: _abc.Iterable[Global___SavedObject] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["nodes", b"nodes"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["nodes", b"nodes"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedMetadata: _TypeAlias = SavedMetadata  # noqa: Y015
+Global___SavedMetadata: _TypeAlias = SavedMetadata
 
 @_typing.final
 class SavedObject(_message.Message):
@@ -79,7 +79,7 @@ class SavedObject(_message.Message):
         metadata: _builtins.str | None = ...,
         version: _versions_pb2.VersionDef | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["version", b"version"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["version", b"version"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "identifier",
@@ -92,8 +92,8 @@ class SavedObject(_message.Message):
         b"node_path",
         "version",
         b"version",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedObject: _TypeAlias = SavedObject  # noqa: Y015
+Global___SavedObject: _TypeAlias = SavedObject

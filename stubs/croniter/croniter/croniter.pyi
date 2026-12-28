@@ -253,7 +253,7 @@ class croniter(Generic[_R_co]):
     def expand(
         cls,
         expr_format: str,
-        hash_id: bytes | None = None,
+        hash_id: str | bytes | None = None,
         second_at_beginning: bool = False,
         from_timestamp: FloatInt | None = None,
         from_timestamp_tz: datetime.tzinfo | None = None,
@@ -265,7 +265,7 @@ class croniter(Generic[_R_co]):
     def is_valid(
         cls,
         expression: str,
-        hash_id: bytes | None = None,
+        hash_id: str | bytes | None = None,
         encoding: str = "UTF-8",
         second_at_beginning: bool = False,
         strict: bool = False,
@@ -276,7 +276,7 @@ class croniter(Generic[_R_co]):
     def match(
         cls,
         cron_expression: str,
-        testdate: FloatInt | datetime.datetime | None,
+        testdate: datetime.datetime,
         day_or: bool = True,
         second_at_beginning: bool = False,
         precision_in_seconds: int | None = None,

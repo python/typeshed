@@ -37,9 +37,9 @@ class ValuesDef(_message.Message):
         key: _builtins.str
         value: _builtins.str
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -59,13 +59,13 @@ class ValuesDef(_message.Message):
         values: _abc.Iterable[_builtins.str] | None = ...,
         external_values: _abc.Mapping[_builtins.str, _builtins.str] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["external_values", b"external_values", "values", b"values"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["external_values", b"external_values", "values", b"values"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ValuesDef: _TypeAlias = ValuesDef  # noqa: Y015
+Global___ValuesDef: _TypeAlias = ValuesDef
 
 @_typing.final
 class ControlFlowContextDef(_message.Message):
@@ -84,19 +84,15 @@ class ControlFlowContextDef(_message.Message):
     def __init__(
         self, *, cond_ctxt: Global___CondContextDef | None = ..., while_ctxt: Global___WhileContextDef | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "cond_ctxt", b"cond_ctxt", "ctxt", b"ctxt", "while_ctxt", b"while_ctxt"
-    ]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["cond_ctxt", b"cond_ctxt", "ctxt", b"ctxt", "while_ctxt", b"while_ctxt"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "cond_ctxt", b"cond_ctxt", "ctxt", b"ctxt", "while_ctxt", b"while_ctxt"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["cond_ctxt", b"cond_ctxt", "ctxt", b"ctxt", "while_ctxt", b"while_ctxt"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_ctxt: _TypeAlias = _typing.Literal["cond_ctxt", "while_ctxt"]  # noqa: Y015
-    _WhichOneofArgType_ctxt: _TypeAlias = _typing.Literal["ctxt", b"ctxt"]  # noqa: Y015
+    _WhichOneofReturnType_ctxt: _TypeAlias = _typing.Literal["cond_ctxt", "while_ctxt"]
+    _WhichOneofArgType_ctxt: _TypeAlias = _typing.Literal["ctxt", b"ctxt"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_ctxt) -> _WhichOneofReturnType_ctxt | None: ...
 
-Global___ControlFlowContextDef: _TypeAlias = ControlFlowContextDef  # noqa: Y015
+Global___ControlFlowContextDef: _TypeAlias = ControlFlowContextDef
 
 @_typing.final
 class CondContextDef(_message.Message):
@@ -136,7 +132,7 @@ class CondContextDef(_message.Message):
         values_def: Global___ValuesDef | None = ...,
         nested_contexts: _abc.Iterable[Global___ControlFlowContextDef] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["values_def", b"values_def"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["values_def", b"values_def"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "branch",
@@ -151,11 +147,11 @@ class CondContextDef(_message.Message):
         b"pred_name",
         "values_def",
         b"values_def",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CondContextDef: _TypeAlias = CondContextDef  # noqa: Y015
+Global___CondContextDef: _TypeAlias = CondContextDef
 
 @_typing.final
 class WhileContextDef(_message.Message):
@@ -223,7 +219,7 @@ class WhileContextDef(_message.Message):
         maximum_iterations_name: _builtins.str | None = ...,
         nested_contexts: _abc.Iterable[Global___ControlFlowContextDef] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["values_def", b"values_def"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["values_def", b"values_def"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "back_prop",
@@ -250,8 +246,8 @@ class WhileContextDef(_message.Message):
         b"swap_memory",
         "values_def",
         b"values_def",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___WhileContextDef: _TypeAlias = WhileContextDef  # noqa: Y015
+Global___WhileContextDef: _TypeAlias = WhileContextDef
