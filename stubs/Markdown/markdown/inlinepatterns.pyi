@@ -2,7 +2,7 @@ import re
 from _typeshed import Unused
 from collections import deque
 from collections.abc import Collection
-from typing import ClassVar, Final, NamedTuple
+from typing import ClassVar, Final, NamedTuple, TypeAlias
 from xml.etree.ElementTree import Element
 
 from markdown import util
@@ -22,6 +22,8 @@ AUTOMAIL_RE: Final[str]
 HTML_RE: Final[str]
 ENTITY_RE: Final[str]
 LINE_BREAK_RE: Final[str]
+
+DelimiterInfo: TypeAlias = tuple[int, int, bool, int, int]
 
 def dequote(string: str) -> str: ...
 
@@ -76,7 +78,7 @@ class HtmlInlineProcessor(InlineProcessor):
     def backslash_unescape(self, text: str) -> str: ...
 
 class Delimiter:
-    stack: deque[tuple[int, int, bool, int]]
+    stack: deque[DelimiterInfo]
     tag_count: int
     tags: tuple[str, str]
     double: bool
@@ -90,7 +92,7 @@ class Delimiter:
 
     def __init__(self, token: str, tags: str, smart: bool, double: bool): ...
     def reset(self) -> None: ...
-    def pop(self) -> tuple[int, int, bool, int, int]: ...
+    def pop(self) -> DelimiterInfo: ...
 
 class DelimiterProcessor(InlineProcessor):
     SPACE: Final[re.Pattern[str]]
@@ -122,7 +124,7 @@ class DelimiterProcessor(InlineProcessor):
     def match_at(self, data: str, i: int, before: str | None = None) -> re.Match[str] | ShiftedMatch | None: ...
     def literal(self, text: str) -> str: ...
     def is_break(self, data: str, start: int, end: int) -> bool: ...
-    def is_blocked(self, opener: tuple[int, int, bool, int, int], closer: int, ambiguous: bool) -> bool: ...
+    def is_blocked(self, opener: DelimiterInfo, closer: int, ambiguous: bool) -> bool: ...
     def find_opener(self, delim: Delimiter, current: int, original: int, ambiguous: bool) -> bool: ...
     def find_breaks(self) -> None: ...
 
