@@ -1,6 +1,6 @@
 import re
 from _typeshed.wsgi import WSGIApplication
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, Literal, TypeAlias, TypedDict, overload, type_check_only
 from typing_extensions import Unpack
 from xml.etree import ElementTree
@@ -77,7 +77,7 @@ class TestResponse(Response):
     @property
     def unicode_normal_body(self) -> str: ...
     def __contains__(self, s: str | bytes) -> bool: ...
-    def mustcontain(self, *strings: str | bytes, no: Sequence[str | bytes] | str = ...) -> None: ...
+    def mustcontain(self, *strings: str | bytes, no: Iterable[str | bytes] | str = ...) -> None: ...
     @property
     def html(self) -> BeautifulSoup: ...
     @property
