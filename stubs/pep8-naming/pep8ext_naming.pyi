@@ -11,7 +11,7 @@ __version__: Final[str]
 
 CLASS_METHODS: Final[frozenset[Literal["__new__", "__init_subclass__", "__class_getitem__"]]]
 METACLASS_BASES: Final[frozenset[Literal["type", "ABCMeta"]]]
-METHOD_CONTAINER_NODES: Final[set[ast.AST]]
+METHOD_CONTAINER_NODES: Final[set[type[ast.stmt]]]
 FUNC_NODES: Final[tuple[type[ast.FunctionDef], type[ast.AsyncFunctionDef]]]
 
 class BaseASTCheck:
