@@ -60,7 +60,7 @@ class Terminal256Formatter(Formatter[_T]):
         style: type[Style] | str = "default",
         full: bool = False,
         title: str = "",
-        encoding: None = None,
+        encoding: str | None = None,
         outencoding: str,
         **options: Any,  # formatter-specific options
     ) -> None: ...
@@ -98,7 +98,7 @@ class TerminalTrueColorFormatter(Terminal256Formatter[_T]):
         style: type[Style] | str = "default",
         full: bool = False,
         title: str = "",
-        encoding: None = None,
+        encoding: str | None = None,
         outencoding: str,
         **options: Any,  # formatter-specific options
     ) -> None: ...
