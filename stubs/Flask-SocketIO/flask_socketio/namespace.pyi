@@ -66,7 +66,7 @@ class Namespace(_Namespace):
         self,
         event: str,
         data: _Data = None,
-        room: str | None = None,
+        room: str | list[str] | None = None,
         include_self: bool = True,
         namespace: str | None = None,
         callback: Callable[..., object] | None = None,
@@ -74,7 +74,7 @@ class Namespace(_Namespace):
     def send(  # type: ignore[override]
         self,
         data: _Data,
-        room: str | None = None,
+        room: str | list[str] | None = None,
         include_self: bool = True,
         namespace: str | None = None,
         callback: Callable[..., object] | None = None,
