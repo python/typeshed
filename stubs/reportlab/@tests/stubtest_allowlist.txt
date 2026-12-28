@@ -1,6 +1,5 @@
 # TODO: missing from stub
 reportlab.graphics.barcode.dmtx.__all__
-reportlab.rl_config.__all__
 
 # Incorrect __all__ names in runtime
 reportlab.graphics.barcode.eanbc.__all__
