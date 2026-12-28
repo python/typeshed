@@ -1,6 +1,7 @@
 # Incorrect __all__ names in runtime
 reportlab.graphics.barcode.eanbc.__all__
 reportlab.graphics.barcode.ecc200datamatrix.__all__
+reportlab.graphics.barcode.dmtx.__all__
 
 # shapeFragWord has two incompatible definitions, depending on whether
 # uharfbuzz is installed or not. We use the version where uharfbuzz is
