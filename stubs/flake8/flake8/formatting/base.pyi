@@ -1,15 +1,15 @@
 import argparse
-from _typeshed import Incomplete
+from typing import IO
 
 from ..statistics import Statistics
 from ..violation import Violation as Violation
 
 class BaseFormatter:
-    options: Incomplete
-    filename: Incomplete
-    output_fd: Incomplete
+    options: argparse.Namespace
+    filename: str | None
+    output_fd: IO[str] | None
     newline: str
-    color: Incomplete
+    color: bool
     def __init__(self, options: argparse.Namespace) -> None: ...
     def after_init(self) -> None: ...
     def beginning(self, filename: str) -> None: ...
