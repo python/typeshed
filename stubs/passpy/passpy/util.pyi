@@ -1,7 +1,7 @@
-from .store import Store
-
 from collections.abc import Callable
-from typing import Concatenate, TypeVar, ParamSpec
+from typing import Concatenate, ParamSpec, TypeVar
+
+from .store import Store
 
 _P = ParamSpec("_P")
 _R = TypeVar("_R")
