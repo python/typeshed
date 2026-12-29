@@ -1,5 +1,6 @@
 import datetime
 import sys
+from _typeshed import Unused
 from collections.abc import Iterable
 from email import _ParamType
 from email.charset import Charset
