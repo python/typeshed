@@ -54,7 +54,7 @@ async def rename(
     executor: Executor | None = ...,
 ) -> None: ...
 async def renames(
-    old: StrOrBytesPath, new: StrOrBytesPath, loop: AbstractEventLoop | None = ..., executor: Executor | None = ...
+    old: StrOrBytesPath, new: StrOrBytesPath, *, loop: AbstractEventLoop | None = ..., executor: Executor | None = ...
 ) -> None: ...
 async def replace(
     src: StrOrBytesPath,
@@ -137,9 +137,16 @@ async def listdir(path: BytesPath, *, loop: AbstractEventLoop | None = ..., exec
 async def listdir(path: int, *, loop: AbstractEventLoop | None = ..., executor: Executor | None = ...) -> list[str]: ...
 
 async def access(
-    path: FileDescriptorOrPath, mode: int, *, dir_fd: int | None = None, effective_ids: bool = False, follow_symlinks: bool = True
+    path: FileDescriptorOrPath,
+    mode: int,
+    *,
+    dir_fd: int | None = None,
+    effective_ids: bool = False,
+    follow_symlinks: bool = True,
+    loop: AbstractEventLoop | None = ...,
+    executor: Executor | None = ...,
 ) -> bool: ...
-async def getcwd() -> str: ...
+async def getcwd(*, loop: AbstractEventLoop | None = ..., executor: Executor | None = ...) -> str: ...
 
 if sys.platform != "win32":
     from os import statvfs_result
@@ -168,4 +175,6 @@ if sys.platform != "win32":
         executor: Executor | None = ...,
     ) -> int: ...  # FreeBSD and Mac OS X only
 
-    async def statvfs(path: FileDescriptorOrPath) -> statvfs_result: ...  # Unix only
+    async def statvfs(
+        path: FileDescriptorOrPath, *, loop: AbstractEventLoop | None = ..., executor: Executor | None = ...
+    ) -> statvfs_result: ...  # Unix only

@@ -1,6 +1,6 @@
 import selectors
 import ssl
-from _typeshed import FloatInt, Incomplete
+from _typeshed import Incomplete
 from collections.abc import Callable, Mapping, Sequence
 from types import TracebackType
 from typing import Literal, TypeAlias
@@ -33,7 +33,7 @@ class KafkaProducer:
         delivery_timeout_ms: float | int = 120000,
         acks: int | Literal["all"] = -1,
         compression_type: Literal["gzip", "snappy", "lz4", "zstd"] | None = None,
-        retries: int | float = ...,
+        retries: float | int = ...,
         batch_size: int = 16384,
         linger_ms: int = 0,
         partitioner: _Partitioner = ...,
@@ -85,7 +85,7 @@ class KafkaProducer:
     def __exit__(
         self, exc_type: type[BaseException] | None, exc_val: BaseException | None, exc_tb: TracebackType | None
     ) -> None: ...
-    def close(self, timeout: FloatInt | None = None, null_logger: bool = False) -> None: ...
+    def close(self, timeout: float | int | None = None, null_logger: bool = False) -> None: ...
     def partitions_for(self, topic: str) -> set[int]: ...
     @classmethod
     def max_usable_produce_magic(cls, api_version): ...
@@ -105,5 +105,5 @@ class KafkaProducer:
         partition: int | None = None,
         timestamp_ms: int | None = None,
     ) -> FutureRecordMetadata: ...
-    def flush(self, timeout: FloatInt | None = None) -> None: ...
+    def flush(self, timeout: float | int | None = None) -> None: ...
     def metrics(self, raw: bool = False) -> dict[str, dict[str, object]] | dict[object, object] | None: ...

@@ -2,7 +2,7 @@ from _typeshed import Incomplete, IndexableBuffer, SliceableBuffer, Unused
 from collections.abc import Callable, Mapping
 from typing import Any, Final, TypeAlias, TypeVar, overload
 
-from pyasn1.codec.ber.encoder import AbstractItemEncoder
+from pyasn1.codec.ber.encoder import AbstractItemEncoder, Encoder
 from pyasn1.type.tag import TagSet
 
 # Use _typeshed._SupportsGetItemBuffer after PEP 688
@@ -21,6 +21,7 @@ class LDAPBooleanEncoder(AbstractItemEncoder):
 
 customTagMap: dict[TagSet, AbstractItemEncoder]
 customTypeMap: dict[int, AbstractItemEncoder]
+encode: Encoder
 
 def compute_ber_size(data): ...
 def decode_message_fast(message): ...

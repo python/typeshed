@@ -30,17 +30,17 @@ class EntryValue(_message.Message):
     def __init__(self, *, double_value: _builtins.float | None = ..., string_value: _builtins.str | None = ...) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "double_value", b"double_value", "kind", b"kind", "string_value", b"string_value"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "double_value", b"double_value", "kind", b"kind", "string_value", b"string_value"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal["double_value", "string_value"]  # noqa: Y015
-    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]  # noqa: Y015
+    _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal["double_value", "string_value"]
+    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_kind) -> _WhichOneofReturnType_kind | None: ...
 
-Global___EntryValue: _TypeAlias = EntryValue  # noqa: Y015
+Global___EntryValue: _TypeAlias = EntryValue
 
 @_typing.final
 class MetricEntry(_message.Message):
@@ -70,15 +70,15 @@ class MetricEntry(_message.Message):
         min_value: _wrappers_pb2.DoubleValue | None = ...,
         max_value: _wrappers_pb2.DoubleValue | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["max_value", b"max_value", "min_value", b"min_value"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["max_value", b"max_value", "min_value", b"min_value"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "max_value", b"max_value", "min_value", b"min_value", "name", b"name", "value", b"value"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MetricEntry: _TypeAlias = MetricEntry  # noqa: Y015
+Global___MetricEntry: _TypeAlias = MetricEntry
 
 @_typing.final
 class BenchmarkEntry(_message.Message):
@@ -103,9 +103,9 @@ class BenchmarkEntry(_message.Message):
         @_builtins.property
         def value(self) -> Global___EntryValue: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___EntryValue | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -149,7 +149,7 @@ class BenchmarkEntry(_message.Message):
         extras: _abc.Mapping[_builtins.str, Global___EntryValue] | None = ...,
         metrics: _abc.Iterable[Global___MetricEntry] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "cpu_time",
@@ -166,11 +166,11 @@ class BenchmarkEntry(_message.Message):
         b"throughput",
         "wall_time",
         b"wall_time",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BenchmarkEntry: _TypeAlias = BenchmarkEntry  # noqa: Y015
+Global___BenchmarkEntry: _TypeAlias = BenchmarkEntry
 
 @_typing.final
 class BenchmarkEntries(_message.Message):
@@ -180,13 +180,13 @@ class BenchmarkEntries(_message.Message):
     @_builtins.property
     def entry(self) -> _containers.RepeatedCompositeFieldContainer[Global___BenchmarkEntry]: ...
     def __init__(self, *, entry: _abc.Iterable[Global___BenchmarkEntry] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["entry", b"entry"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["entry", b"entry"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BenchmarkEntries: _TypeAlias = BenchmarkEntries  # noqa: Y015
+Global___BenchmarkEntries: _TypeAlias = BenchmarkEntries
 
 @_typing.final
 class BuildConfiguration(_message.Message):
@@ -212,13 +212,13 @@ class BuildConfiguration(_message.Message):
         cc_flags: _abc.Iterable[_builtins.str] | None = ...,
         opts: _abc.Iterable[_builtins.str] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["cc_flags", b"cc_flags", "mode", b"mode", "opts", b"opts"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["cc_flags", b"cc_flags", "mode", b"mode", "opts", b"opts"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BuildConfiguration: _TypeAlias = BuildConfiguration  # noqa: Y015
+Global___BuildConfiguration: _TypeAlias = BuildConfiguration
 
 @_typing.final
 class CommitId(_message.Message):
@@ -245,7 +245,7 @@ class CommitId(_message.Message):
         snapshot: _builtins.str | None = ...,
         pending_changelist: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["changelist", b"changelist", "hash", b"hash", "kind", b"kind"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["changelist", b"changelist", "hash", b"hash", "kind", b"kind"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "changelist",
@@ -258,13 +258,13 @@ class CommitId(_message.Message):
         b"pending_changelist",
         "snapshot",
         b"snapshot",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal["changelist", "hash"]  # noqa: Y015
-    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]  # noqa: Y015
+    _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal["changelist", "hash"]
+    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_kind) -> _WhichOneofReturnType_kind | None: ...
 
-Global___CommitId: _TypeAlias = CommitId  # noqa: Y015
+Global___CommitId: _TypeAlias = CommitId
 
 @_typing.final
 class CPUInfo(_message.Message):
@@ -279,9 +279,9 @@ class CPUInfo(_message.Message):
         key: _builtins.str
         value: _builtins.int
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -317,7 +317,7 @@ class CPUInfo(_message.Message):
         cpu_governor: _builtins.str | None = ...,
         cache_size: _abc.Mapping[_builtins.str, _builtins.int] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "cache_size",
@@ -332,11 +332,11 @@ class CPUInfo(_message.Message):
         b"num_cores",
         "num_cores_allowed",
         b"num_cores_allowed",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CPUInfo: _TypeAlias = CPUInfo  # noqa: Y015
+Global___CPUInfo: _TypeAlias = CPUInfo
 
 @_typing.final
 class MemoryInfo(_message.Message):
@@ -349,13 +349,13 @@ class MemoryInfo(_message.Message):
     available: _builtins.int
     """Immediately available memory in bytes"""
     def __init__(self, *, total: _builtins.int | None = ..., available: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["available", b"available", "total", b"total"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["available", b"available", "total", b"total"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MemoryInfo: _TypeAlias = MemoryInfo  # noqa: Y015
+Global___MemoryInfo: _TypeAlias = MemoryInfo
 
 @_typing.final
 class GPUInfo(_message.Message):
@@ -373,13 +373,13 @@ class GPUInfo(_message.Message):
     def __init__(
         self, *, model: _builtins.str | None = ..., uuid: _builtins.str | None = ..., bus_id: _builtins.str | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["bus_id", b"bus_id", "model", b"model", "uuid", b"uuid"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["bus_id", b"bus_id", "model", b"model", "uuid", b"uuid"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GPUInfo: _TypeAlias = GPUInfo  # noqa: Y015
+Global___GPUInfo: _TypeAlias = GPUInfo
 
 @_typing.final
 class PlatformInfo(_message.Message):
@@ -413,7 +413,7 @@ class PlatformInfo(_message.Message):
         system: _builtins.str | None = ...,
         version: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bits",
@@ -428,11 +428,11 @@ class PlatformInfo(_message.Message):
         b"system",
         "version",
         b"version",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___PlatformInfo: _TypeAlias = PlatformInfo  # noqa: Y015
+Global___PlatformInfo: _TypeAlias = PlatformInfo
 
 @_typing.final
 class AvailableDeviceInfo(_message.Message):
@@ -460,15 +460,15 @@ class AvailableDeviceInfo(_message.Message):
         memory_limit: _builtins.int | None = ...,
         physical_description: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "memory_limit", b"memory_limit", "name", b"name", "physical_description", b"physical_description", "type", b"type"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AvailableDeviceInfo: _TypeAlias = AvailableDeviceInfo  # noqa: Y015
+Global___AvailableDeviceInfo: _TypeAlias = AvailableDeviceInfo
 
 @_typing.final
 class MachineConfiguration(_message.Message):
@@ -516,7 +516,7 @@ class MachineConfiguration(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "cpu_info", b"cpu_info", "memory_info", b"memory_info", "platform_info", b"platform_info"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "available_device_info",
@@ -533,11 +533,11 @@ class MachineConfiguration(_message.Message):
         b"platform_info",
         "serial_identifier",
         b"serial_identifier",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___MachineConfiguration: _TypeAlias = MachineConfiguration  # noqa: Y015
+Global___MachineConfiguration: _TypeAlias = MachineConfiguration
 
 @_typing.final
 class RunConfiguration(_message.Message):
@@ -554,9 +554,9 @@ class RunConfiguration(_message.Message):
         key: _builtins.str
         value: _builtins.str
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -574,13 +574,13 @@ class RunConfiguration(_message.Message):
         argument: _abc.Iterable[_builtins.str] | None = ...,
         env_vars: _abc.Mapping[_builtins.str, _builtins.str] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["argument", b"argument", "env_vars", b"env_vars"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["argument", b"argument", "env_vars", b"env_vars"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RunConfiguration: _TypeAlias = RunConfiguration  # noqa: Y015
+Global___RunConfiguration: _TypeAlias = RunConfiguration
 
 @_typing.final
 class TestResults(_message.Message):
@@ -597,7 +597,7 @@ class TestResults(_message.Message):
 
     class _BenchmarkType:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _BenchmarkTypeEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[TestResults._BenchmarkType.ValueType], _builtins.type
@@ -703,7 +703,7 @@ class TestResults(_message.Message):
         b"machine_configuration",
         "run_configuration",
         b"run_configuration",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "benchmark_type",
@@ -730,8 +730,8 @@ class TestResults(_message.Message):
         b"target",
         "tf_version",
         b"tf_version",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TestResults: _TypeAlias = TestResults  # noqa: Y015
+Global___TestResults: _TypeAlias = TestResults

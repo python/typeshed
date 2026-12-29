@@ -93,8 +93,8 @@ PURGE_TRANSMIT_BUFFER: bytes
 PURGE_BOTH_BUFFERS: bytes
 RFC2217_PARITY_MAP: dict[str, int]
 RFC2217_REVERSE_PARITY_MAP: dict[int, str]
-RFC2217_STOPBIT_MAP: dict[int | float, int]
-RFC2217_REVERSE_STOPBIT_MAP: dict[int, int | float]
+RFC2217_STOPBIT_MAP: dict[float | int, int]
+RFC2217_REVERSE_STOPBIT_MAP: dict[int, float | int]
 M_NORMAL: int
 M_IAC_SEEN: int
 M_NEGOTIATE: int

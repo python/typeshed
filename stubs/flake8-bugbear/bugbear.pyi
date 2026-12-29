@@ -10,7 +10,7 @@ __version__: Final[str]
 LOG: Logger
 CONTEXTFUL_NODES: Final[tuple[type[ast.AST], ...]]
 FUNCTION_NODES: Final[tuple[type[ast.AST], ...]]
-EAGER_COMPREHENSION_NODES: Final[tuple[type[ast.AST], ...]]
+EAGER_COMPREHENSION_NODES: Final[tuple[type[ast.expr], ...]]
 FUNCTIONS_WITHOUT_SIDE_EFFECTS: Final[tuple[str, ...]]
 B018_ARITHMETIC_OPERATORS: Final[tuple[type[ast.operator], ...]]
 B018_LAZY_FUNCTIONS: Final[tuple[str, ...]]
@@ -212,6 +212,8 @@ class BugBearVisitor(ast.NodeVisitor):
     def check_for_b910(self, node: ast.Call) -> None: ...
     def check_for_b911(self, node: ast.Call) -> None: ...
     def check_for_b916(self, targets: Iterable[ast.expr], value: ast.expr | None) -> None: ...
+    def check_for_b003(self, target: ast.expr) -> None: ...
+    def check_for_b917(self, node: ast.Call) -> None: ...
 
 def compose_call_path(node: ast.expr) -> Iterator[str]: ...
 def is_name(node: ast.expr, name: str) -> bool: ...
@@ -291,7 +293,6 @@ B040_HANDLED_EXCEPTION_CALLS: Final[set[tuple[str, str]]]
 B040_HANDLED_EXCEPTION_NAMES: Final[set[str]]
 B014_REDUNDANT_EXCEPTIONS: Final[dict[Literal["OSError", "ValueError"], set[str]]]
 B019_CACHES: Final[set[str]]
-B046_DICT_TYPES: Final[set[str]]
 B049_DESCRIPTORS: Final[set[str]]
 B049_PROPERTY_ACCESSORS: Final[set[str]]
 B902_IMPLICIT_CLASSMETHODS: Final[set[str]]

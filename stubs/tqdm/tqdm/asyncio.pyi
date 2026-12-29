@@ -1,7 +1,7 @@
 from _typeshed import FloatInt, SupportsWrite
 from asyncio import Future
-from collections.abc import AsyncIterator, Awaitable, Callable, Iterable, Iterator, Mapping
-from typing import TypeVar, overload
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterable, Iterator
+from typing import Literal, TypeVar, overload
 from typing_extensions import Never, Self
 
 from .std import tqdm as std_tqdm
@@ -9,6 +9,7 @@ from .std import tqdm as std_tqdm
 __all__ = ["tqdm_asyncio", "tarange", "tqdm", "trange"]
 
 _T = TypeVar("_T")
+_ResultT = TypeVar("_ResultT")
 
 class tqdm_asyncio(std_tqdm[_T]):
     iterable_awaitable: bool
@@ -42,7 +43,7 @@ class tqdm_asyncio(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -50,15 +51,16 @@ class tqdm_asyncio(std_tqdm[_T]):
         colour: str | None = ...,
         delay: FloatInt | None = ...,
     ) -> Iterator[Future[_T]]: ...
+
+    @overload
     @classmethod
     async def gather(
         cls,
-        *fs: Awaitable[_T],
+        *fs: Awaitable[_ResultT],
         loop: bool | None = None,
         timeout: FloatInt | None = None,
         total: int | None = None,
-        return_exceptions: bool = False,
-        iterable: Iterable[_T] = ...,
+        return_exceptions: Literal[False] = False,
         desc: str | None = ...,
         leave: bool | None = ...,
         file: SupportsWrite[str] | None = ...,
@@ -75,14 +77,80 @@ class tqdm_asyncio(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
         nrows: int | None = ...,
         colour: str | None = ...,
         delay: FloatInt | None = ...,
-    ) -> list[_T]: ...
+    ) -> list[_ResultT]: ...
+    @overload
+    @classmethod
+    async def gather(
+        cls,
+        *fs: Awaitable[_ResultT],
+        loop: bool | None = None,
+        timeout: FloatInt | None = None,
+        total: int | None = None,
+        return_exceptions: Literal[True],
+        desc: str | None = ...,
+        leave: bool | None = ...,
+        file: SupportsWrite[str] | None = ...,
+        ncols: int | None = ...,
+        mininterval: FloatInt = ...,
+        maxinterval: FloatInt = ...,
+        miniters: FloatInt | None = ...,
+        ascii: bool | str | None = ...,
+        disable: bool | None = ...,
+        unit: str = ...,
+        unit_scale: bool | FloatInt = ...,
+        dynamic_ncols: bool = ...,
+        smoothing: FloatInt = ...,
+        bar_format: str | None = ...,
+        initial: FloatInt = ...,
+        position: int | None = ...,
+        postfix: object = ...,
+        unit_divisor: FloatInt = ...,
+        write_bytes: bool | None = ...,
+        lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
+        nrows: int | None = ...,
+        colour: str | None = ...,
+        delay: FloatInt | None = ...,
+    ) -> list[_ResultT | Exception]: ...
+    @overload
+    @classmethod
+    async def gather(
+        cls,
+        *fs: Awaitable[_ResultT],
+        loop: bool | None = None,
+        timeout: FloatInt | None = None,
+        total: int | None = None,
+        return_exceptions: bool,
+        desc: str | None = ...,
+        leave: bool | None = ...,
+        file: SupportsWrite[str] | None = ...,
+        ncols: int | None = ...,
+        mininterval: FloatInt = ...,
+        maxinterval: FloatInt = ...,
+        miniters: FloatInt | None = ...,
+        ascii: bool | str | None = ...,
+        disable: bool | None = ...,
+        unit: str = ...,
+        unit_scale: bool | FloatInt = ...,
+        dynamic_ncols: bool = ...,
+        smoothing: FloatInt = ...,
+        bar_format: str | None = ...,
+        initial: FloatInt = ...,
+        position: int | None = ...,
+        postfix: object = ...,
+        unit_divisor: FloatInt = ...,
+        write_bytes: bool | None = ...,
+        lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
+        nrows: int | None = ...,
+        colour: str | None = ...,
+        delay: FloatInt | None = ...,
+    ) -> list[_ResultT] | list[_ResultT | Exception]: ...
 
     @overload
     def __init__(
@@ -105,7 +173,7 @@ class tqdm_asyncio(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -136,7 +204,7 @@ class tqdm_asyncio(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -170,7 +238,7 @@ def tarange(
     bar_format: str | None = ...,
     initial: FloatInt = ...,
     position: int | None = ...,
-    postfix: Mapping[str, object] | str | None = ...,
+    postfix: object = ...,
     unit_divisor: FloatInt = ...,
     write_bytes: bool | None = ...,
     lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -199,7 +267,7 @@ def tarange(
     bar_format: str | None = ...,
     initial: FloatInt = ...,
     position: int | None = ...,
-    postfix: Mapping[str, object] | str | None = ...,
+    postfix: object = ...,
     unit_divisor: FloatInt = ...,
     write_bytes: bool | None = ...,
     lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,

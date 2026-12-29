@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from collections.abc import Iterable, Mapping
 from typing import Any, Final, Literal, TypedDict, TypeVar, overload, type_check_only
 
@@ -20,11 +19,11 @@ class TaskTemplate(dict[str, Any]):
     @property
     def container_spec(self) -> ContainerSpec: ...
     @property
-    def resources(self) -> Resources: ...
+    def resources(self) -> Resources | None: ...
     @property
-    def restart_policy(self) -> RestartPolicy: ...
+    def restart_policy(self) -> RestartPolicy | None: ...
     @property
-    def placement(self) -> Placement: ...
+    def placement(self) -> Placement | None: ...
 
 class ContainerSpec(dict[str, Any]):
     def __init__(
@@ -100,7 +99,7 @@ class UpdateConfig(dict[str, Any]):
         delay: int | None = None,
         failure_action: Literal["pause", "continue", "rollback"] = "continue",
         monitor: int | None = None,
-        max_failure_ratio: FloatInt | None = None,
+        max_failure_ratio: float | int | None = None,
         order: Literal["start-first", "stop-first"] | None = None,
     ) -> None: ...
 

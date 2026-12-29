@@ -1,11 +1,13 @@
-from _typeshed import Incomplete, Unused
+from _typeshed import Unused
 from typing import ClassVar, Literal, TypeAlias
 
 from openpyxl.chart.axis import NumericAxis, TextAxis
 from openpyxl.chart.label import DataLabelList
+from openpyxl.chart.series import Series
 from openpyxl.descriptors.base import Alias, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
 from openpyxl.descriptors.nested import NestedBool, NestedSet
+from openpyxl.descriptors.sequence import Sequence
 
 from ..xml._functions_overloads import _HasTagAndGet
 from ._chart import ChartBase
@@ -17,7 +19,7 @@ class RadarChart(ChartBase):
     radarStyle: NestedSet[_RadarChartRadarStyle]
     type: Alias
     varyColors: NestedBool[Literal[True]]
-    ser: Incomplete
+    ser: Sequence[list[Series]]
     dLbls: Typed[DataLabelList, Literal[True]]
     dataLabels: Alias
     extLst: Typed[ExtensionList, Literal[True]]
@@ -28,7 +30,7 @@ class RadarChart(ChartBase):
         self,
         radarStyle: _HasTagAndGet[_RadarChartRadarStyle] | _RadarChartRadarStyle = "standard",
         varyColors: _HasTagAndGet[_ConvertibleToBool | None] | _ConvertibleToBool | None = None,
-        ser=(),
+        ser: list[Series] | tuple[Series, ...] = (),
         dLbls: DataLabelList | None = None,
         extLst: Unused = None,
         **kw,

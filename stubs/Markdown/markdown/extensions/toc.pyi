@@ -10,8 +10,10 @@ from markdown.treeprocessors import Treeprocessor
 
 IDCOUNT_RE: Pattern[str]
 
+_TocLabelFields = TypedDict("_TocLabelFields", {"html": str, "data-toc-label": str}, total=False)
+
 @type_check_only
-class _FlatTocToken(TypedDict):
+class _FlatTocToken(_TocLabelFields):
     level: int
     id: str
     name: str

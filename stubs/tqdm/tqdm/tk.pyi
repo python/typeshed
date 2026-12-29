@@ -1,5 +1,5 @@
 from _typeshed import FloatInt, Incomplete, SupportsWrite
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable
 from typing import TypeVar, overload
 from typing_extensions import Never
 
@@ -31,7 +31,7 @@ class tqdm_tk(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -66,7 +66,7 @@ class tqdm_tk(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,

@@ -30,13 +30,13 @@ class AutoParallelOptions(_message.Message):
     enable: _builtins.bool
     num_replicas: _builtins.int
     def __init__(self, *, enable: _builtins.bool | None = ..., num_replicas: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["enable", b"enable", "num_replicas", b"num_replicas"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["enable", b"enable", "num_replicas", b"num_replicas"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___AutoParallelOptions: _TypeAlias = AutoParallelOptions  # noqa: Y015
+Global___AutoParallelOptions: _TypeAlias = AutoParallelOptions
 
 @_typing.final
 class ScopedAllocatorOptions(_message.Message):
@@ -48,13 +48,13 @@ class ScopedAllocatorOptions(_message.Message):
         """If present, only perform optimization for these ops."""
 
     def __init__(self, *, enable_op: _abc.Iterable[_builtins.str] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["enable_op", b"enable_op"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["enable_op", b"enable_op"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ScopedAllocatorOptions: _TypeAlias = ScopedAllocatorOptions  # noqa: Y015
+Global___ScopedAllocatorOptions: _TypeAlias = ScopedAllocatorOptions
 
 @_typing.final
 class RewriterConfig(_message.Message):
@@ -66,7 +66,7 @@ class RewriterConfig(_message.Message):
 
     class _Toggle:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _ToggleEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[RewriterConfig._Toggle.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -114,7 +114,7 @@ class RewriterConfig(_message.Message):
 
     class _CpuLayout:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _CpuLayoutEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[RewriterConfig._CpuLayout.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -131,7 +131,7 @@ class RewriterConfig(_message.Message):
 
     class _NumIterationsType:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _NumIterationsTypeEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[RewriterConfig._NumIterationsType.ValueType], _builtins.type
@@ -152,7 +152,7 @@ class RewriterConfig(_message.Message):
 
     class _MemOptType:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _MemOptTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[RewriterConfig._MemOptType.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -225,9 +225,9 @@ class RewriterConfig(_message.Message):
             @_builtins.property
             def value(self) -> _attr_value_pb2.AttrValue: ...
             def __init__(self, *, key: _builtins.str | None = ..., value: _attr_value_pb2.AttrValue | None = ...) -> None: ...
-            _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-            _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+            _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -242,9 +242,9 @@ class RewriterConfig(_message.Message):
             name: _builtins.str | None = ...,
             parameter_map: _abc.Mapping[_builtins.str, _attr_value_pb2.AttrValue] | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "parameter_map", b"parameter_map"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "parameter_map", b"parameter_map"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -503,7 +503,7 @@ class RewriterConfig(_message.Message):
         b"post_optimization_verifier_config",
         "scoped_allocator_opts",
         b"scoped_allocator_opts",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "arithmetic_optimization",
@@ -580,8 +580,8 @@ class RewriterConfig(_message.Message):
         b"shape_optimization",
         "use_plugin_optimizers",
         b"use_plugin_optimizers",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RewriterConfig: _TypeAlias = RewriterConfig  # noqa: Y015
+Global___RewriterConfig: _TypeAlias = RewriterConfig

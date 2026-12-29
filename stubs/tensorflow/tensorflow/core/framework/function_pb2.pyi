@@ -42,15 +42,15 @@ class FunctionDefLibrary(_message.Message):
         gradient: _abc.Iterable[Global___GradientDef] | None = ...,
         registered_gradients: _abc.Iterable[Global___RegisteredGradient] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "function", b"function", "gradient", b"gradient", "registered_gradients", b"registered_gradients"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FunctionDefLibrary: _TypeAlias = FunctionDefLibrary  # noqa: Y015
+Global___FunctionDefLibrary: _TypeAlias = FunctionDefLibrary
 
 @_typing.final
 class FunctionDef(_message.Message):
@@ -74,9 +74,9 @@ class FunctionDef(_message.Message):
         @_builtins.property
         def value(self) -> _attr_value_pb2.AttrValue: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: _attr_value_pb2.AttrValue | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -98,9 +98,9 @@ class FunctionDef(_message.Message):
             @_builtins.property
             def value(self) -> _attr_value_pb2.AttrValue: ...
             def __init__(self, *, key: _builtins.str | None = ..., value: _attr_value_pb2.AttrValue | None = ...) -> None: ...
-            _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-            _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+            _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -108,9 +108,9 @@ class FunctionDef(_message.Message):
         @_builtins.property
         def attr(self) -> _containers.MessageMap[_builtins.str, _attr_value_pb2.AttrValue]: ...
         def __init__(self, *, attr: _abc.Mapping[_builtins.str, _attr_value_pb2.AttrValue] | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["attr", b"attr"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["attr", b"attr"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -124,9 +124,9 @@ class FunctionDef(_message.Message):
         @_builtins.property
         def value(self) -> Global___FunctionDef.ArgAttrs: ...
         def __init__(self, *, key: _builtins.int | None = ..., value: Global___FunctionDef.ArgAttrs | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -139,9 +139,9 @@ class FunctionDef(_message.Message):
         key: _builtins.int
         value: _builtins.int
         def __init__(self, *, key: _builtins.int | None = ..., value: _builtins.int | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -154,9 +154,9 @@ class FunctionDef(_message.Message):
         key: _builtins.str
         value: _builtins.str
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -169,9 +169,9 @@ class FunctionDef(_message.Message):
         key: _builtins.str
         value: _builtins.str
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -241,7 +241,7 @@ class FunctionDef(_message.Message):
         ret: _abc.Mapping[_builtins.str, _builtins.str] | None = ...,
         control_ret: _abc.Mapping[_builtins.str, _builtins.str] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["signature", b"signature"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["signature", b"signature"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "arg_attr",
@@ -258,11 +258,11 @@ class FunctionDef(_message.Message):
         b"ret",
         "signature",
         b"signature",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FunctionDef: _TypeAlias = FunctionDef  # noqa: Y015
+Global___FunctionDef: _TypeAlias = FunctionDef
 
 @_typing.final
 class GradientDef(_message.Message):
@@ -295,15 +295,13 @@ class GradientDef(_message.Message):
     gradient_func: _builtins.str
     """The gradient function's name."""
     def __init__(self, *, function_name: _builtins.str | None = ..., gradient_func: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "function_name", b"function_name", "gradient_func", b"gradient_func"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["function_name", b"function_name", "gradient_func", b"gradient_func"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GradientDef: _TypeAlias = GradientDef  # noqa: Y015
+Global___GradientDef: _TypeAlias = GradientDef
 
 @_typing.final
 class RegisteredGradient(_message.Message):
@@ -322,12 +320,12 @@ class RegisteredGradient(_message.Message):
     registered_op_type: _builtins.str
     """The gradient function's registered op type."""
     def __init__(self, *, gradient_func: _builtins.str | None = ..., registered_op_type: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "gradient_func", b"gradient_func", "registered_op_type", b"registered_op_type"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RegisteredGradient: _TypeAlias = RegisteredGradient  # noqa: Y015
+Global___RegisteredGradient: _TypeAlias = RegisteredGradient

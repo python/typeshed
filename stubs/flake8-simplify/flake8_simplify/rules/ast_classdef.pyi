@@ -1,3 +1,6 @@
 import ast
+from collections.abc import Iterator
 
-def get_sim120(node: ast.ClassDef) -> list[tuple[int, int, str]]: ...
+from flake8_simplify.registry import Violation
+
+def get_sim120(node: ast.ClassDef) -> Iterator[Violation]: ...

@@ -1,4 +1,3 @@
-from _typeshed import Incomplete
 from collections.abc import Mapping, MutableMapping, Sequence
 from re import Pattern
 from typing import Any, Final, Literal, TypeAlias, TypedDict, overload, type_check_only
@@ -101,10 +100,14 @@ class _Job(TypedDict, total=False):
     fullname: Required[str]
     jobs: list[_Job]
 
+@type_check_only
+class _Credential(TypedDict):
+    id: str
+
 class Jenkins:
     server: str
     auth: AuthType | None
-    crumb: Mapping[str, Incomplete] | bool | Incomplete
+    crumb: _JSON | Literal[False] | None
     timeout: int
     def __init__(
         self, url: str, username: str | None = None, password: str | None = None, timeout: int = ..., retries: int = 0
@@ -159,33 +162,28 @@ class Jenkins:
     def build_job_url(
         self,
         name: str,
-        parameters: Mapping[str, Incomplete] | Sequence[tuple[str, Incomplete]] | None = None,
+        parameters: Mapping[str, object] | Sequence[tuple[str, object]] | None = None,
         token: Literal[""] | None = None,
     ) -> str: ...
+    # Any accepts narrower dict and list value types when a token is inserted in place.
+    @overload
+    def build_job_url(self, name: str, parameters: dict[str, Any] | list[tuple[str, Any]] | None, token: str) -> str: ...
     @overload
     def build_job_url(
-        self, name: str, parameters: dict[str, Incomplete] | list[tuple[str, Incomplete]] | None, token: str
-    ) -> str: ...
-    @overload
-    def build_job_url(
-        self, name: str, parameters: dict[str, Incomplete] | list[tuple[str, Incomplete]] | None = None, *, token: str
+        self, name: str, parameters: dict[str, Any] | list[tuple[str, Any]] | None = None, *, token: str
     ) -> str: ...
 
     @overload
     def build_job(
         self,
         name: str,
-        parameters: Mapping[str, Incomplete] | Sequence[tuple[str, Incomplete]] | None = None,
+        parameters: Mapping[str, object] | Sequence[tuple[str, object]] | None = None,
         token: Literal[""] | None = None,
     ) -> int: ...
     @overload
-    def build_job(
-        self, name: str, parameters: dict[str, Incomplete] | list[tuple[str, Incomplete]] | None, token: str
-    ) -> int: ...
+    def build_job(self, name: str, parameters: dict[str, Any] | list[tuple[str, Any]] | None, token: str) -> int: ...
     @overload
-    def build_job(
-        self, name: str, parameters: dict[str, Incomplete] | list[tuple[str, Incomplete]] | None = None, *, token: str
-    ) -> int: ...
+    def build_job(self, name: str, parameters: dict[str, Any] | list[tuple[str, Any]] | None = None, *, token: str) -> int: ...
 
     def run_script(self, script: str, node: str | None = None) -> str: ...
     def install_plugin(self, name: str, include_dependencies: bool = True) -> bool: ...
@@ -210,7 +208,7 @@ class Jenkins:
         labels: str | None = None,
         exclusive: bool = False,
         launcher: str = "hudson.slaves.CommandLauncher",
-        launcher_params: MutableMapping[str, Incomplete] = {},
+        launcher_params: MutableMapping[str, _JSONValue] = {},
     ) -> None: ...
     def get_node_config(self, name: str) -> str: ...
     def reconfig_node(self, name: str, config_xml: str) -> None: ...
@@ -249,6 +247,6 @@ class Jenkins:
     def create_credential(self, folder_name: str, config_xml: str, domain_name: str = "_") -> None: ...
     def delete_credential(self, name: str, folder_name: str, domain_name: str = "_") -> None: ...
     def reconfig_credential(self, folder_name: str, config_xml: str, domain_name: str = "_") -> None: ...
-    def list_credentials(self, folder_name: str, domain_name: str = "_") -> list[Incomplete]: ...
+    def list_credentials(self, folder_name: str, domain_name: str = "_") -> list[_Credential]: ...
     def quiet_down(self) -> None: ...
     def wait_for_normal_op(self, timeout: int) -> bool: ...

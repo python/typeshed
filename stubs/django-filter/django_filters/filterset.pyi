@@ -6,6 +6,7 @@ from typing import Any, ClassVar
 from django.db import models
 from django.db.models import Model, QuerySet
 from django.forms import Form
+from django.forms.utils import ErrorDict
 from django.http import HttpRequest, QueryDict
 
 from .filters import Filter
@@ -57,7 +58,7 @@ class BaseFilterSet:
     ) -> None: ...
     def is_valid(self) -> bool: ...
     @property
-    def errors(self) -> dict[str, list[str]]: ...
+    def errors(self) -> ErrorDict: ...
     def filter_queryset(self, queryset: QuerySet[Any]) -> QuerySet[Any]: ...  # Works with any model type
     @property
     def qs(self) -> QuerySet[Any]: ...  # Filtered queryset of any model
@@ -79,7 +80,7 @@ class BaseFilterSet:
     @classmethod
     def filter_for_lookup(
         cls, field: models.Field[Any, Any], lookup_type: str  # Field type varies by model
-    ) -> tuple[type[Filter], dict[str, Any]]: ...
+    ) -> tuple[type[Filter] | None, dict[str, Any]]: ...
 
 class FilterSet(BaseFilterSet, metaclass=FilterSetMetaclass): ...
 

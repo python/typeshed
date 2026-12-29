@@ -223,21 +223,19 @@ class TimeSeriesInterpolator:  # similar to pandas.Series with datetime index
 start = DT(1970, 1, 1)
 stop = DT(1971, 1, 10)
 step = TD(days=1)
-# see: https://pandas.pydata.org/docs/user_guide/timeseries.html#partial-string-indexing
-# FIXME: https://github.com/python/mypy/issues/2410 (use literal slices)
 series = TimeSeries()
-_ = series[slice(None, "1970-01-10")]
-_ = series[slice("1970-01-01", None)]
-_ = series[slice("1970-01-01", "1971-01-10")]
-_ = series[slice(None, stop)]
-_ = series[slice(start, None)]
-_ = series[slice(start, stop)]
-_ = series[slice(None)]
+_ = series[None:"1970-01-10"]
+_ = series["1970-01-01":None]
+_ = series["1970-01-01":"1971-01-10"]
+_ = series[None:stop]
+_ = series[start:None]
+_ = series[start:stop]
+_ = series[:]
 
 model = TimeSeriesInterpolator()
-_ = model[slice(start, stop)]
-_ = model[slice(start, stop, step)]
-_ = model[slice(start, stop, None)]
+_ = model[start:stop]
+_ = model[start:stop:step]
+_ = model[start:stop:]
 
 
 # test slices as a return type

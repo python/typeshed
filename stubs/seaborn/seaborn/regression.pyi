@@ -1,10 +1,10 @@
 from _typeshed import FloatInt, Incomplete
 from collections.abc import Callable, Iterable
-from typing import Any, Literal, TypeAlias, overload
+from typing import Any, Literal, TypeAlias, TypeVar, overload
 
 import pandas as pd
 from matplotlib.axes import Axes
-from matplotlib.typing import ColorType
+from matplotlib.typing import ColorType, MarkerType
 from numpy.typing import NDArray
 
 from .axisgrid import FacetGrid
@@ -13,6 +13,7 @@ from .utils import _Palette, _Seed
 __all__ = ["lmplot", "regplot", "residplot"]
 
 _Vector: TypeAlias = list[Incomplete] | pd.Series[Incomplete] | pd.Index[Incomplete] | NDArray[Incomplete]
+_MarkerT = TypeVar("_MarkerT", bound=MarkerType)
 
 def lmplot(
     data: pd.DataFrame,
@@ -26,7 +27,7 @@ def lmplot(
     col_wrap: int | None = None,
     height: float | int = 5,
     aspect: float | int = 1,
-    markers: str = "o",
+    markers: str | list[_MarkerT] = "o",
     sharex: bool | Literal["col", "row"] | None = None,  # deprecated
     sharey: bool | Literal["col", "row"] | None = None,  # deprecated
     hue_order: Iterable[str] | None = None,

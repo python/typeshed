@@ -1,6 +1,5 @@
 import datetime
 from _io import _BufferedReaderStream
-from _typeshed import FloatInt
 from builtins import list as _list
 from collections.abc import Iterable, Iterator, Mapping
 from socket import SocketIO
@@ -114,9 +113,9 @@ class Container(Model):
         stream: Literal[True],
         timestamps: bool = False,
         tail: Literal["all"] | int = "all",
-        since: datetime.datetime | FloatInt | None = None,
+        since: datetime.datetime | float | int | None = None,
         follow: bool | None = None,
-        until: datetime.datetime | FloatInt | None = None,
+        until: datetime.datetime | float | int | None = None,
     ) -> CancellableStream[bytes]: ...
     @overload
     def logs(
@@ -127,9 +126,9 @@ class Container(Model):
         stream: Literal[False] = False,
         timestamps: bool = False,
         tail: Literal["all"] | int = "all",
-        since: datetime.datetime | FloatInt | None = None,
+        since: datetime.datetime | float | int | None = None,
         follow: bool | None = None,
-        until: datetime.datetime | FloatInt | None = None,
+        until: datetime.datetime | float | int | None = None,
     ) -> bytes: ...
 
     def pause(self) -> None: ...
@@ -147,7 +146,7 @@ class Container(Model):
         self, *, decode: bool | None = None, stream: bool = True, one_shot: bool | None = None
     ) -> Iterator[dict[str, Any]] | dict[str, Any]: ...
     # Please keep in sync with docker.api.container.ContainerApiMixin.stop
-    def stop(self, *, timeout: FloatInt | None = None) -> None: ...
+    def stop(self, *, timeout: float | int | None = None) -> None: ...
     # Please keep in sync with docker.api.container.ContainerApiMixin.top
     def top(self, *, ps_args: str | None = None) -> _TopResult: ...
     def unpause(self) -> None: ...
@@ -161,15 +160,15 @@ class Container(Model):
         cpu_shares: int | None = None,
         cpuset_cpus: str | None = None,
         cpuset_mems: str | None = None,
-        mem_limit: FloatInt | str | None = None,
-        mem_reservation: FloatInt | str | None = None,
+        mem_limit: float | int | str | None = None,
+        mem_reservation: float | int | str | None = None,
         memswap_limit: int | str | None = None,
         kernel_memory: int | str | None = None,
         restart_policy: _RestartPolicy | None = None,
     ): ...
     # Please keep in sync with docker.api.container.ContainerApiMixin.wait
     def wait(
-        self, *, timeout: FloatInt | None = None, condition: Literal["not-running", "next-exit", "removed"] | None = None
+        self, *, timeout: float | int | None = None, condition: Literal["not-running", "next-exit", "removed"] | None = None
     ) -> WaitContainerResponse: ...
 
 class ContainerCollection(Collection[Container]):

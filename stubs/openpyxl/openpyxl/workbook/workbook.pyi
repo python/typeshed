@@ -7,6 +7,8 @@ from zipfile import ZipFile
 
 from openpyxl import _Decodable, _ZipFileFileWriteProtocol
 from openpyxl.chartsheet.chartsheet import Chartsheet
+from openpyxl.packaging.core import DocumentProperties
+from openpyxl.packaging.custom import CustomPropertyList
 from openpyxl.styles.named_styles import NamedStyle
 from openpyxl.utils.indexed_list import IndexedList
 from openpyxl.workbook.child import _WorkbookChild
@@ -40,7 +42,8 @@ class Workbook:
     template: bool
     path: str
     defined_names: Incomplete
-    properties: Incomplete
+    properties: DocumentProperties
+    custom_doc_props: CustomPropertyList[Any]
     security: Incomplete
     shared_strings: IndexedList[str]
     loaded_theme: Incomplete

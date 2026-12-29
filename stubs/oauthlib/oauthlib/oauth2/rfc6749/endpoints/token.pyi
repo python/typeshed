@@ -4,13 +4,14 @@ from typing import Literal
 
 from oauthlib.common import Request, _HTTPMethod
 
+from ..tokens import TokenBase
 from .base import BaseEndpoint
 
 log: Logger
 
 class TokenEndpoint(BaseEndpoint):
     valid_request_methods: tuple[Literal["POST"]]
-    def __init__(self, default_grant_type: str, default_token_type: str, grant_types: dict[str, Incomplete]) -> None: ...
+    def __init__(self, default_grant_type: str, default_token_type: TokenBase, grant_types: dict[str, Incomplete]) -> None: ...
     @property
     def grant_types(self) -> dict[str, Incomplete]: ...
     @property
@@ -18,7 +19,7 @@ class TokenEndpoint(BaseEndpoint):
     @property
     def default_grant_type_handler(self): ...
     @property
-    def default_token_type(self) -> str: ...
+    def default_token_type(self) -> TokenBase: ...
     def create_token_response(
         self,
         uri: str,

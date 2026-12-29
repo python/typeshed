@@ -79,7 +79,7 @@ def buffer(
     mitre_limit: FloatInt = 5.0,
     single_sided: bool = False,
     **kwargs: Unpack[UFuncKwargs],
-) -> Polygon: ...
+) -> Polygon | MultiPolygon: ...
 @overload
 def buffer(
     geometry: None,
@@ -101,7 +101,7 @@ def buffer(
     mitre_limit: FloatInt = 5.0,
     single_sided: bool = False,
     **kwargs: Unpack[UFuncKwargs],
-) -> Polygon | None: ...
+) -> Polygon | MultiPolygon | None: ...
 @overload
 def buffer(
     geometry: OptGeoArrayLike,

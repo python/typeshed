@@ -81,8 +81,8 @@ assert_type(d_any.get("key", int_value), Any)
 assert_type(d_str["key"], str)
 assert_type(d_str.get("key"), str | None)
 assert_type(d_str.get("key", None), str | None)
-# Pyright has str instead of Any here
-assert_type(d_str.get("key", any_value), Any)  # pyright: ignore[reportAssertTypeFailure]
+# Pyright infers str | None here.
+assert_type(d_str.get("key", any_value), str | Any)  # pyright: ignore[reportAssertTypeFailure]
 assert_type(d_str.get("key", str_value), str)
 assert_type(d_str.get("key", int_value), str | int)
 
@@ -145,7 +145,7 @@ def test9() -> str:
 
 
 def test10() -> str:
-    return d_str.get("key", any_value)  # type: ignore[no-any-return]
+    return d_str.get("key", any_value)  # pyright: ignore[reportReturnType]
 
 
 def test11() -> str:

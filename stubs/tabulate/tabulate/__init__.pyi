@@ -1,3 +1,4 @@
+from _typeshed import DataclassInstance
 from collections.abc import Callable, Container, Iterable, Iterator, Mapping, Sequence
 from typing import Any, Final, Literal, NamedTuple, Protocol, TypeAlias, type_check_only
 from typing_extensions import Self
@@ -59,8 +60,8 @@ class _DataFrameLike(Protocol):
 def simple_separated_format(separator: str) -> TableFormat: ...
 def tabulate(
     # The key is converted using str().
-    tabular_data: Mapping[Any, Iterable[Any]] | Iterable[Iterable[Any]] | _DataFrameLike,
-    headers: str | dict[str, str] | Sequence[str] = (),
+    tabular_data: Mapping[Any, Iterable[Any]] | Iterable[Iterable[Any]] | Iterable[DataclassInstance] | _DataFrameLike,
+    headers: dict[Any, Any] | Sequence[object] = (),
     tablefmt: str | TableFormat = "simple",
     floatfmt: str | Iterable[str] = "g",
     intfmt: str | Iterable[str] = "",
@@ -76,7 +77,7 @@ def tabulate(
     headersglobalalign: Literal["right", "center", "left"] | None = None,
     headersalign: Iterable[str | None] | None = None,
     rowalign: str | Iterable[str] | None = None,
-    maxheadercolwidths: int | Iterable[int] | None = None,
+    maxheadercolwidths: int | Iterable[int | None] | None = None,
     break_long_words: bool = True,
     break_on_hyphens: bool = True,
 ) -> str: ...
