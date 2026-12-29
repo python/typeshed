@@ -2,7 +2,7 @@ from _collections_abc import Generator, dict_keys
 from _typeshed import Incomplete, MaybeNone, ReadableBuffer
 from collections.abc import Collection
 from types import TracebackType
-from typing import Any, Literal, TypeAlias
+from typing import Any, Literal, TypeAlias, overload
 from typing_extensions import Self
 
 from pyasn1.type.base import Asn1Item
@@ -77,9 +77,11 @@ class Connection:
     get_response: Incomplete
     post_send_single_response: Incomplete
     post_send_search: Incomplete
+
+    @overload
     def __init__(
         self,
-        server: Server | str | _ServerSequence | ServerPool | None,
+        server: Server | str | _ServerSequence | ServerPool,
         user: str | None = None,
         password: str | None = None,
         auto_bind: Literal["DEFAULT", "NONE", "NO_TLS", "TLS_BEFORE_BIND", "TLS_AFTER_BIND"] | bool = "DEFAULT",
@@ -121,6 +123,43 @@ class Connection:
         source_port: int | None = None,
         source_port_list=None,
     ) -> None: ...
+    # Only the LDIF strategy works without a server.
+    @overload
+    def __init__(
+        self,
+        server: None,
+        user: str | None = None,
+        password: str | None = None,
+        auto_bind: Literal["DEFAULT", "NONE", "NO_TLS", "TLS_BEFORE_BIND", "TLS_AFTER_BIND"] | bool = "DEFAULT",
+        version: int = 3,
+        authentication: Literal["ANONYMOUS", "SIMPLE", "SASL", "NTLM"] | None = None,
+        *,
+        client_strategy: Literal["LDIF"],
+        auto_referrals: bool = True,
+        auto_range: bool = True,
+        sasl_mechanism: str | None = None,
+        sasl_credentials=None,
+        check_names: bool = True,
+        collect_usage: bool = False,
+        read_only: bool = False,
+        lazy: bool = False,
+        raise_exceptions: bool = False,
+        pool_name: str | None = None,
+        pool_size: int | None = None,
+        pool_lifetime: int | None = None,
+        cred_store=None,
+        fast_decoder: bool = True,
+        receive_timeout=None,
+        return_empty_attributes: bool = True,
+        use_referral_cache: bool = False,
+        auto_escape: bool = True,
+        auto_encode: bool = True,
+        pool_keepalive=None,
+        source_address: str | None = None,
+        source_port: int | None = None,
+        source_port_list=None,
+    ) -> None: ...
+
     def repr_with_sensitive_data_stripped(self): ...
 
     @property
