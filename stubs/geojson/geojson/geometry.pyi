@@ -7,7 +7,7 @@ from geojson.base import GeoJSON
 _InputCoord: TypeAlias = float | int | Decimal | Geometry | Sequence[_InputCoord]
 _CleanCoord: TypeAlias = float | int | Decimal | list[_CleanCoord]
 
-DEFAULT_PRECISION: int
+DEFAULT_PRECISION: int = 6
 
 class Geometry(GeoJSON):
     def __init__(
