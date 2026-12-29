@@ -6,7 +6,7 @@ from logging import Logger
 from typing import Any, TypeAlias
 
 from .plugins.finder import Checkers, LoadedPlugin
-from .processor import _LogicalMapping
+from .processor import _LogicalMapping, FileProcessor
 from .style_guide import StyleGuideManager
 
 Results: TypeAlias = list[tuple[str, int, int, str, str | None]]
@@ -15,14 +15,14 @@ LOG: Logger
 SERIAL_RETRY_ERRNOS: set[int]
 
 class Manager:
-    style_guide: Incomplete
-    options: Incomplete
-    plugins: Incomplete
-    jobs: Incomplete
-    statistics: Incomplete
+    style_guide: StyleGuideManager
+    options: argparse.Namespace
+    plugins: Checkers
+    jobs: int
+    statistics: dict[str, int]
     exclude: Incomplete
-    argv: Incomplete
-    results: Incomplete
+    argv: Sequence[str]
+    results: list[tuple[str, Results, dict[str, int]]]
     def __init__(self, style_guide: StyleGuideManager, plugins: Checkers, argv: Sequence[str]) -> None: ...
     def report(self) -> tuple[int, int]: ...
     def run_parallel(self) -> None: ...
@@ -33,13 +33,13 @@ class Manager:
     def stop(self) -> None: ...
 
 class FileChecker:
-    options: Incomplete
-    filename: Incomplete
-    plugins: Incomplete
-    results: Incomplete
-    statistics: Incomplete
-    processor: Incomplete
-    display_name: Incomplete
+    options: argparse.Namespace
+    filename: str
+    plugins: Checkers
+    results: Results
+    statistics: dict[str, int]
+    processor: FileProcessor | None
+    display_name: str
     should_process: bool
     def __init__(self, *, filename: str, plugins: Checkers, options: argparse.Namespace) -> None: ...
     def report(self, error_code: str | None, line_number: int, column: int, text: str) -> str: ...
