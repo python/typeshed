@@ -156,7 +156,7 @@ class Display:
         self,
         mode: int,
         host_family: int,
-        host: Sequence[int] | Sequence[bytes],  # TODO: validate
+        host: Sequence[int] | Sequence[bytes],
         onerror: ErrorHandler[object] | None = None,
     ) -> None: ...
     def list_hosts(self) -> request.ListHosts: ...
