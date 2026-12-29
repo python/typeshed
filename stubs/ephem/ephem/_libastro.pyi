@@ -337,7 +337,7 @@ class EarthSatellite(Body):
     M: float | int
     decay: float | int
     drag: float | int
-    orbit: float | int
+    orbit: int
     _n: float | int
     _e: float | int
     _decay: float | int
