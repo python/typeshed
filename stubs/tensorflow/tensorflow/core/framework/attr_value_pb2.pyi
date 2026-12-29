@@ -87,11 +87,11 @@ class AttrValue(_message.Message):
             tensor: _abc.Iterable[_tensor_pb2.TensorProto] | None = ...,
             func: _abc.Iterable[Global___NameAttrList] | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "b", b"b", "f", b"f", "func", b"func", "i", b"i", "s", b"s", "shape", b"shape", "tensor", b"tensor", "type", b"type"
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -181,7 +181,7 @@ class AttrValue(_message.Message):
         b"type",
         "value",
         b"value",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "b",
@@ -206,15 +206,15 @@ class AttrValue(_message.Message):
         b"type",
         "value",
         b"value",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     _WhichOneofReturnType_value: _TypeAlias = _typing.Literal[
         "s", "i", "f", "b", "type", "shape", "tensor", "list", "func", "placeholder"
-    ]  # noqa: Y015
-    _WhichOneofArgType_value: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    ]
+    _WhichOneofArgType_value: _TypeAlias = _typing.Literal["value", b"value"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_value) -> _WhichOneofReturnType_value | None: ...
 
-Global___AttrValue: _TypeAlias = AttrValue  # noqa: Y015
+Global___AttrValue: _TypeAlias = AttrValue
 
 @_typing.final
 class NameAttrList(_message.Message):
@@ -234,9 +234,9 @@ class NameAttrList(_message.Message):
         @_builtins.property
         def value(self) -> Global___AttrValue: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___AttrValue | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -248,10 +248,10 @@ class NameAttrList(_message.Message):
     def __init__(
         self, *, name: _builtins.str | None = ..., attr: _abc.Mapping[_builtins.str, Global___AttrValue] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["attr", b"attr", "name", b"name"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["attr", b"attr", "name", b"name"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___NameAttrList: _TypeAlias = NameAttrList  # noqa: Y015
+Global___NameAttrList: _TypeAlias = NameAttrList

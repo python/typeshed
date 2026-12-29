@@ -9,15 +9,15 @@ log: Logger
 
 class DeviceAuthorizationEndpoint(BaseEndpoint):
     request_validator: RequestValidator
-    user_code_generator: Callable[[None], str] | None
+    user_code_generator: Callable[[], str] | None
     def __init__(
         self,
         request_validator: RequestValidator,
         verification_uri: str,
         expires_in: int = 1800,
         interval: int | None = None,
-        verification_uri_complete: str | None = None,
-        user_code_generator: Callable[[None], str] | None = None,
+        verification_uri_complete: str | Callable[[str], str | None] | None = None,
+        user_code_generator: Callable[[], str] | None = None,
     ) -> None: ...
     @property
     def interval(self) -> int | None: ...

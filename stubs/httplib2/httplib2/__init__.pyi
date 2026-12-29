@@ -4,10 +4,10 @@ import http.client
 import re
 from _hashlib import HASH
 from _ssl import _PasswordType
-from _typeshed import ConvertibleToFloat, ConvertibleToInt, Incomplete, MaybeNone, StrOrBytesPath, StrPath
-from collections.abc import Callable, Generator
+from _typeshed import ConvertibleToFloat, ConvertibleToInt, Incomplete, MaybeNone, ReadableBuffer, StrOrBytesPath, StrPath
+from collections.abc import Callable, Generator, Set as AbstractSet
 from ssl import _SSLMethod
-from typing import Any, ClassVar, Final, Literal, TypeVar, overload
+from typing import Any, ClassVar, Final, Literal, Protocol, TypeVar, overload, type_check_only
 from typing_extensions import Self
 
 from .error import *
@@ -106,13 +106,19 @@ class GoogleLoginAuthentication(Authentication):
     def __init__(self, credentials, host, request_uri, headers, response, content, http) -> None: ...
     def request(self, method, request_uri, headers, content) -> None: ...
 
+@type_check_only
+class _Cache(Protocol):
+    def get(self, key: str, /) -> bytes | None: ...
+    def set(self, key: str, value: bytes, /) -> object: ...
+    def delete(self, key: str, /) -> object: ...
+
 class FileCache:
     cache: StrPath
     safe: Callable[[str], str]
     def __init__(self, cache, safe=...) -> None: ...
-    def get(self, key): ...
-    def set(self, key, value) -> None: ...
-    def delete(self, key) -> None: ...
+    def get(self, key: str | bytes) -> bytes | None: ...
+    def set(self, key: str | bytes, value: ReadableBuffer) -> None: ...
+    def delete(self, key: str | bytes) -> None: ...
 
 class Credentials:
     credentials: list[tuple[str, str, str]]
@@ -180,12 +186,12 @@ class Http:
     tls_maximum_version: Incomplete
     tls_minimum_version: Incomplete
     connections: Incomplete
-    cache: FileCache
+    cache: _Cache | None
     credentials: Credentials
     certificates: KeyCerts
     authorizations: list[Authentication]
     follow_redirects: bool
-    redirect_codes: frozenset[int]
+    redirect_codes: AbstractSet[int]
     optimistic_concurrency_methods: list[str]
     safe_methods: list[str]
     follow_all_redirects: bool
@@ -196,7 +202,7 @@ class Http:
     limit_kwargs: dict[str, float | int]
     def __init__(
         self,
-        cache: str | FileCache | None = None,
+        cache: str | _Cache | None = None,
         timeout: float | int | None = None,
         proxy_info=...,
         ca_certs=None,

@@ -60,10 +60,10 @@ class SourceContext(_message.Message):
     protobuf element.  For example: `"google/protobuf/source_context.proto"`.
     """
     def __init__(self, *, file_name: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["file_name", b"file_name"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["file_name", b"file_name"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SourceContext: _TypeAlias = SourceContext  # noqa: Y015
+Global___SourceContext: _TypeAlias = SourceContext

@@ -35,7 +35,7 @@ def to_pandas_adjacency(
     dtype: numpy.dtype[Incomplete] | None = None,
     order: numpy._OrderCF = None,
     multigraph_weight: Callable[[list[FloatInt]], float] = ...,
-    weight: str = "weight",
+    weight: str | None = "weight",
     nonedge: FloatInt = 0.0,
 ) -> _DataFrame: ...
 
@@ -105,7 +105,7 @@ def to_numpy_array(
     dtype: numpy.dtype[Incomplete] | None = None,
     order: numpy._OrderCF = None,
     multigraph_weight: Callable[[list[FloatInt]], float] = ...,
-    weight: str = "weight",
+    weight: str | None = "weight",
     nonedge: FloatInt = 0.0,
 ) -> numpy.ndarray[Incomplete, numpy.dtype[Incomplete]]: ...
 

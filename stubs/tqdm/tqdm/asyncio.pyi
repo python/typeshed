@@ -1,6 +1,6 @@
 from _typeshed import FloatInt, SupportsWrite
 from asyncio import Future
-from collections.abc import AsyncIterator, Awaitable, Callable, Iterable, Iterator, Mapping
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterable, Iterator
 from typing import Literal, TypeVar, overload
 from typing_extensions import Never, Self
 
@@ -43,7 +43,7 @@ class tqdm_asyncio(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -77,7 +77,7 @@ class tqdm_asyncio(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -110,7 +110,7 @@ class tqdm_asyncio(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -143,7 +143,7 @@ class tqdm_asyncio(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -173,7 +173,7 @@ class tqdm_asyncio(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -204,7 +204,7 @@ class tqdm_asyncio(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -238,7 +238,7 @@ def tarange(
     bar_format: str | None = ...,
     initial: FloatInt = ...,
     position: int | None = ...,
-    postfix: Mapping[str, object] | str | None = ...,
+    postfix: object = ...,
     unit_divisor: FloatInt = ...,
     write_bytes: bool | None = ...,
     lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -267,7 +267,7 @@ def tarange(
     bar_format: str | None = ...,
     initial: FloatInt = ...,
     position: int | None = ...,
-    postfix: Mapping[str, object] | str | None = ...,
+    postfix: object = ...,
     unit_divisor: FloatInt = ...,
     write_bytes: bool | None = ...,
     lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,

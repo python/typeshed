@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from typing import AnyStr
 
 from .base import ContentLine
@@ -86,7 +85,7 @@ class Label(VCardTextBehavior):
 class GEO(VCardBehavior): ...
 
 wacky_apple_photo_serialize: bool
-REALLY_LARGE: FloatInt
+REALLY_LARGE: float
 
 class Photo(VCardTextBehavior):
     name: str

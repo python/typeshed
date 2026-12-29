@@ -41,7 +41,7 @@ class ReaderBaseState(_message.Message):
         num_records_produced: _builtins.int | None = ...,
         current_work: _builtins.bytes | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "current_work",
@@ -52,8 +52,8 @@ class ReaderBaseState(_message.Message):
         b"work_finished",
         "work_started",
         b"work_started",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ReaderBaseState: _TypeAlias = ReaderBaseState  # noqa: Y015
+Global___ReaderBaseState: _TypeAlias = ReaderBaseState

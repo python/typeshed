@@ -257,10 +257,10 @@ class FieldMask(_message.Message, _well_known_types.FieldMask):
         """The set of field mask paths."""
 
     def __init__(self, *, paths: _abc.Iterable[_builtins.str] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["paths", b"paths"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["paths", b"paths"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FieldMask: _TypeAlias = FieldMask  # noqa: Y015
+Global___FieldMask: _TypeAlias = FieldMask

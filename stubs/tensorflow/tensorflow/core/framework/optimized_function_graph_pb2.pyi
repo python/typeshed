@@ -32,7 +32,7 @@ class OptimizedFunctionGraph(_message.Message):
 
     class _OptimizationSource:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _OptimizationSourceEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[OptimizedFunctionGraph._OptimizationSource.ValueType], _builtins.type
@@ -65,9 +65,9 @@ class OptimizedFunctionGraph(_message.Message):
         key: _builtins.str
         value: _builtins.str
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -128,7 +128,7 @@ class OptimizedFunctionGraph(_message.Message):
         b"optimization_time_usecs",
         "source",
         b"source",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "_optimization_time_usecs",
@@ -149,14 +149,14 @@ class OptimizedFunctionGraph(_message.Message):
         b"ret_types",
         "source",
         b"source",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__optimization_time_usecs: _TypeAlias = _typing.Literal["optimization_time_usecs"]  # noqa: Y015
+    _WhichOneofReturnType__optimization_time_usecs: _TypeAlias = _typing.Literal["optimization_time_usecs"]
     _WhichOneofArgType__optimization_time_usecs: _TypeAlias = _typing.Literal[
         "_optimization_time_usecs", b"_optimization_time_usecs"
-    ]  # noqa: Y015
-    _WhichOneofReturnType__source: _TypeAlias = _typing.Literal["source"]  # noqa: Y015
-    _WhichOneofArgType__source: _TypeAlias = _typing.Literal["_source", b"_source"]  # noqa: Y015
+    ]
+    _WhichOneofReturnType__source: _TypeAlias = _typing.Literal["source"]
+    _WhichOneofArgType__source: _TypeAlias = _typing.Literal["_source", b"_source"]
 
     @_typing.overload
     def WhichOneof(
@@ -165,4 +165,4 @@ class OptimizedFunctionGraph(_message.Message):
     @_typing.overload
     def WhichOneof(self, oneof_group: _WhichOneofArgType__source) -> _WhichOneofReturnType__source | None: ...
 
-Global___OptimizedFunctionGraph: _TypeAlias = OptimizedFunctionGraph  # noqa: Y015
+Global___OptimizedFunctionGraph: _TypeAlias = OptimizedFunctionGraph

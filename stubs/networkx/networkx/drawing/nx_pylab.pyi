@@ -10,7 +10,7 @@ from matplotlib.colors import Colormap  # type: ignore[import-not-found]
 from matplotlib.patches import FancyArrowPatch  # type: ignore[import-not-found]
 from matplotlib.text import Text  # type: ignore[import-not-found]
 from matplotlib.typing import ColorType  # type: ignore[import-not-found]
-from networkx._typing import Array2D
+from networkx._typing import Array1D, Array2D
 from networkx.classes.digraph import DiGraph
 from networkx.classes.graph import Graph, _EdgeData, _Node, _NodeData
 
@@ -179,7 +179,7 @@ def draw_networkx_nodes(  # keep in sync with _DrawNetworkxKwds above
     nodelist: Collection[_Node] | None = None,
     node_size: float | int | Collection[FloatInt] = 300,
     node_color: ColorType | Collection[ColorType] | Collection[FloatInt] = "#1f78b4",
-    node_shape: str = "o",
+    node_shape: str | list[str] | Array1D[np.str_] = "o",
     alpha: FloatInt | Collection[FloatInt] | None = None,
     cmap: str | Colormap | None = None,
     vmin: FloatInt | None = None,

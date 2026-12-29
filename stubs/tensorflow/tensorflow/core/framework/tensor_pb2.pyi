@@ -161,7 +161,7 @@ class TensorProto(_message.Message):
         uint64_val: _abc.Iterable[_builtins.int] | None = ...,
         float8_val: _builtins.bytes | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_shape", b"tensor_shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_shape", b"tensor_shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bool_val",
@@ -200,11 +200,11 @@ class TensorProto(_message.Message):
         b"variant_val",
         "version_number",
         b"version_number",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TensorProto: _TypeAlias = TensorProto  # noqa: Y015
+Global___TensorProto: _TypeAlias = TensorProto
 
 @_typing.final
 class VariantTensorDataProto(_message.Message):
@@ -230,12 +230,10 @@ class VariantTensorDataProto(_message.Message):
         metadata: _builtins.bytes | None = ...,
         tensors: _abc.Iterable[Global___TensorProto] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "metadata", b"metadata", "tensors", b"tensors", "type_name", b"type_name"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["metadata", b"metadata", "tensors", b"tensors", "type_name", b"type_name"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___VariantTensorDataProto: _TypeAlias = VariantTensorDataProto  # noqa: Y015
+Global___VariantTensorDataProto: _TypeAlias = VariantTensorDataProto

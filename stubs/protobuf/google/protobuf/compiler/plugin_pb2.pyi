@@ -56,17 +56,13 @@ class Version(_message.Message):
         patch: _builtins.int | None = ...,
         suffix: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "major", b"major", "minor", b"minor", "patch", b"patch", "suffix", b"suffix"
-    ]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["major", b"major", "minor", b"minor", "patch", b"patch", "suffix", b"suffix"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "major", b"major", "minor", b"minor", "patch", b"patch", "suffix", b"suffix"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["major", b"major", "minor", b"minor", "patch", b"patch", "suffix", b"suffix"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Version: _TypeAlias = Version  # noqa: Y015
+Global___Version: _TypeAlias = Version
 
 @_typing.final
 class CodeGeneratorRequest(_message.Message):
@@ -131,9 +127,7 @@ class CodeGeneratorRequest(_message.Message):
         source_file_descriptors: _abc.Iterable[_descriptor_pb2.FileDescriptorProto] | None = ...,
         compiler_version: Global___Version | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal[
-        "compiler_version", b"compiler_version", "parameter", b"parameter"
-    ]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["compiler_version", b"compiler_version", "parameter", b"parameter"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "compiler_version",
@@ -146,11 +140,11 @@ class CodeGeneratorRequest(_message.Message):
         b"proto_file",
         "source_file_descriptors",
         b"source_file_descriptors",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CodeGeneratorRequest: _TypeAlias = CodeGeneratorRequest  # noqa: Y015
+Global___CodeGeneratorRequest: _TypeAlias = CodeGeneratorRequest
 
 @_typing.final
 class CodeGeneratorResponse(_message.Message):
@@ -160,7 +154,7 @@ class CodeGeneratorResponse(_message.Message):
 
     class _Feature:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _FeatureEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[CodeGeneratorResponse._Feature.ValueType], _builtins.type):
         DESCRIPTOR: _descriptor.EnumDescriptor
@@ -263,7 +257,7 @@ class CodeGeneratorResponse(_message.Message):
             b"insertion_point",
             "name",
             b"name",
-        ]  # noqa: Y015
+        ]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "content",
@@ -274,7 +268,7 @@ class CodeGeneratorResponse(_message.Message):
             b"insertion_point",
             "name",
             b"name",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -329,7 +323,7 @@ class CodeGeneratorResponse(_message.Message):
         b"minimum_edition",
         "supported_features",
         b"supported_features",
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "error",
@@ -342,8 +336,8 @@ class CodeGeneratorResponse(_message.Message):
         b"minimum_edition",
         "supported_features",
         b"supported_features",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CodeGeneratorResponse: _TypeAlias = CodeGeneratorResponse  # noqa: Y015
+Global___CodeGeneratorResponse: _TypeAlias = CodeGeneratorResponse

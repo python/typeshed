@@ -70,7 +70,7 @@ class RPCOptions(_message.Message):
         disable_session_connection_sharing: _builtins.bool | None = ...,
         num_channels_per_target: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "cache_rpc_response",
@@ -85,8 +85,8 @@ class RPCOptions(_message.Message):
         b"num_channels_per_target",
         "use_rpc_for_inprocess_master",
         b"use_rpc_for_inprocess_master",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RPCOptions: _TypeAlias = RPCOptions  # noqa: Y015
+Global___RPCOptions: _TypeAlias = RPCOptions

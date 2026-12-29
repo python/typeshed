@@ -29,13 +29,13 @@ class GraphTransferNodeInput(_message.Message):
     node_id: _builtins.int
     output_port: _builtins.int
     def __init__(self, *, node_id: _builtins.int | None = ..., output_port: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["node_id", b"node_id", "output_port", b"output_port"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["node_id", b"node_id", "output_port", b"output_port"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphTransferNodeInput: _TypeAlias = GraphTransferNodeInput  # noqa: Y015
+Global___GraphTransferNodeInput: _TypeAlias = GraphTransferNodeInput
 
 @_typing.final
 class GraphTransferNodeInfo(_message.Message):
@@ -66,7 +66,7 @@ class GraphTransferNodeInfo(_message.Message):
         input_count: _builtins.int | None = ...,
         output_count: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "input_count",
@@ -83,11 +83,11 @@ class GraphTransferNodeInfo(_message.Message):
         b"soc_op_id",
         "type_name",
         b"type_name",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphTransferNodeInfo: _TypeAlias = GraphTransferNodeInfo  # noqa: Y015
+Global___GraphTransferNodeInfo: _TypeAlias = GraphTransferNodeInfo
 
 @_typing.final
 class GraphTransferConstNodeInfo(_message.Message):
@@ -113,15 +113,15 @@ class GraphTransferConstNodeInfo(_message.Message):
         data: _builtins.bytes | None = ...,
         dtype: _types_pb2.DataType.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "data", b"data", "dtype", b"dtype", "name", b"name", "node_id", b"node_id", "shape", b"shape"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphTransferConstNodeInfo: _TypeAlias = GraphTransferConstNodeInfo  # noqa: Y015
+Global___GraphTransferConstNodeInfo: _TypeAlias = GraphTransferConstNodeInfo
 
 @_typing.final
 class GraphTransferNodeInputInfo(_message.Message):
@@ -135,13 +135,13 @@ class GraphTransferNodeInputInfo(_message.Message):
     def __init__(
         self, *, node_id: _builtins.int | None = ..., node_input: _abc.Iterable[Global___GraphTransferNodeInput] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["node_id", b"node_id", "node_input", b"node_input"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["node_id", b"node_id", "node_input", b"node_input"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphTransferNodeInputInfo: _TypeAlias = GraphTransferNodeInputInfo  # noqa: Y015
+Global___GraphTransferNodeInputInfo: _TypeAlias = GraphTransferNodeInputInfo
 
 @_typing.final
 class GraphTransferNodeOutputInfo(_message.Message):
@@ -155,13 +155,13 @@ class GraphTransferNodeOutputInfo(_message.Message):
     def __init__(
         self, *, node_id: _builtins.int | None = ..., max_byte_size: _abc.Iterable[_builtins.int] | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["max_byte_size", b"max_byte_size", "node_id", b"node_id"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["max_byte_size", b"max_byte_size", "node_id", b"node_id"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphTransferNodeOutputInfo: _TypeAlias = GraphTransferNodeOutputInfo  # noqa: Y015
+Global___GraphTransferNodeOutputInfo: _TypeAlias = GraphTransferNodeOutputInfo
 
 @_typing.final
 class GraphTransferGraphInputNodeInfo(_message.Message):
@@ -181,13 +181,13 @@ class GraphTransferGraphInputNodeInfo(_message.Message):
         shape: _abc.Iterable[_builtins.int] | None = ...,
         dtype: _types_pb2.DataType.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "name", b"name", "shape", b"shape"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "name", b"name", "shape", b"shape"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphTransferGraphInputNodeInfo: _TypeAlias = GraphTransferGraphInputNodeInfo  # noqa: Y015
+Global___GraphTransferGraphInputNodeInfo: _TypeAlias = GraphTransferGraphInputNodeInfo
 
 @_typing.final
 class GraphTransferGraphOutputNodeInfo(_message.Message):
@@ -207,13 +207,13 @@ class GraphTransferGraphOutputNodeInfo(_message.Message):
         shape: _abc.Iterable[_builtins.int] | None = ...,
         dtype: _types_pb2.DataType.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "name", b"name", "shape", b"shape"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["dtype", b"dtype", "name", b"name", "shape", b"shape"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphTransferGraphOutputNodeInfo: _TypeAlias = GraphTransferGraphOutputNodeInfo  # noqa: Y015
+Global___GraphTransferGraphOutputNodeInfo: _TypeAlias = GraphTransferGraphOutputNodeInfo
 
 @_typing.final
 class GraphTransferInfo(_message.Message):
@@ -226,7 +226,7 @@ class GraphTransferInfo(_message.Message):
 
     class _Destination:
         ValueType = _typing.NewType("ValueType", _builtins.int)
-        V: _TypeAlias = ValueType  # noqa: Y015
+        V: _TypeAlias = ValueType
 
     class _DestinationEnumTypeWrapper(
         _enum_type_wrapper._EnumTypeWrapper[GraphTransferInfo._Destination.ValueType], _builtins.type
@@ -275,7 +275,7 @@ class GraphTransferInfo(_message.Message):
         graph_output_node_info: _abc.Iterable[Global___GraphTransferGraphOutputNodeInfo] | None = ...,
         destination: Global___GraphTransferInfo.Destination.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "const_node_info",
@@ -292,8 +292,8 @@ class GraphTransferInfo(_message.Message):
         b"node_input_info",
         "node_output_info",
         b"node_output_info",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GraphTransferInfo: _TypeAlias = GraphTransferInfo  # noqa: Y015
+Global___GraphTransferInfo: _TypeAlias = GraphTransferInfo

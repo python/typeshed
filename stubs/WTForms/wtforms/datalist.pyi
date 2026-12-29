@@ -6,6 +6,7 @@ from typing_extensions import Self
 
 from markupsafe import Markup
 from wtforms.fields import Field
+from wtforms.fields.choices import Choice
 
 _RawDataListChoice: TypeAlias = str | tuple[str] | tuple[str, str | None] | tuple[str, str | None, dict[str, Any]]
 _DataListChoices: TypeAlias = Sequence[DataListChoice | _RawDataListChoice] | dict[str, str]
@@ -25,9 +26,9 @@ class DataListChoice:
     def __post_init__(self) -> None: ...
     def __iter__(self) -> Iterator[tuple[str, str, dict[str, Any]]]: ...
     @classmethod
-    def from_input(cls, input: DataListChoice | _RawDataListChoice) -> Self: ...
+    def from_input(cls, input: DataListChoice | _RawDataListChoice | Choice) -> Self: ...
 
-def enum_datalist(enum_cls: EnumMeta, *, by: str = "value", label: str | None = None) -> DataList: ...
+def enum_datalist(enum_cls: EnumMeta, *, by: str = "value", label: str | None = None) -> list[DataListChoice]: ...
 
 class DataList:
     widget: _DataListWidget

@@ -1,7 +1,7 @@
 import ctypes
 import sys
 from _ctypes import _CData
-from _typeshed import FloatInt
+from _typeshed import FloatInt, StrOrBytesPath
 from collections.abc import Callable, Iterable, Sequence
 from ctypes import _SimpleCData, c_char
 from logging import Logger, _Level as _LoggingLevel
@@ -133,7 +133,11 @@ class BaseContext:
     def get_logger(self) -> Logger: ...
     def log_to_stderr(self, level: _LoggingLevel | None = None) -> Logger: ...
     def allow_connection_pickling(self) -> None: ...
-    def set_executable(self, executable: str) -> None: ...
+    if sys.version_info >= (3, 11):
+        def set_executable(self, executable: StrOrBytesPath) -> None: ...
+    else:
+        def set_executable(self, executable: str) -> None: ...
+
     if sys.version_info >= (3, 15):
         def set_forkserver_preload(
             self, module_names: list[str], *, on_error: Literal["ignore", "warn", "fail"] = "ignore"
