@@ -1,10 +1,10 @@
 from _typeshed import Incomplete
 from collections.abc import Iterable
 from re import Pattern
-from typing import Any, Final, TypeAlias
+from typing import Any, Final, TypeAlias, overload
 
 from yaml.error import YAMLError
-from yaml.nodes import Node
+from yaml.nodes import MappingNode, Node, ScalarNode, SequenceNode
 
 # A path resolver element: a node check (node class, tag or None) and an index check
 _PathElement: TypeAlias = tuple[type[Node] | str | None, str | int | None]
@@ -35,7 +35,12 @@ class BaseResolver:
         current_node: Node,
         current_index: Node | int | None,
     ) -> bool | None: ...
-    def resolve(self, kind: type[Node], value: str | list[Any] | None, implicit: bool | tuple[bool, bool]) -> str: ...
+
+    # A scalar's implicit flags are indexed, so they must be a pair; collections pass a bool
+    @overload
+    def resolve(self, kind: type[ScalarNode], value: str, implicit: tuple[bool, bool]) -> str: ...
+    @overload
+    def resolve(self, kind: type[SequenceNode | MappingNode], value: list[Any] | None, implicit: bool) -> str: ...
 
 class Resolver(BaseResolver): ...
 
