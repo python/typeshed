@@ -6,7 +6,7 @@ from logging import Logger
 from typing import Any, TypeAlias
 
 from .plugins.finder import Checkers, LoadedPlugin
-from .processor import _LogicalMapping, FileProcessor
+from .processor import FileProcessor, _LogicalMapping
 from .style_guide import StyleGuideManager
 
 Results: TypeAlias = list[tuple[str, int, int, str, str | None]]
