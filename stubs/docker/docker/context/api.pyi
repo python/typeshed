@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import TypedDict, type_check_only, Protocol
+from typing import Protocol, TypedDict, type_check_only
 
 from docker.context.context import Context
 from docker.tls import TLSConfig
