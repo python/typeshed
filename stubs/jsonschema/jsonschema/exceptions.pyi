@@ -20,7 +20,7 @@ class _Error(Exception):
     relative_schema_path: deque[str | int]
     context: list[ValidationError]
     cause: Exception | None
-    validator: str | Unset
+    validator: str | Unset | None
     validator_value: Any | Unset
     instance: Any | Unset
     schema: Mapping[str, Any] | bool | Unset
@@ -28,7 +28,7 @@ class _Error(Exception):
     def __init__(
         self,
         message: str,
-        validator: str | Unset = sentinel,
+        validator: str | Unset | None = sentinel,
         path: Iterable[str | int] = (),
         cause: Exception | None = None,
         context: Sequence[ValidationError] = (),
@@ -73,7 +73,7 @@ class FormatError(Exception):
     def __init__(self, message, cause=None) -> None: ...
 
 class ErrorTree:
-    errors: MutableMapping[str, ValidationError]
+    errors: MutableMapping[str | Unset | None, ValidationError]
     def __init__(self, errors: Iterable[ValidationError] = ()) -> None: ...
     def __contains__(self, index: object) -> bool: ...
     def __getitem__(self, index: str | int) -> ErrorTree: ...
