@@ -12,7 +12,7 @@ from .style_guide import StyleGuideManager
 Results: TypeAlias = list[tuple[str, int, int, str, str | None]]
 
 LOG: Logger
-SERIAL_RETRY_ERRNOS: Incomplete
+SERIAL_RETRY_ERRNOS: set[int]
 
 class Manager:
     style_guide: Incomplete
