@@ -20,7 +20,7 @@ class Manager:
     plugins: Checkers
     jobs: int
     statistics: dict[str, int]
-    exclude: Incomplete
+    exclude: tuple[str, ...]
     argv: Sequence[str]
     results: list[tuple[str, Results, dict[str, int]]]
     def __init__(self, style_guide: StyleGuideManager, plugins: Checkers, argv: Sequence[str]) -> None: ...
