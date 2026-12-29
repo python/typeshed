@@ -1,12 +1,24 @@
 import weakref
 from _typeshed import FloatInt, Incomplete, SupportsItems, SupportsKeysAndGetItem
 from collections.abc import Callable, Generator, Hashable, Iterable, Iterator, Mapping
-from typing import Any, Generic, TypeVar, overload
+from typing import Any, Concatenate, Generic, ParamSpec, Protocol, TypeVar, overload, type_check_only
 from typing_extensions import Self
 
 _KT = TypeVar("_KT")
 _VT = TypeVar("_VT")
 _T = TypeVar("_T")
+_R = TypeVar("_R")
+_P = ParamSpec("_P")
+_P2 = ParamSpec("_P2")
+
+@type_check_only
+class _Cache(Protocol):
+    def __getitem__(self, key: Any, /) -> Any: ...
+    def __setitem__(self, key: Any, value: Any, /) -> object: ...
+
+@type_check_only
+class _KeyFunc(Protocol):
+    def __call__(self, args: tuple[Any, ...], kwargs: dict[str, Any], /, *, typed: bool) -> Hashable: ...
 
 PREV: int
 NEXT: int
@@ -20,7 +32,12 @@ class LRI(dict[_KT, _VT]):
     soft_miss_count: int
     max_size: int
     on_miss: Callable[[_KT], _VT] | None
-    def __init__(self, max_size: int = 128, values=None, on_miss: Callable[[_KT], _VT] | None = None) -> None: ...
+    def __init__(
+        self,
+        max_size: int = 128,
+        values: SupportsKeysAndGetItem[_KT, _VT] | Iterable[tuple[_KT, _VT]] | None = None,
+        on_miss: Callable[[_KT], _VT] | None = None,
+    ) -> None: ...
     def __setitem__(self, key: _KT, value: _VT) -> None: ...
     def __getitem__(self, key: _KT) -> _VT: ...
 
@@ -58,54 +75,55 @@ def make_cache_key(
     typed: bool = False,
     kwarg_mark: object = ...,
     fasttypes: frozenset[type] = ...,
-): ...
+) -> Any: ...  # the sole argument if its type is in fasttypes, otherwise a _HashedKey (a hashable list)
 
-class CachedFunction:
-    func: Incomplete
-    get_cache: Incomplete
-    scoped: Incomplete
-    typed: Incomplete
-    key_func: Incomplete
+class CachedFunction(Generic[_P, _R]):
+    func: Callable[_P, _R]
+    get_cache: Callable[[], _Cache]
+    scoped: bool
+    typed: bool
+    key_func: _KeyFunc
     def __init__(
         self,
-        func,
-        cache: Mapping[Any, Any] | Callable[..., Incomplete],
+        func: Callable[_P, _R],
+        cache: _Cache | Callable[[], _Cache],
         scoped: bool = True,
         typed: bool = False,
-        key: Callable[..., Incomplete] | None = None,
-    ): ...
-    def __call__(self, *args, **kwargs): ...
+        key: _KeyFunc | None = None,
+    ) -> None: ...
+    def __call__(self, *args: _P.args, **kwargs: _P.kwargs) -> _R: ...
 
-class CachedMethod:
-    func: Incomplete
-    get_cache: Incomplete
-    scoped: Incomplete
-    typed: Incomplete
-    key_func: Incomplete
-    bound_to: Incomplete
+class CachedMethod(Generic[_P, _R]):
+    func: Callable[..., _R]  # always takes the instance, even on a bound copy
+    get_cache: Callable[[Any], _Cache]
+    scoped: bool
+    typed: bool
+    key_func: _KeyFunc
+    bound_to: Incomplete | None
     def __init__(
         self,
-        func,
-        cache: str | Mapping[Any, Any] | Callable[..., Incomplete],
+        func: Callable[_P, _R],
+        cache: str | _Cache | Callable[[Any], _Cache],
         scoped: bool = True,
         typed: bool = False,
-        key: Callable[..., Incomplete] | None = None,
-    ): ...
-    def __get__(self, obj, objtype=None): ...
-    def __call__(self, *args, **kwargs): ...
+        key: _KeyFunc | None = None,
+    ) -> None: ...
+
+    @overload
+    def __get__(self, obj: None, objtype: type | None = None) -> Self: ...
+    @overload
+    def __get__(
+        self: CachedMethod[Concatenate[Any, _P2], _R], obj: object, objtype: type | None = None
+    ) -> CachedMethod[_P2, _R]: ...
+
+    def __call__(self, *args: _P.args, **kwargs: _P.kwargs) -> _R: ...
 
 def cached(
-    cache: Mapping[Any, Any] | Callable[..., Incomplete],
-    scoped: bool = True,
-    typed: bool = False,
-    key: Callable[..., Incomplete] | None = None,
-): ...
+    cache: _Cache | Callable[[], _Cache], scoped: bool = True, typed: bool = False, key: _KeyFunc | None = None
+) -> Callable[[Callable[_P, _R]], CachedFunction[_P, _R]]: ...
 def cachedmethod(
-    cache: str | Mapping[Any, Any] | Callable[..., Incomplete],
-    scoped: bool = True,
-    typed: bool = False,
-    key: Callable[..., Incomplete] | None = None,
-): ...
+    cache: str | _Cache | Callable[[Any], _Cache], scoped: bool = True, typed: bool = False, key: _KeyFunc | None = None
+) -> Callable[[Callable[_P, _R]], CachedMethod[_P, _R]]: ...
 
 class cachedproperty(Generic[_KT, _VT]):
     func: Callable[[_KT], _VT]
