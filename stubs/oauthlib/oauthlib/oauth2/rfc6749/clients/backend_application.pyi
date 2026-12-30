@@ -5,7 +5,7 @@ class BackendApplicationClient(Client):
     def prepare_request_body(
         self,
         body: str = "",
-        scope: str | set[object] | tuple[object] | list[object] | None = None,
+        scope: str | set[object] | tuple[object, ...] | list[object] | None = None,
         include_client_id: bool = False,
         *,
         code_verifier: str | None = None,

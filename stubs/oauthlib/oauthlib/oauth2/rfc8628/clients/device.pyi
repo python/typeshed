@@ -18,7 +18,7 @@ class DeviceClient(Client):
         mac_key: str | bytes | bytearray | None = None,
         mac_algorithm: str | None = None,
         token: dict[str, Incomplete] | None = None,
-        scope: str | set[object] | tuple[object] | list[object] | None = None,
+        scope: str | set[object] | tuple[object, ...] | list[object] | None = None,
         state: str | None = None,
         redirect_url: str | None = None,
         state_generator: Callable[[], str] = ...,
@@ -28,13 +28,13 @@ class DeviceClient(Client):
         **kwargs,
     ) -> None: ...
     def prepare_request_uri(
-        self, uri: str, scope: str | set[object] | tuple[object] | list[object] | None = None, **kwargs
+        self, uri: str, scope: str | set[object] | tuple[object, ...] | list[object] | None = None, **kwargs
     ) -> str: ...
     def prepare_request_body(
         self,
         device_code: str,
         body: str = "",
-        scope: str | set[object] | tuple[object] | list[object] | None = None,
+        scope: str | set[object] | tuple[object, ...] | list[object] | None = None,
         include_client_id: bool = False,
         **kwargs,
     ) -> str: ...

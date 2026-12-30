@@ -22,7 +22,7 @@ class Client:
     mac_key: str | bytes | bytearray | None
     mac_algorithm: str | None
     token: dict[str, Incomplete]
-    scope: str | set[object] | tuple[object] | list[object]
+    scope: str | set[object] | tuple[object, ...] | list[object] | None
     state_generator: Callable[[], str]
     state: str | None
     redirect_url: str | None
@@ -41,7 +41,7 @@ class Client:
         mac_key: str | bytes | bytearray | None = None,
         mac_algorithm: str | None = None,
         token: dict[str, Incomplete] | None = None,
-        scope: str | set[object] | tuple[object] | list[object] | None = None,
+        scope: str | set[object] | tuple[object, ...] | list[object] | None = None,
         state: str | None = None,
         redirect_url: str | None = None,
         state_generator: Callable[[], str] = ...,
@@ -75,7 +75,7 @@ class Client:
         authorization_url: str,
         state: str | None = None,
         redirect_url: str | None = None,
-        scope: str | set[object] | tuple[object] | list[object] | None = None,
+        scope: str | set[object] | tuple[object, ...] | list[object] | None = None,
         **kwargs,
     ) -> tuple[str, dict[str, str], str]: ...
     def prepare_token_request(
@@ -92,7 +92,7 @@ class Client:
         token_url: str,
         refresh_token: str | None = None,
         body: str = "",
-        scope: str | set[object] | tuple[object] | list[object] | None = None,
+        scope: str | set[object] | tuple[object, ...] | list[object] | None = None,
         **kwargs,
     ) -> tuple[str, dict[str, str], str]: ...
     def prepare_token_revocation_request(
@@ -104,13 +104,13 @@ class Client:
         **kwargs,
     ) -> tuple[str, dict[str, str], str]: ...
     def parse_request_body_response(
-        self, body: str, scope: str | set[object] | tuple[object] | list[object] | None = None, **kwargs
+        self, body: str, scope: str | set[object] | tuple[object, ...] | list[object] | None = None, **kwargs
     ) -> OAuth2Token: ...
     def prepare_refresh_body(
         self,
         body: str = "",
         refresh_token: str | None = None,
-        scope: str | set[object] | tuple[object] | list[object] | None = None,
+        scope: str | set[object] | tuple[object, ...] | list[object] | None = None,
         **kwargs,
     ) -> str: ...
     def create_code_verifier(self, length: int) -> str: ...
