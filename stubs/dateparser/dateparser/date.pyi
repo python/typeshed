@@ -1,9 +1,9 @@
 import re
-from _typeshed import Incomplete
 from collections import OrderedDict
 from collections.abc import Callable, Iterable, Iterator, Set as AbstractSet
 from datetime import date, datetime, tzinfo
 from typing import Any, ClassVar, Final, Literal, NamedTuple, TypeAlias, TypeVar, overload, type_check_only
+from dateutil._common import weekday as _Weekday
 
 from dateparser._parts_of_day import PartOfDay
 from dateparser.conf import Settings
@@ -14,8 +14,6 @@ _DateT = TypeVar("_DateT", bound=date)
 
 _DetectLanguagesFunction: TypeAlias = Callable[[str, float], list[str]]
 _Period: TypeAlias = Literal["time", "part_of_day", "day", "week", "month", "quarter", "year"]
-# Work around attribute and type having the same name.
-_Weekday: TypeAlias = Incomplete  # Actually it's dateutil._common.weekday class
 
 @type_check_only
 class _DateData(NamedTuple):
