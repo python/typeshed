@@ -27,8 +27,12 @@ BUILTIN_EXCEPTION_NAMES: frozenset[str]
 B042_NON_EXCEPTION_BASES: frozenset[str]
 B042_EXCEPTION_SUFFIXES: tuple[Literal["Exception"], Literal["Error"], Literal["Warning"], Literal["ExceptionGroup"]]
 B902_METACLASS_BASES: Final[set[str]]
-B901_COROUTINE_DECORATORS: Final[tuple[tuple[set, ...], ...]]
-B035_STATIC_NODES: Final[tuple[type[ast.AST], ...]]
+B901_COROUTINE_DECORATORS: Final[
+    tuple[
+        tuple[Literal["twisted.internet"], Literal["defer"], Literal["inlineCallbacks"]],
+        tuple[Literal["tornado"], Literal["gen"], Literal["coroutine"]],
+    ]
+]B035_STATIC_NODES: Final[tuple[type[ast.AST], ...]]
 B023_UNITTEST_METHODS: Final[dict[str, int]]
 B023_LAZY_BUILTINS: Final[set[str]]
 B023_ITERTOOLS_FUNCTIONS: Final[set[str]]
