@@ -13,6 +13,8 @@ B030_RUNTIME_HANDLERS: Final[tuple[type[ast.AST], ...]]
 B048_OTHER_ARGUMENTS: Final[tuple[type[ast.AST], ...]]
 FUNCTION_NODES: Final[tuple[type[ast.AST], ...]]
 EAGER_COMPREHENSION_NODES: Final[tuple[type[ast.expr], ...]]
+COMPREHENSION_NODES: Final[tuple[type[ast.expr], ...]]
+PY2_BUILTIN_MODULES: Final[set[str]]
 FUNCTIONS_WITHOUT_SIDE_EFFECTS: Final[tuple[str, ...]]
 B018_ARITHMETIC_OPERATORS: Final[tuple[type[ast.operator], ...]]
 B018_LAZY_FUNCTIONS: Final[tuple[str, ...]]
@@ -24,6 +26,16 @@ B048_PARAMETERS: Final[set[str]]
 BUILTIN_EXCEPTION_NAMES: frozenset[str]
 B042_NON_EXCEPTION_BASES: frozenset[str]
 B042_EXCEPTION_SUFFIXES: tuple[Literal["Exception"], Literal["Error"], Literal["Warning"], Literal["ExceptionGroup"]]
+B902_METACLASS_BASES: Final[set[str]]
+B901_COROUTINE_DECORATORS: Final[set[str]]
+B035_STATIC_NODES: Final[tuple[type[ast.AST], ...]]
+B023_UNITTEST_METHODS: Final[dict[str, int]]
+B023_LAZY_BUILTINS: Final[set[str]]
+B023_ITERTOOLS_FUNCTIONS: Final[set[str]]
+B023_ITERATOR_CONSUMERS: Final[set[str]]
+B019_ENUM_BASES: Final[set[Literal["Enum", "IntEnum", "Flag", "IntFlag", "ReprEnum", "StrEnum"]]]
+B015_RAISING_OPERATORS: Final[tuple[type[ast.cmpop], ...]]
+ABC_ABSTRACT_DECORATORS: Final[set[str]]
 
 class Context(NamedTuple):
     node: ast.AST
@@ -174,7 +186,10 @@ class BugBearVisitor(ast.NodeVisitor):
     ) -> None: ...
     def check_for_b024_and_b027(self, node: ast.ClassDef) -> None: ...
     def check_for_b026(self, call: ast.Call) -> None: ...
-    def check_for_b031(self, loop_node: ast.For) -> None: ...
+    def check_for_b017_call(self, node: ast.Call) -> None: ...
+    def check_for_b006_in_namedtuple(self, node: ast.AnnAssign) -> None: ...
+    def check_for_b050(self, node: ast.expr) -> None: ...
+    def check_for_b031(self, node: ast.For | ast.ListComp | ast.SetComp | ast.DictComp | ast.GeneratorExp) -> None: ...
     def check_for_b035(self, node: ast.DictComp) -> None: ...
     def check_for_b040_add_note(self, node: ast.Attribute) -> bool: ...
     def check_for_b040_usage(self, node: ast.expr | list[ast.expr] | list[ast.keyword] | None) -> None: ...
