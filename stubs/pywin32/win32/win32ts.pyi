@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from typing import Final
 
 def WTSOpenServer(ServerName: str) -> int: ...
 def WTSCloseServer(Server: int) -> None: ...
@@ -20,78 +20,78 @@ def WTSUnRegisterSessionNotification(Wnd: int) -> None: ...
 def WTSWaitSystemEvent(Server: int = ..., EventMask=...): ...
 def WTSSendMessage(Server: int, SessionId, Title: str, Message: str, Style, Timeout, Wait): ...
 
-NOTIFY_FOR_ALL_SESSIONS: int
-NOTIFY_FOR_THIS_SESSION: int
-WTSActive: int
-WTSApplicationName: int
-WTSClientAddress: int
-WTSClientBuildNumber: int
-WTSClientDirectory: int
-WTSClientDisplay: int
-WTSClientHardwareId: int
-WTSClientName: int
-WTSClientProductId: int
-WTSClientProtocolType: int
-WTSIsRemoteSession: int
-WTSConnectQuery: int
-WTSConnectState: int
-WTSConnected: int
-WTSDisconnected: int
-WTSDomainName: int
-WTSDown: int
-WTSIdle: int
-WTSInit: int
-WTSInitialProgram: int
-WTSListen: int
-WTSOEMId: int
-WTSReset: int
-WTSSessionId: int
-WTSShadow: int
-WTSUserConfigBrokenTimeoutSettings: int
-WTSUserConfigInitialProgram: int
-WTSUserConfigModemCallbackPhoneNumber: int
-WTSUserConfigModemCallbackSettings: int
-WTSUserConfigReconnectSettings: int
-WTSUserConfigShadowingSettings: int
-WTSUserConfigTerminalServerHomeDir: int
-WTSUserConfigTerminalServerHomeDirDrive: int
-WTSUserConfigTerminalServerProfilePath: int
-WTSUserConfigTimeoutSettingsConnections: int
-WTSUserConfigTimeoutSettingsDisconnections: int
-WTSUserConfigTimeoutSettingsIdle: int
-WTSUserConfigWorkingDirectory: int
-WTSUserConfigfAllowLogonTerminalServer: int
-WTSUserConfigfDeviceClientDefaultPrinter: int
-WTSUserConfigfDeviceClientDrives: int
-WTSUserConfigfDeviceClientPrinters: int
-WTSUserConfigfInheritInitialProgram: int
-WTSUserConfigfTerminalServerRemoteHomeDir: int
-WTSUserName: int
-WTSVirtualClientData: int
-WTSVirtualFileHandle: int
-WTSWinStationName: int
-WTSWorkingDirectory: int
-WTS_CURRENT_SERVER: int
-WTS_CURRENT_SERVER_HANDLE: int
-WTS_CURRENT_SERVER_NAME: Incomplete
-WTS_CURRENT_SESSION: int
-WTS_EVENT_ALL: int
-WTS_EVENT_CONNECT: int
-WTS_EVENT_CREATE: int
-WTS_EVENT_DELETE: int
-WTS_EVENT_DISCONNECT: int
-WTS_EVENT_FLUSH: int
-WTS_EVENT_LICENSE: int
-WTS_EVENT_LOGOFF: int
-WTS_EVENT_LOGON: int
-WTS_EVENT_NONE: int
-WTS_EVENT_RENAME: int
-WTS_EVENT_STATECHANGE: int
-WTS_PROTOCOL_TYPE_CONSOLE: int
-WTS_PROTOCOL_TYPE_ICA: int
-WTS_PROTOCOL_TYPE_RDP: int
-WTS_WSD_FASTREBOOT: int
-WTS_WSD_LOGOFF: int
-WTS_WSD_POWEROFF: int
-WTS_WSD_REBOOT: int
-WTS_WSD_SHUTDOWN: int
+WTSActive: Final = 0
+WTSConnected: Final = 1
+WTSConnectQuery: Final = 2
+WTSShadow: Final = 3
+WTSDisconnected: Final = 4
+WTSIdle: Final = 5
+WTSListen: Final = 6
+WTSReset: Final = 7
+WTSDown: Final = 8
+WTSInit: Final = 9
+WTSInitialProgram: Final = 0
+WTSApplicationName: Final = 1
+WTSWorkingDirectory: Final = 2
+WTSOEMId: Final = 3
+WTSSessionId: Final = 4
+WTSUserName: Final = 5
+WTSWinStationName: Final = 6
+WTSDomainName: Final = 7
+WTSConnectState: Final = 8
+WTSClientBuildNumber: Final = 9
+WTSClientName: Final = 10
+WTSClientDirectory: Final = 11
+WTSClientProductId: Final = 12
+WTSClientHardwareId: Final = 13
+WTSClientAddress: Final = 14
+WTSClientDisplay: Final = 15
+WTSClientProtocolType: Final = 16
+WTSIsRemoteSession: Final = 29
+WTSUserConfigInitialProgram: Final = 0
+WTSUserConfigWorkingDirectory: Final = 1
+WTSUserConfigfInheritInitialProgram: Final = 2
+WTSUserConfigfAllowLogonTerminalServer: Final = 3
+WTSUserConfigTimeoutSettingsConnections: Final = 4
+WTSUserConfigTimeoutSettingsDisconnections: Final = 5
+WTSUserConfigTimeoutSettingsIdle: Final = 6
+WTSUserConfigfDeviceClientDrives: Final = 7
+WTSUserConfigfDeviceClientPrinters: Final = 8
+WTSUserConfigfDeviceClientDefaultPrinter: Final = 9
+WTSUserConfigBrokenTimeoutSettings: Final = 10
+WTSUserConfigReconnectSettings: Final = 11
+WTSUserConfigModemCallbackSettings: Final = 12
+WTSUserConfigModemCallbackPhoneNumber: Final = 13
+WTSUserConfigShadowingSettings: Final = 14
+WTSUserConfigTerminalServerProfilePath: Final = 15
+WTSUserConfigTerminalServerHomeDir: Final = 16
+WTSUserConfigTerminalServerHomeDirDrive: Final = 17
+WTSUserConfigfTerminalServerRemoteHomeDir: Final = 18
+WTS_EVENT_NONE: Final = 0x00000000
+WTS_EVENT_CREATE: Final = 0x00000001
+WTS_EVENT_DELETE: Final = 0x00000002
+WTS_EVENT_RENAME: Final = 0x00000004
+WTS_EVENT_CONNECT: Final = 0x00000008
+WTS_EVENT_DISCONNECT: Final = 0x00000010
+WTS_EVENT_LOGON: Final = 0x00000020
+WTS_EVENT_LOGOFF: Final = 0x00000040
+WTS_EVENT_STATECHANGE: Final = 0x00000080
+WTS_EVENT_LICENSE: Final = 0x00000100
+WTS_EVENT_ALL: Final = 0x7FFFFFFF
+WTS_EVENT_FLUSH: Final = 0x80000000
+WTSVirtualClientData: Final[int]
+WTSVirtualFileHandle: Final[int]
+WTS_PROTOCOL_TYPE_CONSOLE: Final = 0
+WTS_PROTOCOL_TYPE_ICA: Final = 1
+WTS_PROTOCOL_TYPE_RDP: Final = 2
+WTS_WSD_LOGOFF: Final = 0x00000001
+WTS_WSD_SHUTDOWN: Final = 0x00000002
+WTS_WSD_REBOOT: Final = 0x00000004
+WTS_WSD_POWEROFF: Final = 0x00000008
+WTS_WSD_FASTREBOOT: Final = 0x00000010
+WTS_CURRENT_SERVER: Final = 0
+WTS_CURRENT_SERVER_HANDLE: Final = 0
+WTS_CURRENT_SESSION: Final[int]
+WTS_CURRENT_SERVER_NAME: Final = None
+NOTIFY_FOR_THIS_SESSION: Final = 0
+NOTIFY_FOR_ALL_SESSIONS: Final = 1

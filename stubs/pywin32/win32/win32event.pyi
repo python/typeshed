@@ -1,4 +1,5 @@
 from collections.abc import Iterable
+from typing import Final
 
 import _win32typing
 from win32.lib.pywintypes import error as error
@@ -38,32 +39,32 @@ def WaitForSingleObjectEx(hHandle: int, milliseconds, bAlertable, /): ...
 def WaitForInputIdle(hProcess: int, milliseconds, /): ...
 def SignalObjectAndWait(hSignal, hWaitOn, milliseconds, bAlertable, /): ...
 
-CREATE_WAITABLE_TIMER_HIGH_RESOLUTION: int
-CREATE_WAITABLE_TIMER_MANUAL_RESET: int
-EVENT_ALL_ACCESS: int
-EVENT_MODIFY_STATE: int
-INFINITE: int
-MAXIMUM_WAIT_OBJECTS: int
-QS_ALLEVENTS: int
-QS_ALLINPUT: int
-QS_HOTKEY: int
-QS_INPUT: int
-QS_KEY: int
-QS_MOUSE: int
-QS_MOUSEBUTTON: int
-QS_MOUSEMOVE: int
-QS_PAINT: int
-QS_POSTMESSAGE: int
-QS_SENDMESSAGE: int
-QS_TIMER: int
-SYNCHRONIZE: int
-TIMER_ALL_ACCESS: int
-TIMER_MODIFY_STATE: int
-TIMER_QUERY_STATE: int
-WAIT_ABANDONED: int
-WAIT_ABANDONED_0: int
-WAIT_FAILED: int
-WAIT_IO_COMPLETION: int
-WAIT_OBJECT_0: int
-WAIT_TIMEOUT: int
-UNICODE: int
+WAIT_FAILED: Final = -1
+WAIT_OBJECT_0: Final = 0x00000000
+WAIT_ABANDONED: Final = 0x00000080
+WAIT_ABANDONED_0: Final = 0x00000080
+WAIT_TIMEOUT: Final = 0x00000102
+WAIT_IO_COMPLETION: Final = 0x000000C0
+MAXIMUM_WAIT_OBJECTS: Final = 64
+INFINITE: Final[int]
+CREATE_WAITABLE_TIMER_MANUAL_RESET: Final = 0x00000001
+CREATE_WAITABLE_TIMER_HIGH_RESOLUTION: Final = 0x00000002
+TIMER_ALL_ACCESS: Final = 0x1F0003
+TIMER_MODIFY_STATE: Final = 0x0002
+TIMER_QUERY_STATE: Final = 0x0001
+QS_ALLEVENTS: Final[int]
+QS_ALLINPUT: Final[int]
+QS_HOTKEY: Final = 0x0080
+QS_INPUT: Final[int]
+QS_KEY: Final = 0x0001
+QS_MOUSE: Final[int]
+QS_MOUSEBUTTON: Final = 0x0004
+QS_MOUSEMOVE: Final = 0x0002
+QS_PAINT: Final = 0x0020
+QS_POSTMESSAGE: Final = 0x0008
+QS_SENDMESSAGE: Final = 0x0040
+QS_TIMER: Final = 0x0010
+EVENT_ALL_ACCESS: Final = 0x1F0003
+EVENT_MODIFY_STATE: Final = 0x0002
+SYNCHRONIZE: Final = 0x00100000
+UNICODE: Final = 1

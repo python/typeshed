@@ -27,34 +27,34 @@ def IsHandleValid(hras: int | _win32typing.PyHANDLE | None, /) -> bool: ...
 def SetEntryDialParams(fileName: str | None, RasDialParams: Iterable[str], bSavePassword: bool | Literal[0, 1], /) -> None: ...
 def RASDIALEXTENSIONS() -> _win32typing.PyRASDIALEXTENSIONS: ...
 
-RASCS_OpenPort: Final[int]
-RASCS_PortOpened: Final[int]
-RASCS_ConnectDevice: Final[int]
-RASCS_DeviceConnected: Final[int]
-RASCS_AllDevicesConnected: Final[int]
-RASCS_Authenticate: Final[int]
-RASCS_AuthNotify: Final[int]
-RASCS_AuthRetry: Final[int]
-RASCS_AuthCallback: Final[int]
-RASCS_AuthChangePassword: Final[int]
-RASCS_AuthProject: Final[int]
-RASCS_AuthLinkSpeed: Final[int]
-RASCS_AuthAck: Final[int]
-RASCS_ReAuthenticate: Final[int]
-RASCS_Authenticated: Final[int]
-RASCS_PrepareForCallback: Final[int]
-RASCS_WaitForModemReset: Final[int]
-RASCS_WaitForCallback: Final[int]
-RASCS_Projected: Final[int]
+RASCS_OpenPort: Final = 0
+RASCS_PortOpened: Final = 1
+RASCS_ConnectDevice: Final = 2
+RASCS_DeviceConnected: Final = 3
+RASCS_AllDevicesConnected: Final = 4
+RASCS_Authenticate: Final = 5
+RASCS_AuthNotify: Final = 6
+RASCS_AuthRetry: Final = 7
+RASCS_AuthCallback: Final = 8
+RASCS_AuthChangePassword: Final = 9
+RASCS_AuthProject: Final = 10
+RASCS_AuthLinkSpeed: Final = 11
+RASCS_AuthAck: Final = 12
+RASCS_ReAuthenticate: Final = 13
+RASCS_Authenticated: Final = 14
+RASCS_PrepareForCallback: Final = 15
+RASCS_WaitForModemReset: Final = 16
+RASCS_WaitForCallback: Final = 17
+RASCS_Projected: Final = 18
 RASCS_StartAuthentication: Final[int]
 RASCS_CallbackComplete: Final[int]
 RASCS_LogonNetwork: Final[int]
-RASCS_Interactive: Final[int]
-RASCS_RetryAuthentication: Final[int]
-RASCS_CallbackSetByCaller: Final[int]
-RASCS_PasswordExpired: Final[int]
-RASCS_Connected: Final[int]
-RASCS_Disconnected: Final[int]
+RASCS_Interactive: Final = 0x1000
+RASCS_RetryAuthentication: Final = 0x1001
+RASCS_CallbackSetByCaller: Final = 0x1002
+RASCS_PasswordExpired: Final = 0x1003
+RASCS_Connected: Final = 0x2000
+RASCS_Disconnected: Final = 0x2001
 RASEAPF_NonInteractive: Final[int]
 RASEAPF_Logon: Final[int]
 RASEAPF_Preview: Final[int]

@@ -1,4 +1,5 @@
 from _typeshed import Incomplete
+from typing import Final
 
 import _win32typing
 from win32.lib.pywintypes import TimeType, error as error
@@ -66,4 +67,4 @@ def WinHttpGetIEProxyConfigForCurrentUser() -> tuple[int, str, str, str]: ...
 def WinHttpGetProxyForUrl(handle: _win32typing.PyHANDLE | int | None, url: str, options: tuple[int | str | None, ...], /): ...
 def WinHttpOpen(lpszUserAgent: str, dwAccessType: int, lpszProxyName: str, lpszProxyBypass: str, dwFlags: int, /): ...
 
-UNICODE: int
+UNICODE: Final = 1
