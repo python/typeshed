@@ -1,3 +1,7 @@
+# In CI, pyright resolves the installed types-PyYAML release (a dependency of another
+# package's requirements) instead of these stubs, so it would flag the ignores below.
+# mypy checks them against these stubs.
+# pyright: reportUnnecessaryTypeIgnoreComment=false
 from __future__ import annotations
 
 import sys
