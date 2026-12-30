@@ -80,7 +80,21 @@ class LuaRuntime:
     lua_implementation: Final[str]
     lua_version: Final[tuple[int, int]]
 
-    def __new__(cls, /, unpack_returned_tuples: bool) -> Self: ...
+    def __new__(
+        cls,
+        /,
+        encoding: str | None = "UTF-8",
+        source_encoding: str | None = None,
+        # The object can be anything, and Lua does not guarantee that attribute names are strings.
+        attribute_filter: Callable[[Any, Any, bool], object] | None = None,
+        attribute_handlers: tuple[Callable[[Any, Any], object] | None, Callable[[Any, Any, Any], object] | None] | None = None,
+        register_eval: bool = True,
+        unpack_returned_tuples: bool = False,
+        register_builtins: bool = True,
+        overflow_handler: Callable[[Any], object] | None = None,
+        max_memory: int | None = None,
+        string_hash_seed: int | None = None,
+    ) -> Self: ...
     # def add_pending_unref(self, ref: int) -> None: ...
     # def clean_up_pending_unrefs(self) -> int: ...
     def get_max_memory(self, total: bool = False) -> int | MaybeNone: ...
