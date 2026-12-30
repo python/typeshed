@@ -44,7 +44,7 @@ def run_protoc(
         mypy_out: Directory where generated stubs are written.
         proto_globs: Proto files to compile.
         cwd: Working directory for the protoc subprocess.
-    
+
     Returns:
         The protoc version string.
     """
