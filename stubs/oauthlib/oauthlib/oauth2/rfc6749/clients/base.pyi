@@ -55,9 +55,8 @@ class Client:
         self,
     ) -> dict[
         Literal["Bearer", "MAC"],
-        Callable[
-            [str, str, str | None, dict[str, str] | None, str | None, Incomplete], tuple[str, dict[str, str] | None, str | None]
-        ],
+        # Both handlers take (uri, http_method, body, headers, token_placement). The MAC one also takes ext and **kwargs.
+        Callable[..., tuple[str, dict[str, str] | None, str | None]],
     ]: ...
     def prepare_request_uri(self, *args, **kwargs) -> str: ...
     def prepare_request_body(self, *args, **kwargs) -> str: ...

@@ -231,7 +231,7 @@ class Canvas(_PDFColorSetter):
         y: FloatInt,
         width: FloatInt,
         height: FloatInt,
-        radius: FloatInt,
+        radius: float | int | list[int] | list[float | int] | tuple[float | int, ...],
         stroke: float | int = 1,
         fill: float | int = 0,
     ) -> None: ...

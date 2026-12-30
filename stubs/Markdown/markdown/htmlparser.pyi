@@ -8,6 +8,9 @@ from markdown import Markdown
 commentclose: Final[re.Pattern[str]]
 blank_line_re: Final[re.Pattern[str]]
 inner_blank_line_re: Final[re.Pattern[str]]
+tagname_re: Final[re.Pattern[str]]
+inline_endtag_re: Final[re.Pattern[str]]
+attr_re: Final[re.Pattern[str]]
 void_tags: Final[frozenset[str]]
 
 class HTMLExtractor(htmlparser.HTMLParser):
@@ -36,3 +39,4 @@ class HTMLExtractor(htmlparser.HTMLParser):
     def unknown_decl(self, data: str) -> None: ...
     def parse_bogus_comment(self, i: int, report: int = 0) -> int: ...
     def get_starttag_text(self) -> str: ...
+    def clear_inline_tags(self) -> None: ...

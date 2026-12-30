@@ -1,14 +1,13 @@
-from _typeshed import FloatInt
 from collections.abc import Sequence
 from decimal import Decimal
 from typing import TypeAlias
 
 from geojson.base import GeoJSON
 
-_InputCoord: TypeAlias = FloatInt | Decimal | Geometry | Sequence[_InputCoord]
-_CleanCoord: TypeAlias = FloatInt | Decimal | list[_CleanCoord]
+_InputCoord: TypeAlias = float | int | Decimal | Geometry | Sequence[_InputCoord]
+_CleanCoord: TypeAlias = float | int | Decimal | list[_CleanCoord]
 
-DEFAULT_PRECISION: int
+DEFAULT_PRECISION: int = 6
 
 class Geometry(GeoJSON):
     def __init__(
