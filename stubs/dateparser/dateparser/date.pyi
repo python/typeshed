@@ -3,12 +3,12 @@ from collections import OrderedDict
 from collections.abc import Callable, Iterable, Iterator, Set as AbstractSet
 from datetime import date, datetime, tzinfo
 from typing import Any, ClassVar, Final, Literal, NamedTuple, TypeAlias, TypeVar, overload, type_check_only
-from dateutil._common import weekday as _Weekday
 
 from dateparser._parts_of_day import PartOfDay
 from dateparser.conf import Settings
 from dateparser.languages.loader import LocaleDataLoader
 from dateparser.languages.locale import Locale
+from dateutil._common import weekday as _Weekday
 
 _DateT = TypeVar("_DateT", bound=date)
 
