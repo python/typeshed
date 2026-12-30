@@ -18,7 +18,7 @@ from collections.abc import (
 )
 from concurrent import futures
 from types import TracebackType
-from typing import Any, Final, Generic, Literal, TypeAlias, TypeVar, overload, type_check_only
+from typing import Any, Final, Generic, Literal, Protocol, TypeAlias, TypeVar, overload, type_check_only
 from typing_extensions import Never, Self
 
 from grpc import (
@@ -275,7 +275,7 @@ class StreamStreamCall(Call, Generic[_TRequest, _TResponse], metaclass=abc.ABCMe
 # Service-Side Context:
 
 @type_check_only
-class _DoneCallback(Generic[_TRequest, _TResponse]):
+class _DoneCallback(Protocol, Generic[_TRequest, _TResponse]):
     def __call__(self, ctx: ServicerContext[_TRequest, _TResponse]) -> None: ...
 
 class ServicerContext(Generic[_TRequest, _TResponse], metaclass=abc.ABCMeta):
