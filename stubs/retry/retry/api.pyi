@@ -9,7 +9,7 @@ logging_logger: Logger
 
 @type_check_only
 class _SupportsWarning(Protocol):
-    def warning(self, msg: str, error: Exception, delay: float, /) -> object: ...
+    def warning(self, msg: str, error: Exception, delay: float | int, /) -> object: ...
 
 def retry_call(
     f: Callable[..., _R],
