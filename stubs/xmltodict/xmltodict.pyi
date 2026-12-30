@@ -14,25 +14,26 @@ _AttrDict: TypeAlias = dict[str, _AttrValue]
 # in the signature would unduly burden all implementors, who would all
 # have to accept non-string keys to pass their typechecks.
 # So to keep the common case easy, annotate keys as `str`.
-_PostprocessorValue: TypeAlias = str | dict[str, Any] | None
+_ItemValue: TypeAlias = str | dict[str, Any] | None
 _CallbackPath: TypeAlias = list[tuple[str, _AttrDict | None]]
+_ItemCallback: TypeAlias = Callable[[_CallbackPath, _ItemValue], bool]
 _ForceCDataCallback: TypeAlias = Callable[[_CallbackPath, str, str], bool]
 # force_list runs after the postprocessor, which may return any object.
 _ForceListCallback: TypeAlias = Callable[[_CallbackPath, str, object], bool]
 
 class _DictSAXHandler:
     path: list[tuple[str, _AttrDict | None]]
-    stack: list[tuple[_AttrDict | None, list[str]]]
+    stack: list[tuple[dict[str, Any] | None, list[str]]]
     data: list[str]
-    item: _AttrDict | None
+    item: dict[str, Any] | None
     item_depth: int
     xml_attribs: bool
-    item_callback: Callable[[list[tuple[str, _AttrDict | None]], str | _AttrDict | None], bool]
+    item_callback: _ItemCallback
     attr_prefix: str
     cdata_key: str
     force_cdata: bool | Container[str] | _ForceCDataCallback
     cdata_separator: str
-    postprocessor: Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
+    postprocessor: Callable[[list[tuple[str, _AttrDict | None]], str, _ItemValue], tuple[str, object] | None] | None
     dict_constructor: type
     strip_whitespace: bool
     namespace_separator: str
@@ -43,15 +44,13 @@ class _DictSAXHandler:
     def __init__(
         self,
         item_depth: int = 0,
-        item_callback: Callable[[list[tuple[str, _AttrDict | None]], str | _AttrDict | None], bool] = ...,
+        item_callback: _ItemCallback = ...,
         xml_attribs: bool = True,
         attr_prefix: str = "@",
         cdata_key: str = "#text",
         force_cdata: bool | Container[str] | _ForceCDataCallback = False,
         cdata_separator: str = "",
-        postprocessor: (
-            Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
-        ) = None,
+        postprocessor: Callable[[list[tuple[str, _AttrDict | None]], str, _ItemValue], tuple[str, object] | None] | None = None,
         dict_constructor: type = ...,
         strip_whitespace: bool = True,
         namespace_separator: str = ":",
@@ -64,7 +63,7 @@ class _DictSAXHandler:
     def endElement(self, full_name: str) -> None: ...
     def characters(self, data: str) -> None: ...
     def comments(self, data: str) -> None: ...
-    def push_data(self, item: _AttrDict | None, key: str, data: str) -> _AttrDict: ...
+    def push_data(self, item: dict[str, Any] | None, key: str, data: _ItemValue) -> dict[str, Any] | None: ...
 
 @overload
 def parse(
@@ -77,15 +76,13 @@ def parse(
     process_comments: bool = False,
     *,
     item_depth: Literal[0] = 0,
-    item_callback: Callable[[list[tuple[str, _AttrDict | None]], str | _AttrDict | None], bool] = ...,
+    item_callback: _ItemCallback = ...,
     xml_attribs: bool = True,
     attr_prefix: str = "@",
     cdata_key: str = "#text",
     force_cdata: bool | Container[str] | _ForceCDataCallback = False,
     cdata_separator: str = "",
-    postprocessor: (
-        Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
-    ) = None,
+    postprocessor: Callable[[list[tuple[str, _AttrDict | None]], str, _ItemValue], tuple[str, object] | None] | None = None,
     dict_constructor: type = ...,
     strip_whitespace: bool = True,
     namespaces: Mapping[str, str | None] | None = None,
@@ -103,15 +100,13 @@ def parse(
     process_comments: bool = False,
     *,
     item_depth: int,
-    item_callback: Callable[[list[tuple[str, _AttrDict | None]], str | _AttrDict | None], bool] = ...,
+    item_callback: _ItemCallback = ...,
     xml_attribs: bool = True,
     attr_prefix: str = "@",
     cdata_key: str = "#text",
     force_cdata: bool | Container[str] | _ForceCDataCallback = False,
     cdata_separator: str = "",
-    postprocessor: (
-        Callable[[list[tuple[str, _AttrDict | None]], str, _PostprocessorValue], tuple[str, object] | None] | None
-    ) = None,
+    postprocessor: Callable[[list[tuple[str, _AttrDict | None]], str, _ItemValue], tuple[str, object] | None] | None = None,
     dict_constructor: type = ...,
     strip_whitespace: bool = True,
     namespaces: Mapping[str, str | None] | None = None,

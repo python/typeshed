@@ -10,7 +10,7 @@ __version__: Final[str]
 LOG: Logger
 CONTEXTFUL_NODES: Final[tuple[type[ast.AST], ...]]
 FUNCTION_NODES: Final[tuple[type[ast.AST], ...]]
-EAGER_COMPREHENSION_NODES: Final[tuple[type[ast.AST], ...]]
+EAGER_COMPREHENSION_NODES: Final[tuple[type[ast.expr], ...]]
 FUNCTIONS_WITHOUT_SIDE_EFFECTS: Final[tuple[str, ...]]
 B018_ARITHMETIC_OPERATORS: Final[tuple[type[ast.operator], ...]]
 B018_LAZY_FUNCTIONS: Final[tuple[str, ...]]

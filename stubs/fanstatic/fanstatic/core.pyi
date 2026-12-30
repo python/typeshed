@@ -37,16 +37,16 @@ class Library:
     known_resources: dict[str, Resource]
     known_assets: dict[str, Asset]
     module: ModuleType
-    compilers: dict[str, Compiler]
-    minifiers: dict[str, Minifier]
+    compilers: dict[str, str]
+    minifiers: dict[str, str]
     def __init__(
         self,
         name: str,
         rootpath: str,
         ignores: list[str] | None = None,
         version: str | None = None,
-        compilers: dict[str, Compiler] | None = None,
-        minifiers: dict[str, Minifier] | None = None,
+        compilers: dict[str, str] | None = None,
+        minifiers: dict[str, str] | None = None,
     ) -> None: ...
     def check_dependency_cycle(self, resource: Resource) -> None: ...
     def register(self, resource: Resource) -> None: ...
@@ -124,8 +124,8 @@ class Resource(Renderable, Asset):
         debug: str | Resource | None = None,
         dont_bundle: bool = False,
         minified: str | Resource | None = None,
-        minifier: Minifier | _NothingType = ...,
-        compiler: Compiler | _NothingType = ...,
+        minifier: str | _NothingType | None = ...,
+        compiler: str | _NothingType | None = ...,
         source: str | None = None,
         mode_parent: str | None = None,
     ) -> None: ...
