@@ -1,5 +1,5 @@
 from _typeshed import Incomplete, Unused
-from typing import final, type_check_only
+from typing import Any, final, type_check_only
 from typing_extensions import Never
 
 from pyasn1.type import constraint, namedtype
@@ -13,7 +13,8 @@ class Asn1Item:
 
 class Asn1Type(Asn1Item):
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
+    # Subclasses can set any constraint, but `Integer.subtypeSpec + SingleValueConstraint(1)` works, too.
+    subtypeSpec: constraint.ConstraintsIntersection | Any
     typeId: int | None
     def __init__(self, **kwargs) -> None: ...
     def __setattr__(self, name, value) -> None: ...
@@ -128,7 +129,7 @@ AbstractSimpleAsn1Item = SimpleAsn1Type
 class ConstructedAsn1Type(Asn1Type):
     strictConstraints: bool
     componentType: namedtype.NamedTypes | Asn1Type | None
-    sizeSpec: constraint.ConstraintsIntersection
+    sizeSpec: constraint.ConstraintsIntersection | Any  # like subtypeSpec
     def __init__(self, **kwargs) -> None: ...
     def __eq__(self, other): ...
     def __ne__(self, other): ...
