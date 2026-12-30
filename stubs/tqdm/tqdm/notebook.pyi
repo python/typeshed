@@ -1,5 +1,5 @@
 from _typeshed import FloatInt, Incomplete, SupportsWrite
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Iterable, Iterator
 from typing import TypeVar, overload
 from typing_extensions import Never
 
@@ -54,7 +54,7 @@ class tqdm_notebook(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -86,7 +86,7 @@ class tqdm_notebook(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -99,7 +99,7 @@ class tqdm_notebook(std_tqdm[_T]):
     ) -> None: ...
 
     def __iter__(self) -> Iterator[_T]: ...
-    def update(self, n: int = 1): ...  # type: ignore[override]
+    def update(self, n: float | int = 1) -> bool | None: ...
     def close(self) -> None: ...
     def clear(self, *_, **__) -> None: ...
     def reset(self, total: FloatInt | None = None): ...

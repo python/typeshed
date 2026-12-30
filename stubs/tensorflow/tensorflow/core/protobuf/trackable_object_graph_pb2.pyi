@@ -45,9 +45,9 @@ class TrackableObjectGraph(_message.Message):
             local_name: _builtins.str
             """A user-provided name for the edge."""
             def __init__(self, *, node_id: _builtins.int | None = ..., local_name: _builtins.str | None = ...) -> None: ...
-            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _Never
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-            _ClearFieldArgType: _TypeAlias = _typing.Literal["local_name", b"local_name", "node_id", b"node_id"]  # noqa: Y015
+            _ClearFieldArgType: _TypeAlias = _typing.Literal["local_name", b"local_name", "node_id", b"node_id"]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -78,11 +78,11 @@ class TrackableObjectGraph(_message.Message):
                 full_name: _builtins.str | None = ...,
                 checkpoint_key: _builtins.str | None = ...,
             ) -> None: ...
-            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _Never
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
             _ClearFieldArgType: _TypeAlias = _typing.Literal[
                 "checkpoint_key", b"checkpoint_key", "full_name", b"full_name", "name", b"name"
-            ]  # noqa: Y015
+            ]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -110,7 +110,7 @@ class TrackableObjectGraph(_message.Message):
                 slot_name: _builtins.str | None = ...,
                 slot_variable_node_id: _builtins.int | None = ...,
             ) -> None: ...
-            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _Never
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
             _ClearFieldArgType: _TypeAlias = _typing.Literal[
                 "original_variable_node_id",
@@ -119,7 +119,7 @@ class TrackableObjectGraph(_message.Message):
                 b"slot_name",
                 "slot_variable_node_id",
                 b"slot_variable_node_id",
-            ]  # noqa: Y015
+            ]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -171,7 +171,7 @@ class TrackableObjectGraph(_message.Message):
         ) -> None: ...
         _HasFieldArgType: _TypeAlias = _typing.Literal[
             "has_checkpoint_values", b"has_checkpoint_values", "registered_saver", b"registered_saver"
-        ]  # noqa: Y015
+        ]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "attributes",
@@ -184,7 +184,7 @@ class TrackableObjectGraph(_message.Message):
             b"registered_saver",
             "slot_variables",
             b"slot_variables",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -192,13 +192,13 @@ class TrackableObjectGraph(_message.Message):
     @_builtins.property
     def nodes(self) -> _containers.RepeatedCompositeFieldContainer[Global___TrackableObjectGraph.TrackableObject]: ...
     def __init__(self, *, nodes: _abc.Iterable[Global___TrackableObjectGraph.TrackableObject] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["nodes", b"nodes"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["nodes", b"nodes"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TrackableObjectGraph: _TypeAlias = TrackableObjectGraph  # noqa: Y015
+Global___TrackableObjectGraph: _TypeAlias = TrackableObjectGraph
 
 @_typing.final
 class RegisteredSaver(_message.Message):
@@ -211,10 +211,10 @@ class RegisteredSaver(_message.Message):
     object_name: _builtins.str
     """Unique auto-generated name of the object."""
     def __init__(self, *, name: _builtins.str | None = ..., object_name: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "object_name", b"object_name"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "object_name", b"object_name"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___RegisteredSaver: _TypeAlias = RegisteredSaver  # noqa: Y015
+Global___RegisteredSaver: _TypeAlias = RegisteredSaver

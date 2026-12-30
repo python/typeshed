@@ -1,5 +1,6 @@
 from _typeshed import Incomplete
 from typing import Any, Literal, overload
+from xml.dom.minidom import Document, DocumentFragment
 from xml.etree.ElementTree import Element
 
 from ._inputstream import _InputStream
@@ -11,11 +12,31 @@ def parse(
     doc: _InputStream, treebuilder: Literal["etree"] = "etree", namespaceHTMLElements: bool = True, **kwargs
 ) -> Element: ...
 @overload
+def parse(doc: _InputStream, treebuilder: Literal["dom"], namespaceHTMLElements: bool = True, **kwargs) -> Document: ...
+@overload
 def parse(doc: _InputStream, treebuilder: str, namespaceHTMLElements: bool = True, **kwargs): ...
 
+@overload
+def parseFragment(
+    doc: _InputStream,
+    container: str = "div",
+    treebuilder: Literal["etree"] = "etree",
+    namespaceHTMLElements: bool = True,
+    **kwargs,
+) -> Element: ...
+@overload
+def parseFragment(
+    doc: _InputStream, container: str, treebuilder: Literal["dom"], namespaceHTMLElements: bool = True, **kwargs
+) -> DocumentFragment: ...
+@overload
+def parseFragment(
+    doc: _InputStream, container: str = "div", *, treebuilder: Literal["dom"], namespaceHTMLElements: bool = True, **kwargs
+) -> DocumentFragment: ...
+@overload
 def parseFragment(
     doc: _InputStream, container: str = "div", treebuilder: str = "etree", namespaceHTMLElements: bool = True, **kwargs
 ): ...
+
 def method_decorator_metaclass(function): ...
 
 class HTMLParser:

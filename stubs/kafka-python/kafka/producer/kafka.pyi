@@ -33,7 +33,7 @@ class KafkaProducer:
         delivery_timeout_ms: float | int = 120000,
         acks: int | Literal["all"] = -1,
         compression_type: Literal["gzip", "snappy", "lz4", "zstd"] | None = None,
-        retries: int | float = ...,
+        retries: float | int = ...,
         batch_size: int = 16384,
         linger_ms: int = 0,
         partitioner: _Partitioner = ...,

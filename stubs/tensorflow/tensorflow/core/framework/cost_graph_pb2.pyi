@@ -49,11 +49,11 @@ class CostGraphDef(_message.Message):
             def __init__(
                 self, *, preceding_node: _builtins.int | None = ..., preceding_port: _builtins.int | None = ...
             ) -> None: ...
-            _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _Never
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
             _ClearFieldArgType: _TypeAlias = _typing.Literal[
                 "preceding_node", b"preceding_node", "preceding_port", b"preceding_port"
-            ]  # noqa: Y015
+            ]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -84,11 +84,11 @@ class CostGraphDef(_message.Message):
                 shape: _tensor_shape_pb2.TensorShapeProto | None = ...,
                 dtype: _types_pb2.DataType.ValueType | None = ...,
             ) -> None: ...
-            _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]  # noqa: Y015
+            _HasFieldArgType: _TypeAlias = _typing.Literal["shape", b"shape"]
             def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
             _ClearFieldArgType: _TypeAlias = _typing.Literal[
                 "alias_input_port", b"alias_input_port", "dtype", b"dtype", "shape", b"shape", "size", b"size"
-            ]  # noqa: Y015
+            ]
             def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
             def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -186,7 +186,7 @@ class CostGraphDef(_message.Message):
             control_input: _abc.Iterable[_builtins.int] | None = ...,
             inaccurate: _builtins.bool | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
         _ClearFieldArgType: _TypeAlias = _typing.Literal[
             "compute_cost",
@@ -221,7 +221,7 @@ class CostGraphDef(_message.Message):
             b"persistent_memory_size",
             "temporary_memory_size",
             b"temporary_memory_size",
-        ]  # noqa: Y015
+        ]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -238,9 +238,9 @@ class CostGraphDef(_message.Message):
         dimension: _builtins.str
         """Aggregated cost dimension (e.g. 'memory', 'compute', 'network')."""
         def __init__(self, *, cost: _builtins.float | None = ..., dimension: _builtins.str | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["cost", b"cost", "dimension", b"dimension"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["cost", b"cost", "dimension", b"dimension"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -256,10 +256,10 @@ class CostGraphDef(_message.Message):
         node: _abc.Iterable[Global___CostGraphDef.Node] | None = ...,
         cost: _abc.Iterable[Global___CostGraphDef.AggregatedCost] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["cost", b"cost", "node", b"node"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["cost", b"cost", "node", b"node"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CostGraphDef: _TypeAlias = CostGraphDef  # noqa: Y015
+Global___CostGraphDef: _TypeAlias = CostGraphDef

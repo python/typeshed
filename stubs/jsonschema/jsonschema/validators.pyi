@@ -15,7 +15,7 @@ from .protocols import Validator
 
 # these type aliases do not exist at runtime, they're only defined here in the stub
 _JsonObject: TypeAlias = Mapping[str, Any]
-_JsonValue: TypeAlias = _JsonObject | list[Any] | str | int | float | bool | None
+_JsonValue: TypeAlias = _JsonObject | list[Any] | str | float | int | bool | None
 _ValidatorCallback: TypeAlias = Callable[[Any, Any, _JsonValue, _JsonObject], Iterator[ValidationError]]
 
 # This class does not exist at runtime. Compatible classes are created at

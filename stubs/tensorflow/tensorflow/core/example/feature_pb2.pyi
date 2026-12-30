@@ -84,13 +84,13 @@ class BytesList(_message.Message):
     @_builtins.property
     def value(self) -> _containers.RepeatedScalarFieldContainer[_builtins.bytes]: ...
     def __init__(self, *, value: _abc.Iterable[_builtins.bytes] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___BytesList: _TypeAlias = BytesList  # noqa: Y015
+Global___BytesList: _TypeAlias = BytesList
 
 @_typing.final
 class FloatList(_message.Message):
@@ -100,13 +100,13 @@ class FloatList(_message.Message):
     @_builtins.property
     def value(self) -> _containers.RepeatedScalarFieldContainer[_builtins.float]: ...
     def __init__(self, *, value: _abc.Iterable[_builtins.float] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FloatList: _TypeAlias = FloatList  # noqa: Y015
+Global___FloatList: _TypeAlias = FloatList
 
 @_typing.final
 class Int64List(_message.Message):
@@ -116,13 +116,13 @@ class Int64List(_message.Message):
     @_builtins.property
     def value(self) -> _containers.RepeatedScalarFieldContainer[_builtins.int]: ...
     def __init__(self, *, value: _abc.Iterable[_builtins.int] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Int64List: _TypeAlias = Int64List  # noqa: Y015
+Global___Int64List: _TypeAlias = Int64List
 
 @_typing.final
 class Feature(_message.Message):
@@ -148,17 +148,17 @@ class Feature(_message.Message):
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal[
         "bytes_list", b"bytes_list", "float_list", b"float_list", "int64_list", b"int64_list", "kind", b"kind"
-    ]  # noqa: Y015
+    ]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "bytes_list", b"bytes_list", "float_list", b"float_list", "int64_list", b"int64_list", "kind", b"kind"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal["bytes_list", "float_list", "int64_list"]  # noqa: Y015
-    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]  # noqa: Y015
+    _WhichOneofReturnType_kind: _TypeAlias = _typing.Literal["bytes_list", "float_list", "int64_list"]
+    _WhichOneofArgType_kind: _TypeAlias = _typing.Literal["kind", b"kind"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_kind) -> _WhichOneofReturnType_kind | None: ...
 
-Global___Feature: _TypeAlias = Feature  # noqa: Y015
+Global___Feature: _TypeAlias = Feature
 
 @_typing.final
 class Features(_message.Message):
@@ -174,9 +174,9 @@ class Features(_message.Message):
         @_builtins.property
         def value(self) -> Global___Feature: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___Feature | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -186,13 +186,13 @@ class Features(_message.Message):
         """Map from feature name to feature."""
 
     def __init__(self, *, feature: _abc.Mapping[_builtins.str, Global___Feature] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["feature", b"feature"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["feature", b"feature"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Features: _TypeAlias = Features  # noqa: Y015
+Global___Features: _TypeAlias = Features
 
 @_typing.final
 class FeatureList(_message.Message):
@@ -211,13 +211,13 @@ class FeatureList(_message.Message):
     @_builtins.property
     def feature(self) -> _containers.RepeatedCompositeFieldContainer[Global___Feature]: ...
     def __init__(self, *, feature: _abc.Iterable[Global___Feature] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["feature", b"feature"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["feature", b"feature"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FeatureList: _TypeAlias = FeatureList  # noqa: Y015
+Global___FeatureList: _TypeAlias = FeatureList
 
 @_typing.final
 class FeatureLists(_message.Message):
@@ -233,9 +233,9 @@ class FeatureLists(_message.Message):
         @_builtins.property
         def value(self) -> Global___FeatureList: ...
         def __init__(self, *, key: _builtins.str | None = ..., value: Global___FeatureList | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["value", b"value"]
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -245,10 +245,10 @@ class FeatureLists(_message.Message):
         """Map from feature name to feature list."""
 
     def __init__(self, *, feature_list: _abc.Mapping[_builtins.str, Global___FeatureList] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["feature_list", b"feature_list"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["feature_list", b"feature_list"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FeatureLists: _TypeAlias = FeatureLists  # noqa: Y015
+Global___FeatureLists: _TypeAlias = FeatureLists

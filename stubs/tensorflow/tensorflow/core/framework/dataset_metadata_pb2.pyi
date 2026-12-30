@@ -28,12 +28,10 @@ class Metadata(_message.Message):
     name: _builtins.bytes
     data_service_address: _builtins.str
     def __init__(self, *, name: _builtins.bytes | None = ..., data_service_address: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "data_service_address", b"data_service_address", "name", b"name"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["data_service_address", b"data_service_address", "name", b"name"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Metadata: _TypeAlias = Metadata  # noqa: Y015
+Global___Metadata: _TypeAlias = Metadata

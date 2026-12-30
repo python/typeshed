@@ -7,7 +7,7 @@ _TB = TypeVar("_TB", bound=_BaseEntry)
 _TP = TypeVar("_TP", bound=POFile)
 _TM = TypeVar("_TM", bound=MOFile)
 
-default_encoding: str
+default_encoding: str = "utf-8"
 
 @overload
 def pofile(

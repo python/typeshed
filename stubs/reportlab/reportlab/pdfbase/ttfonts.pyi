@@ -1,6 +1,6 @@
 from _typeshed import FloatInt, Incomplete, ReadableBuffer, StrOrBytesPath
 from collections.abc import Sequence
-from typing import Final, Literal, NamedTuple
+from typing import IO, Final, Literal, NamedTuple
 from typing_extensions import Self
 from weakref import WeakKeyDictionary
 
@@ -28,7 +28,7 @@ GF_OVERLAP_COMPOUND: Final = 1024
 GF_SCALED_COMPONENT_OFFSET: Final = 2048
 GF_UNSCALED_COMPONENT_OFFSET: Final = 4096
 
-def TTFOpenFile(fn: StrOrBytesPath) -> tuple[StrOrBytesPath,]: ...
+def TTFOpenFile(fn: StrOrBytesPath) -> tuple[StrOrBytesPath, IO[bytes]]: ...
 
 class TTFontParser:
     ttfVersions: tuple[int, ...]

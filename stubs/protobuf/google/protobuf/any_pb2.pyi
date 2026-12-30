@@ -119,10 +119,10 @@ class Any(_message.Message, _well_known_types.Any):
     value: _builtins.bytes
     """Holds a Protobuf serialization of the type described by type_url."""
     def __init__(self, *, type_url: _builtins.str | None = ..., value: _builtins.bytes | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["type_url", b"type_url", "value", b"value"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["type_url", b"type_url", "value", b"value"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___Any: _TypeAlias = Any  # noqa: Y015
+Global___Any: _TypeAlias = Any

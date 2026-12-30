@@ -1,5 +1,5 @@
-from _typeshed import SupportsRead
-from typing import Final
+from _typeshed import ReadableBuffer, SupportsRead
+from typing import Final, overload
 from xml.dom.minidom import Document
 from xml.sax.xmlreader import XMLReader
 
@@ -13,6 +13,16 @@ def parse(
     forbid_entities: bool = True,
     forbid_external: bool = True,
 ) -> Document: ...
+
+@overload
+def parseString(
+    string: ReadableBuffer,
+    parser: None = None,
+    forbid_dtd: bool = False,
+    forbid_entities: bool = True,
+    forbid_external: bool = True,
+) -> Document: ...
+@overload
 def parseString(
     string: str,
     parser: XMLReader | None = None,

@@ -20,7 +20,7 @@ DESCRIPTOR: _descriptor.FileDescriptor
 
 class _FullTypeId:
     ValueType = _typing.NewType("ValueType", _builtins.int)
-    V: _TypeAlias = ValueType  # noqa: Y015
+    V: _TypeAlias = ValueType
 
 class _FullTypeIdEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_FullTypeId.ValueType], _builtins.type):
     DESCRIPTOR: _descriptor.EnumDescriptor
@@ -570,7 +570,7 @@ translation. This type should not normally appear after type inference.
 Note that LEGACY_VARIANT != ANY: TENSOR[INT32] is a subtype of ANY, but is
 not a subtype of LEGACY_VARIANT.
 """
-Global___FullTypeId: _TypeAlias = FullTypeId  # noqa: Y015
+Global___FullTypeId: _TypeAlias = FullTypeId
 
 @_typing.final
 class FullTypeDef(_message.Message):
@@ -604,14 +604,14 @@ class FullTypeDef(_message.Message):
         s: _builtins.str | None = ...,
         i: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["attr", b"attr", "i", b"i", "s", b"s"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["attr", b"attr", "i", b"i", "s", b"s"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "args", b"args", "attr", b"attr", "i", b"i", "s", b"s", "type_id", b"type_id"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_attr: _TypeAlias = _typing.Literal["s", "i"]  # noqa: Y015
-    _WhichOneofArgType_attr: _TypeAlias = _typing.Literal["attr", b"attr"]  # noqa: Y015
+    _WhichOneofReturnType_attr: _TypeAlias = _typing.Literal["s", "i"]
+    _WhichOneofArgType_attr: _TypeAlias = _typing.Literal["attr", b"attr"]
     def WhichOneof(self, oneof_group: _WhichOneofArgType_attr) -> _WhichOneofReturnType_attr | None: ...
 
-Global___FullTypeDef: _TypeAlias = FullTypeDef  # noqa: Y015
+Global___FullTypeDef: _TypeAlias = FullTypeDef

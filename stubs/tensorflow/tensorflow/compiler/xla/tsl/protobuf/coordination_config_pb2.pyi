@@ -32,13 +32,13 @@ class CoordinatedJob(_message.Message):
     name: _builtins.str
     num_tasks: _builtins.int
     def __init__(self, *, name: _builtins.str | None = ..., num_tasks: _builtins.int | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "num_tasks", b"num_tasks"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["name", b"name", "num_tasks", b"num_tasks"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CoordinatedJob: _TypeAlias = CoordinatedJob  # noqa: Y015
+Global___CoordinatedJob: _TypeAlias = CoordinatedJob
 
 @_typing.final
 class CoordinationServiceConfig(_message.Message):
@@ -137,7 +137,7 @@ class CoordinationServiceConfig(_message.Message):
         force_disable: _builtins.bool | None = ...,
         poll_for_error_from_service_at_startup: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "agent_destruction_without_shutdown",
@@ -166,8 +166,8 @@ class CoordinationServiceConfig(_message.Message):
         b"service_type",
         "shutdown_barrier_timeout_in_ms",
         b"shutdown_barrier_timeout_in_ms",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___CoordinationServiceConfig: _TypeAlias = CoordinationServiceConfig  # noqa: Y015
+Global___CoordinationServiceConfig: _TypeAlias = CoordinationServiceConfig

@@ -37,9 +37,9 @@ class GrpcPayloadContainer(_message.Message):
         key: _builtins.str
         value: _builtins.bytes
         def __init__(self, *, key: _builtins.str | None = ..., value: _builtins.bytes | None = ...) -> None: ...
-        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _Never
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["key", b"key", "value", b"value"]
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -47,13 +47,13 @@ class GrpcPayloadContainer(_message.Message):
     @_builtins.property
     def payloads(self) -> _containers.ScalarMap[_builtins.str, _builtins.bytes]: ...
     def __init__(self, *, payloads: _abc.Mapping[_builtins.str, _builtins.bytes] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["payloads", b"payloads"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["payloads", b"payloads"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GrpcPayloadContainer: _TypeAlias = GrpcPayloadContainer  # noqa: Y015
+Global___GrpcPayloadContainer: _TypeAlias = GrpcPayloadContainer
 
 @_typing.final
 class GrpcPayloadsLost(_message.Message):
@@ -65,13 +65,13 @@ class GrpcPayloadsLost(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     def __init__(self) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _Never
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GrpcPayloadsLost: _TypeAlias = GrpcPayloadsLost  # noqa: Y015
+Global___GrpcPayloadsLost: _TypeAlias = GrpcPayloadsLost
 
 @_typing.final
 class WorkerPossiblyRestarted(_message.Message):
@@ -84,10 +84,10 @@ class WorkerPossiblyRestarted(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     def __init__(self) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _Never
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___WorkerPossiblyRestarted: _TypeAlias = WorkerPossiblyRestarted  # noqa: Y015
+Global___WorkerPossiblyRestarted: _TypeAlias = WorkerPossiblyRestarted

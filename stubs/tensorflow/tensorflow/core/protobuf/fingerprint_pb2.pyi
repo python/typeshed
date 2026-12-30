@@ -64,7 +64,7 @@ class FingerprintDef(_message.Message):
         uuid: _builtins.str | None = ...,
         version: _versions_pb2.VersionDef | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["version", b"version"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["version", b"version"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "checkpoint_hash",
@@ -81,8 +81,8 @@ class FingerprintDef(_message.Message):
         b"uuid",
         "version",
         b"version",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___FingerprintDef: _TypeAlias = FingerprintDef  # noqa: Y015
+Global___FingerprintDef: _TypeAlias = FingerprintDef
