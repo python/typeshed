@@ -61,13 +61,13 @@ class ReadOnlyCell:
 
 class EmptyCell:
     __slots__ = ()
-    value: Incomplete
+    value: None
     is_date: bool
-    font: Incomplete
-    border: Incomplete
-    fill: Incomplete
-    number_format: Incomplete
-    alignment: Incomplete
+    font: None
+    border: None
+    fill: None
+    number_format: None
+    alignment: None
     data_type: str
 
 EMPTY_CELL: Final[EmptyCell]
