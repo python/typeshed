@@ -2,15 +2,19 @@ import argparse
 import ast
 import sys
 import tokenize
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from logging import Logger
 from typing import Any, ClassVar, Final, Literal, NamedTuple, Protocol
 
 __version__: Final[str]
 LOG: Logger
 CONTEXTFUL_NODES: Final[tuple[type[ast.AST], ...]]
+B030_RUNTIME_HANDLERS: Final[tuple[type[ast.AST], ...]]
+B048_OTHER_ARGUMENTS: Final[tuple[type[ast.AST], ...]]
 FUNCTION_NODES: Final[tuple[type[ast.AST], ...]]
 EAGER_COMPREHENSION_NODES: Final[tuple[type[ast.expr], ...]]
+COMPREHENSION_NODES: Final[tuple[type[ast.expr], ...]]
+PY2_BUILTIN_MODULES: Final[set[str]]
 FUNCTIONS_WITHOUT_SIDE_EFFECTS: Final[tuple[str, ...]]
 B018_ARITHMETIC_OPERATORS: Final[tuple[type[ast.operator], ...]]
 B018_LAZY_FUNCTIONS: Final[tuple[str, ...]]
@@ -18,6 +22,25 @@ B018_RAISING_BLOCKS: Final[tuple[type[ast.stmt], ...]]
 B908_pytest_functions: Final[set[str]]
 B908_unittest_methods: Final[set[str]]
 B902_default_decorators: Final[set[str]]
+B048_PARAMETERS: Final[set[str]]
+BUILTIN_EXCEPTION_NAMES: frozenset[str]
+B042_NON_EXCEPTION_BASES: frozenset[str]
+B042_EXCEPTION_SUFFIXES: tuple[Literal["Exception"], Literal["Error"], Literal["Warning"], Literal["ExceptionGroup"]]
+B902_METACLASS_BASES: Final[set[str]]
+B035_STATIC_NODES: Final[tuple[type[ast.AST], ...]]
+B023_UNITTEST_METHODS: Final[dict[str, int]]
+B023_LAZY_BUILTINS: Final[set[str]]
+B023_ITERTOOLS_FUNCTIONS: Final[set[str]]
+B023_ITERATOR_CONSUMERS: Final[set[str]]
+B019_ENUM_BASES: Final[set[Literal["Enum", "IntEnum", "Flag", "IntFlag", "ReprEnum", "StrEnum"]]]
+B015_RAISING_OPERATORS: Final[tuple[type[ast.cmpop], ...]]
+ABC_ABSTRACT_DECORATORS: Final[set[str]]
+B901_COROUTINE_DECORATORS: Final[
+    tuple[
+        tuple[Literal["twisted.internet"], Literal["defer"], Literal["inlineCallbacks"]],
+        tuple[Literal["tornado"], Literal["gen"], Literal["coroutine"]],
+    ]
+]
 
 class Context(NamedTuple):
     node: ast.AST
@@ -168,7 +191,10 @@ class BugBearVisitor(ast.NodeVisitor):
     ) -> None: ...
     def check_for_b024_and_b027(self, node: ast.ClassDef) -> None: ...
     def check_for_b026(self, call: ast.Call) -> None: ...
-    def check_for_b031(self, loop_node: ast.For) -> None: ...
+    def check_for_b017_call(self, node: ast.Call) -> None: ...
+    def check_for_b006_in_namedtuple(self, node: ast.AnnAssign) -> None: ...
+    def check_for_b050(self, node: ast.expr) -> None: ...
+    def check_for_b031(self, node: ast.For | ast.ListComp | ast.SetComp | ast.DictComp | ast.GeneratorExp) -> None: ...
     def check_for_b035(self, node: ast.DictComp) -> None: ...
     def check_for_b040_add_note(self, node: ast.Attribute) -> bool: ...
     def check_for_b040_usage(self, node: ast.expr | list[ast.expr] | list[ast.keyword] | None) -> None: ...
@@ -224,7 +250,9 @@ class B909Checker(ast.NodeVisitor):
     key: str | None
     check_subscript_assignments: bool
     mutations: dict[int, list[ast.Assign | ast.AnnAssign | ast.AugAssign | ast.Delete | ast.Call]]
-    def __init__(self, name: str, key: str | None, *, check_subscript_assignments: bool = True) -> None: ...
+    def __init__(
+        self, name: str, key: str | None, *, is_builtin: Callable[[ast.Name], bool], check_subscript_assignments: bool = True
+    ) -> None: ...
     def visit_Assign(self, node: ast.Assign) -> None: ...
     def visit_AnnAssign(self, node: ast.AnnAssign) -> None: ...
     def visit_AugAssign(self, node: ast.AugAssign) -> None: ...
@@ -275,7 +303,6 @@ class B020NameFinder(NameFinder):
     def visit_GeneratorExp(self, node: ast.GeneratorExp) -> None: ...
     def visit_ListComp(self, node: ast.ListComp) -> None: ...
     def visit_DictComp(self, node: ast.DictComp) -> None: ...
-    def visit_comprehension(self, node: ast.comprehension) -> None: ...
     def visit_Lambda(self, node: ast.Lambda) -> None: ...
 
 class B020AttributeFinder(B020NameFinder):
@@ -292,7 +319,6 @@ B008_IMMUTABLE_CALLS: Final[set[str]]
 B040_HANDLED_EXCEPTION_CALLS: Final[set[tuple[str, str]]]
 B040_HANDLED_EXCEPTION_NAMES: Final[set[str]]
 B014_REDUNDANT_EXCEPTIONS: Final[dict[Literal["OSError", "ValueError"], set[str]]]
-B019_CACHES: Final[set[str]]
 B049_DESCRIPTORS: Final[set[str]]
 B049_PROPERTY_ACCESSORS: Final[set[str]]
 B902_IMPLICIT_CLASSMETHODS: Final[set[str]]
