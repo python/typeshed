@@ -1,5 +1,5 @@
 import abc
-from _typeshed import FileDescriptorOrPath, SupportsWrite
+from _typeshed import StrOrBytesPath, SupportsWrite
 from decimal import Decimal
 from typing import Any, Literal, overload
 from xml.etree.ElementTree import Element
@@ -51,8 +51,8 @@ class SvgFragmentImage(base.BaseImageWithDrawer, metaclass=abc.ABCMeta):
         short_empty_elements: bool = True,
     ) -> Any: ...
 
-    # stream is passed on to ElementTree.write.
-    def save(self, stream: FileDescriptorOrPath | SupportsWrite[bytes], kind: str | None = None) -> None: ...
+    # stream is passed on to ElementTree.write. lxml, used when installed, rejects file descriptors.
+    def save(self, stream: StrOrBytesPath | SupportsWrite[bytes], kind: str | None = None) -> None: ...
     # the new_image method accepts arbitrary keyword arguments to accommodate
     # subclasses with additional arguments.
     def new_image(self, **kwargs: Any) -> Element: ...
