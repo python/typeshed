@@ -1,4 +1,3 @@
-from _typeshed import FloatInt
 from collections.abc import Callable, Sequence
 from typing import Any, TypeAlias, overload
 from typing_extensions import Self, deprecated
@@ -7,17 +6,17 @@ from affine import Affine as Affine
 from numpy.typing import NDArray
 from rasterio.errors import RasterioDeprecationWarning as RasterioDeprecationWarning, WindowError as WindowError
 
-_Bounds: TypeAlias = tuple[FloatInt, FloatInt, FloatInt, FloatInt]
+_Bounds: TypeAlias = tuple[float | int, float | int, float | int, float | int]
 _Ranges: TypeAlias = tuple[tuple[int, int], tuple[int, int]]
 _Slices: TypeAlias = tuple[slice, slice]
 
 class WindowMethodsMixin:
     @overload
-    def window(self, left: FloatInt, bottom: FloatInt, right: FloatInt, top: FloatInt) -> Window: ...
+    def window(self, left: float | int, bottom: float | int, right: float | int, top: float | int) -> Window: ...
     @overload
     @deprecated("The `precision` parameter is unused since rasterio 1.3 and will be removed in 2.0.0.")
     def window(
-        self, left: FloatInt, bottom: FloatInt, right: FloatInt, top: FloatInt, precision: int | None = None
+        self, left: float | int, bottom: float | int, right: float | int, top: float | int, precision: int | None = None
     ) -> Window: ...
 
     def window_transform(self, window: Window) -> Affine: ...
@@ -25,22 +24,24 @@ class WindowMethodsMixin:
 
 def iter_args(function: Callable[..., Any]) -> Callable[..., Any]: ...
 def toranges(window: Window | _Ranges) -> _Ranges: ...
-def get_data_window(arr: NDArray[Any], nodata: FloatInt | None = None) -> Window: ...
+def get_data_window(arr: NDArray[Any], nodata: float | int | None = None) -> Window: ...
 def union(*windows: Window) -> Window: ...
 def intersection(*windows: Window) -> Window: ...
 def intersect(*windows: Window) -> bool: ...
 
 @overload
-def from_bounds(left: FloatInt, bottom: FloatInt, right: FloatInt, top: FloatInt, transform: Affine | None = None) -> Window: ...
+def from_bounds(
+    left: float | int, bottom: float | int, right: float | int, top: float | int, transform: Affine | None = None
+) -> Window: ...
 @overload
 @deprecated(
     "`height`, `width`, and `precision` on windows.from_bounds are unused since rasterio 1.3 and will be removed in 2.0.0."
 )
 def from_bounds(
-    left: FloatInt,
-    bottom: FloatInt,
-    right: FloatInt,
-    top: FloatInt,
+    left: float | int,
+    bottom: float | int,
+    right: float | int,
+    top: float | int,
     transform: Affine | None = None,
     height: int | None = None,
     width: int | None = None,
@@ -56,15 +57,15 @@ def window_index(window: Window, height: int = 0, width: int = 0) -> _Slices: ..
 def round_window_to_full_blocks(
     window: Window, block_shapes: Sequence[tuple[int, int]], height: int = 0, width: int = 0
 ) -> Window: ...
-def validate_length_value(instance: object, attribute: object, value: FloatInt) -> None: ...
+def validate_length_value(instance: object, attribute: object, value: float | int) -> None: ...
 def subdivide(window: Window, height: int, width: int) -> list[Window]: ...
 
 class Window:
-    col_off: FloatInt
-    row_off: FloatInt
-    width: FloatInt
-    height: FloatInt
-    def __init__(self, col_off: FloatInt, row_off: FloatInt, width: FloatInt, height: FloatInt) -> None: ...
+    col_off: float | int
+    row_off: float | int
+    width: float | int
+    height: float | int
+    def __init__(self, col_off: float | int, row_off: float | int, width: float | int, height: float | int) -> None: ...
     def flatten(self) -> tuple[float, float, float, float]: ...
     def todict(self) -> dict[str, float]: ...
     def toranges(self) -> _Ranges: ...

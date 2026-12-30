@@ -1,6 +1,6 @@
 from _typeshed import FloatInt, Incomplete, SupportsWrite
 from abc import ABC, abstractmethod
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable
 from typing import TypeVar, overload, type_check_only
 from typing_extensions import Never
 
@@ -62,7 +62,7 @@ class tqdm_rich(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -71,8 +71,8 @@ class tqdm_rich(std_tqdm[_T]):
         delay: FloatInt | None = ...,
         gui: bool = ...,
         *,
-        progress: tuple[Incomplete, ...] | None = None,
-        options: Mapping[str, Incomplete] | None = None,
+        progress: Iterable[Incomplete] | None = None,
+        options: dict[str, Incomplete] | None = None,
         **kwargs,
     ) -> None: ...
     @overload
@@ -96,7 +96,7 @@ class tqdm_rich(std_tqdm[_T]):
         bar_format: str | None = ...,
         initial: FloatInt = ...,
         position: int | None = ...,
-        postfix: Mapping[str, object] | str | None = ...,
+        postfix: object = ...,
         unit_divisor: FloatInt = ...,
         write_bytes: bool | None = ...,
         lock_args: tuple[bool | None, FloatInt | None] | tuple[bool | None] | None = ...,
@@ -105,8 +105,8 @@ class tqdm_rich(std_tqdm[_T]):
         delay: FloatInt | None = ...,
         gui: bool = ...,
         *,
-        progress: tuple[Incomplete, ...] | None = None,
-        options: Mapping[str, Incomplete] | None = None,
+        progress: Iterable[Incomplete] | None = None,
+        options: dict[str, Incomplete] | None = None,
         **kwargs,
     ) -> None: ...
 

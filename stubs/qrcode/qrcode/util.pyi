@@ -5,10 +5,10 @@ from typing import Final, Literal, TypeAlias, overload
 from ._types import ErrorCorrect, MaskPattern
 from .base import RSBlock as RSBlock
 
-MODE_NUMBER: Final[int] = 1
-MODE_ALPHA_NUM: Final[int] = 2
-MODE_8BIT_BYTE: Final[int] = 4
-MODE_KANJI: Final[int] = 8
+MODE_NUMBER: Final = 1
+MODE_ALPHA_NUM: Final = 2
+MODE_8BIT_BYTE: Final = 4
+MODE_KANJI: Final = 8
 
 _MODE: TypeAlias = Literal[1, 2, 4, 8]
 

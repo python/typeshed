@@ -1,5 +1,3 @@
-from _typeshed import Incomplete
-
 from ..violation import Violation
 from .base import BaseFormatter
 
@@ -19,7 +17,7 @@ class Pylint(SimpleFormatter):
 
 class FilenameOnly(SimpleFormatter):
     error_format: str
-    filenames_already_printed: Incomplete
+    filenames_already_printed: set[str]
     def after_init(self) -> None: ...
     def show_source(self, error: Violation) -> str | None: ...
     def format(self, error: Violation) -> str | None: ...

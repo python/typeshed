@@ -110,7 +110,9 @@ hard-linked extension modules, and the builtins. The `VERSIONS` file lists
 the versions of Python where the module is available.
 
 We accept changes for future versions of Python after the first beta for that
-version was released. We drop support for a Python version three months
+version was released. Exceptions can be made for cases when adding stubs early
+can help the ecosystem adapt new features more easily.
+We drop support for a Python version three months
 after it reaches [end-of-life](https://devguide.python.org/versions/). This
 means that we will no longer actively test the stubs against that version.
 After six months, we will remove the stubs for that version and start
@@ -385,6 +387,10 @@ you have submitted a pull request, as this
 erases context during review. We will squash commits when the pull request is merged.
 This way, your pull request will appear as a single commit in our git history, even
 if it consisted of several smaller commits.
+
+To ease the review workload for maintainers, contributors are limited to
+three simultaneous open pull requests. Maintainers may exempt
+contributors with a track record of thoughtful contributions from this limit at their discretion.
 
 ## Third-party library removal policy
 

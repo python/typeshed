@@ -1,7 +1,7 @@
 from _typeshed import Incomplete
 from collections import OrderedDict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
-from typing import ClassVar, TypeAlias, TypeVar, overload
+from typing import ClassVar, Literal, SupportsIndex, TypeAlias, TypeVar, overload
 from typing_extensions import Never, Self
 
 from behave.model_core import Replayable
@@ -68,5 +68,22 @@ class Row:
     def as_dict(self) -> OrderedDict[str, str]: ...
     @classmethod
     def from_dict(cls, headings: list[str], row_data: Mapping[str, str], *, line: int | None = None, comments=None) -> Self: ...
+
+class Tag(str):
+    allowed_chars: ClassVar[str]
+    quoting_chars: ClassVar[tuple[str, ...]]
+    line: int
+    def __new__(cls, name: str, line: int) -> Self: ...
+    @classmethod
+    def make_name(cls, text: str, unescape: bool = False, allowed_chars: str | None = None) -> str: ...
+
+class Text(str):
+    content_type: str
+    line: int
+    def __new__(cls, value: str, content_type: str = "text/plain", line: int = 0) -> Self: ...
+    def line_range(self) -> tuple[int, int]: ...
+    def replace(self, old: str, new: str, count: SupportsIndex = -1) -> Text: ...
+    # Raises `AssertionError` with a diff if the texts differ.
+    def assert_equals(self, expected: str) -> Literal[True]: ...
 
 def __getattr__(name: str) -> Incomplete: ...

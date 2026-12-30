@@ -64,15 +64,36 @@ class NodeDataView(AbstractSet[_Node], Generic[_Node, _D]):
     def __contains__(self, n: object) -> bool: ...
     def __getitem__(self, n: _Node) -> _D: ...
 
+_StrViewT = TypeVar("_StrViewT", bound=DiDegreeView[str, Any, Any])
+
 class DiDegreeView(Generic[_Node, _NodeData, _EdgeData]):
     def __init__(
         self, G: Graph[_Node, _NodeData, _EdgeData], nbunch: _NBunch[_Node] = None, weight: bool | str | None = None
     ) -> None: ...
 
-    @overload  # Use this overload first in case _Node=str, since `str` matches `Iterable[str]`
-    def __call__(self, nbunch: _Node, weight: bool | str | None = None) -> int: ...  # type: ignore[overload-overlap]
+    # At runtime, `__call__` is roughly equivalent to:
+    # match nbunch:
+    #     case None: => view
+    #     case node if node in self._nodes: => degree
+    #     case other: => view
+    #
+    # If the node type is itself iterable, such as str, an unrestricted,
+    # unweighted degree_view("foo") returns:
+    # - An int if "foo" is a node.
+    # - A view over whichever of "f" and "o" are nodes, if "foo" is absent.
+    # - An empty view if none of "foo", "f", or "o" is a node.
+
     @overload
-    def __call__(self, nbunch: Iterable[_Node] | None = None, weight: bool | str | None = None) -> Self: ...
+    def __call__(self, nbunch: None = None, weight: bool | str | None = None) -> Self: ...  # type: ignore[overload-overlap]
+    # this overload ensures type checkers return the union rather than Any for the string case.
+    # possibly in the future, replace with intersection type ``nbunch: _Node & Iterable[_Node]``
+    @overload
+    def __call__(self: _StrViewT, nbunch: str, weight: bool | str | None = None) -> int | _StrViewT: ...
+    # Mypy needs matching self types to select the string overload when the view contains Any.
+    @overload
+    def __call__(self: Self, nbunch: _Node, weight: bool | str | None = None) -> int: ...  # type: ignore[redundant-self]
+    @overload
+    def __call__(self, nbunch: Iterable[_Node], weight: bool | str | None = None) -> Self: ...
 
     def __getitem__(self, n: _Node) -> int: ...
     def __iter__(self) -> Iterator[tuple[_Node, int]]: ...

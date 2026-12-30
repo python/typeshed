@@ -1,6 +1,5 @@
 import logging
 import os
-from _typeshed import FloatInt
 from collections.abc import Callable, Sequence
 from typing import Any, Final, Literal, TypeAlias, overload
 from typing_extensions import deprecated
@@ -28,9 +27,9 @@ def copy_count(merged_data: _Arr, new_data: _Arr, merged_mask: _Arr, new_mask: _
 @overload
 def merge(
     sources: Sequence[DatasetReaderBase | str | os.PathLike[str]],
-    bounds: tuple[FloatInt, FloatInt, FloatInt, FloatInt] | None = None,
-    res: FloatInt | tuple[FloatInt, FloatInt] | None = None,
-    nodata: FloatInt | None = None,
+    bounds: tuple[float | int, float | int, float | int, float | int] | None = None,
+    res: float | int | tuple[float | int, float | int] | None = None,
+    nodata: float | int | None = None,
     dtype: DTypeLike | None = None,
     *,
     indexes: int | Sequence[int] | None = None,
@@ -48,9 +47,9 @@ def merge(
 @deprecated("The `precision` parameter is unused since rasterio 1.3 and will be removed in 2.0.0.")
 def merge(
     sources: Sequence[DatasetReaderBase | str | os.PathLike[str]],
-    bounds: tuple[FloatInt, FloatInt, FloatInt, FloatInt] | None = None,
-    res: FloatInt | tuple[FloatInt, FloatInt] | None = None,
-    nodata: FloatInt | None = None,
+    bounds: tuple[float | int, float | int, float | int, float | int] | None = None,
+    res: float | int | tuple[float | int, float | int] | None = None,
+    nodata: float | int | None = None,
     dtype: DTypeLike | None = None,
     precision: int | None = None,
     indexes: int | Sequence[int] | None = None,

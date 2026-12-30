@@ -2,13 +2,14 @@ import io
 import json
 import os
 from _typeshed import Incomplete, SupportsRead
-from collections.abc import Callable, Hashable
+from collections.abc import Callable, Hashable, Mapping, Sequence, Set as AbstractSet
 from typing import Any, Literal, final, overload
 from typing_extensions import Self
 
 import pandas as pd
 from numpy.typing import ArrayLike
-from pandas._typing import Axes, Dtype
+from pandas._typing import Axes, Axis, AxisIndex, Dtype, IndexKeyFunc, Level, NaPosition, Scalar, SequenceNotStr, SortKind
+from pandas.api.typing import NAType
 from pyproj import CRS
 from shapely.geometry.base import BaseGeometry
 
@@ -147,15 +148,77 @@ class GeoSeries(GeoPandasBase, pd.Series[BaseGeometry]):  # type: ignore[type-va
         overwrite: bool | None = ...,
         **kwargs,  # engine and driver dependent
     ) -> None: ...
-    # *** `__getitem__`, `sort_index` and `take` are annotated with `-> Self` in pandas-stubs; no need to override them ***
-    # *** `apply` annotation in pandas-stubs is compatible except for deprecated `convert_dtype` argument ***
-    # def apply(self, func, convert_dtype: bool | None = None, args=(), **kwargs): ...
+    # *** `take` is annotated with `-> Self` in pandas-stubs; no need to override it ***
+    # *** TODO: `__getitem__` annotation in pandas-stubs is NOT compatible; must `-> GeoSeries` for non-scalar keys ***
+
+    @overload
+    def sort_index(
+        self,
+        *,
+        axis: Axis = 0,
+        level: Level | list[int] | list[str] | None = None,
+        ascending: bool | Sequence[bool] = True,
+        kind: SortKind = "quicksort",
+        na_position: NaPosition = "last",
+        sort_remaining: bool = True,
+        ignore_index: bool = False,
+        inplace: Literal[True],
+        key: IndexKeyFunc = None,
+    ) -> None: ...
+    @overload
+    def sort_index(
+        self,
+        *,
+        axis: Axis = 0,
+        level: Level | list[int] | list[str] | None = None,
+        ascending: bool | Sequence[bool] = True,
+        kind: SortKind = "quicksort",
+        na_position: NaPosition = "last",
+        sort_remaining: bool = True,
+        ignore_index: bool = False,
+        inplace: Literal[False] = False,
+        key: IndexKeyFunc = None,
+    ) -> GeoSeries: ...
+
+    # Keep the geometry overload last, otherwise untyped functions match it
+    @overload  # type: ignore[override]
+    def apply(
+        self,
+        func: Callable[..., Scalar | Sequence[Any] | AbstractSet[Any] | Mapping[Any, Any] | NAType | None],
+        convert_dtype: bool | None = None,
+        args: SequenceNotStr[Any] = (),
+        **kwargs: Any,
+    ) -> pd.Series[Any]: ...
+    @overload
+    def apply(
+        self,
+        func: Callable[..., pd.Series[Any]],
+        convert_dtype: bool | None = None,
+        args: SequenceNotStr[Any] = (),
+        **kwargs: Any,
+    ) -> pd.DataFrame: ...
+    @overload
+    def apply(
+        self,
+        func: Callable[..., BaseGeometry | None],
+        convert_dtype: bool | None = None,
+        args: SequenceNotStr[Any] = (),
+        **kwargs: Any,
+    ) -> GeoSeries: ...
+
     def isna(self) -> pd.Series[bool]: ...
     def isnull(self) -> pd.Series[bool]: ...
     def notna(self) -> pd.Series[bool]: ...
     def notnull(self) -> pd.Series[bool]: ...
-    # *** TODO: `fillna` annotation in pandas-stubs is NOT compatible; must `-> Self` ***
-    # def fillna(self, value=None, method: FillnaOptions | None = None, inplace: bool = False, **kwargs): ...
+    def fillna(  # type: ignore[override]
+        self,
+        # float is for np.nan
+        value: BaseGeometry | pd.Series[Any] | NAType | float | None = None,
+        inplace: bool = False,
+        limit: int | None = None,
+        *,
+        axis: AxisIndex = ...,
+    ) -> GeoSeries: ...
     def __contains__(self, other: object) -> bool: ...  # type: ignore[misc]
     @doc(plot_series)
     def plot(self, *args, **kwargs): ...  # type: ignore[override]  # signature of `plot_series` copied in `@doc`

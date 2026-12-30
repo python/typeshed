@@ -1,11 +1,13 @@
 from _typeshed import Unused
 from collections.abc import Callable, MutableMapping
-from typing import Any, ClassVar, TypedDict, TypeVar, type_check_only
+from typing import Any, ClassVar, TypeAlias, TypeVar
 from typing_extensions import Never
 
+from jmespath.ast import _ASTNode
 from jmespath.functions import Functions
 
 _T = TypeVar("_T")
+_TreeNode: TypeAlias = _ASTNode
 
 class Options:
     dict_cls: Callable[[], MutableMapping[Any, Any]] | None
@@ -27,12 +29,6 @@ class Visitor:
     # Its return value is returned from visit.
     def visit(self, node: _TreeNode, *args: Any, **kwargs: Any) -> Any: ...
     def default_visit(self, node: _TreeNode, *args: Unused, **kwargs: Unused) -> Never: ...
-
-@type_check_only
-class _TreeNode(TypedDict):
-    type: str
-    value: Any
-    children: list[_TreeNode]
 
 class TreeInterpreter(Visitor):
     COMPARATOR_FUNC: ClassVar[dict[str, Callable[[Any, Any], Any]]]

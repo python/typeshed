@@ -1,0 +1,6 @@
+from typing import TypeVar
+
+_T = TypeVar("_T")
+
+def clean_nl(value: _T) -> _T: ...
+def run() -> None: ...

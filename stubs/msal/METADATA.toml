@@ -1,2 +1,2 @@
-version = "1.39.*"
+version = "1.40.*"
 upstream-repository = "https://github.com/AzureAD/microsoft-authentication-library-for-python"

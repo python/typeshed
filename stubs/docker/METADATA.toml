@@ -4,4 +4,5 @@ dependencies = ["requests>=2.34.0", "urllib3>=2"]
 optional-dependencies = ["types-paramiko"]
 
 [tool.stubtest]
+extras = ["ssh"]
 ci-platforms = ["linux", "win32"]

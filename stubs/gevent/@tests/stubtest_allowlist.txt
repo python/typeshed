@@ -1,7 +1,6 @@
 # TODO: missing from stub
 gevent.socket.__all__
 gevent.ssl.__all__
-gevent.subprocess.__all__
 
 # Error: failed to find stubs
 # =============================
@@ -65,7 +64,6 @@ gevent.ssl.create_connection
 gevent.ssl.errno
 gevent.ssl.os
 gevent.ssl.warnings
-gevent\.subprocess\._[A-Za-z0-9]\w*
 
 # Error: differs from runtime type
 # ======================

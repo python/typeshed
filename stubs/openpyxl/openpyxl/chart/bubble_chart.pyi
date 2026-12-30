@@ -1,11 +1,13 @@
-from _typeshed import ConvertibleToFloat, Incomplete, Unused
+from _typeshed import ConvertibleToFloat, Unused
 from typing import ClassVar, Literal, TypeAlias
 
 from openpyxl.chart.axis import NumericAxis
 from openpyxl.chart.label import DataLabelList
+from openpyxl.chart.series import XYSeries
 from openpyxl.descriptors.base import Alias, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
 from openpyxl.descriptors.nested import NestedBool, NestedMinMax, NestedNoneSet, _NestedNoneSetParam
+from openpyxl.descriptors.sequence import Sequence
 
 from ..xml._functions_overloads import _HasTagAndGet
 from ._chart import ChartBase
@@ -15,7 +17,7 @@ _BubbleChartSizeRepresents: TypeAlias = Literal["area", "w"]
 class BubbleChart(ChartBase):
     tagname: ClassVar[str]
     varyColors: NestedBool[Literal[True]]
-    ser: Incomplete
+    ser: Sequence[list[XYSeries]]
     dLbls: Typed[DataLabelList, Literal[True]]
     dataLabels: Alias
     bubble3D: NestedBool[Literal[True]]
@@ -29,7 +31,7 @@ class BubbleChart(ChartBase):
     def __init__(
         self,
         varyColors: _HasTagAndGet[_ConvertibleToBool | None] | _ConvertibleToBool | None = None,
-        ser=(),
+        ser: list[XYSeries] | tuple[XYSeries, ...] = (),
         dLbls: DataLabelList | None = None,
         bubble3D: _HasTagAndGet[_ConvertibleToBool | None] | _ConvertibleToBool | None = None,
         bubbleScale: _HasTagAndGet[ConvertibleToFloat | None] | ConvertibleToFloat | None = None,

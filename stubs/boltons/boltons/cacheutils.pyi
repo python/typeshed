@@ -86,7 +86,7 @@ class CachedMethod:
     def __init__(
         self,
         func,
-        cache: Mapping[Any, Any] | Callable[..., Incomplete],
+        cache: str | Mapping[Any, Any] | Callable[..., Incomplete],
         scoped: bool = True,
         typed: bool = False,
         key: Callable[..., Incomplete] | None = None,
@@ -101,7 +101,7 @@ def cached(
     key: Callable[..., Incomplete] | None = None,
 ): ...
 def cachedmethod(
-    cache: Mapping[Any, Any] | Callable[..., Incomplete],
+    cache: str | Mapping[Any, Any] | Callable[..., Incomplete],
     scoped: bool = True,
     typed: bool = False,
     key: Callable[..., Incomplete] | None = None,

@@ -33,13 +33,13 @@ class SnapshotRecord(_message.Message):
     @_builtins.property
     def tensor(self) -> _containers.RepeatedCompositeFieldContainer[_tensor_pb2.TensorProto]: ...
     def __init__(self, *, tensor: _abc.Iterable[_tensor_pb2.TensorProto] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["tensor", b"tensor"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["tensor", b"tensor"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SnapshotRecord: _TypeAlias = SnapshotRecord  # noqa: Y015
+Global___SnapshotRecord: _TypeAlias = SnapshotRecord
 
 @_typing.final
 class SnapshotMetadataRecord(_message.Message):
@@ -82,7 +82,7 @@ class SnapshotMetadataRecord(_message.Message):
         num_elements: _builtins.int | None = ...,
         finalized: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "creation_timestamp",
@@ -99,11 +99,11 @@ class SnapshotMetadataRecord(_message.Message):
         b"run_id",
         "version",
         b"version",
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SnapshotMetadataRecord: _TypeAlias = SnapshotMetadataRecord  # noqa: Y015
+Global___SnapshotMetadataRecord: _TypeAlias = SnapshotMetadataRecord
 
 @_typing.final
 class TensorMetadata(_message.Message):
@@ -120,15 +120,13 @@ class TensorMetadata(_message.Message):
     def __init__(
         self, *, tensor_shape: _tensor_shape_pb2.TensorShapeProto | None = ..., tensor_size_bytes: _builtins.int | None = ...
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_shape", b"tensor_shape"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["tensor_shape", b"tensor_shape"]
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal[
-        "tensor_shape", b"tensor_shape", "tensor_size_bytes", b"tensor_size_bytes"
-    ]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["tensor_shape", b"tensor_shape", "tensor_size_bytes", b"tensor_size_bytes"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___TensorMetadata: _TypeAlias = TensorMetadata  # noqa: Y015
+Global___TensorMetadata: _TypeAlias = TensorMetadata
 
 @_typing.final
 class SnapshotTensorMetadata(_message.Message):
@@ -140,13 +138,13 @@ class SnapshotTensorMetadata(_message.Message):
     @_builtins.property
     def tensor_metadata(self) -> _containers.RepeatedCompositeFieldContainer[Global___TensorMetadata]: ...
     def __init__(self, *, tensor_metadata: _abc.Iterable[Global___TensorMetadata] | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["tensor_metadata", b"tensor_metadata"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["tensor_metadata", b"tensor_metadata"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SnapshotTensorMetadata: _TypeAlias = SnapshotTensorMetadata  # noqa: Y015
+Global___SnapshotTensorMetadata: _TypeAlias = SnapshotTensorMetadata
 
 @_typing.final
 class DistributedSnapshotMetadata(_message.Message):
@@ -164,10 +162,10 @@ class DistributedSnapshotMetadata(_message.Message):
     compress.
     """
     def __init__(self, *, element_spec: _builtins.bytes | None = ..., compression: _builtins.str | None = ...) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["compression", b"compression", "element_spec", b"element_spec"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["compression", b"compression", "element_spec", b"element_spec"]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___DistributedSnapshotMetadata: _TypeAlias = DistributedSnapshotMetadata  # noqa: Y015
+Global___DistributedSnapshotMetadata: _TypeAlias = DistributedSnapshotMetadata

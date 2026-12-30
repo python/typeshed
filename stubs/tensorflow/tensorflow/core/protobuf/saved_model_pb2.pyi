@@ -45,12 +45,12 @@ class SavedModel(_message.Message):
         saved_model_schema_version: _builtins.int | None = ...,
         meta_graphs: _abc.Iterable[_meta_graph_pb2.MetaGraphDef] | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _Never
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
     _ClearFieldArgType: _TypeAlias = _typing.Literal[
         "meta_graphs", b"meta_graphs", "saved_model_schema_version", b"saved_model_schema_version"
-    ]  # noqa: Y015
+    ]
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___SavedModel: _TypeAlias = SavedModel  # noqa: Y015
+Global___SavedModel: _TypeAlias = SavedModel
