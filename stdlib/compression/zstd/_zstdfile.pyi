@@ -2,7 +2,7 @@ from _typeshed import ReadableBuffer, StrOrBytesPath, SupportsWrite, WriteableBu
 from collections.abc import Mapping
 from compression._common import _streams
 from compression.zstd import ZstdDict
-from io import TextIOWrapper, _WrappedBuffer
+from io import TextIOWrapper
 from typing import Literal, Protocol, TypeAlias, overload, type_check_only
 
 from _zstd import ZstdCompressor, _ZstdCompressorFlushBlock, _ZstdCompressorFlushFrame
@@ -72,9 +72,9 @@ def open(
     level: None = None,
     options: Mapping[int, int] | None = None,
     zstd_dict: ZstdDict | tuple[ZstdDict, int] | None = None,
-    encoding: str | None = None,
-    errors: str | None = None,
-    newline: str | None = None,
+    encoding: None = None,
+    errors: None = None,
+    newline: None = None,
 ) -> ZstdFile: ...
 @overload
 def open(
@@ -85,13 +85,13 @@ def open(
     level: int | None = None,
     options: Mapping[int, int] | None = None,
     zstd_dict: ZstdDict | tuple[ZstdDict, int] | None = None,
-    encoding: str | None = None,
-    errors: str | None = None,
-    newline: str | None = None,
+    encoding: None = None,
+    errors: None = None,
+    newline: None = None,
 ) -> ZstdFile: ...
 @overload
 def open(
-    file: StrOrBytesPath | _WrappedBuffer,
+    file: StrOrBytesPath | _FileBinaryRead,
     /,
     mode: _ReadTextMode,
     *,
@@ -104,7 +104,7 @@ def open(
 ) -> TextIOWrapper: ...
 @overload
 def open(
-    file: StrOrBytesPath | _WrappedBuffer,
+    file: StrOrBytesPath | _FileBinaryWrite,
     /,
     mode: _WriteTextMode,
     *,
@@ -115,3 +115,16 @@ def open(
     errors: str | None = None,
     newline: str | None = None,
 ) -> TextIOWrapper: ...
+@overload
+def open(
+    file: StrOrBytesPath | _FileBinaryRead | _FileBinaryWrite,
+    /,
+    mode: str,
+    *,
+    level: int | None = None,
+    options: Mapping[int, int] | None = None,
+    zstd_dict: ZstdDict | tuple[ZstdDict, int] | None = None,
+    encoding: str | None = None,
+    errors: str | None = None,
+    newline: str | None = None,
+) -> ZstdFile | TextIOWrapper: ...
