@@ -91,6 +91,6 @@ def NetLocalGroupSetInfo(server: str, groupname: str, level: int, data, /) -> No
 
 SERVICE_SERVER: Final = "LanmanServer"
 SERVICE_WORKSTATION: Final = "LanmanWorkstation"
-USE_FORCE: Final = 0
-USE_NOFORCE: Final = 1
+USE_NOFORCE: Final = 0
+USE_FORCE: Final = 1
 USE_LOTS_OF_FORCE: Final = 2
