@@ -6,10 +6,10 @@ from reportlab.graphics.widgetbase import Widget
 __version__: Final[str]
 
 class PlotArea(Widget):
-    x: int
-    y: int
-    height: int
-    width: int
+    x: float | int
+    y: float | int
+    height: float | int
+    width: float | int
     strokeColor: Incomplete
     strokeWidth: int
     fillColor: Incomplete

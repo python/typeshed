@@ -17,8 +17,8 @@ class DotBox(Widget):
     dotColor: Incomplete
     dotXPosition: int
     dotYPosition: int
-    x: int
-    y: int
+    x: float | int
+    y: float | int
     def __init__(self) -> None: ...
     def demo(self, drawing=None): ...
     def draw(self): ...

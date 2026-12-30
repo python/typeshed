@@ -9,10 +9,10 @@ __version__: Final[str]
 class SectorProperties(WedgeProperties): ...
 
 class Doughnut(AbstractPieChart):
-    x: int
-    y: int
-    width: int
-    height: int
+    x: float | int
+    y: float | int
+    width: float | int
+    height: float | int
     data: Incomplete
     labels: Incomplete
     startAngle: int

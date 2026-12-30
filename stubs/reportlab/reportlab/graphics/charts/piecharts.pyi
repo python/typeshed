@@ -63,10 +63,10 @@ class AngleData(float):
 
 class Pie(AbstractPieChart):
     other_threshold: Incomplete
-    x: int
-    y: int
-    width: int
-    height: int
+    x: float | int
+    y: float | int
+    width: float | int
+    height: float | int
     data: Incomplete
     labels: Incomplete
     startAngle: int
@@ -95,10 +95,10 @@ class Pie(AbstractPieChart):
     def draw(self): ...
 
 class LegendedPie(Pie):
-    x: int
-    y: int
-    height: int
-    width: int
+    x: float | int
+    y: float | int
+    height: float | int
+    width: float | int
     data: Incomplete
     labels: Incomplete
     direction: str
@@ -162,8 +162,8 @@ class Pie3d(Pie):
     def rad_dist(self, a): ...
     slices: Incomplete
     xradius: Incomplete
-    width: int
-    height: int
+    width: float | int
+    height: float | int
     data: Incomplete
     def __init__(self) -> None: ...
     dy: Incomplete

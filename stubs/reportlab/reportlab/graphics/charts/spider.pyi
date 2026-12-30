@@ -46,10 +46,10 @@ class SpiderChart(PlotArea):
     spokes: Incomplete
     spokeLabels: Incomplete
     strandLabels: Incomplete
-    x: int
-    y: int
-    width: int
-    height: int
+    x: float | int
+    y: float | int
+    width: float | int
+    height: float | int
     def __init__(self) -> None: ...
     def demo(self): ...
     def normalizeData(self, outer: FloatInt = 0.0): ...
