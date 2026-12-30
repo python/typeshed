@@ -3,7 +3,7 @@ from contextlib import AbstractContextManager
 from typing import Any, Literal, TypedDict, overload, type_check_only
 
 import numpy as np
-import pyarrow as pa  # type: ignore[import-not-found]  # pyright: ignore[reportMissingImports]  # ty:ignore[unresolved-import]  # pyrefly: ignore [missing-import]
+import pyarrow as pa  # type: ignore[import-not-found]  # pyright: ignore[reportMissingImports]  # ty:ignore[import-not-found]  # pyrefly: ignore [missing-import]
 import shapely as shp
 
 from ._typing import Array1D, ArrayLikeInt, ReadPathOrBuffer, SupportsArrowCStream, WritePathOrBuffer
@@ -35,7 +35,7 @@ def read(
     skip_features: int = 0,
     max_features: int | None = None,
     where: str | None = None,
-    bbox: tuple[float, float, float, float] | None = None,
+    bbox: tuple[float | int, float | int, float | int, float | int] | None = None,
     mask: shp.Geometry | None = None,
     fids: ArrayLikeInt | None = None,
     sql: str | None = None,
@@ -56,7 +56,7 @@ def read(
     skip_features: int = 0,
     max_features: int | None = None,
     where: str | None = None,
-    bbox: tuple[float, float, float, float] | None = None,
+    bbox: tuple[float | int, float | int, float | int, float | int] | None = None,
     mask: shp.Geometry | None = None,
     fids: ArrayLikeInt | None = None,
     sql: str | None = None,
@@ -78,7 +78,7 @@ def read_arrow(
     skip_features: int = 0,
     max_features: int | None = None,
     where: str | None = None,
-    bbox: tuple[float, float, float, float] | None = None,
+    bbox: tuple[float | int, float | int, float | int, float | int] | None = None,
     mask: shp.Geometry | None = None,
     fids: ArrayLikeInt | None = None,
     sql: str | None = None,
@@ -102,7 +102,7 @@ def open_arrow(
     skip_features: int = 0,
     max_features: int | None = None,
     where: str | None = None,
-    bbox: tuple[float, float, float, float] | None = None,
+    bbox: tuple[float | int, float | int, float | int, float | int] | None = None,
     mask: shp.Geometry | None = None,
     fids: ArrayLikeInt | None = None,
     sql: str | None = None,
@@ -125,7 +125,7 @@ def open_arrow(
     skip_features: int = 0,
     max_features: int | None = None,
     where: str | None = None,
-    bbox: tuple[float, float, float, float] | None = None,
+    bbox: tuple[float | int, float | int, float | int, float | int] | None = None,
     mask: shp.Geometry | None = None,
     fids: ArrayLikeInt | None = None,
     sql: str | None = None,

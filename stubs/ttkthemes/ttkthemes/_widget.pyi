@@ -17,9 +17,9 @@ class ThemedWidget:
     def set_theme_advanced(
         self,
         theme_name: str,
-        brightness: float = 1.0,
-        saturation: float = 1.0,
-        hue: float = 1.0,
+        brightness: float | int = 1.0,
+        saturation: float | int = 1.0,
+        hue: float | int = 1.0,
         preserve_transparency: bool = True,
         output_dir: StrPath | None = None,
         advanced_name: str = "advanced",

@@ -1,7 +1,9 @@
-from _typeshed import ConvertibleToFloat, Incomplete
-from collections.abc import Callable, Iterable, Iterator
-from typing import Any, Literal, overload
+from _typeshed import ConvertibleToFloat, FloatInt, Incomplete
+from collections.abc import Callable, Iterable, Iterator, Sequence
+from typing import Any, Literal, TypeVar, overload
 from typing_extensions import Self
+
+_Bin = TypeVar("_Bin")
 
 class _StatsProperty:
     name: str
@@ -16,16 +18,18 @@ class _StatsProperty:
     def __get__(self, obj: Stats, objtype: object = None) -> float: ...
 
 class Stats:
-    data: list[float]
-    default: float
+    data: list[FloatInt]
+    default: FloatInt
 
     @overload
-    def __init__(self, data: list[float], default: float = 0.0, *, use_copy: Literal[False], is_sorted: bool = False) -> None: ...
+    def __init__(
+        self, data: list[FloatInt], default: FloatInt = 0.0, *, use_copy: Literal[False], is_sorted: bool = False
+    ) -> None: ...
     @overload
-    def __init__(self, data: list[float], default: float, use_copy: Literal[False], is_sorted: bool = False) -> None: ...
+    def __init__(self, data: list[FloatInt], default: FloatInt, use_copy: Literal[False], is_sorted: bool = False) -> None: ...
     @overload
     def __init__(
-        self, data: Iterable[float], default: float = 0.0, use_copy: Literal[True] = True, is_sorted: bool = False
+        self, data: Iterable[FloatInt], default: FloatInt = 0.0, use_copy: Literal[True] = True, is_sorted: bool = False
     ) -> None: ...
 
     def __len__(self) -> int: ...
@@ -35,6 +39,7 @@ class Stats:
     mean: _StatsProperty
     max: _StatsProperty
     min: _StatsProperty
+    mode: _StatsProperty
     median: _StatsProperty
     iqr: _StatsProperty
     trimean: _StatsProperty
@@ -47,20 +52,52 @@ class Stats:
     kurtosis: _StatsProperty
     pearson_type: _StatsProperty
     def get_quantile(self, q: ConvertibleToFloat) -> float: ...
-    def get_zscore(self, value: float) -> float: ...
-    def trim_relative(self, amount: float = 0.15) -> None: ...
-    def get_histogram_counts(self, bins: int | list[float] | None = None, **kw) -> list[tuple[float, int]]: ...
-    def format_histogram(self, bins: int | list[float] | None = None, **kw) -> str: ...
+    def get_zscore(self, value: FloatInt) -> float: ...
+    def trim_relative(self, amount: FloatInt = 0.15) -> None: ...
+    def get_histogram_counts(self, bins: int | list[FloatInt] | None = None, **kw) -> list[tuple[float, int]]: ...
+    def format_histogram(self, bins: int | list[FloatInt] | None = None, **kw) -> str: ...
+
+    @overload
     def describe(
-        self, quantiles: Iterable[float] | None = None, format: str | None = None
+        self, quantiles: Iterable[FloatInt] | None = None, format: Literal["dict"] | None = None
+    ) -> dict[str, float]: ...
+    @overload
+    def describe(self, quantiles: Iterable[FloatInt] | None = None, *, format: Literal["list"]) -> list[tuple[str, float]]: ...
+    @overload
+    def describe(self, quantiles: Iterable[FloatInt] | None, format: Literal["list"]) -> list[tuple[str, float]]: ...
+    @overload
+    def describe(self, quantiles: Iterable[FloatInt] | None = None, *, format: Literal["text"]) -> str: ...
+    @overload
+    def describe(self, quantiles: Iterable[FloatInt] | None, format: Literal["text"]) -> str: ...
+    @overload
+    def describe(
+        self, quantiles: Iterable[FloatInt] | None = None, format: str | None = None
     ) -> dict[str, float] | list[tuple[str, float]] | str: ...
 
+@overload
 def describe(
-    data: Iterable[float], quantiles: Iterable[float] | None = None, format: str | None = None
+    data: Iterable[FloatInt], quantiles: Iterable[FloatInt] | None = None, format: Literal["dict"] | None = None
+) -> dict[str, float]: ...
+@overload
+def describe(
+    data: Iterable[FloatInt], quantiles: Iterable[FloatInt] | None = None, *, format: Literal["list"]
+) -> list[tuple[str, float]]: ...
+@overload
+def describe(
+    data: Iterable[FloatInt], quantiles: Iterable[FloatInt] | None, format: Literal["list"]
+) -> list[tuple[str, float]]: ...
+@overload
+def describe(data: Iterable[FloatInt], quantiles: Iterable[FloatInt] | None = None, *, format: Literal["text"]) -> str: ...
+@overload
+def describe(data: Iterable[FloatInt], quantiles: Iterable[FloatInt] | None, format: Literal["text"]) -> str: ...
+@overload
+def describe(
+    data: Iterable[FloatInt], quantiles: Iterable[FloatInt] | None = None, format: str | None = None
 ) -> dict[str, float] | list[tuple[str, float]] | str: ...
 
 mean: Incomplete
 median: Incomplete
+mode: Incomplete
 iqr: Incomplete
 trimean: Incomplete
 variance: Incomplete
@@ -72,5 +109,5 @@ kurtosis: Incomplete
 pearson_type: Incomplete
 
 def format_histogram_counts(
-    bin_counts: list[float], width: int | None = None, format_bin: Callable[..., Any] | None = None
+    bin_counts: Sequence[tuple[_Bin, int]], width: int | None = None, format_bin: Callable[[_Bin], object] | None = None
 ) -> str: ...

@@ -9,7 +9,7 @@ class KeyboardEvent:
     event_type: Literal["down", "up"] | None
     scan_code: int
     name: str | None
-    time: float | None
+    time: float | int | None
     device: str | None
     modifiers: tuple[str, ...] | None
     is_keypad: bool | None
@@ -19,7 +19,7 @@ class KeyboardEvent:
         event_type: Literal["down", "up"] | None,
         scan_code: int,
         name: str | None = None,
-        time: float | None = None,
+        time: float | int | None = None,
         device: str | None = None,
         modifiers: tuple[str, ...] | None = None,
         is_keypad: bool | None = None,

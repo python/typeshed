@@ -1,7 +1,7 @@
-from _typeshed import SupportsRichComparison
+from _typeshed import SupportsRichComparison, SupportsWrite
 from collections import OrderedDict
 from collections.abc import Callable
-from typing import IO, Any, TypeAlias, TypeVar, overload
+from typing import Any, Protocol, TypeAlias, TypeVar, overload, type_check_only
 
 from simplejson.decoder import JSONDecoder as JSONDecoder
 from simplejson.encoder import JSONEncoder as JSONEncoder, JSONEncoderForHTML as JSONEncoderForHTML
@@ -10,6 +10,10 @@ from simplejson.scanner import JSONDecodeError as JSONDecodeError
 
 _LoadsString: TypeAlias = str | bytes | bytearray
 _T = TypeVar("_T")
+
+@type_check_only
+class _Reader(Protocol):
+    def read(self) -> _LoadsString: ...
 
 @overload
 def dumps(
@@ -63,7 +67,7 @@ def dumps(
 @overload
 def dump(
     obj: Any,
-    fp: IO[str],
+    fp: SupportsWrite[str],
     skipkeys: bool = False,
     ensure_ascii: bool = True,
     check_circular: bool = True,
@@ -89,7 +93,7 @@ def dump(
 @overload
 def dump(
     obj: Any,
-    fp: IO[str],
+    fp: SupportsWrite[str],
     skipkeys: bool = False,
     ensure_ascii: bool = True,
     check_circular: bool = True,
@@ -144,7 +148,7 @@ def loads(
 
 @overload
 def load(
-    fp: IO[str],
+    fp: _Reader,
     encoding: str | None = None,
     *,
     cls: type[JSONDecoder],
@@ -160,7 +164,7 @@ def load(
 ) -> Any: ...
 @overload
 def load(
-    fp: IO[str],
+    fp: _Reader,
     encoding: str | None = None,
     cls: type[JSONDecoder] | None = None,
     object_hook: Callable[[dict[Any, Any]], Any] | None = None,

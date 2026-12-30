@@ -4,6 +4,7 @@ from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
 from typing import Any, Literal, NamedTuple, Protocol, TypedDict, type_check_only
 from typing_extensions import NotRequired
 
+from . import postprocessor as postprocessor, utils as utils
 from .extractor import gen_extractors, list_extractors
 from .networking.impersonate import ImpersonateTarget
 from .YoutubeDL import YoutubeDL
@@ -63,7 +64,7 @@ _ProgressTemplate = TypedDict(
 )
 
 @type_check_only
-class _Params(TypedDict, total=False):
+class _YoutubeDLOptions(TypedDict, total=False):
     usenetrc: bool | None
     netrc_location: str | None
     netrc_cmd: str | None
@@ -245,7 +246,7 @@ class _ParsedOptions(NamedTuple):
     parser: optparse.OptionParser
     options: optparse.Values
     urls: Collection[str]
-    ydl_opts: _Params
+    ydl_opts: _YoutubeDLOptions
 
 def parse_options(argv: Collection[str] | None = None) -> _ParsedOptions: ...
 def main(argv: list[str] | None = None) -> int: ...

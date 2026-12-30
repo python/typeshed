@@ -12,9 +12,9 @@ logger: Final[logging.Logger]
 
 def stack(
     sources: Sequence[DatasetReaderBase | str | os.PathLike[str]],
-    bounds: tuple[float, float, float, float] | None = None,
-    res: float | tuple[float, float] | None = None,
-    nodata: float | None = None,
+    bounds: tuple[float | int, float | int, float | int, float | int] | None = None,
+    res: float | int | tuple[float | int, float | int] | None = None,
+    nodata: float | int | None = None,
     dtype: DTypeLike | None = None,
     indexes: int | Sequence[int] | None = None,
     output_count: int | None = None,

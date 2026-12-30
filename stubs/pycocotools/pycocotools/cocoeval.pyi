@@ -18,7 +18,7 @@ class _ImageEvaluationResult(TypedDict):
     gtIds: list[int]
     dtMatches: _NDFloatArray
     gtMatches: _NDFloatArray
-    dtScores: list[float]
+    dtScores: list[float | int]
     gtIgnore: _NDFloatArray
     dtIgnore: _NDFloatArray
 
@@ -34,16 +34,16 @@ class _EvaluationResult(TypedDict):
 class COCOeval:
     cocoGt: COCO
     cocoDt: COCO
-    evalImgs: list[_ImageEvaluationResult]
+    evalImgs: list[_ImageEvaluationResult | None]
     eval: _EvaluationResult
     params: Params
     stats: _NDFloatArray
-    ious: dict[tuple[int, int], list[float]]
+    ious: dict[tuple[int, int], list[float | int]]
     def __init__(self, cocoGt: COCO | None = None, cocoDt: COCO | None = None, iouType: _TIOU = "segm") -> None: ...
     def evaluate(self) -> None: ...
     def computeIoU(self, imgId: int, catId: int) -> list[float]: ...
     def computeOks(self, imgId: int, catId: int) -> _NDFloatArray: ...
-    def evaluateImg(self, imgId: int, catId: int, aRng: list[int], maxDet: int) -> _ImageEvaluationResult: ...
+    def evaluateImg(self, imgId: int, catId: int, aRng: list[int], maxDet: int) -> _ImageEvaluationResult | None: ...
     def accumulate(self, p: Params | None = None) -> None: ...
     def summarize(self) -> None: ...
 
@@ -53,7 +53,7 @@ class Params:
     iouThrs: _NDFloatArray
     recThrs: _NDFloatArray
     maxDets: list[int]
-    areaRng: list[list[float]]
+    areaRng: list[list[float | int]]
     areaRngLbl: list[str]
     useCats: int
     kpt_oks_sigmas: _NDFloatArray

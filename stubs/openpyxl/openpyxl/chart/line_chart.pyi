@@ -3,10 +3,12 @@ from typing import ClassVar, Literal, TypeAlias
 
 from openpyxl.chart.axis import ChartLines, NumericAxis, _BaseAxis
 from openpyxl.chart.label import DataLabelList
+from openpyxl.chart.series import Series
 from openpyxl.chart.updown_bars import UpDownBars
 from openpyxl.descriptors.base import Alias, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
 from openpyxl.descriptors.nested import NestedBool, NestedSet
+from openpyxl.descriptors.sequence import Sequence
 
 from ..xml._functions_overloads import _HasTagAndGet
 from ._chart import ChartBase
@@ -16,7 +18,7 @@ _LineChartBaseGrouping: TypeAlias = Literal["percentStacked", "standard", "stack
 class _LineChartBase(ChartBase):
     grouping: NestedSet[_LineChartBaseGrouping]
     varyColors: NestedBool[Literal[True]]
-    ser: Incomplete
+    ser: Sequence[list[Series]]
     dLbls: Typed[DataLabelList, Literal[True]]
     dataLabels: Alias
     dropLines: Typed[ChartLines, Literal[True]]
@@ -25,7 +27,7 @@ class _LineChartBase(ChartBase):
         self,
         grouping: _HasTagAndGet[_LineChartBaseGrouping] | _LineChartBaseGrouping = "standard",
         varyColors: _HasTagAndGet[_ConvertibleToBool | None] | _ConvertibleToBool | None = None,
-        ser=(),
+        ser: list[Series] | tuple[Series, ...] = (),
         dLbls: DataLabelList | None = None,
         dropLines: ChartLines | None = None,
         **kw,

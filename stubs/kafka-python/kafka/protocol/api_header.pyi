@@ -16,10 +16,15 @@ class ResponseClassRegistry:
     def get_response_class(cls, request_header): ...
 
 class RequestHeader(ApiHeader):
+    # The attributes are created at runtime by the metaclass, from
+    # kafka/protocol/schemas/resources/RequestHeader.json.
+    request_api_key: int
+    request_api_version: int
+    correlation_id: int
+    client_id: str | None
     def get_response_class(self): ...
-    # TODO: Reflect client_id, correlation_id, request_api_key, request_api_version attributes
-    def __getattr__(self, name: str): ...  # incomplete class
 
 class ResponseHeader(ApiHeader):
-    # TODO: Reflect correlation_id attribute
-    def __getattr__(self, name: str): ...  # incomplete class
+    # The attributes are created at runtime by the metaclass, from
+    # kafka/protocol/schemas/resources/ResponseHeader.json.
+    correlation_id: int

@@ -1,4 +1,4 @@
-from _typeshed import StrPath
+from _typeshed import FloatInt, StrPath
 from collections.abc import Iterator, Sequence
 from http.client import HTTPResponse
 from re import Pattern
@@ -44,9 +44,9 @@ class FileCookieJar(CookieJar):
     filename: str | None
     delayload: bool
     def __init__(self, filename: StrPath | None = None, delayload: bool = False, policy: CookiePolicy | None = None) -> None: ...
-    def save(self, filename: str | None = None, ignore_discard: bool = False, ignore_expires: bool = False) -> None: ...
-    def load(self, filename: str | None = None, ignore_discard: bool = False, ignore_expires: bool = False) -> None: ...
-    def revert(self, filename: str | None = None, ignore_discard: bool = False, ignore_expires: bool = False) -> None: ...
+    def save(self, filename: StrPath | None = None, ignore_discard: bool = False, ignore_expires: bool = False) -> None: ...
+    def load(self, filename: StrPath | None = None, ignore_discard: bool = False, ignore_expires: bool = False) -> None: ...
+    def revert(self, filename: StrPath | None = None, ignore_discard: bool = False, ignore_expires: bool = False) -> None: ...
 
 class MozillaCookieJar(FileCookieJar): ...
 
@@ -140,7 +140,7 @@ class Cookie:
         path: str,
         path_specified: bool,
         secure: bool,
-        expires: float | str | None,
+        expires: FloatInt | str | None,
         discard: bool,
         comment: str | None,
         comment_url: str | None,

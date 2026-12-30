@@ -20,7 +20,7 @@ class MockTracer(Tracer):
         child_of: Span | SpanContext | None = None,
         references: list[Reference] | None = None,
         tags: dict[Any, Any] | None = None,
-        start_time: float | None = None,
+        start_time: float | int | None = None,
         ignore_active_span: bool = False,
     ) -> MockSpan: ...
     def extract(self, format: str, carrier: dict[Any, Any]) -> SpanContext: ...

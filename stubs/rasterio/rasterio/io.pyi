@@ -35,7 +35,7 @@ class MemoryFile(MemoryFileBase):
         crs: CRSInput | None = None,
         transform: Affine | None = None,
         dtype: DTypeLike | None = None,
-        nodata: float | None = None,
+        nodata: float | int | None = None,
         sharing: bool = False,
         thread_safe: bool = False,
         **kwargs: _OpenOption,

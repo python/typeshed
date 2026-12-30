@@ -1,10 +1,10 @@
-from _typeshed import Incomplete
+from _typeshed import FloatInt, Incomplete
 from collections.abc import Callable, Iterable
-from typing import Any, Literal, TypeAlias, overload
+from typing import Any, Literal, TypeAlias, TypeVar, overload
 
 import pandas as pd
 from matplotlib.axes import Axes
-from matplotlib.typing import ColorType
+from matplotlib.typing import ColorType, MarkerType
 from numpy.typing import NDArray
 
 from .axisgrid import FacetGrid
@@ -13,6 +13,7 @@ from .utils import _Palette, _Seed
 __all__ = ["lmplot", "regplot", "residplot"]
 
 _Vector: TypeAlias = list[Incomplete] | pd.Series[Incomplete] | pd.Index[Incomplete] | NDArray[Incomplete]
+_MarkerT = TypeVar("_MarkerT", bound=MarkerType)
 
 def lmplot(
     data: pd.DataFrame,
@@ -24,9 +25,9 @@ def lmplot(
     row: str | None = None,
     palette: _Palette | None = None,
     col_wrap: int | None = None,
-    height: float = 5,
-    aspect: float = 1,
-    markers: str = "o",
+    height: float | int = 5,
+    aspect: float | int = 1,
+    markers: str | list[_MarkerT] = "o",
     sharex: bool | Literal["col", "row"] | None = None,  # deprecated
     sharey: bool | Literal["col", "row"] | None = None,  # deprecated
     hue_order: Iterable[str] | None = None,
@@ -51,8 +52,8 @@ def lmplot(
     x_partial: str | None = None,
     y_partial: str | None = None,
     truncate: bool = True,
-    x_jitter: float | None = None,
-    y_jitter: float | None = None,
+    x_jitter: FloatInt | None = None,
+    y_jitter: FloatInt | None = None,
     scatter_kws: dict[str, Any] | None = None,
     line_kws: dict[str, Any] | None = None,
     facet_kws: dict[str, Any] | None = None,
@@ -82,8 +83,8 @@ def regplot(
     y_partial: _Vector | None = None,
     truncate: bool = True,
     dropna: bool = True,
-    x_jitter: float | None = None,
-    y_jitter: float | None = None,
+    x_jitter: FloatInt | None = None,
+    y_jitter: FloatInt | None = None,
     label: str | None = None,
     color: ColorType | None = None,
     marker: str = "o",
@@ -115,8 +116,8 @@ def regplot(
     y_partial: str | _Vector | None = None,
     truncate: bool = True,
     dropna: bool = True,
-    x_jitter: float | None = None,
-    y_jitter: float | None = None,
+    x_jitter: FloatInt | None = None,
+    y_jitter: FloatInt | None = None,
     label: str | None = None,
     color: ColorType | None = None,
     marker: str = "o",

@@ -1,18 +1,21 @@
-from _typeshed import Incomplete
-from typing import ClassVar
+from typing import ClassVar, TypeAlias
+
+from ._yaml import Mark as _CMark
+from .error import Mark
+
+_Mark: TypeAlias = Mark | _CMark
+_DirectiveValue: TypeAlias = tuple[int, int] | tuple[str, str] | None
 
 class Token:
-    start_mark: Incomplete
-    end_mark: Incomplete
-    def __init__(self, start_mark, end_mark) -> None: ...
+    start_mark: _Mark | None
+    end_mark: _Mark | None
+    def __init__(self, start_mark: _Mark | None, end_mark: _Mark | None) -> None: ...
 
 class DirectiveToken(Token):
     id: ClassVar[str]
-    name: Incomplete
-    value: Incomplete
-    start_mark: Incomplete
-    end_mark: Incomplete
-    def __init__(self, name, value, start_mark, end_mark) -> None: ...
+    name: str
+    value: _DirectiveValue
+    def __init__(self, name: str, value: _DirectiveValue, start_mark: _Mark | None, end_mark: _Mark | None) -> None: ...
 
 class DocumentStartToken(Token):
     id: ClassVar[str]
@@ -22,10 +25,8 @@ class DocumentEndToken(Token):
 
 class StreamStartToken(Token):
     id: ClassVar[str]
-    start_mark: Incomplete
-    end_mark: Incomplete
-    encoding: Incomplete
-    def __init__(self, start_mark=None, end_mark=None, encoding=None) -> None: ...
+    encoding: str | None
+    def __init__(self, start_mark: _Mark | None = None, end_mark: _Mark | None = None, encoding: str | None = None) -> None: ...
 
 class StreamEndToken(Token):
     id: ClassVar[str]
@@ -65,30 +66,24 @@ class FlowEntryToken(Token):
 
 class AliasToken(Token):
     id: ClassVar[str]
-    value: Incomplete
-    start_mark: Incomplete
-    end_mark: Incomplete
-    def __init__(self, value, start_mark, end_mark) -> None: ...
+    value: str
+    def __init__(self, value: str, start_mark: _Mark | None, end_mark: _Mark | None) -> None: ...
 
 class AnchorToken(Token):
     id: ClassVar[str]
-    value: Incomplete
-    start_mark: Incomplete
-    end_mark: Incomplete
-    def __init__(self, value, start_mark, end_mark) -> None: ...
+    value: str
+    def __init__(self, value: str, start_mark: _Mark | None, end_mark: _Mark | None) -> None: ...
 
 class TagToken(Token):
     id: ClassVar[str]
-    value: Incomplete
-    start_mark: Incomplete
-    end_mark: Incomplete
-    def __init__(self, value, start_mark, end_mark) -> None: ...
+    value: tuple[str | None, str]
+    def __init__(self, value: tuple[str | None, str], start_mark: _Mark | None, end_mark: _Mark | None) -> None: ...
 
 class ScalarToken(Token):
     id: ClassVar[str]
-    value: Incomplete
-    plain: Incomplete
-    start_mark: Incomplete
-    end_mark: Incomplete
-    style: Incomplete
-    def __init__(self, value, plain, start_mark, end_mark, style=None) -> None: ...
+    value: str
+    plain: bool
+    style: str | None
+    def __init__(
+        self, value: str, plain: bool, start_mark: _Mark | None, end_mark: _Mark | None, style: str | None = None
+    ) -> None: ...

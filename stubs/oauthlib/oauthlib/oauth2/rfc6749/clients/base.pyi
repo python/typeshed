@@ -55,9 +55,8 @@ class Client:
         self,
     ) -> dict[
         Literal["Bearer", "MAC"],
-        Callable[
-            [str, str, str | None, dict[str, str] | None, str | None, Incomplete], tuple[str, dict[str, str] | None, str | None]
-        ],
+        # Both handlers take (uri, http_method, body, headers, token_placement). The MAC one also takes ext and **kwargs.
+        Callable[..., tuple[str, dict[str, str] | None, str | None]],
     ]: ...
     def prepare_request_uri(self, *args, **kwargs) -> str: ...
     def prepare_request_body(self, *args, **kwargs) -> str: ...
@@ -102,9 +101,8 @@ class Client:
         token: str,
         token_type_hint: Literal["access_token", "refresh_token"] | None = "access_token",
         body: str = "",
-        callback: Callable[[Incomplete], Incomplete] | None = None,
         **kwargs,
-    ): ...
+    ) -> tuple[str, dict[str, str], str]: ...
     def parse_request_body_response(
         self, body: str, scope: str | set[object] | tuple[object] | list[object] | None = None, **kwargs
     ) -> OAuth2Token: ...

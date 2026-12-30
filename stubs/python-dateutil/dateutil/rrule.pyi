@@ -59,9 +59,14 @@ SU: weekday
 class rrulebase:
     def __init__(self, cache: bool | None = False) -> None: ...
     def __iter__(self) -> Iterator[datetime.datetime]: ...
-    def __getitem__(self, item: int | slice) -> datetime.datetime: ...
+
+    @overload
+    def __getitem__(self, item: int) -> datetime.datetime: ...
+    @overload
+    def __getitem__(self, item: slice) -> list[datetime.datetime]: ...
+
     def __contains__(self, item: datetime.datetime) -> bool: ...
-    def count(self) -> int | None: ...
+    def count(self) -> int: ...
     def before(self, dt: datetime.datetime, inc: bool = False) -> datetime.datetime | None: ...
     def after(self, dt: datetime.datetime, inc: bool = False) -> datetime.datetime | None: ...
     def xafter(self, dt: datetime.datetime, count: int | None = None, inc: bool = False) -> Generator[datetime.datetime]: ...
@@ -75,7 +80,7 @@ class rrule(rrulebase):
         freq: Literal[0, 1, 2, 3, 4, 5, 6],
         dtstart: datetime.date | None = None,
         interval: int = 1,
-        wkst: weekday | int | None = None,
+        wkst: weekdaybase | int | None = None,
         count: int | None = None,
         until: datetime.date | int | None = None,
         bysetpos: int | Iterable[int] | None = None,
@@ -84,7 +89,7 @@ class rrule(rrulebase):
         byyearday: int | Iterable[int] | None = None,
         byeaster: int | Iterable[int] | None = None,
         byweekno: int | Iterable[int] | None = None,
-        byweekday: int | weekday | Iterable[int] | Iterable[weekday] | None = None,
+        byweekday: int | weekdaybase | Iterable[int | weekdaybase] | None = None,
         byhour: int | Iterable[int] | None = None,
         byminute: int | Iterable[int] | None = None,
         bysecond: int | Iterable[int] | None = None,
@@ -96,7 +101,7 @@ class rrule(rrulebase):
         freq: Literal[0, 1, 2, 3, 4, 5, 6] = ...,
         dtstart: datetime.date | None = ...,
         interval: int = ...,
-        wkst: weekday | int | None = ...,
+        wkst: weekdaybase | int | None = ...,
         count: int | None = ...,
         until: datetime.date | int | None = ...,
         bysetpos: int | Iterable[int] | None = None,
@@ -105,7 +110,7 @@ class rrule(rrulebase):
         byyearday: int | Iterable[int] | None = None,
         byeaster: int | Iterable[int] | None = None,
         byweekno: int | Iterable[int] | None = None,
-        byweekday: int | weekday | Iterable[int] | Iterable[weekday] | None = None,
+        byweekday: int | weekdaybase | Iterable[int | weekdaybase] | None = None,
         byhour: int | Iterable[int] | None = None,
         byminute: int | Iterable[int] | None = None,
         bysecond: int | Iterable[int] | None = None,

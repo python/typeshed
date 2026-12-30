@@ -6,7 +6,7 @@ from .spawnbase import _InputRePattern, _Logfile
 
 def run(
     command: str,
-    timeout: float | None = 30,
+    timeout: float | int | None = 30,
     withexitstatus: bool = False,
     events: list[tuple[_InputRePattern, AnyStr]] | dict[_InputRePattern, AnyStr] | None = None,
     extra_args: None = None,
@@ -17,7 +17,7 @@ def run(
 ) -> AnyStr | tuple[AnyStr, int]: ...
 def runu(
     command: str,
-    timeout: float | None = 30,
+    timeout: float | int | None = 30,
     withexitstatus: bool = False,
     events: list[tuple[_InputRePattern, AnyStr]] | dict[_InputRePattern, AnyStr] | None = None,
     extra_args: None = None,

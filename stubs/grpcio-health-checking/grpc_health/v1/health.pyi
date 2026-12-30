@@ -1,11 +1,12 @@
-from _typeshed import Incomplete
 from collections.abc import Callable
 from concurrent import futures
 from typing import Final, overload
 from typing_extensions import Self
 
 from grpc import ServicerContext
-from grpc_health.v1 import health_pb2, health_pb2_grpc
+from grpc_health.v1 import _async, health_pb2, health_pb2_grpc
+
+aio = _async
 
 SERVICE_NAME: Final[str]
 OVERALL_HEALTH: Final[str]
@@ -30,8 +31,11 @@ class HealthServicer(health_pb2_grpc.HealthServicer):
     ) -> _Watcher: ...
     @overload
     def Watch(
-        self, request: health_pb2.HealthCheckRequest, context: ServicerContext, send_response_callback: Callable[..., Incomplete]
+        self,
+        request: health_pb2.HealthCheckRequest,
+        context: ServicerContext,
+        send_response_callback: Callable[[health_pb2.HealthCheckResponse | None], object],
     ) -> None: ...
 
-    def set(self, service: str, status: health_pb2.HealthCheckResponse.ServingStatus) -> None: ...
+    def set(self, service: str, status: int) -> None: ...
     def enter_graceful_shutdown(self) -> None: ...

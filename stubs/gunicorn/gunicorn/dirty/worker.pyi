@@ -5,6 +5,7 @@ from signal import Signals
 from typing import Any, ClassVar, Literal
 
 from gunicorn.config import Config
+from gunicorn.dirty.app import DirtyApp
 from gunicorn.glogging import Logger as GLogger
 from gunicorn.workers.workertmp import WorkerTmp
 
@@ -21,7 +22,7 @@ class DirtyWorker:
     aborted: bool
     alive: bool
     tmp: WorkerTmp
-    apps: dict[str, Incomplete]
+    apps: dict[str, DirtyApp]
 
     def __init__(self, age: int, ppid: int, app_paths: list[str], cfg: Config, log: GLogger, socket_path: str) -> None: ...
     def notify(self) -> None: ...

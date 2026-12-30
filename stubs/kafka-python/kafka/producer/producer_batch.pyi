@@ -10,15 +10,15 @@ class FinalState(IntEnum):
 
 class ProducerBatch:
     max_record_size: int
-    created: float
+    created: float | int
     drained: Incomplete | None
     attempts: int
-    last_attempt: float
-    last_append: float
+    last_attempt: float | int
+    last_append: float | int
     records: Incomplete
     topic_partition: Incomplete
     produce_future: FutureProduceResult
-    def __init__(self, tp, records, now: float | None = None) -> None: ...
+    def __init__(self, tp, records, now: float | int | None = None) -> None: ...
     @property
     def final_state(self): ...
     @property

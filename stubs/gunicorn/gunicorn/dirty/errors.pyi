@@ -17,9 +17,9 @@ class DirtyError(Exception):
     def from_dict(cls, data: dict[str, Incomplete]) -> DirtyError: ...
 
 class DirtyTimeoutError(DirtyError):
-    timeout: float | None
+    timeout: float | int | None
 
-    def __init__(self, message: str = "Operation timed out", timeout: float | None = None) -> None: ...
+    def __init__(self, message: str = "Operation timed out", timeout: float | int | None = None) -> None: ...
 
 class DirtyConnectionError(DirtyError):
     socket_path: str | None

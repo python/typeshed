@@ -1,10 +1,7 @@
-# TODO: missing from stub
-reportlab.graphics.barcode.dmtx.__all__
-reportlab.rl_config.__all__
-
 # Incorrect __all__ names in runtime
 reportlab.graphics.barcode.eanbc.__all__
 reportlab.graphics.barcode.ecc200datamatrix.__all__
+reportlab.graphics.barcode.dmtx.__all__
 
 # shapeFragWord has two incompatible definitions, depending on whether
 # uharfbuzz is installed or not. We use the version where uharfbuzz is
@@ -76,7 +73,6 @@ reportlab\.graphics\.render(base|PDF|PM|PS|SVG)\.EVEN_ODD
 reportlab\.graphics\.render(base|PDF|PM|PS|SVG)\.FILL_EVEN_ODD
 reportlab\.graphics\.render(base|PDF|PM|PS|SVG)\.FILL_NON_ZERO
 reportlab\.graphics\.render(base|PDF|PM|PS|SVG)\.NON_ZERO_WINDING
-reportlab\.graphics\.render(base|PDF|PM|PS|SVG)\.STATE_DEFAULTS
 reportlab\.graphics\.render(base|PDF|PM|PS|SVG)\.decimalSymbol
 reportlab\.graphics\.render(base|PDF|PM|PS|SVG)\.pi
 reportlab\.graphics\.render(base|PDF|PM|PS|SVG)\.shapeChecking

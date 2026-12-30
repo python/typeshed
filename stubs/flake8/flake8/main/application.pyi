@@ -1,17 +1,21 @@
-from _typeshed import Incomplete
+import argparse
 from collections.abc import Sequence
 from logging import Logger
+
+from flake8 import checker, style_guide
+from flake8.formatting.base import BaseFormatter
+from flake8.plugins import finder
 
 LOG: Logger
 
 class Application:
-    start_time: Incomplete
-    end_time: Incomplete
-    plugins: Incomplete
-    formatter: Incomplete
-    guide: Incomplete
-    file_checker_manager: Incomplete
-    options: Incomplete
+    start_time: float
+    end_time: float | None
+    plugins: finder.Plugins | None
+    formatter: BaseFormatter | None
+    guide: style_guide.StyleGuideManager | None
+    file_checker_manager: checker.Manager | None
+    options: argparse.Namespace | None
     result_count: int
     total_result_count: int
     catastrophic_failure: bool

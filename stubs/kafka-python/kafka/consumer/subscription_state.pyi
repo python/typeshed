@@ -2,7 +2,7 @@ import abc
 from _typeshed import Incomplete
 from enum import IntEnum
 
-from kafka.structs import OffsetAndMetadata
+from kafka.structs import OffsetAndMetadata, TopicPartition
 from kafka.util import synchronized
 
 class SubscriptionType(IntEnum):
@@ -54,7 +54,7 @@ class SubscriptionState:
     @synchronized
     def has_default_offset_reset_policy(self): ...
     @synchronized
-    def is_offset_reset_needed(self, partition): ...
+    def is_offset_reset_needed(self, partition: TopicPartition) -> bool: ...
     @synchronized
     def has_all_fetch_positions(self): ...
     @synchronized
@@ -86,7 +86,7 @@ class SubscriptionState:
     @synchronized
     def is_assigned(self, partition) -> bool: ...
     @synchronized
-    def is_paused(self, partition): ...
+    def is_paused(self, partition: TopicPartition) -> bool: ...
     @synchronized
     def is_fetchable(self, partition) -> bool: ...
     @synchronized

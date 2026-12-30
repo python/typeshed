@@ -9,7 +9,7 @@ class _Worker(TypedDict):
     pid: int
     age: int
     booted: bool
-    last_heartbeat: float
+    last_heartbeat: float | None
     aborted: NotRequired[bool]
     apps: NotRequired[list[str]]
 
