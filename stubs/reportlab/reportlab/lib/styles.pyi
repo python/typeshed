@@ -9,6 +9,7 @@ _AlignmentEnum: TypeAlias = Literal[0, 1, 2, 4]
 #        so I'm unsure whether those would work in stylesheets as well
 _AlignmentStr: TypeAlias = Literal["left", "center", "centre", "right", "justify"]
 _Alignment: TypeAlias = _AlignmentEnum | _AlignmentStr
+_BorderPadding: TypeAlias = float | int | tuple[float | int, ...] | list[float | int]
 _T = TypeVar("_T")
 
 class PropertySet:
@@ -41,7 +42,7 @@ class ParagraphStyle(PropertySet):
     backColor: Color | None
     wordWrap: Incomplete | None
     borderWidth: FloatInt
-    borderPadding: FloatInt
+    borderPadding: _BorderPadding
     borderColor: Color | None
     borderRadius: FloatInt | None
     allowWidows: Incomplete
@@ -87,7 +88,7 @@ class ParagraphStyle(PropertySet):
         backColor: Color | None = ...,
         wordWrap: Incomplete | None = ...,
         borderWidth: FloatInt = ...,
-        borderPadding: FloatInt = ...,
+        borderPadding: _BorderPadding = ...,
         borderColor: Color | None = ...,
         borderRadius: FloatInt | None = ...,
         allowWidows=...,
