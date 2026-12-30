@@ -1,4 +1,4 @@
-from typing import Final, Literal
+from typing import Literal
 
 import _win32typing
 
@@ -14,8 +14,8 @@ def GetUserProfileDirectory(Token: int | _win32typing.PyHANDLE | None) -> str: .
 def LoadUserProfile(hToken: int | _win32typing.PyHANDLE | None, ProfileInfo: _win32typing.ProfileInfo) -> _win32typing.PyHKEY: ...
 def UnloadUserProfile(Token: int | _win32typing.PyHANDLE | None, Profile: int | _win32typing.PyHANDLE | None) -> None: ...
 
-PI_NOUI: Final[int]
-PI_APPLYPOLICY: Final[int]
-PT_MANDATORY: Final[int]
-PT_ROAMING: Final[int]
-PT_TEMPORARY: Final[int]
+PI_APPLYPOLICY: int
+PI_NOUI: int
+PT_MANDATORY: int
+PT_ROAMING: int
+PT_TEMPORARY: int

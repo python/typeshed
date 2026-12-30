@@ -1,6 +1,6 @@
 from _typeshed import Incomplete, Unused
 from collections.abc import Callable, Sequence
-from typing import Final, Literal
+from typing import Literal
 
 def CoInitializeEx(flags: int, /) -> int: ...
 def CoUninitialize() -> None: ...
@@ -21,18 +21,18 @@ def PrepareToHostMultiple(service_name: str, klass, /) -> None: ...
 def RunningAsService() -> bool: ...
 def SetEventSourceName(sourceName: str, registerNow: bool | Literal[0, 1] = False, /) -> None: ...
 
-COINIT_MULTITHREADED: Final = 0x0
-COINIT_APARTMENTTHREADED: Final = 0x2
-COINIT_DISABLE_OLE1DDE: Final = 0x4
-COINIT_SPEED_OVER_MEMORY: Final = 0x8
-PYS_SERVICE_STARTING: Final[int]
-PYS_SERVICE_STARTED: Final[int]
-PYS_SERVICE_STOPPING: Final[int]
-PYS_SERVICE_STOPPED: Final[int]
-EVENTLOG_ERROR_TYPE: Final = 0x0001
-EVENTLOG_INFORMATION_TYPE: Final = 0x0004
-EVENTLOG_WARNING_TYPE: Final = 0x0002
-EVENTLOG_AUDIT_SUCCESS: Final = 0x0008
-EVENTLOG_AUDIT_FAILURE: Final = 0x0010
+COINIT_APARTMENTTHREADED: int
+COINIT_DISABLE_OLE1DDE: int
+COINIT_MULTITHREADED: int
+COINIT_SPEED_OVER_MEMORY: int
+EVENTLOG_AUDIT_FAILURE: int
+EVENTLOG_AUDIT_SUCCESS: int
+EVENTLOG_ERROR_TYPE: int
+EVENTLOG_INFORMATION_TYPE: int
+EVENTLOG_WARNING_TYPE: int
+PYS_SERVICE_STARTED: int
+PYS_SERVICE_STARTING: int
+PYS_SERVICE_STOPPED: int
+PYS_SERVICE_STOPPING: int
 
 class startup_error(Exception): ...
