@@ -1,5 +1,5 @@
 from _typeshed import Incomplete
-from typing import Final, Literal, TypeAlias, overload
+from typing import Final, TypeAlias, overload
 
 from win32.lib.pywintypes import error as error
 
@@ -91,6 +91,6 @@ def NetLocalGroupSetInfo(server: str, groupname: str, level: int, data, /) -> No
 
 SERVICE_SERVER: Final = "LanmanServer"
 SERVICE_WORKSTATION: Final = "LanmanWorkstation"
-USE_FORCE: Final[Literal[0, 1]]
-USE_LOTS_OF_FORCE: Final[Literal[0, 1]]
-USE_NOFORCE: Final[Literal[0, 1]]
+USE_FORCE: Final = 0
+USE_NOFORCE: Final = 1
+USE_LOTS_OF_FORCE: Final = 2

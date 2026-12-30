@@ -334,7 +334,6 @@ STD_INPUT_HANDLE: Final[int]
 STD_OUTPUT_HANDLE: Final[int]
 STD_ERROR_HANDLE: Final[int]
 PyDISPLAY_DEVICEType = _win32typing.PyDISPLAY_DEVICE
-PySYSTEM_CPU_SET_INFORMATIONType = _win32typing.PySYSTEM_CPU_SET_INFORMATION
 NameUnknown: Final = 0
 NameFullyQualifiedDN: Final = 1
 NameSamCompatible: Final = 2
