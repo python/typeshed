@@ -1,5 +1,5 @@
 from collections.abc import Iterable
-from typing import Any, TypeVar
+from typing import TypeVar
 from xml.etree.ElementTree import Element, ElementTree
 
 from markdown import blockprocessors as _blockprocessors, util
