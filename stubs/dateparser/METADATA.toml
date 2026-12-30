@@ -1,5 +1,6 @@
 version = "1.5.*"
 upstream-repository = "https://github.com/scrapinghub/dateparser"
+dependencies = ["types-python-dateutil"]
 
 [tool.stubtest]
 extras = ["fasttext", "langdetect"]
