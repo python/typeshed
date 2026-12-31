@@ -276,7 +276,7 @@ class StreamStreamCall(Call, Generic[_TRequest, _TResponse], metaclass=abc.ABCMe
 
 @type_check_only
 class _DoneCallback(Protocol, Generic[_TRequest, _TResponse]):
-    def __call__(self, ctx: ServicerContext[_TRequest, _TResponse]) -> None: ...
+    def __call__(self, ctx: ServicerContext[_TRequest, _TResponse], /) -> None: ...
 
 class ServicerContext(Generic[_TRequest, _TResponse], metaclass=abc.ABCMeta):
     @abc.abstractmethod
