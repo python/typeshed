@@ -88,7 +88,7 @@ class ExceptBaseExceptionVisitor(ast.NodeVisitor):
 
 class B040CaughtException:
     has_note: bool
-    def __init__(self, name: str, has_note: bool) -> None: ...
+    def __init__(self, has_note: bool) -> None: ...
 
 class B041UnhandledKeyType: ...
 
@@ -103,7 +103,7 @@ class AstPositionNode(Protocol):
 class BugBearVisitor(ast.NodeVisitor):
     filename: str
     lines: list[str]
-    b008_b039_extend_ximmutable_calls: set[str]
+    b008_b039_extend_immutable_calls: set[str]
     b902_classmethod_decorators: set[str]
     node_window: list[ast.AST]
     errors: list[error]
@@ -121,8 +121,8 @@ class BugBearVisitor(ast.NodeVisitor):
         node_window: list[ast.AST] = ...,
         errors: list[error] = ...,
         contexts: list[Context] = ...,
+        b040_caught_exceptions: dict[str, B040CaughtException] = ...,
         in_trystar: str = "",
-        b040_caught_exceptions: dict[str, B040CaughtException]
     ) -> None: ...
     def add_error(self, code: str, node: AstPositionNode, *vars: object) -> None: ...
     @property
