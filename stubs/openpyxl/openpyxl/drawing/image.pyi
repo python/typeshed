@@ -3,7 +3,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any, Literal, TypeAlias
 
-from openpyxl.drawing.spreadsheet_drawing import _AnchorBase
+from openpyxl.drawing.spreadsheet_drawing import AbsoluteAnchor, OneCellAnchor, TwoCellAnchor
 
 # Is actually PIL.Image.Image
 _PILImageImage: TypeAlias = Any
@@ -13,7 +13,7 @@ _PILImageFilePath: TypeAlias = str | bytes | Path | SupportsRead[bytes]
 PILImage: ModuleType | Literal[False]
 
 class Image:
-    anchor: str | _AnchorBase
+    anchor: str | AbsoluteAnchor | OneCellAnchor | TwoCellAnchor
     ref: _PILImageImage | _PILImageFilePath
     width: int
     height: int
