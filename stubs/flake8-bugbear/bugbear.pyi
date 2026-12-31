@@ -252,7 +252,13 @@ class B909Checker(ast.NodeVisitor):
     check_subscript_assignments: bool
     mutations: dict[int, list[ast.Assign | ast.AnnAssign | ast.AugAssign | ast.Delete | ast.Call]]
     def __init__(
-        self, name: str, key: str | None, *, is_builtin: Callable[[ast.Name], bool], check_subscript_assignments: bool = True, compare_key: bool = False
+        self,
+        name: str,
+        key: str | None,
+        *,
+        is_builtin: Callable[[ast.Name], bool],
+        check_subscript_assignments: bool = True,
+        compare_key: bool = False,
     ) -> None: ...
     def visit_Assign(self, node: ast.Assign) -> None: ...
     def visit_AnnAssign(self, node: ast.AnnAssign) -> None: ...
