@@ -46,15 +46,15 @@ RASCS_PrepareForCallback: Final = 15
 RASCS_WaitForModemReset: Final = 16
 RASCS_WaitForCallback: Final = 17
 RASCS_Projected: Final = 18
-RASCS_StartAuthentication: Final[int]
-RASCS_CallbackComplete: Final[int]
-RASCS_LogonNetwork: Final[int]
+RASCS_StartAuthentication: Final = 19
+RASCS_CallbackComplete: Final = 20
+RASCS_LogonNetwork: Final = 21
 RASCS_Interactive: Final = 0x1000
 RASCS_RetryAuthentication: Final = 0x1001
 RASCS_CallbackSetByCaller: Final = 0x1002
 RASCS_PasswordExpired: Final = 0x1003
 RASCS_Connected: Final = 0x2000
 RASCS_Disconnected: Final = 0x2001
-RASEAPF_NonInteractive: Final[int]
-RASEAPF_Logon: Final[int]
-RASEAPF_Preview: Final[int]
+RASEAPF_NonInteractive: Final = 0x00000002
+RASEAPF_Logon: Final = 0x00000004
+RASEAPF_Preview: Final = 0x00000008

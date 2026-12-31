@@ -214,7 +214,7 @@ EvtChannelPublishingConfigClockType: Final = 17
 EvtChannelPublishingConfigSidType: Final = 18
 EvtChannelPublisherList: Final = 19
 EvtChannelConfigPropertyIdEND: Final = 21
-EvtRpcLogin: Final[int]
+EvtRpcLogin: Final = 1
 EvtRpcLoginAuthDefault: Final = 0
 EvtRpcLoginAuthNegotiate: Final = 1
 EvtRpcLoginAuthKerberos: Final = 2

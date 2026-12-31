@@ -78,9 +78,9 @@ WTS_EVENT_LOGOFF: Final = 0x00000040
 WTS_EVENT_STATECHANGE: Final = 0x00000080
 WTS_EVENT_LICENSE: Final = 0x00000100
 WTS_EVENT_ALL: Final = 0x7FFFFFFF
-WTS_EVENT_FLUSH: Final[int]
-WTSVirtualClientData: Final[int]
-WTSVirtualFileHandle: Final[int]
+WTS_EVENT_FLUSH: Final = 0x80000000
+WTSVirtualClientData: Final = 0
+WTSVirtualFileHandle: Final = 1
 WTS_PROTOCOL_TYPE_CONSOLE: Final = 0
 WTS_PROTOCOL_TYPE_ICA: Final = 1
 WTS_PROTOCOL_TYPE_RDP: Final = 2
