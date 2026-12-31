@@ -1,8 +1,7 @@
 from _typeshed import Incomplete
-from collections.abc import Callable
 from tarfile import _Fileobj
 from typing import Final, TypeAlias, TypeVar, overload
-from typing_extensions import Self, deprecated
+from typing_extensions import deprecated
 
 from dateutil.tz import tzfile as _tzfile
 
@@ -14,9 +13,7 @@ __all__ = ["get_zonefile_instance", "gettz", "gettz_db_metadata"]
 ZONEFILENAME: Final[str | None]
 METADATA_FN: Final[str]
 
-class tzfile(_tzfile):
-    # source code does this override, changing the type
-    def __reduce__(self) -> tuple[Callable[[str], Self], tuple[str]]: ...  # type: ignore[override]
+tzfile = _tzfile
 
 class ZoneInfoFile:
     zones: dict[str, _tzfile]
