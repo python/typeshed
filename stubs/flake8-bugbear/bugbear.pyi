@@ -41,6 +41,7 @@ B901_COROUTINE_DECORATORS: Final[
         tuple[Literal["tornado"], Literal["gen"], Literal["coroutine"]],
     ]
 ]
+B018_DISPLAYS: Final[tuple[type[ast.expr], ...]]
 
 class Context(NamedTuple):
     node: ast.AST
@@ -86,7 +87,6 @@ class ExceptBaseExceptionVisitor(ast.NodeVisitor):
     def visit_ExceptHandler(self, node: ast.ExceptHandler) -> None: ...
 
 class B040CaughtException:
-    name: str
     has_note: bool
     def __init__(self, name: str, has_note: bool) -> None: ...
 
@@ -103,7 +103,7 @@ class AstPositionNode(Protocol):
 class BugBearVisitor(ast.NodeVisitor):
     filename: str
     lines: list[str]
-    b008_b039_extend_immutable_calls: set[str]
+    b008_b039_extend_ximmutable_calls: set[str]
     b902_classmethod_decorators: set[str]
     node_window: list[ast.AST]
     errors: list[error]
@@ -111,6 +111,7 @@ class BugBearVisitor(ast.NodeVisitor):
     b040_caught_exception: B040CaughtException | None
     NODE_WINDOW_SIZE: ClassVar[int] = 4
     in_trystar: str
+    b040_caught_exceptions: dict[str, B040CaughtException]
     def __init__(
         self,
         filename: str,
@@ -120,8 +121,8 @@ class BugBearVisitor(ast.NodeVisitor):
         node_window: list[ast.AST] = ...,
         errors: list[error] = ...,
         contexts: list[Context] = ...,
-        b040_caught_exception: B040CaughtException | None = None,
         in_trystar: str = "",
+        b040_caught_exceptions: dict[str, B040CaughtException]
     ) -> None: ...
     def add_error(self, code: str, node: AstPositionNode, *vars: object) -> None: ...
     @property
@@ -251,7 +252,7 @@ class B909Checker(ast.NodeVisitor):
     check_subscript_assignments: bool
     mutations: dict[int, list[ast.Assign | ast.AnnAssign | ast.AugAssign | ast.Delete | ast.Call]]
     def __init__(
-        self, name: str, key: str | None, *, is_builtin: Callable[[ast.Name], bool], check_subscript_assignments: bool = True
+        self, name: str, key: str | None, *, is_builtin: Callable[[ast.Name], bool], check_subscript_assignments: bool = True, compare_key: bool = False
     ) -> None: ...
     def visit_Assign(self, node: ast.Assign) -> None: ...
     def visit_AnnAssign(self, node: ast.AnnAssign) -> None: ...
