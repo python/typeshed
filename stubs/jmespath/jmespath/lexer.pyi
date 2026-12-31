@@ -16,7 +16,7 @@ class _NumberToken(_Token):
 @type_check_only
 class _LiteralToken(_Token):
     type: Literal["literal"]
-    value: str | int | float | bool | list[Any] | dict[str, Any] | None
+    value: str | float | int | bool | list[Any] | dict[str, Any] | None
 
 @type_check_only
 class _StringToken(_Token):
