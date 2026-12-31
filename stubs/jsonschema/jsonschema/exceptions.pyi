@@ -1,7 +1,7 @@
 from _typeshed import Incomplete, SupportsRichComparison, sentinel
 from collections import deque
 from collections.abc import Callable, Container, Iterable, Iterator, Mapping, MutableMapping, Sequence
-from typing import Any, TypeAlias, TypedDict
+from typing import Any, TypeAlias, TypedDict, type_check_only
 from typing_extensions import Self, deprecated
 
 from ._types import TypeChecker
@@ -12,6 +12,7 @@ _RelevanceFuncType: TypeAlias = Callable[[ValidationError], SupportsRichComparis
 WEAK_MATCHES: frozenset[str]
 STRONG_MATCHES: frozenset[str]
 
+@type_check_only
 class _ErrorContents(TypedDict):
     message: str
     cause: Exception | None
