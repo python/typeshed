@@ -15,7 +15,7 @@ class CoverageResults:
     counter: dict[tuple[str, int], int]
     calledfuncs: dict[_FileModuleFunction, int]
     callers: dict[tuple[_FileModuleFunction, _FileModuleFunction], int]
-    inifile: StrPath | None
+    infile: StrPath | None
     outfile: StrPath | None
     def __init__(
         self,
@@ -48,14 +48,14 @@ class _Ignore:
     def names(self, filename: str, modulename: str) -> int: ...
 
 class Trace:
-    inifile: StrPath | None
+    infile: StrPath | None
     outfile: StrPath | None
     ignore: _Ignore
     counts: dict[str, int]
     pathtobasename: dict[Incomplete, Incomplete]
     donothing: int
     trace: int
-    start_time: int | None
+    start_time: float | None
     globaltrace: TraceFunction
     localtrace: TraceFunction
     def __init__(
@@ -78,7 +78,7 @@ class Trace:
     def file_module_function_of(self, frame: types.FrameType) -> _FileModuleFunction: ...
     def globaltrace_trackcallers(self, frame: types.FrameType, why: str, arg: Any) -> None: ...
     def globaltrace_countfuncs(self, frame: types.FrameType, why: str, arg: Any) -> None: ...
-    def globaltrace_lt(self, frame: types.FrameType, why: str, arg: Any) -> None: ...
+    def globaltrace_lt(self, frame: types.FrameType, why: str, arg: Any) -> TraceFunction | None: ...
     def localtrace_trace_and_count(self, frame: types.FrameType, why: str, arg: Any) -> TraceFunction: ...
     def localtrace_trace(self, frame: types.FrameType, why: str, arg: Any) -> TraceFunction: ...
     def localtrace_count(self, frame: types.FrameType, why: str, arg: Any) -> TraceFunction: ...
