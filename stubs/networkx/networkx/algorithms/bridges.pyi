@@ -20,7 +20,7 @@ def local_bridges(
     *,
     backend: str | None = None,
     **backend_kwargs: Any,
-) -> Generator[tuple[_Node, _Node, float]]: ...
+) -> Generator[tuple[_Node, _Node, float | int]]: ...
 @overload
 def local_bridges(
     G: Graph[_Node],
@@ -38,4 +38,4 @@ def local_bridges(
     *,
     backend: str | None = None,
     **backend_kwargs: Any,
-) -> Generator[tuple[_Node, _Node] | tuple[_Node, _Node, float]]: ...
+) -> Generator[tuple[_Node, _Node] | tuple[_Node, _Node, float | int]]: ...

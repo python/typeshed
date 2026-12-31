@@ -36,7 +36,7 @@ def node_connectivity(
 @_dispatchable
 def average_node_connectivity(
     G: Graph[_Node], flow_func: Callable[[DiGraph[_Node], _Node, _Node], DiGraph[_Node]] | None = None
-) -> float: ...
+) -> float | int: ...
 @_dispatchable
 def all_pairs_node_connectivity(
     G: Graph[_Node],

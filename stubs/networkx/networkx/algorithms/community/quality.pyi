@@ -22,7 +22,7 @@ def inter_community_non_edges(G: Graph[_Node], partition: Iterable[Incomplete]):
 @_dispatchable
 def modularity(
     G: Graph[_Node], communities: Iterable[set[Incomplete]], weight: str | None = "weight", resolution: float | int = 1
-) -> float: ...
+) -> float | int: ...
 @_dispatchable
 def partition_quality(G: Graph[_Node], partition: Iterable[Incomplete]) -> tuple[float, float]: ...
 @_dispatchable
@@ -32,7 +32,7 @@ def constant_potts_model(
     weight: str | None = "weight",
     node_weight: str | None = "node_weight",
     resolution: float = 1,
-) -> float: ...
+) -> float | int: ...
 @_dispatchable
 def overlapping_modularity(
     G: Graph[_Node], communities: Iterable[AbstractSet[_Node]], *, weight: str | None = "weight", resolution: float = 1
