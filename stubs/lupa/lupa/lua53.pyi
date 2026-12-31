@@ -83,8 +83,8 @@ class LuaRuntime:
     def __new__(
         cls,
         /,
-        encoding: str | None = "UTF-8",
-        source_encoding: str | None = None,
+        encoding: str | bytes | bytearray | None = "UTF-8",
+        source_encoding: str | bytes | bytearray | None = None,
         # The object can be anything, and Lua does not guarantee that attribute names are strings.
         attribute_filter: Callable[[Any, Any, bool], object] | None = None,
         attribute_handlers: tuple[Callable[[Any, Any], object] | None, Callable[[Any, Any, Any], object] | None] | None = None,
