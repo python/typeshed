@@ -1,4 +1,5 @@
 from _typeshed import Incomplete
+from typing import Final
 
 import _win32typing
 from win32.lib.pywintypes import error as error
@@ -39,25 +40,24 @@ def LookupPerfIndexByName(machineName: str, instanceName: str, /): ...
 def LookupPerfNameByIndex(machineName: str | None, index, /) -> str: ...
 def GetFormattedCounterArray(handle: _win32typing.PyHANDLE | int | None, format: int, /) -> dict[Incomplete, Incomplete]: ...
 
-PDH_FMT_1000: int
-PDH_FMT_ANSI: int
-PDH_FMT_DOUBLE: int
-PDH_FMT_LARGE: int
-PDH_FMT_LONG: int
-PDH_FMT_NODATA: int
-PDH_FMT_NOSCALE: int
-PDH_FMT_RAW: int
-PDH_FMT_UNICODE: int
-PDH_MAX_SCALE: int
-PDH_MIN_SCALE: int
-PDH_PATH_WBEM_INPUT: int
-PDH_PATH_WBEM_RESULT: int
-PDH_VERSION: int
-PERF_DETAIL_ADVANCED: int
-PERF_DETAIL_EXPERT: int
-PERF_DETAIL_NOVICE: int
-PERF_DETAIL_WIZARD: int
-
 class counter_status_error(Exception): ...
 
-PDH_FMT_NOCAP100: int
+PDH_VERSION: Final[int]
+PDH_FMT_RAW: Final = 0x00000010
+PDH_FMT_ANSI: Final = 0x00000020
+PDH_FMT_UNICODE: Final = 0x00000040
+PDH_FMT_LONG: Final = 0x00000100
+PDH_FMT_DOUBLE: Final = 0x00000200
+PDH_FMT_LARGE: Final = 0x00000400
+PDH_FMT_NOSCALE: Final = 0x00001000
+PDH_FMT_NOCAP100: Final = 0x00008000
+PDH_FMT_1000: Final = 0x00002000
+PDH_FMT_NODATA: Final = 0x00004000
+PDH_MAX_SCALE: Final = 7
+PDH_MIN_SCALE: Final = -7
+PERF_DETAIL_NOVICE: Final = 100
+PERF_DETAIL_ADVANCED: Final = 200
+PERF_DETAIL_EXPERT: Final = 300
+PERF_DETAIL_WIZARD: Final = 400
+PDH_PATH_WBEM_RESULT: Final = 0x00000001
+PDH_PATH_WBEM_INPUT: Final = 0x00000002
