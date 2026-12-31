@@ -1,8 +1,8 @@
 import sys
 from _typeshed import Unused
+from collections.abc import Callable
 from datetime import datetime, timedelta, tzinfo
 from typing import Any, ClassVar, Literal, Protocol, TypeVar, type_check_only
-from typing_extensions import Self
 
 from ..relativedelta import relativedelta
 from ._common import _tzinfo, enfold as enfold, tzrangebase
@@ -72,8 +72,12 @@ class tzfile(_tzinfo):
     def __eq__(self, other: object) -> bool: ...
     __hash__: ClassVar[None]  # type: ignore[assignment]
     def __ne__(self, other: object, /) -> bool: ...
-    def __reduce__(self) -> tuple[type[Self], tuple[None, str], dict[str, Any]]: ...
-    def __reduce_ex__(self, protocol: Unused) -> tuple[type[Self], tuple[None, str], dict[str, Any]]: ...
+    def __reduce__(
+        self,
+    ) -> tuple[Callable[..., Any], tuple[Any, ...]] | tuple[Callable[..., Any], tuple[Any, ...], dict[str, Any]]: ...
+    def __reduce_ex__(
+        self, protocol: Unused
+    ) -> tuple[Callable[..., Any], tuple[Any, ...]] | tuple[Callable[..., Any], tuple[Any, ...], dict[str, Any]]: ...
     @property
     def key(self) -> str | None: ...
 
