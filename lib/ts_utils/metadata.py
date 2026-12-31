@@ -469,3 +469,12 @@ def get_recursive_requirements(package_name: str) -> PackageDependencies:
                 typeshed.add(pkg)
                 pending.append(pkg.name)
     return PackageDependencies(tuple(typeshed), tuple(external))
+
+
+def read_mypy_tests_config(distribution) -> dict[str, dict[str, Any]]:
+    """Read the `mypy-tests` configuration from a distribution's METADATA.toml file."""
+
+    with metadata_path(distribution).open("rb") as f:
+        data = tomllib.load(f)
+
+    return data.get("mypy-tests", {})
