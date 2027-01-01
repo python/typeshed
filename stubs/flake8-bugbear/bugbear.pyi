@@ -249,7 +249,7 @@ class B909Checker(ast.NodeVisitor):
     name: str
     key: str | None
     check_subscript_assignments: bool
-    compare_key: bool = False
+    compare_key: bool
     mutations: dict[int, list[ast.Assign | ast.AnnAssign | ast.AugAssign | ast.Delete | ast.Call]]
     def __init__(
         self,
