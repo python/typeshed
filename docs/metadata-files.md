@@ -9,7 +9,7 @@ package. For example, the metadata for a package `parrot` lives in
 Metadata files use the [TOML file format](https://toml.io/en/). Currently, the
 following keys are supported:
 
-* `version`: The versions of the library that the stubs support. Two
+* `version`: The versions of the library that the stubs support. Three
   formats are supported:
     - A concrete version. This is especially suited for libraries that
       use [Calendar Versioning](https://calver.org/).
@@ -18,7 +18,12 @@ following keys are supported:
       part is represented by the asterisk. In the case
       of [Semantic Versioning](https://semver.org/), this version could look
       like this: `2.7.*`.
-  When the stubs are updated to a newer version
+    - A bare wildcard (`version = "*"`) for data-only packages or libraries
+      with a stable API across releases. Stubtest installs the latest compatible
+      version, and stubsabot skips version bumps but still checks for `py.typed`.
+      At upload time, the stub version uses the full version of the latest
+      stable upstream release with at least one non-yanked file.
+  For the first two formats, when the stubs are updated to a newer version
   of the library, the version of the stub should be bumped (note that
   previous versions are still available on PyPI).
 * `dependencies` (optional): A list of other stub packages or packages with type

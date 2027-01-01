@@ -20,7 +20,7 @@ from ts_utils.metadata import read_metadata, update_metadata
 from ts_utils.paths import distribution_path
 
 # PyPi version has an extra "major" number that the Git version doesn't have
-PACKAGE_VERSION = read_metadata("protobuf").version_spec.version[2:]
+PACKAGE_VERSION = read_metadata("protobuf").require_version_spec().version[2:]
 
 STUBS_FOLDER = distribution_path("protobuf").absolute()
 ARCHIVE_FILENAME = f"protobuf-{PACKAGE_VERSION}.zip"
