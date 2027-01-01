@@ -9,4 +9,5 @@ partial-stub = true
 
 [tool.stubtest]
 ignore-missing-stub = true
-stubtest-dependencies = ["keras==3.15.*"]
+# TensorFlow 2.22.1 fails to import with NumPy 2.6. Remove once tensorflow/tensorflow#131183 ships.
+stubtest-dependencies = ["keras==3.15.*", "numpy<2.6"]
