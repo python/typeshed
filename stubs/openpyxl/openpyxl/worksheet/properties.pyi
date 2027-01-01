@@ -36,8 +36,9 @@ class WorksheetProperties(Serialisable):
     transitionEvaluation: Bool[Literal[True]]
     transitionEntry: Bool[Literal[True]]
     tabColor: ColorDescriptor[Literal[True]]
-    outlinePr: Typed[Outline, Literal[True]]
-    pageSetUpPr: Typed[PageSetupProperties, Literal[True]]
+    # The descriptors allow None, but __init__ always replaces it with a default
+    outlinePr: Typed[Outline, Literal[False]]
+    pageSetUpPr: Typed[PageSetupProperties, Literal[False]]
     __elements__: ClassVar[tuple[str, ...]]
     def __init__(
         self,
