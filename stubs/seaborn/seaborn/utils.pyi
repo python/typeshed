@@ -40,21 +40,11 @@ _Palette: TypeAlias = str | Sequence[ColorType] | Mapping[Any, ColorType]  # noq
 _Seed: TypeAlias = int | np.random.Generator | np.random.RandomState  # noqa: Y047
 _Scalar: TypeAlias = (
     # numeric
-    complex
-    | float
-    | int
-    | np.number[Any]
+    complex | float | int | np.number[Any]
     # dates
-    | dt.date
-    | dt.datetime
-    | dt.timedelta
-    | pd.Timestamp
-    | pd.Timedelta
+    | dt.date | dt.datetime | dt.timedelta | pd.Timestamp | pd.Timedelta
     # categorical
-    | bool
-    | str
-    | bytes
-    | None
+    | bool | str | bytes | None
 )
 _Vector: TypeAlias = Iterable[_Scalar]
 _DataSourceWideForm: TypeAlias = (  # noqa: Y047
@@ -63,8 +53,7 @@ _DataSourceWideForm: TypeAlias = (  # noqa: Y047
     # Sequence of "convertible to pd.Series" vectors
     | Sequence[_Vector]
     # A "convertible to pd.DataFrame" table
-    | Mapping[Any, Mapping[Any, _Scalar]]
-    | NDArray[Any]
+    | Mapping[Any, Mapping[Any, _Scalar]] | NDArray[Any]
     # Flat "convertible to pd.Series" vector of scalars
     | Sequence[_Scalar]
 )

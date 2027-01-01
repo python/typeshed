@@ -214,19 +214,17 @@ def main() -> None:
             regr_test_returncode = regr_test_result.returncode
             print(regr_test_result.stderr)
 
-    any_failure = any(
-        [
-            pre_commit_result.returncode,
-            check_structure_result.returncode,
-            pyright_returncode,
-            ty_result.returncode,
-            pyrefly_result.returncode,
-            mypy_result.returncode,
-            getattr(stubtest_result, "returncode", 0),
-            pyright_testcases_returncode,
-            regr_test_returncode,
-        ]
-    )
+    any_failure = any([
+        pre_commit_result.returncode,
+        check_structure_result.returncode,
+        pyright_returncode,
+        ty_result.returncode,
+        pyrefly_result.returncode,
+        mypy_result.returncode,
+        getattr(stubtest_result, "returncode", 0),
+        pyright_testcases_returncode,
+        regr_test_returncode,
+    ])
 
     if any_failure:
         print(colored("\n\n--- TEST SUMMARY: One or more tests failed. See above for details. ---\n", "red"))

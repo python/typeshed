@@ -16,14 +16,12 @@ data: list[list[Any]]
 #
 # TableStyle User Methods
 #
-LIST_STYLE = TableStyle(
-    [
-        ("LINEABOVE", (0, 0), (-1, 0), 2, colors.green),
-        ("LINEABOVE", (0, 1), (-1, -1), 0.25, colors.black),
-        ("LINEBELOW", (0, -1), (-1, -1), 2, colors.green),
-        ("ALIGN", (1, 1), (-1, -1), "RIGHT"),
-    ]
-)
+LIST_STYLE = TableStyle([
+    ("LINEABOVE", (0, 0), (-1, 0), 2, colors.green),
+    ("LINEABOVE", (0, 1), (-1, -1), 0.25, colors.black),
+    ("LINEBELOW", (0, -1), (-1, -1), 2, colors.green),
+    ("ALIGN", (1, 1), (-1, -1), "RIGHT"),
+])
 LIST_STYLE.add("BACKGROUND", (0, 0), (-1, 0), colors.Color(0, 0.7, 0.7))
 
 #
@@ -47,19 +45,17 @@ data = [
 t = Table(data, 5 * [0.4 * inch], 4 * [0.4 * inch])
 # NOTE: I've modified this example to drop the optional TableStyle
 #       wrapper, so we test both variants
-t.setStyle(
-    [
-        ("ALIGN", (1, 1), (-2, -2), "RIGHT"),
-        ("TEXTCOLOR", (1, 1), (-2, -2), colors.red),
-        ("VALIGN", (0, 0), (0, -1), "TOP"),
-        ("TEXTCOLOR", (0, 0), (0, -1), colors.blue),
-        ("ALIGN", (0, -1), (-1, -1), "CENTER"),
-        ("VALIGN", (0, -1), (-1, -1), "MIDDLE"),
-        ("TEXTCOLOR", (0, -1), (-1, -1), colors.green),
-        ("INNERGRID", (0, 0), (-1, -1), 0.25, colors.black),
-        ("BOX", (0, 0), (-1, -1), 0.25, colors.black),
-    ]
-)
+t.setStyle([
+    ("ALIGN", (1, 1), (-2, -2), "RIGHT"),
+    ("TEXTCOLOR", (1, 1), (-2, -2), colors.red),
+    ("VALIGN", (0, 0), (0, -1), "TOP"),
+    ("TEXTCOLOR", (0, 0), (0, -1), colors.blue),
+    ("ALIGN", (0, -1), (-1, -1), "CENTER"),
+    ("VALIGN", (0, -1), (-1, -1), "MIDDLE"),
+    ("TEXTCOLOR", (0, -1), (-1, -1), colors.green),
+    ("INNERGRID", (0, 0), (-1, -1), 0.25, colors.black),
+    ("BOX", (0, 0), (-1, -1), 0.25, colors.black),
+])
 
 #
 # Table Style Line Commands
