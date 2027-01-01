@@ -69,7 +69,7 @@ class _AKPAlg(NamedTuple):
     pubkey: UnimplementedAKPAlgorithm
     privkey: UnimplementedAKPAlgorithm
 
-_JWKKeyTypeSupported: TypeAlias = Literal["oct", "RSA", "EC", "OKP"]
+_JWKKeyTypeSupported: TypeAlias = Literal["oct", "RSA", "EC", "OKP", "AKP"]
 JWKTypesRegistry: dict[_JWKKeyTypeSupported, str]
 
 class ParmType(Enum):
@@ -141,7 +141,7 @@ class JWK(dict[str, Any]):
         key_ops: list[_JWKOperationSupported] | None = None,
     ) -> None: ...
     @overload
-    def __init__(self, *, generate: Literal["oct", "EC", "OKP"], **kwargs) -> None: ...
+    def __init__(self, *, generate: Literal["oct", "EC", "OKP", "AKP"], **kwargs) -> None: ...
     @overload
     def __init__(self, **kwargs) -> None: ...
 
