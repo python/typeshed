@@ -1,45 +1,44 @@
 import argparse
 import tokenize
-from _typeshed import Incomplete
 from collections.abc import Sequence
 from logging import Logger
 from typing import Any, TypeAlias
 
 from .plugins.finder import Checkers, LoadedPlugin
-from .processor import _LogicalMapping
+from .processor import FileProcessor, _LogicalMapping
 from .style_guide import StyleGuideManager
 
 Results: TypeAlias = list[tuple[str, int, int, str, str | None]]
 
 LOG: Logger
-SERIAL_RETRY_ERRNOS: Incomplete
+SERIAL_RETRY_ERRNOS: set[int]
 
 class Manager:
-    style_guide: Incomplete
-    options: Incomplete
-    plugins: Incomplete
-    jobs: Incomplete
-    statistics: Incomplete
-    exclude: Incomplete
-    argv: Incomplete
-    results: Incomplete
+    style_guide: StyleGuideManager
+    options: argparse.Namespace
+    plugins: Checkers
+    jobs: int
+    statistics: dict[str, int]
+    exclude: tuple[str, ...]
+    argv: Sequence[str]
+    results: list[tuple[str, Results, dict[str, int]]]
     def __init__(self, style_guide: StyleGuideManager, plugins: Checkers, argv: Sequence[str]) -> None: ...
     def report(self) -> tuple[int, int]: ...
     def run_parallel(self) -> None: ...
     def run_serial(self) -> None: ...
     def run(self) -> None: ...
-    filenames: Incomplete
+    filenames: tuple[str, ...]
     def start(self) -> None: ...
     def stop(self) -> None: ...
 
 class FileChecker:
-    options: Incomplete
-    filename: Incomplete
-    plugins: Incomplete
-    results: Incomplete
-    statistics: Incomplete
-    processor: Incomplete
-    display_name: Incomplete
+    options: argparse.Namespace
+    filename: str
+    plugins: Checkers
+    results: Results
+    statistics: dict[str, int]
+    processor: FileProcessor | None
+    display_name: str
     should_process: bool
     def __init__(self, *, filename: str, plugins: Checkers, options: argparse.Namespace) -> None: ...
     def report(self, error_code: str | None, line_number: int, column: int, text: str) -> str: ...
