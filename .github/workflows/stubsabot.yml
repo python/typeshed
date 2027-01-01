@@ -25,7 +25,7 @@ jobs:
           ssh-key: ${{ secrets.STUBSABOT_SSH_PRIVATE_KEY }}
           fetch-depth: 0
           persist-credentials: true # stubsabot needs the SSH key to push branches.
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version-file: "requirements-tests.txt"
           # A compromised dependency in a test job on main could poison the shared
