@@ -22,10 +22,20 @@ class _ProtectedRequestHook(Protocol):
     def __call__(self, url, headers, data, /) -> tuple[Incomplete, Incomplete, Incomplete]: ...
 
 @type_check_only
+class _AccessTokenRequestHook(Protocol):
+    def __call__(self, token_url: str, headers, request_kwargs: dict[str, Any], /) -> tuple[str, Incomplete, dict[str, Any]]: ...
+
+@type_check_only
+class _RefreshTokenRequestHook(Protocol):
+    def __call__(self, token_url: str, headers, body: str, /) -> tuple[str, Incomplete, str]: ...
+
+@type_check_only
 class _ComplianceHooks(TypedDict):
     access_token_response: set[_AccessTokenResponseHook]
     refresh_token_response: set[_RefreshTokenResponseHook]
     protected_request: set[_ProtectedRequestHook]
+    refresh_token_request: set[_RefreshTokenRequestHook]
+    access_token_request: set[_AccessTokenRequestHook]
 
 log: Logger
 
@@ -147,3 +157,7 @@ class OAuth2Session(requests.Session):
     def register_compliance_hook(self, hook_type: Literal["refresh_token_response"], hook: _RefreshTokenResponseHook) -> None: ...
     @overload
     def register_compliance_hook(self, hook_type: Literal["protected_request"], hook: _ProtectedRequestHook) -> None: ...
+    @overload
+    def register_compliance_hook(self, hook_type: Literal["access_token_request"], hook: _AccessTokenRequestHook) -> None: ...
+    @overload
+    def register_compliance_hook(self, hook_type: Literal["refresh_token_request"], hook: _RefreshTokenRequestHook) -> None: ...
