@@ -205,21 +205,23 @@ class StubMetadata:
         return self.dependencies + self.optional_dependencies
 
 
-_KNOWN_METADATA_FIELDS: Final = frozenset({
-    "version",
-    "dependencies",
-    "optional-dependencies",
-    "extra-description",
-    "stub-distribution",
-    "upstream-repository",
-    "obsolete-since",
-    "no-longer-updated",
-    "upload",
-    "tool",
-    "partial-stub",
-    "requires-python",
-    "mypy-tests",
-})
+_KNOWN_METADATA_FIELDS: Final = frozenset(
+    {
+        "version",
+        "dependencies",
+        "optional-dependencies",
+        "extra-description",
+        "stub-distribution",
+        "upstream-repository",
+        "obsolete-since",
+        "no-longer-updated",
+        "upload",
+        "tool",
+        "partial-stub",
+        "requires-python",
+        "mypy-tests",
+    }
+)
 _KNOWN_METADATA_TOOL_FIELDS: Final = {
     "stubtest": {
         "skip",

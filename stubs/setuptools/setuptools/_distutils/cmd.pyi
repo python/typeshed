@@ -17,7 +17,8 @@ class Command:
     sub_commands: ClassVar[list[tuple[str, Callable[[Any], bool] | None]]]
     user_options: ClassVar[
         # Specifying both because list is invariant. Avoids mypy override assignment issues
-        list[tuple[str, str, str]] | list[tuple[str, str | None, str]]
+        list[tuple[str, str, str]]
+        | list[tuple[str, str | None, str]]
     ]
     verbose: bool
     force: bool | None

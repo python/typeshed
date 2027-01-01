@@ -38,24 +38,26 @@ VSVersionInfo(
         date=(0, 0),
     ),
     kids=[
-        StringFileInfo([
-            StringTable(
-                "000004b0",
-                [
-                    StringStruct("CompanyName", "Python Software Foundation"),
-                    StringStruct("FileDescription", "Python Core"),
-                    StringStruct("FileVersion", "3.13.1"),
-                    StringStruct("InternalName", "Python DLL"),
-                    StringStruct(
-                        "LegalCopyright",
-                        "Copyright © 2001-2024 Python Software Foundation. Copyright © 2000 BeOpen.com. Copyright © 1995-2001 CNRI. Copyright © 1991-1995 SMC.",
-                    ),
-                    StringStruct("OriginalFilename", "python3.dll"),
-                    StringStruct("ProductName", "Python"),
-                    StringStruct("ProductVersion", "3.13.1"),
-                ],
-            )
-        ]),
+        StringFileInfo(
+            [
+                StringTable(
+                    "000004b0",
+                    [
+                        StringStruct("CompanyName", "Python Software Foundation"),
+                        StringStruct("FileDescription", "Python Core"),
+                        StringStruct("FileVersion", "3.13.1"),
+                        StringStruct("InternalName", "Python DLL"),
+                        StringStruct(
+                            "LegalCopyright",
+                            "Copyright © 2001-2024 Python Software Foundation. Copyright © 2000 BeOpen.com. Copyright © 1995-2001 CNRI. Copyright © 1991-1995 SMC.",
+                        ),
+                        StringStruct("OriginalFilename", "python3.dll"),
+                        StringStruct("ProductName", "Python"),
+                        StringStruct("ProductVersion", "3.13.1"),
+                    ],
+                )
+            ]
+        ),
         VarFileInfo([VarStruct("Translation", [0, 1200])]),
     ],
 )

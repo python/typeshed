@@ -1,6 +1,8 @@
 from braintree.graphql.inputs.billing_address_input import BillingAddressInput as BillingAddressInput
 from braintree.graphql.inputs.create_customer_session_input import CreateCustomerSessionInput as CreateCustomerSessionInput
-from braintree.graphql.inputs.create_local_payment_context_input import CreateLocalPaymentContextInput as CreateLocalPaymentContextInput
+from braintree.graphql.inputs.create_local_payment_context_input import (
+    CreateLocalPaymentContextInput as CreateLocalPaymentContextInput,
+)
 from braintree.graphql.inputs.customer_recommendations_input import CustomerRecommendationsInput as CustomerRecommendationsInput
 from braintree.graphql.inputs.customer_session_input import CustomerSessionInput as CustomerSessionInput
 from braintree.graphql.inputs.monetary_amount_input import MonetaryAmountInput as MonetaryAmountInput

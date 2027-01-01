@@ -34,7 +34,7 @@ repos:
           - "--unsafe-fixes"
         files: '.*test_cases/.+\.py$'
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 0982bca89b7560234c1b1ff8f3144ef4165c232c  # frozen: 26.12.0
+    rev: 96ae3e5802f3fe2d551e703e18f0a367d1a81ac2  # frozen: 26.10.0
     hooks:
       - id: black
   - repo: https://github.com/pycqa/flake8

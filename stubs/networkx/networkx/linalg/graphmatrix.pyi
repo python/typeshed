@@ -17,7 +17,8 @@ def incidence_matrix(
             # the collection. We can replace the tuples by `Collection[_Node | Hashable]` if people complain.
             tuple[_Node, _Node]  # for normal graphs, this is (u, v)
             | tuple[_Node, _Node, Hashable]  # for multigraphs, this is (u, v, key)
-        ] | None
+        ]
+        | None
     ) = None,
     oriented: bool = False,
     weight: str | None = None,
