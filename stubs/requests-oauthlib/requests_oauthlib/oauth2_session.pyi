@@ -23,13 +23,11 @@ class _ProtectedRequestHook(Protocol):
 
 @type_check_only
 class _AccessTokenRequestHook(Protocol):
-    def __call__(
-        self, token_url: str, headers: Incomplete, request_kwargs: dict[str, Any], /
-    ) -> tuple[str, Incomplete, dict[str, Any]]: ...
+    def __call__(self, token_url: str, headers, request_kwargs: dict[str, Any], /) -> tuple[str, Incomplete, dict[str, Any]]: ...
 
 @type_check_only
 class _RefreshTokenRequestHook(Protocol):
-    def __call__(self, token_url: str, headers: Incomplete, body: str, /) -> tuple[str, Incomplete, str]: ...
+    def __call__(self, token_url: str, headers, body: str, /) -> tuple[str, Incomplete, str]: ...
 
 @type_check_only
 class _ComplianceHooks(TypedDict):
