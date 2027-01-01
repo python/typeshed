@@ -23,7 +23,7 @@ try:
     from termcolor import colored as colored  # pyright: ignore[reportAssignmentType]
 except ImportError:
 
-    def colored(text: str, color: str | None = None, **kwargs: Any) -> str:  # type: ignore[misc] # ruff: ignore[unused-function-argument]
+    def colored(text: str, color: str | None = None, **kwargs: Any) -> str:  # type: ignore[misc] # ruff: ignore[unused-function-parameter]
         return text
 
 
@@ -261,7 +261,7 @@ if sys.platform != "win32":
     NamedTemporaryFile = tempfile.NamedTemporaryFile  # ruff: ignore[banned-api]
 else:
 
-    def NamedTemporaryFile(mode: OpenTextMode) -> TemporaryFileWrapper[str]:  # ruff: ignore[invalid-function-name]
+    def NamedTemporaryFile(mode: OpenTextMode) -> TemporaryFileWrapper[str]:  # ruff: ignore[non-lowercase-function-name]
         def close(self: TemporaryFileWrapper[str]) -> None:
             TemporaryFileWrapper.close(self)  # pyright: ignore[reportUnknownMemberType]
             Path(self.name).unlink()
@@ -269,7 +269,7 @@ else:
         # We ignore the `banned-api` Ruff error here because this call is part of the helper that callers should use
         # instead of `tempfile.NamedTemporaryFile`.
         #
-        temp = tempfile.NamedTemporaryFile(mode, delete=False)  # ruff: ignore[open-file-with-context-handler, banned-api]
+        temp = tempfile.NamedTemporaryFile(mode, delete=False)  # ruff: ignore[open-file-without-context-manager, banned-api]
         temp.close = MethodType(close, temp)  # type: ignore[method-assign]
         return temp
 
