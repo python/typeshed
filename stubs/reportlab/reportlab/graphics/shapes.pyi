@@ -171,7 +171,7 @@ class Drawing(Group, Flowable):
     def asString(self, format: str, verbose: bool | None = None, preview: int = 0, **kw) -> str: ...
     def resized(
         self,
-        kind: Literal["fit", "fitx", "fity"] = "fit",
+        kind: Literal["fit", "fitx", "fity", "expand", "expandx", "expandy"] = "fit",
         lpad: float | int = 0,
         rpad: float | int = 0,
         bpad: float | int = 0,

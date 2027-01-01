@@ -258,7 +258,7 @@ class KeepInFrame(_Container, Flowable):  # pyrefly: ignore [inconsistent-inheri
     name: str
     maxWidth: FloatInt
     maxHeight: FloatInt
-    mode: Literal["error", "continue", "shrink", "truncate"]
+    mode: Literal["error", "overflow", "shrink", "truncate"]
     mergespace: Incomplete | None
     fakeWidth: bool | None
     def __init__(
@@ -267,7 +267,7 @@ class KeepInFrame(_Container, Flowable):  # pyrefly: ignore [inconsistent-inheri
         maxHeight: FloatInt,
         content: list[Flowable] = [],
         mergeSpace: Incomplete | None = 1,
-        mode: Literal["error", "continue", "shrink", "truncate"] = "shrink",
+        mode: Literal["error", "overflow", "shrink", "truncate"] = "shrink",
         name: str = "",
         hAlign: str = "LEFT",
         vAlign: str = "BOTTOM",
@@ -283,7 +283,7 @@ class PlacedStory(Flowable):
         maxHeight: FloatInt,
         content: list[Flowable] = [],
         mergeSpace: Incomplete | None = 1,
-        mode: Literal["error", "continue", "shrink", "truncate"] = "shrink",
+        mode: Literal["error", "overflow", "shrink", "truncate"] = "shrink",
         name: str = "",
         anchor: str = "sw",
         fakeWidth: bool | None = None,
