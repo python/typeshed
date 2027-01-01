@@ -4,4 +4,5 @@ optional-dependencies = ["requests>=2.34.0", "types-tensorflow"]
 
 [tool.stubtest]
 extras = ["slack", "telegram"]
-stubtest-dependencies = ["dask", "pandas", "rich", "tensorflow"]
+# tqdm.keras imports TensorFlow. Remove the NumPy constraint once tensorflow/tensorflow#131183 ships.
+stubtest-dependencies = ["dask", "numpy<2.6", "pandas", "rich", "tensorflow"]
