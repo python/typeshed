@@ -17,7 +17,7 @@ from collections.abc import (
     ValuesView,
 )
 from importlib.machinery import ModuleSpec
-from typing import Any, ClassVar, Literal, ParamSpec, TypeVar, final, overload, type_check_only
+from typing import Any, ClassVar, Literal, NoReturn, ParamSpec, TypeVar, final, overload, type_check_only
 from typing_extensions import Self, TypeAliasType, TypeVarTuple, deprecated, disjoint_base
 
 if sys.version_info >= (3, 14):
@@ -620,6 +620,10 @@ if sys.version_info >= (3, 15):
         def pop(self, key: str, default: Any = ..., /) -> Any: ...
         def setdefault(self, key: str, default: Any = ..., /) -> Any: ...
         def update(self, object: SupportsKeysAndGetItem[str, Any] | Iterable[tuple[str, Any]], /) -> None: ...  # type: ignore[override]
+        # `FrameLocalsProxy` cannot be resized: these two `MutableMapping` methods are not defined on it,
+        # and calling either one raises `AttributeError`.
+        def clear(self) -> NoReturn: ...
+        def popitem(self) -> NoReturn: ...
 
     @final
     class LazyImportType:
@@ -646,6 +650,10 @@ elif sys.version_info >= (3, 13):
         def pop(self, key: str, default: Any = ..., /) -> Any: ...
         def setdefault(self, key: str, default: Any = ..., /) -> Any: ...
         def update(self, object: SupportsKeysAndGetItem[str, Any] | Iterable[tuple[str, Any]], /) -> None: ...  # type: ignore[override]
+        # `FrameLocalsProxy` cannot be resized: these two `MutableMapping` methods are not defined on it,
+        # and calling either one raises `AttributeError`.
+        def clear(self) -> NoReturn: ...
+        def popitem(self) -> NoReturn: ...
 
 @final
 class GetSetDescriptorType:
