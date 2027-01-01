@@ -7,23 +7,15 @@ from braintree.amex_express_checkout_card import AmexExpressCheckoutCard as Amex
 from braintree.android_pay_card import AndroidPayCard as AndroidPayCard
 from braintree.apple_pay_card import ApplePayCard as ApplePayCard
 from braintree.apple_pay_gateway import ApplePayGateway as ApplePayGateway
-from braintree.bank_account_instant_verification_gateway import (
-    BankAccountInstantVerificationGateway as BankAccountInstantVerificationGateway,
-)
+from braintree.bank_account_instant_verification_gateway import BankAccountInstantVerificationGateway as BankAccountInstantVerificationGateway
 from braintree.bank_account_instant_verification_jwt import BankAccountInstantVerificationJwt as BankAccountInstantVerificationJwt
-from braintree.bank_account_instant_verification_jwt_request import (
-    BankAccountInstantVerificationJwtRequest as BankAccountInstantVerificationJwtRequest,
-)
+from braintree.bank_account_instant_verification_jwt_request import BankAccountInstantVerificationJwtRequest as BankAccountInstantVerificationJwtRequest
 from braintree.blik_alias import BlikAlias as BlikAlias
 from braintree.braintree_gateway import BraintreeGateway as BraintreeGateway
 from braintree.client_token import ClientToken as ClientToken
 from braintree.configuration import Configuration as Configuration
-from braintree.connected_merchant_paypal_status_changed import (
-    ConnectedMerchantPayPalStatusChanged as ConnectedMerchantPayPalStatusChanged,
-)
-from braintree.connected_merchant_status_transitioned import (
-    ConnectedMerchantStatusTransitioned as ConnectedMerchantStatusTransitioned,
-)
+from braintree.connected_merchant_paypal_status_changed import ConnectedMerchantPayPalStatusChanged as ConnectedMerchantPayPalStatusChanged
+from braintree.connected_merchant_status_transitioned import ConnectedMerchantStatusTransitioned as ConnectedMerchantStatusTransitioned
 from braintree.credentials_parser import CredentialsParser as CredentialsParser
 from braintree.credit_card import CreditCard as CreditCard
 from braintree.credit_card_gateway import CreditCardGateway as CreditCardGateway
@@ -62,9 +54,7 @@ from braintree.partner_merchant import PartnerMerchant as PartnerMerchant
 from braintree.payment_facilitator import PaymentFacilitator as PaymentFacilitator
 from braintree.payment_instrument_type import PaymentInstrumentType as PaymentInstrumentType
 from braintree.payment_method import PaymentMethod as PaymentMethod
-from braintree.payment_method_customer_data_updated_metadata import (
-    PaymentMethodCustomerDataUpdatedMetadata as PaymentMethodCustomerDataUpdatedMetadata,
-)
+from braintree.payment_method_customer_data_updated_metadata import PaymentMethodCustomerDataUpdatedMetadata as PaymentMethodCustomerDataUpdatedMetadata
 from braintree.payment_method_nonce import PaymentMethodNonce as PaymentMethodNonce
 from braintree.payment_method_parser import parse_payment_method as parse_payment_method
 from braintree.paypal_account import PayPalAccount as PayPalAccount

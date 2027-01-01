@@ -11,16 +11,7 @@ from .read_only import ReadOnlyCell as ReadOnlyCell
 _TimeTypes: TypeAlias = datetime | date | time | timedelta
 _CellGetValue: TypeAlias = (  # noqa: Y047 # Used in other modules
     # if numpy is installed also numpy bool and number types
-    bool
-    | float
-    | int
-    | Decimal
-    | str
-    | CellRichText
-    | _TimeTypes
-    | DataTableFormula
-    | ArrayFormula
-    | None
+    bool | float | int | Decimal | str | CellRichText | _TimeTypes | DataTableFormula | ArrayFormula | None
 )
 _AnyCellValue: TypeAlias = Any  # AnyOf _CellGetValue # noqa: Y047 # Used in other modules
 _CellSetValue: TypeAlias = _CellGetValue | bytes  # noqa: Y047 # Used in other modules
