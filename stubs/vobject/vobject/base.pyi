@@ -60,7 +60,7 @@ class ContentLine(VBase):
     def __init__(
         self,
         name: str,
-        params: Iterable[list[str]],  # the format returned by parseParams()
+        params: Iterable[list[str] | tuple[str, ...]],  # e.g. the result of parseParams()
         value: Any,  # see the value attribute
         group=None,
         encoded: bool = False,
