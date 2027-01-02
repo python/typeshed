@@ -1,0 +1,27 @@
+version = "0.14.*"
+upstream-repository = "https://github.com/pyqtgraph/pyqtgraph"
+# Requires a version of numpy with a `py.typed` file
+dependencies = ["numpy>=1.25"]
+# The non-public API (examples, generated Qt Designer templates, ...) is
+# deliberately left unstubbed. See README.md.
+partial-stub = true
+
+[tool.stubtest]
+ignore-missing-stub = true
+# pyqtgraph needs one of PyQt5/PyQt6/PySide2/PySide6 to be importable. The rest
+# are optional dependencies, without which whole modules fail to import:
+# PyOpenGL for `pyqtgraph.opengl`, matplotlib for the matplotlib exporter and
+# widget, and jupyter_rfb for `pyqtgraph.jupyter`.
+stubtest-dependencies = ["PyQt6", "PyOpenGL", "matplotlib", "jupyter_rfb"]
+# Shared libraries that the PyQt6 wheels expect from the system: OpenGL to
+# import `QtGui`, and the xcb ones to create a `QApplication` under Xvfb.
+apt-dependencies = [
+    "libegl1",
+    "libgl1",
+    "libxcb-cursor0",
+    "libxcb-icccm4",
+    "libxcb-keysyms1",
+    "libxcb-randr0",
+    "libxcb-shape0",
+    "libxkbcommon-x11-0",
+]

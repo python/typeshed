@@ -83,6 +83,7 @@
         "stubs/Pygments",
         "stubs/PyMySQL",
         "stubs/pyogrio",
+        "stubs/pyqtgraph",
         "stubs/python-jose",
         "stubs/pywin32",
         "stubs/PyYAML",

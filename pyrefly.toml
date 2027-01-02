@@ -12,6 +12,7 @@ disable-project-excludes-heuristics = true
 ignore-missing-imports = [
     "branca",
     "folium",
+    "jupyter_rfb",
     "pydot",
     "pygraphviz.*",
     "scipy.*",
