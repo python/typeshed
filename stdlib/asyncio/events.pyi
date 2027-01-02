@@ -216,9 +216,29 @@ class AbstractEventLoop:
         async def create_connection(
             self,
             protocol_factory: Callable[[], _ProtocolT],
-            host: str = ...,
-            port: int = ...,
+            host: str | None,
+            port: int,
             *,
+            ssl: _SSLContext = None,
+            family: int = 0,
+            proto: int = 0,
+            flags: int = 0,
+            sock: None = None,
+            local_addr: tuple[str, int] | None = None,
+            server_hostname: str | None = None,
+            ssl_handshake_timeout: FloatInt | None = None,
+            ssl_shutdown_timeout: FloatInt | None = None,
+            happy_eyeballs_delay: FloatInt | None = None,
+            interleave: int | None = None,
+        ) -> tuple[Transport, _ProtocolT]: ...
+        @overload
+        @abstractmethod
+        async def create_connection(
+            self,
+            protocol_factory: Callable[[], _ProtocolT],
+            host: None = None,
+            *,
+            port: int,
             ssl: _SSLContext = None,
             family: int = 0,
             proto: int = 0,
@@ -257,9 +277,28 @@ class AbstractEventLoop:
         async def create_connection(
             self,
             protocol_factory: Callable[[], _ProtocolT],
-            host: str = ...,
-            port: int = ...,
+            host: str | None,
+            port: int,
             *,
+            ssl: _SSLContext = None,
+            family: int = 0,
+            proto: int = 0,
+            flags: int = 0,
+            sock: None = None,
+            local_addr: tuple[str, int] | None = None,
+            server_hostname: str | None = None,
+            ssl_handshake_timeout: FloatInt | None = None,
+            happy_eyeballs_delay: FloatInt | None = None,
+            interleave: int | None = None,
+        ) -> tuple[Transport, _ProtocolT]: ...
+        @overload
+        @abstractmethod
+        async def create_connection(
+            self,
+            protocol_factory: Callable[[], _ProtocolT],
+            host: None = None,
+            *,
+            port: int,
             ssl: _SSLContext = None,
             family: int = 0,
             proto: int = 0,
