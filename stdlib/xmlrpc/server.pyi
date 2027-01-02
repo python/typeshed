@@ -5,7 +5,7 @@ from _typeshed import ReadableBuffer
 from collections.abc import Callable, Iterable, Mapping
 from re import Pattern
 from typing import Any, ClassVar, Protocol, TypeAlias, type_check_only
-from xmlrpc.client import Fault, _Marshallable
+from xmlrpc.client import _Marshallable
 
 # The dispatch accepts anywhere from 0 to N arguments, no easy way to allow this in mypy
 @type_check_only
@@ -55,9 +55,9 @@ class SimpleXMLRPCDispatcher:  # undocumented
     def _marshaled_dispatch(
         self,
         data: str | ReadableBuffer,
-        dispatch_method: Callable[[str, tuple[_Marshallable, ...]], Fault | tuple[_Marshallable, ...]] | None = None,
+        dispatch_method: Callable[[str, tuple[_Marshallable, ...]], _Marshallable] | None = None,
         path: Any | None = None,
-    ) -> str: ...  # undocumented
+    ) -> bytes: ...  # undocumented
     def system_listMethods(self) -> list[str]: ...  # undocumented
     def system_methodSignature(self, method_name: str) -> str: ...  # undocumented
     def system_methodHelp(self, method_name: str) -> str: ...  # undocumented
@@ -75,7 +75,7 @@ class SimpleXMLRPCRequestHandler(http.server.BaseHTTPRequestHandler):
     def report_404(self) -> None: ...
 
 class SimpleXMLRPCServer(socketserver.TCPServer, SimpleXMLRPCDispatcher):
-    _send_traceback_handler: bool
+    _send_traceback_header: bool
     def __init__(
         self,
         addr: tuple[str, int],
