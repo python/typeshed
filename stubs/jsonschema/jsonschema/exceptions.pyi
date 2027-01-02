@@ -1,7 +1,7 @@
 from _typeshed import Incomplete, SupportsRichComparison, sentinel
 from collections import deque
 from collections.abc import Callable, Container, Iterable, Iterator, Mapping, MutableMapping, Sequence
-from typing import Any, TypeAlias
+from typing import Any, TypeAlias, TypedDict, type_check_only
 from typing_extensions import Self, deprecated
 
 from ._types import TypeChecker
@@ -11,6 +11,19 @@ _RelevanceFuncType: TypeAlias = Callable[[ValidationError], SupportsRichComparis
 
 WEAK_MATCHES: frozenset[str]
 STRONG_MATCHES: frozenset[str]
+
+@type_check_only
+class _ErrorContents(TypedDict):
+    message: str
+    cause: Exception | None
+    context: list[ValidationError]
+    validator: str | Unset | None
+    validator_value: Any | Unset
+    path: deque[str | int]
+    schema_path: deque[str | int]
+    instance: Any | Unset
+    schema: Mapping[str, Any] | bool | Unset
+    parent: _Error | None
 
 class _Error(Exception):
     message: str
@@ -47,9 +60,7 @@ class _Error(Exception):
     def absolute_schema_path(self) -> Sequence[str | int]: ...
     @property
     def json_path(self) -> str: ...
-    # TODO: this type could be made more precise using TypedDict to
-    # enumerate the types of the members
-    def _contents(self) -> dict[str, Incomplete]: ...
+    def _contents(self) -> _ErrorContents: ...
 
 class ValidationError(_Error): ...
 class SchemaError(_Error): ...
