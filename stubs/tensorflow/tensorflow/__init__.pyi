@@ -22,6 +22,7 @@ from tensorflow import (
     math as math,
     nn as nn,
     random as random,
+    test as test,
     types as types,
 )
 from tensorflow._aliases import (
