@@ -100,3 +100,8 @@ req_cc.stale_if_error  # type: ignore
 assert_type(res_cc.stale_if_error, int | None)
 shared_cc.stale_if_error  # type: ignore
 assert_type(any_cc.stale_if_error, int | None)
+
+# Dictionaries use the names of the directives and are passed on to CacheControl
+req.cache_control = {"max-age": 5, "no-store": None}
+res.cache_control = {"max-age": 5, "no-store": None}
+res.cache_control = {}

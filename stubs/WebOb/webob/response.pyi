@@ -2,7 +2,7 @@ from _typeshed import SupportsItems, SupportsRead
 from _typeshed.wsgi import StartResponse, WSGIApplication, WSGIEnvironment
 from collections.abc import Iterable, Iterator, Sequence
 from datetime import timedelta
-from typing import IO, Any, Literal, Protocol, TypeAlias, TypedDict, TypeVar, overload, type_check_only
+from typing import IO, Any, Literal, Protocol, TypeAlias, TypeVar, overload, type_check_only
 from typing_extensions import Self
 
 from webob._types import AsymmetricProperty, AsymmetricPropertyWithDelete, SymmetricProperty, SymmetricPropertyWithDelete
@@ -38,21 +38,6 @@ class _ResponseCacheExpires(Protocol):
         stale_if_error: int = ...,
     ) -> None: ...
 
-@type_check_only
-class _ResponseCacheControlDict(TypedDict, total=False):
-    public: bool
-    private: Literal[True] | str
-    no_cache: Literal[True] | str
-    no_store: bool
-    no_transform: bool
-    must_revalidate: bool
-    proxy_revalidate: bool
-    max_age: int
-    s_maxage: int
-    s_max_age: int
-    stale_while_revalidate: int
-    stale_if_error: int
-
 class Response:
     default_content_type: str
     default_charset: str
@@ -71,12 +56,12 @@ class Response:
         app_iter: Iterable[bytes] | None = None,
         content_type: str | None = None,
         conditional_response: bool | None = None,
-        charset: str = ...,
+        charset: str | None = ...,
         **kw: Any,
     ) -> None: ...
     @classmethod
-    def from_file(cls, fp: IO[str] | IO[bytes]) -> Response: ...
-    def copy(self) -> Response: ...
+    def from_file(cls, fp: IO[str] | IO[bytes]) -> Self: ...
+    def copy(self) -> Self: ...
     status_code: SymmetricProperty[int]
     status_int: SymmetricProperty[int]
     headerlist: AsymmetricPropertyWithDelete[list[tuple[str, str]], Iterable[tuple[str, str]] | SupportsItems[str, str]]
@@ -96,7 +81,7 @@ class Response:
     allow: _ListProperty
     vary: _ListProperty
     content_encoding: SymmetricPropertyWithDelete[str | None]
-    content_language: SymmetricPropertyWithDelete[str | None]
+    content_language: _ListProperty
     content_location: SymmetricPropertyWithDelete[str | None]
     content_md5: SymmetricPropertyWithDelete[str | None]
     content_disposition: SymmetricPropertyWithDelete[str | None]
@@ -140,7 +125,7 @@ class Response:
     @overload
     def merge_cookies(self, resp: WSGIApplication) -> WSGIApplication: ...
 
-    cache_control: AsymmetricProperty[_ResponseCacheControl, _ResponseCacheControl | _ResponseCacheControlDict | str | None]
+    cache_control: AsymmetricProperty[_ResponseCacheControl, _ResponseCacheControl | dict[str, Any] | str | None]
     cache_expires: AsymmetricProperty[_ResponseCacheExpires, timedelta | int | bool | None]
     def encode_content(self, encoding: Literal["gzip", "identity"] = "gzip", lazy: bool = False) -> None: ...
     def decode_content(self) -> None: ...
