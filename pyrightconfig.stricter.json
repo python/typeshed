@@ -35,7 +35,6 @@
         "stubs/defusedxml",
         "stubs/docker",
         "stubs/docutils",
-        "stubs/Flask-SocketIO",
         "stubs/gdb",
         "stubs/geojson",
         "stubs/geopandas",

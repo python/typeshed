@@ -88,28 +88,29 @@ class SocketIO:
     @overload
     def event(self, event_handler: _Handler[_P, _R_co], /) -> _Handler[_P, _R_co]: ...
     @overload
-    def event(self, namespace: str | None = None, *args, **kwargs) -> _HandlerDecorator: ...
+    def event(self, namespace: str | None = None, *args: Any, **kwargs: Any) -> _HandlerDecorator: ...
 
     def on_namespace(self, namespace_handler: Namespace) -> None: ...
     def emit(
         self,
         event: str,
-        *args,
+        *args: Any,
         namespace: str = "/",  # / is the default (global) namespace
         to: str | None = None,
         include_self: bool = True,
         skip_sid: str | list[str] | None = None,
         callback: Callable[..., object] | None = None,
     ) -> None: ...
+    # Returns the arbitrary payload that the client acknowledged the event with.
     def call(
         self,
         event: str,
-        *args,
+        *args: Any,
         namespace: str = "/",  # / is the default (global) namespace
         to: str | None = None,
         timeout: int = 60,  # seconds
         ignore_queue: bool = False,
-    ): ...
+    ) -> Any: ...
     def send(
         self,
         data: Any,
@@ -119,12 +120,12 @@ class SocketIO:
         callback: Callable[..., object] | None = None,
         include_self: bool = True,
         skip_sid: list[str] | str | None = None,
-        **kwargs,
+        **kwargs: Any,
     ) -> None: ...
     def close_room(self, room: str, namespace: str | None = None) -> None: ...
     def run(
         self,
-        app,
+        app: Flask,
         host: str | None = None,
         port: int | None = None,
         *,
@@ -133,11 +134,11 @@ class SocketIO:
         reloader_options: dict[str, Any] = {},  # Passed as keyword arguments to Werkzeug's reloader.
         log_output: bool = ...,
         allow_unsafe_werkzeug: bool = False,
-        **kwargs,
+        **kwargs: Any,
     ) -> None: ...
     def stop(self) -> None: ...
     def start_background_task(self, target: Callable[_P, None], *args: _P.args, **kwargs: _P.kwargs) -> Thread: ...
-    def sleep(self, seconds: int = 0): ...
+    def sleep(self, seconds: float = 0) -> None: ...
     def test_client(
         self,
         app: Flask,
@@ -150,7 +151,7 @@ class SocketIO:
 
 def emit(
     event: str,
-    *args,
+    *args: Any,
     namespace: str = "/",  # / is the default (global) namespace
     to: str | None = None,
     include_self: bool = True,
@@ -158,7 +159,7 @@ def emit(
     callback: Callable[..., object] | None = None,
     broadcast: bool = False,
 ) -> None: ...
-def send(message: str, **kwargs) -> None: ...
+def send(message: str, **kwargs: Any) -> None: ...
 def join_room(room: str, sid: str | None = None, namespace: str | None = None) -> None: ...
 def leave_room(room: str, sid: str | None = None, namespace: str | None = None) -> None: ...
 def close_room(room: str, namespace: str | None = None) -> None: ...
