@@ -245,3 +245,11 @@ Run using
 This is a small wrapper script that uses mypy to typecheck typeshed's own code in the
 `scripts` and `tests` directories. Run `python tests/typecheck_typeshed.py --help` for
 information on the various configuration options.
+
+## Unit tests for the test scripts
+
+Run these from the repository root after installing the test dependencies.
+
+```bash
+(.venv)$ python3 -m unittest discover -s tests
+```

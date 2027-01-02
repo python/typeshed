@@ -41,6 +41,9 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version-file: "requirements-tests.txt"
+      - name: Run infrastructure unit tests
+        if: matrix.platform == 'linux'
+        run: uv run --python=3.13 --no-project --with-requirements=requirements-tests.txt -m unittest discover -s tests
       - name: Run check_typeshed_structure.py
         run: |
           uv run \
