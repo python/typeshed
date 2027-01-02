@@ -1,11 +1,13 @@
 import datetime
 from _io import _BufferedReaderStream
+from _typeshed import MaybeNone
 from builtins import list as _list
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Generator, Iterable, Iterator, Mapping
 from socket import SocketIO
-from typing import Any, Literal, NamedTuple, overload
+from typing import Any, Generic, Literal, NamedTuple, overload
+from typing_extensions import TypeVar
 
-from docker._types import ContainerWeightDevice, WaitContainerResponse
+from docker._types import ContainerWeightDevice, PortBindings, WaitContainerResponse
 from docker.api.container import _RestartPolicy, _TopResult
 from docker.transport.sshconn import SSHSocket
 from docker.types import EndpointConfig
@@ -15,6 +17,8 @@ from docker.types.services import Mount
 
 from .images import Image
 from .resource import Collection, Model
+
+_OutputT_co = TypeVar("_OutputT_co", covariant=True, default=Any)
 
 class Container(Model):
     @property
@@ -81,6 +85,116 @@ class Container(Model):
         conf=None,
     ) -> Image: ...
     def diff(self) -> list[dict[str, int | str]]: ...
+
+    # Please keep in sync with docker.api.exec_api.ExecApiMixin.exec_start
+    @overload
+    def exec_run(
+        self,
+        cmd: str | list[str],
+        stdout: bool = True,
+        stderr: bool = True,
+        stdin: bool = False,
+        tty: bool = False,
+        privileged: bool = False,
+        user: str = "",
+        *,
+        detach: Literal[True],
+        stream: bool = False,
+        socket: bool = False,
+        environment: dict[str, str] | list[str] | None = None,
+        workdir: str | None = None,
+        demux: bool = False,
+    ) -> ExecResult[str]: ...
+    @overload
+    def exec_run(
+        self,
+        cmd: str | list[str],
+        stdout: bool = True,
+        stderr: bool = True,
+        stdin: bool = False,
+        tty: bool = False,
+        privileged: bool = False,
+        user: str = "",
+        detach: Literal[False] = False,
+        stream: bool = False,
+        *,
+        socket: Literal[True],
+        environment: dict[str, str] | list[str] | None = None,
+        workdir: str | None = None,
+        demux: bool = False,
+    ) -> ExecResult[SocketIO | _BufferedReaderStream | SSHSocket]: ...
+    @overload
+    def exec_run(
+        self,
+        cmd: str | list[str],
+        stdout: bool = True,
+        stderr: bool = True,
+        stdin: bool = False,
+        tty: bool = False,
+        privileged: bool = False,
+        user: str = "",
+        detach: Literal[False] = False,
+        *,
+        stream: Literal[True],
+        socket: Literal[False] = False,
+        environment: dict[str, str] | list[str] | None = None,
+        workdir: str | None = None,
+        demux: Literal[True],
+    ) -> ExecResult[CancellableStream[tuple[bytes | None, bytes | None]]]: ...
+    @overload
+    def exec_run(
+        self,
+        cmd: str | list[str],
+        stdout: bool = True,
+        stderr: bool = True,
+        stdin: bool = False,
+        tty: bool = False,
+        privileged: bool = False,
+        user: str = "",
+        detach: Literal[False] = False,
+        *,
+        stream: Literal[True],
+        socket: Literal[False] = False,
+        environment: dict[str, str] | list[str] | None = None,
+        workdir: str | None = None,
+        demux: Literal[False] = False,
+    ) -> ExecResult[CancellableStream[bytes]]: ...
+    @overload
+    def exec_run(
+        self,
+        cmd: str | list[str],
+        stdout: bool = True,
+        stderr: bool = True,
+        stdin: bool = False,
+        tty: bool = False,
+        privileged: bool = False,
+        user: str = "",
+        detach: Literal[False] = False,
+        stream: Literal[False] = False,
+        socket: Literal[False] = False,
+        environment: dict[str, str] | list[str] | None = None,
+        workdir: str | None = None,
+        *,
+        demux: Literal[True],
+    ) -> ExecResult[tuple[bytes | None, bytes | None]]: ...
+    @overload
+    def exec_run(
+        self,
+        cmd: str | list[str],
+        stdout: bool = True,
+        stderr: bool = True,
+        stdin: bool = False,
+        tty: bool = False,
+        privileged: bool = False,
+        user: str = "",
+        detach: Literal[False] = False,
+        stream: Literal[False] = False,
+        socket: Literal[False] = False,
+        environment: dict[str, str] | list[str] | None = None,
+        workdir: str | None = None,
+        demux: Literal[False] = False,
+    ) -> ExecResult[bytes]: ...
+    @overload
     def exec_run(
         self,
         cmd: str | list[str],
@@ -96,8 +210,9 @@ class Container(Model):
         environment: dict[str, str] | list[str] | None = None,
         workdir: str | None = None,
         demux: bool = False,
-    ) -> ExecResult: ...
-    def export(self, chunk_size: int | None = 2097152) -> str: ...
+    ) -> ExecResult[Any]: ...
+
+    def export(self, chunk_size: int | None = 2097152) -> Generator[bytes]: ...
     def get_archive(
         self, path: str, chunk_size: int | None = 2097152, encode_stream: bool = False
     ) -> tuple[Iterator[bytes], dict[str, Any] | None]: ...
@@ -141,10 +256,25 @@ class Container(Model):
     def restart(self, *, timeout: float | int | None = 10) -> None: ...
     # Please keep in sync with docker.api.container.ContainerApiMixin.start
     def start(self) -> None: ...
+
     # Please keep in sync with docker.api.container.ContainerApiMixin.stats
+    @overload
+    def stats(
+        self, *, decode: Literal[False] | None = None, stream: Literal[True] = True, one_shot: Literal[False] | None = None
+    ) -> Generator[bytes]: ...
+    @overload
+    def stats(
+        self, *, decode: Literal[True], stream: Literal[True] = True, one_shot: Literal[False] | None = None
+    ) -> Generator[dict[str, Any]]: ...
+    @overload
+    def stats(
+        self, *, decode: Literal[False] | None = None, stream: Literal[False], one_shot: bool | None = None
+    ) -> dict[str, Any]: ...
+    @overload
     def stats(
         self, *, decode: bool | None = None, stream: bool = True, one_shot: bool | None = None
-    ) -> Iterator[dict[str, Any]] | dict[str, Any]: ...
+    ) -> Generator[bytes] | Generator[dict[str, Any]] | dict[str, Any]: ...
+
     # Please keep in sync with docker.api.container.ContainerApiMixin.stop
     def stop(self, *, timeout: float | int | None = None) -> None: ...
     # Please keep in sync with docker.api.container.ContainerApiMixin.top
@@ -174,6 +304,7 @@ class Container(Model):
 class ContainerCollection(Collection[Container]):
     model: type[Container]
 
+    # run() returns None if the logging driver is neither json-file nor journald.
     @overload
     def run(
         self,
@@ -243,7 +374,102 @@ class ContainerCollection(Collection[Container]):
         pid_mode: str | None = None,
         pids_limit: int | None = None,
         platform: str | None = None,
-        ports: Mapping[str, int | _list[int] | tuple[str, int] | None] | None = None,
+        ports: PortBindings | None = None,
+        privileged: bool = False,
+        publish_all_ports: bool = False,
+        read_only: bool | None = None,
+        restart_policy: _RestartPolicy | None = None,
+        runtime: str | None = None,
+        security_opt: _list[str] | None = None,
+        shm_size: str | int | None = None,
+        stdin_open: bool = False,
+        stop_signal: str | None = None,
+        storage_opt: dict[str, str] | None = None,
+        stream: Literal[True],
+        sysctls: dict[str, str] | None = None,
+        tmpfs: dict[str, str] | None = None,
+        tty: bool = False,
+        ulimits: _list[Ulimit] | None = None,
+        use_config_proxy: bool | None = None,
+        user: str | int | None = None,
+        userns_mode: str | None = None,
+        uts_mode: str | None = None,
+        version: str | None = None,
+        volume_driver: str | None = None,
+        volumes: dict[str, dict[str, str]] | _list[str] | None = None,
+        volumes_from: _list[str] | None = None,
+        working_dir: str | None = None,
+    ) -> CancellableStream[bytes] | MaybeNone: ...
+    @overload
+    def run(
+        self,
+        image: str | Image,
+        command: str | _list[str] | None = None,
+        stdout: bool = True,
+        stderr: bool = False,
+        remove: bool = False,
+        *,
+        auto_remove: bool = False,
+        blkio_weight_device: _list[ContainerWeightDevice] | None = None,
+        blkio_weight: int | None = None,
+        cap_add: _list[str] | None = None,
+        cap_drop: _list[str] | None = None,
+        cgroup_parent: str | None = None,
+        cgroupns: Literal["private", "host"] | None = None,
+        cpu_count: int | None = None,
+        cpu_percent: int | None = None,
+        cpu_period: int | None = None,
+        cpu_quota: int | None = None,
+        cpu_rt_period: int | None = None,
+        cpu_rt_runtime: int | None = None,
+        cpu_shares: int | None = None,
+        cpuset_cpus: str | None = None,
+        cpuset_mems: str | None = None,
+        detach: Literal[False] = False,
+        device_cgroup_rules: _list[str] | None = None,
+        device_read_bps: _list[Mapping[str, str | int]] | None = None,
+        device_read_iops: _list[Mapping[str, str | int]] | None = None,
+        device_write_bps: _list[Mapping[str, str | int]] | None = None,
+        device_write_iops: _list[Mapping[str, str | int]] | None = None,
+        devices: _list[str] | None = None,
+        device_requests: _list[DeviceRequest] | None = None,
+        dns: _list[str] | None = None,
+        dns_opt: _list[str] | None = None,
+        dns_search: _list[str] | None = None,
+        domainname: str | _list[str] | None = None,
+        entrypoint: str | _list[str] | None = None,
+        environment: dict[str, str] | _list[str] | None = None,
+        extra_hosts: dict[str, str] | None = None,
+        group_add: Iterable[str | int] | None = None,
+        healthcheck: dict[str, Any] | None = None,
+        hostname: str | None = None,
+        init: bool | None = None,
+        init_path: str | None = None,
+        ipc_mode: str | None = None,
+        isolation: str | None = None,
+        kernel_memory: str | int | None = None,
+        labels: dict[str, str] | _list[str] | None = None,
+        links: dict[str, str] | dict[str, None] | dict[str, str | None] | Iterable[tuple[str, str | None]] | None = None,
+        log_config: LogConfig | None = None,
+        lxc_conf: dict[str, str] | None = None,
+        mac_address: str | None = None,
+        mem_limit: str | int | None = None,
+        mem_reservation: str | int | None = None,
+        mem_swappiness: int | None = None,
+        memswap_limit: str | int | None = None,
+        mounts: _list[Mount] | None = None,
+        name: str | None = None,
+        nano_cpus: int | None = None,
+        network: str | None = None,
+        network_disabled: bool = False,
+        network_mode: str | None = None,
+        networking_config: dict[str, EndpointConfig] | None = None,
+        oom_kill_disable: bool = False,
+        oom_score_adj: int | None = None,
+        pid_mode: str | None = None,
+        pids_limit: int | None = None,
+        platform: str | None = None,
+        ports: PortBindings | None = None,
         privileged: bool = False,
         publish_all_ports: bool = False,
         read_only: bool | None = None,
@@ -268,7 +494,7 @@ class ContainerCollection(Collection[Container]):
         volumes: dict[str, dict[str, str]] | _list[str] | None = None,
         volumes_from: _list[str] | None = None,
         working_dir: str | None = None,
-    ) -> bytes: ...  # TODO: This should return a stream, if `stream` is True
+    ) -> bytes | MaybeNone: ...
     @overload
     def run(
         self,
@@ -338,7 +564,7 @@ class ContainerCollection(Collection[Container]):
         pid_mode: str | None = None,
         pids_limit: int | None = None,
         platform: str | None = None,
-        ports: Mapping[str, int | _list[int] | tuple[str, int] | None] | None = None,
+        ports: PortBindings | None = None,
         privileged: bool = False,
         publish_all_ports: bool = False,
         read_only: bool | None = None,
@@ -430,7 +656,7 @@ class ContainerCollection(Collection[Container]):
         pid_mode: str | None = None,
         pids_limit: int | None = None,
         platform: str | None = None,
-        ports: Mapping[str, int | _list[int] | tuple[str, int] | None] | None = None,
+        ports: PortBindings | None = None,
         privileged: bool = False,
         publish_all_ports: bool = False,
         read_only: bool | None = None,
@@ -472,6 +698,6 @@ class ContainerCollection(Collection[Container]):
 RUN_CREATE_KWARGS: list[str]
 RUN_HOST_CONFIG_KWARGS: list[str]
 
-class ExecResult(NamedTuple):
+class ExecResult(NamedTuple, Generic[_OutputT_co]):
     exit_code: int | None
-    output: bytes | Iterator[bytes]
+    output: _OutputT_co

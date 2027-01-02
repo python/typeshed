@@ -33,7 +33,7 @@ class ExecApiMixin:
         stream: bool = False,
         socket: bool = False,
         demux: bool = False,
-    ) -> bytes: ...
+    ) -> str: ...
     @overload
     def exec_start(
         self, exec_id: str, detach: Literal[False], tty: bool, stream: bool, socket: Literal[True], demux: bool = False
