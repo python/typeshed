@@ -8,6 +8,7 @@ from ._exports import (
     pd as pd,
     read_feather as read_feather,
     read_file as read_file,
+    read_file_info as read_file_info,
     read_parquet as read_parquet,
     read_postgis as read_postgis,
 )
