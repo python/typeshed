@@ -1,5 +1,5 @@
-from collections.abc import Mapping, Sequence
-from typing import TypedDict, type_check_only
+from collections.abc import Sequence
+from typing import Protocol, TypedDict, type_check_only
 
 from docker.context.context import Context
 from docker.tls import TLSConfig
@@ -8,6 +8,10 @@ from docker.tls import TLSConfig
 class _ContextKwargs(TypedDict, total=False):
     base_url: str
     tls: TLSConfig
+
+@type_check_only
+class _Environment(Protocol):
+    def get(self, key: str, /) -> str | None: ...
 
 class ContextAPI:
     DEFAULT_CONTEXT: Context
@@ -28,9 +32,7 @@ class ContextAPI:
     @classmethod
     def get_current_context(cls) -> Context: ...
     @classmethod
-    def kwargs_from_context(
-        cls, name: str | None = None, environment: Mapping[str, str | None] | None = None  # TODO: Use SupportsGet
-    ) -> _ContextKwargs: ...
+    def kwargs_from_context(cls, name: str | None = None, environment: _Environment | None = None) -> _ContextKwargs: ...
     @classmethod
     def set_current_context(cls, name: str = "default") -> None: ...
     @classmethod
