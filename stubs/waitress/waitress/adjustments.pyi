@@ -1,7 +1,7 @@
 from _typeshed import Incomplete
 from collections.abc import Iterable, Sequence
 from socket import socket
-from typing import Final, TypeAlias
+from typing import Any, Final, TypeAlias
 
 # Really complex, consider unpacking a TypedDict
 _AdjustmentsParams: TypeAlias = Incomplete
@@ -58,7 +58,8 @@ class Adjustments:
     channel_request_lookahead: int
     server_name: str
     def __init__(self, **kw: _AdjustmentsParams) -> None: ...
+    # Option values are strings, except for "help" and "call", which are bools.
     @classmethod
-    def parse_args(cls, argv: str) -> tuple[dict[str, bool], list[str]]: ...
+    def parse_args(cls, argv: list[str]) -> tuple[dict[str, Any], list[str]]: ...
     @classmethod
     def check_sockets(cls, sockets: Iterable[socket]) -> None: ...
