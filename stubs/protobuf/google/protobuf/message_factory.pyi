@@ -1,11 +1,12 @@
 from collections.abc import Iterable
 
+from google._upb._message import Descriptor as _upb_Descriptor
 from google.protobuf.descriptor import Descriptor
 from google.protobuf.descriptor_pb2 import FileDescriptorProto
 from google.protobuf.descriptor_pool import DescriptorPool
 from google.protobuf.message import Message
 
-def GetMessageClass(descriptor: Descriptor) -> type[Message]: ...
+def GetMessageClass(descriptor: Descriptor | _upb_Descriptor) -> type[Message]: ...
 def GetMessageClassesForFiles(files: Iterable[str], pool: DescriptorPool) -> dict[str, type[Message]]: ...
 
 class MessageFactory:
