@@ -1,5 +1,5 @@
 from collections.abc import Iterable
-from typing import Any, TypeVar
+from typing import TypeVar
 from xml.etree.ElementTree import Element, ElementTree
 
 from markdown import blockprocessors as _blockprocessors, util
@@ -14,7 +14,7 @@ class State(list[_T]):
 
 class BlockParser:
     blockprocessors: util.Registry[_blockprocessors.BlockProcessor]
-    state: State[Any]  # TODO: possible to get rid of Any?
+    state: State[str]
     md: Markdown
     def __init__(self, md: Markdown) -> None: ...
     root: Element
