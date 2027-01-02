@@ -24,7 +24,9 @@ class Server:
         port: int | None = None,
         use_ssl: bool = False,
         allowed_referral_hosts=None,
-        get_info: Literal["NO_INFO", "DSA", "SCHEMA", "ALL"] = "SCHEMA",
+        get_info: Literal[
+            "NO_INFO", "DSA", "SCHEMA", "ALL", "EDIR_8_8_8", "EDIR_9_1_4", "AD_2012_R2", "SLAPD_2_4", "DS389_1_3_3"
+        ] = "SCHEMA",
         tls=None,
         formatter=None,
         connect_timeout=None,
