@@ -1,12 +1,13 @@
 from collections.abc import Callable
-from typing import Any, TypeVar
+from typing import Concatenate, ParamSpec, TypeVar
 
-_C = TypeVar("_C", bound=Callable[..., Any])
+from .store import Store
 
-# Technically, the first argument of `_C` must be `Store`,
-# but for now we leave it simple:
-def initialised(func: _C) -> _C: ...
-def trap(path_index: str | int) -> Callable[[_C], _C]: ...
+_P = ParamSpec("_P")
+_R = TypeVar("_R")
+
+def initialised(func: Callable[Concatenate[Store, _P], _R]) -> Callable[Concatenate[Store, _P], _R]: ...
+def trap(path_index: str | int) -> Callable[[Callable[Concatenate[Store, _P], _R]], Callable[Concatenate[Store, _P], _R]]: ...
 def gen_password(length: int, symbols: bool = True) -> str: ...
 def copy_move(
     src: str, dst: str, force: bool = False, move: bool = False, interactive: bool = False, verbose: bool = False
