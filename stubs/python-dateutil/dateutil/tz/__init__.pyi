@@ -2,9 +2,11 @@ import builtins
 import sys
 from datetime import datetime
 from typing_extensions import Self
+from zoneinfo import TZPATH as TZPATH, reset_tzpath as reset_tzpath
 
 from ._common import tzrangebase
 from .tz import (
+    DeprecatedTzKeyWarning as DeprecatedTzKeyWarning,
     datetime_ambiguous as datetime_ambiguous,
     datetime_exists as datetime_exists,
     enfold as enfold,
@@ -46,6 +48,8 @@ else:
 
 UTC: tzutc
 
+def available_iana_timezones() -> set[str]: ...
+
 __all__ = [
     "tzutc",
     "tzoffset",
@@ -63,6 +67,10 @@ __all__ = [
     "resolve_imaginary",
     "UTC",
     "DeprecatedTzFormatWarning",
+    "DeprecatedTzKeyWarning",
+    "TZPATH",
+    "available_iana_timezones",
+    "reset_tzpath",
 ]
 
 class DeprecatedTzFormatWarning(Warning): ...
