@@ -4,6 +4,7 @@ from _typeshed.wsgi import WSGIApplication
 from collections.abc import Callable, Sequence
 from socket import _RetAddress, socket
 from typing import Literal
+from typing_extensions import Unpack
 
 from waitress import wasyncore
 from waitress.adjustments import Adjustments, _AdjustmentsParams
@@ -17,7 +18,7 @@ def create_server(
     _start: bool = True,
     _sock: socket | None = None,
     _dispatcher: ThreadedTaskDispatcher | None = None,
-    **kw: _AdjustmentsParams,
+    **kw: Unpack[_AdjustmentsParams],
 ) -> MultiSocketServer | BaseWSGIServer: ...
 
 class MultiSocketServer:
@@ -64,7 +65,7 @@ class BaseWSGIServer(wasyncore.dispatcher):
         adj: Adjustments | None = None,
         sockinfo: tuple[int, int, int | None, _RetAddress] | None = None,
         bind_socket: bool = True,
-        **kw: _AdjustmentsParams,
+        **kw: Unpack[_AdjustmentsParams],
     ) -> None: ...
     def bind_server_socket(self) -> None: ...
     def getsockname(self) -> tuple[str, str]: ...
@@ -100,7 +101,7 @@ if sys.platform != "win32":
             dispatcher: ThreadedTaskDispatcher | None = None,
             adj: Adjustments | None = None,
             sockinfo: tuple[int, int, int | None, _RetAddress] | None = None,
-            **kw: _AdjustmentsParams,
+            **kw: Unpack[_AdjustmentsParams],
         ) -> None: ...
         def bind_server_socket(self) -> None: ...
         def getsockname(self) -> tuple[str, str]: ...

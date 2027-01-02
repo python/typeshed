@@ -1,10 +1,49 @@
-from _typeshed import Incomplete
+from _typeshed import ConvertibleToInt
 from collections.abc import Iterable, Sequence
 from socket import socket
-from typing import Final, TypeAlias
+from typing import Final, TypeAlias, TypedDict, type_check_only
+from typing_extensions import Unpack
 
-# Really complex, consider unpacking a TypedDict
-_AdjustmentsParams: TypeAlias = Incomplete
+_BoolParam: TypeAlias = bool | str | int | None
+_ListParam: TypeAlias = str | Iterable[str]
+
+# The accepted values follow the converters in Adjustments._params
+@type_check_only
+class _AdjustmentsParams(TypedDict, total=False):
+    host: str
+    port: ConvertibleToInt
+    ipv4: _BoolParam
+    ipv6: _BoolParam
+    listen: _ListParam
+    threads: ConvertibleToInt
+    trusted_proxy: str | None
+    trusted_proxy_count: ConvertibleToInt
+    trusted_proxy_headers: _ListParam
+    log_untrusted_proxy_headers: _BoolParam
+    clear_untrusted_proxy_headers: _BoolParam
+    url_scheme: str
+    url_prefix: str
+    backlog: ConvertibleToInt
+    recv_bytes: ConvertibleToInt
+    send_bytes: ConvertibleToInt  # deprecated
+    outbuf_overflow: ConvertibleToInt
+    outbuf_high_watermark: ConvertibleToInt
+    inbuf_overflow: ConvertibleToInt
+    connection_limit: ConvertibleToInt
+    cleanup_interval: ConvertibleToInt
+    channel_timeout: ConvertibleToInt
+    log_socket_errors: _BoolParam
+    max_request_header_size: ConvertibleToInt
+    max_request_body_size: ConvertibleToInt
+    expose_tracebacks: _BoolParam
+    ident: str | None
+    asyncore_loop_timeout: ConvertibleToInt
+    asyncore_use_poll: _BoolParam
+    unix_socket: str
+    unix_socket_perms: str  # octal number, e.g. "600"
+    sockets: Iterable[socket]
+    channel_request_lookahead: ConvertibleToInt
+    server_name: str
 
 truthy: frozenset[str]
 KNOWN_PROXY_HEADERS: Final[frozenset[str]]
@@ -57,7 +96,7 @@ class Adjustments:
     sockets: list[socket]
     channel_request_lookahead: int
     server_name: str
-    def __init__(self, **kw: _AdjustmentsParams) -> None: ...
+    def __init__(self, **kw: Unpack[_AdjustmentsParams]) -> None: ...
     @classmethod
     def parse_args(cls, argv: str) -> tuple[dict[str, bool], list[str]]: ...
     @classmethod
