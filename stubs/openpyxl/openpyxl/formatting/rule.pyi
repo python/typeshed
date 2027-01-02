@@ -1,12 +1,15 @@
 from _typeshed import ConvertibleToInt, Incomplete, Unused
-from typing import ClassVar, Literal, TypeAlias, overload
+from typing import Any, ClassVar, Literal, TypeAlias, overload
 
 from openpyxl.descriptors import Float, Strict
 from openpyxl.descriptors.base import Bool, Integer, NoneSet, Set, String, Typed, _ConvertibleToBool
 from openpyxl.descriptors.excel import ExtensionList
 from openpyxl.descriptors.serialisable import Serialisable
+from openpyxl.styles.borders import Border
 from openpyxl.styles.colors import Color, ColorDescriptor
 from openpyxl.styles.differential import DifferentialStyle
+from openpyxl.styles.fills import Fill
+from openpyxl.styles.fonts import Font
 
 _IconSetIconSet: TypeAlias = Literal[
     "3Arrows",
@@ -193,10 +196,25 @@ def ColorScaleRule(
     end_type=None,
     end_value=None,
     end_color=None,
-): ...
-def FormulaRule(formula=None, stopIfTrue=None, font=None, border=None, fill=None): ...
-def CellIsRule(operator=None, formula=None, stopIfTrue=None, font=None, border=None, fill=None): ...
-def IconSetRule(icon_style=None, type=None, values=None, showValue=None, percent=None, reverse=None): ...
+) -> Rule: ...
+
+# The items of `formula` are converted to str
+def FormulaRule(
+    formula: list[Any] | tuple[Any, ...] | None = None,
+    stopIfTrue: _ConvertibleToBool | None = None,
+    font: Font | None = None,
+    border: Border | None = None,
+    fill: Fill | None = None,
+) -> Rule: ...
+def CellIsRule(
+    operator: _RuleOperator | Literal["none", ">", ">=", "<", "<=", "=", "==", "!="] | None = None,
+    formula: list[Any] | tuple[Any, ...] | None = None,
+    stopIfTrue: _ConvertibleToBool | None = None,
+    font: Font | None = None,
+    border: Border | None = None,
+    fill: Fill | None = None,
+) -> Rule: ...
+def IconSetRule(icon_style=None, type=None, values=None, showValue=None, percent=None, reverse=None) -> Rule: ...
 def DataBarRule(
     start_type=None, start_value=None, end_type=None, end_value=None, color=None, showValue=None, minLength=None, maxLength=None
-): ...
+) -> Rule: ...
