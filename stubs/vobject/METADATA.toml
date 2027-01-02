@@ -1,2 +1,3 @@
-version = "~=0.9.13"
+version = "~=0.9.15"
 upstream-repository = "https://github.com/py-vobject/vobject"
+dependencies = ["types-python-dateutil"]
