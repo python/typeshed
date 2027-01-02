@@ -1,12 +1,12 @@
 import logging
 import re
 from _typeshed import Incomplete, MaybeNone, SupportsWrite
-from collections.abc import Generator, Iterator
+from collections.abc import Generator, Iterable, Iterator
 from typing import Any, AnyStr, Final, Literal, TypeVar, overload
 from typing_extensions import Self
 
 _V = TypeVar("_V", bound=VBase)
-_W = TypeVar("_W", bound=SupportsWrite[bytes])
+_W = TypeVar("_W", bound=SupportsWrite[str] | SupportsWrite[bytes])
 
 def to_unicode(value: str | bytes | bytearray) -> str: ...
 def to_basestring(s: str | bytes) -> bytes: ...
@@ -55,12 +55,13 @@ class ContentLine(VBase):
     singletonparams: list[Incomplete]
     isNative: bool
     lineNumber: int | None
-    value: str
+    # str, or the native type that the line's behavior uses, e.g. datetime, list[str] or vcard.Name
+    value: Any
     def __init__(
         self,
         name: str,
-        params: dict[Incomplete, list[Incomplete]],
-        value: str,
+        params: Iterable[list[str] | tuple[str, ...]],  # e.g. the result of parseParams()
+        value: Any,  # see the value attribute
         group=None,
         encoded: bool = False,
         isNative: bool = False,
@@ -75,7 +76,7 @@ class ContentLine(VBase):
     def __getattr__(self, name: str): ...
     def __setattr__(self, name: str, value) -> None: ...
     def __delattr__(self, name: str) -> None: ...
-    def valueRepr(self) -> str: ...
+    def valueRepr(self) -> Any: ...  # returns value, unless the behavior overrides it
     def __unicode__(self) -> str: ...
     def prettyPrint(self, level: int = 0, tabwidth: int = 3) -> None: ...
 
