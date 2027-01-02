@@ -15,7 +15,7 @@ from MySQLdb.times import (
     TimeDelta_or_None as TimeDelta_or_None,
 )
 
-NoneType: Incomplete
+NoneType: type[None]
 ArrayType = array.array
 
 def Bool2Str(s, d): ...

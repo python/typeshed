@@ -1,4 +1,4 @@
-from _typeshed import Incomplete
+from typing import ClassVar
 
 from MySQLdb import connections as connections, constants as constants, converters as converters, cursors as cursors
 from MySQLdb._mysql import (
@@ -33,17 +33,18 @@ threadsafety: int
 apilevel: str
 paramstyle: str
 
-class DBAPISet(frozenset[Incomplete]):
-    def __eq__(self, other): ...
+class DBAPISet(frozenset[int]):
+    __hash__: ClassVar[None]  # type: ignore[assignment]
+    def __eq__(self, other: object) -> bool: ...
 
-STRING: Incomplete
-BINARY: Incomplete
-NUMBER: Incomplete
-DATE: Incomplete
-TIME: Incomplete
-TIMESTAMP: Incomplete
-DATETIME: Incomplete
-ROWID: Incomplete
+STRING: DBAPISet
+BINARY: DBAPISet
+NUMBER: DBAPISet
+DATE: DBAPISet
+TIME: DBAPISet
+TIMESTAMP: DBAPISet
+DATETIME: DBAPISet
+ROWID: DBAPISet
 
 def Binary(x): ...
 def Connect(*args, **kwargs) -> Connection: ...
