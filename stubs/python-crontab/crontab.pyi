@@ -223,7 +223,25 @@ class CronItem:
 class Every:
     slices: CronSlices
     unit: int
-    # TODO: add generated attributes
+    # Set in __init__, along with a plural alias of each one.
+    minute: Callable[[], None]
+    minutes: Callable[[], None]
+    hour: Callable[[], None]
+    hours: Callable[[], None]
+    dom: Callable[[], None]
+    doms: Callable[[], None]
+    month: Callable[[], None]
+    months: Callable[[], None]
+    dow: Callable[[], None]
+    dows: Callable[[], None]
+    min: Callable[[], None]
+    mins: Callable[[], None]
+    day: Callable[[], None]
+    days: Callable[[], None]
+    moon: Callable[[], None]
+    moons: Callable[[], None]
+    weekday: Callable[[], None]
+    weekdays: Callable[[], None]
     def __init__(self, item: CronSlices, units: int) -> None: ...
     def set_attr(self, target: int) -> Callable[[], None]: ...
     def year(self) -> None: ...
