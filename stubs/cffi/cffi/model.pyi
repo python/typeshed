@@ -1,6 +1,5 @@
 from _thread import LockType
-from _typeshed import Incomplete
-from collections.abc import Generator
+from collections.abc import Generator, Sequence
 from typing import Final
 
 from .error import CDefError as CDefError, VerificationError as VerificationError, VerificationMissing as VerificationMissing
@@ -60,12 +59,14 @@ class UnknownFloatType(BasePrimitiveType):
     def build_backend_type(self, ffi, finishlist) -> None: ...
 
 class BaseFunctionType(BaseType):
-    args: Incomplete
-    result: Incomplete
-    ellipsis: Incomplete
-    abi: Incomplete
+    args: tuple[BaseTypeByIdentity, ...]
+    result: BaseTypeByIdentity
+    ellipsis: bool
+    abi: str | None
     c_name_with_marker: str
-    def __init__(self, args, result, ellipsis, abi=None) -> None: ...
+    def __init__(
+        self, args: tuple[BaseTypeByIdentity, ...], result: BaseTypeByIdentity, ellipsis: bool, abi: str | None = None
+    ) -> None: ...
 
 class RawFunctionType(BaseFunctionType):
     is_raw_function: bool
@@ -96,12 +97,12 @@ class NamedPointerType(PointerType):
 
 class ArrayType(BaseType):
     is_array_type: bool
-    item: Incomplete
-    length: str | None
+    item: BaseTypeByIdentity
+    length: int | str | None
     c_name_with_marker: str
-    def __init__(self, item, length: str | None) -> None: ...
+    def __init__(self, item: BaseTypeByIdentity, length: int | str | None) -> None: ...
     def length_is_unknown(self) -> bool: ...
-    def resolve_length(self, newlength: str | None) -> ArrayType: ...
+    def resolve_length(self, newlength: int | str | None) -> ArrayType: ...
     def build_backend_type(self, ffi, finishlist): ...
 
 char_array_type: ArrayType
@@ -114,18 +115,25 @@ class StructOrUnionOrEnum(BaseTypeByIdentity):
     def get_official_name(self) -> str: ...
 
 class StructOrUnion(StructOrUnionOrEnum):
-    fixedlayout: Incomplete
+    fixedlayout: tuple[Sequence[int], Sequence[int], int, int] | None
     completed: int
     partial: bool
     packed: int
-    name: Incomplete
-    fldnames: Incomplete
-    fldtypes: Incomplete
-    fldbitsize: Incomplete
-    fldquals: Incomplete
-    def __init__(self, name, fldnames, fldtypes, fldbitsize, fldquals=None) -> None: ...
+    name: str
+    fldnames: Sequence[str] | None
+    fldtypes: Sequence[BaseTypeByIdentity] | None
+    fldbitsize: Sequence[int] | None
+    fldquals: Sequence[int] | None
+    def __init__(
+        self,
+        name: str,
+        fldnames: Sequence[str] | None,
+        fldtypes: Sequence[BaseTypeByIdentity] | None,
+        fldbitsize: Sequence[int] | None,
+        fldquals: Sequence[int] | None = None,
+    ) -> None: ...
     def anonymous_struct_fields(self) -> Generator[StructOrUnion]: ...
-    def enumfields(self, expand_anonymous_struct_union: bool = True) -> Generator[Incomplete]: ...
+    def enumfields(self, expand_anonymous_struct_union: bool = True) -> Generator[tuple[str, BaseTypeByIdentity, int, int]]: ...
     def force_flatten(self) -> None: ...
     def get_cached_btype(self, ffi, finishlist, can_delay: bool = False): ...
     def finish_backend_type(self, ffi, finishlist) -> None: ...
@@ -142,11 +150,13 @@ class EnumType(StructOrUnionOrEnum):
     kind: str
     partial: bool
     partial_resolved: bool
-    name: Incomplete
-    enumerators: Incomplete
-    enumvalues: Incomplete
-    baseinttype: Incomplete
-    def __init__(self, name, enumerators, enumvalues, baseinttype=None) -> None: ...
+    name: str
+    enumerators: tuple[str, ...]
+    enumvalues: tuple[int, ...]
+    baseinttype: BaseTypeByIdentity | None
+    def __init__(
+        self, name: str, enumerators: tuple[str, ...], enumvalues: tuple[int, ...], baseinttype: BaseTypeByIdentity | None = None
+    ) -> None: ...
     forcename: str | None
     def force_the_name(self, forcename: str | None) -> None: ...
     def check_not_partial(self) -> None: ...
