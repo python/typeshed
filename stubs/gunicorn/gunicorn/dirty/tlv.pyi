@@ -1,5 +1,5 @@
 from _typeshed import Incomplete
-from typing import Final
+from typing import Any, Final
 
 TYPE_NONE: Final = 0x00
 TYPE_BOOL: Final = 0x01
@@ -20,6 +20,6 @@ class TLVEncoder:
         value: bool | float | int | str | bytes | list[Incomplete] | tuple[Incomplete, ...] | dict[object, Incomplete] | None,
     ) -> bytes: ...  # dict key passed to `str()` function
     @staticmethod
-    def decode(data: bytes, offset: int = 0) -> tuple[Incomplete, int]: ...
+    def decode(data: bytes, offset: int = 0) -> tuple[Any, int]: ...
     @staticmethod
-    def decode_full(data: bytes): ...
+    def decode_full(data: bytes) -> Any: ...
