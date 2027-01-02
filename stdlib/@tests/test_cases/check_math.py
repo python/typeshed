@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import sys
 from decimal import Decimal
 from fractions import Fraction
 from math import prod
@@ -61,3 +62,19 @@ prod([SupportsRMul(), SupportsRMul()])  # type: ignore
 # TODO: these pass pyright with the current stubs, but mypy erroneously emits an error:
 # prod([3, Fraction(7, 22), complex(8, 0), 9.83])
 # prod([3, Decimal("0.98")])
+
+if sys.version_info >= (3, 12):
+    from math import sumprod
+
+    assert_type(sumprod([1, 2], [3, 4]), int)
+    assert_type(sumprod([1.5], [2]), float)
+    assert_type(sumprod([1j], [2.5]), complex)
+    assert_type(sumprod([Decimal(1)], [Decimal(2)]), Decimal | Literal[0])
+    assert_type(sumprod([Fraction(1, 2)], [2]), Fraction | Literal[0])
+    assert_type(sumprod([2], [Decimal(1)]), Decimal | Literal[0])
+
+    mixed: list[Fraction | int] = [Fraction(1, 2), 1]
+    assert_type(sumprod(mixed, mixed), Fraction | int)
+
+    sumprod([Decimal(1)], [Fraction(1)])  # type: ignore
+    sumprod([1.5], [Decimal(1)])  # type: ignore

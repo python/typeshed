@@ -1,5 +1,5 @@
 import sys
-from _typeshed import FloatInt, SupportsMul, SupportsRMul
+from _typeshed import SupportsMul, SupportsRMul
 from collections.abc import Iterable
 from typing import Any, Final, Literal, Protocol, SupportsFloat, SupportsIndex, TypeAlias, TypeVar, overload, type_check_only
 
@@ -139,7 +139,28 @@ if sys.version_info >= (3, 15):
 def sinh(x: _SupportsFloatOrIndex, /) -> float: ...
 
 if sys.version_info >= (3, 12):
-    def sumprod(p: Iterable[FloatInt], q: Iterable[FloatInt], /) -> float: ...
+    from decimal import Decimal
+    from fractions import Fraction
+
+    _NumberT = TypeVar("_NumberT", int, float, complex)
+    _DecimalOrFractionT = TypeVar("_DecimalOrFractionT", Decimal, Fraction)
+
+    @overload
+    def sumprod(p: Iterable[_NumberT], q: Iterable[_NumberT], /) -> _NumberT: ...
+    # Empty inputs return the integer 0.
+    @overload
+    def sumprod(
+        p: Iterable[_DecimalOrFractionT], q: Iterable[_DecimalOrFractionT | int], /
+    ) -> _DecimalOrFractionT | Literal[0]: ...
+    @overload
+    def sumprod(
+        p: Iterable[_DecimalOrFractionT | int], q: Iterable[_DecimalOrFractionT], /
+    ) -> _DecimalOrFractionT | Literal[0]: ...
+    # The last two overloads only overlap for pairs of integer iterables, handled above.
+    @overload
+    def sumprod(p: Iterable[Decimal | int], q: Iterable[Decimal | int], /) -> Decimal | int: ...  # type: ignore[overload-overlap]
+    @overload
+    def sumprod(p: Iterable[Fraction | int], q: Iterable[Fraction | int], /) -> Fraction | int: ...
 
 def sqrt(x: _SupportsFloatOrIndex, /) -> float: ...
 def tan(x: _SupportsFloatOrIndex, /) -> float: ...
