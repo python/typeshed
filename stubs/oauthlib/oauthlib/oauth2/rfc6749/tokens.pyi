@@ -8,7 +8,7 @@ from oauthlib.oauth2.rfc6749.request_validator import RequestValidator
 
 class OAuth2Token(dict[str, Incomplete]):
     def __init__(
-        self, params: dict[str, Incomplete], old_scope: str | set[object] | tuple[object] | list[object] | None = None
+        self, params: dict[str, Incomplete], old_scope: str | set[object] | tuple[object, ...] | list[object] | None = None
     ) -> None: ...
     @property
     def scope_changed(self) -> bool: ...

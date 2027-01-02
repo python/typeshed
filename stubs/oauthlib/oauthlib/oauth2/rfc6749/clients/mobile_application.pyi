@@ -8,11 +8,11 @@ class MobileApplicationClient(Client):
         self,
         uri,
         redirect_uri: str | None = None,
-        scope: str | set[object] | tuple[object] | list[object] | None = None,
+        scope: str | set[object] | tuple[object, ...] | list[object] | None = None,
         state: str | None = None,
         **kwargs,
     ) -> str: ...
     token: OAuth2Token
     def parse_request_uri_response(
-        self, uri: str, state: str | None = None, scope: str | set[object] | tuple[object] | list[object] | None = None
+        self, uri: str, state: str | None = None, scope: str | set[object] | tuple[object, ...] | list[object] | None = None
     ) -> OAuth2Token: ...
