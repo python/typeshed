@@ -2,8 +2,8 @@ from _typeshed import ReadableBuffer, StrOrBytesPath, SupportsWrite, WriteableBu
 from collections.abc import Mapping
 from compression._common import _streams
 from compression.zstd import ZstdDict
-from io import TextIOWrapper, _WrappedBuffer
-from typing import Literal, Protocol, TypeAlias, overload, type_check_only
+from io import TextIOWrapper
+from typing import Literal, TypeAlias, overload
 
 from _zstd import ZstdCompressor, _ZstdCompressorFlushBlock, _ZstdCompressorFlushFrame
 
@@ -14,14 +14,6 @@ _WriteBinaryMode: TypeAlias = Literal["w", "wb", "x", "xb", "a", "ab"]
 _ReadTextMode: TypeAlias = Literal["rt"]
 _WriteTextMode: TypeAlias = Literal["wt", "xt", "at"]
 
-@type_check_only
-class _FileBinaryRead(_streams._Reader, Protocol):
-    def close(self) -> None: ...
-
-@type_check_only
-class _FileBinaryWrite(SupportsWrite[bytes], Protocol):
-    def close(self) -> None: ...
-
 class ZstdFile(_streams.BaseStream):
     FLUSH_BLOCK = ZstdCompressor.FLUSH_BLOCK
     FLUSH_FRAME = ZstdCompressor.FLUSH_FRAME
@@ -29,7 +21,7 @@ class ZstdFile(_streams.BaseStream):
     @overload
     def __init__(
         self,
-        file: StrOrBytesPath | _FileBinaryRead,
+        file: StrOrBytesPath | _streams._Reader,
         /,
         mode: _ReadBinaryMode = "r",
         *,
@@ -40,7 +32,7 @@ class ZstdFile(_streams.BaseStream):
     @overload
     def __init__(
         self,
-        file: StrOrBytesPath | _FileBinaryWrite,
+        file: StrOrBytesPath | SupportsWrite[bytes],
         /,
         mode: _WriteBinaryMode,
         *,
@@ -65,33 +57,33 @@ class ZstdFile(_streams.BaseStream):
 
 @overload
 def open(
-    file: StrOrBytesPath | _FileBinaryRead,
+    file: StrOrBytesPath | _streams._Reader,
     /,
     mode: _ReadBinaryMode = "rb",
     *,
     level: None = None,
     options: Mapping[int, int] | None = None,
     zstd_dict: ZstdDict | tuple[ZstdDict, int] | None = None,
-    encoding: str | None = None,
-    errors: str | None = None,
-    newline: str | None = None,
+    encoding: None = None,
+    errors: None = None,
+    newline: None = None,
 ) -> ZstdFile: ...
 @overload
 def open(
-    file: StrOrBytesPath | _FileBinaryWrite,
+    file: StrOrBytesPath | SupportsWrite[bytes],
     /,
     mode: _WriteBinaryMode,
     *,
     level: int | None = None,
     options: Mapping[int, int] | None = None,
     zstd_dict: ZstdDict | tuple[ZstdDict, int] | None = None,
-    encoding: str | None = None,
-    errors: str | None = None,
-    newline: str | None = None,
+    encoding: None = None,
+    errors: None = None,
+    newline: None = None,
 ) -> ZstdFile: ...
 @overload
 def open(
-    file: StrOrBytesPath | _WrappedBuffer,
+    file: StrOrBytesPath | _streams._Reader,
     /,
     mode: _ReadTextMode,
     *,
@@ -104,7 +96,7 @@ def open(
 ) -> TextIOWrapper: ...
 @overload
 def open(
-    file: StrOrBytesPath | _WrappedBuffer,
+    file: StrOrBytesPath | SupportsWrite[bytes],
     /,
     mode: _WriteTextMode,
     *,
@@ -115,3 +107,16 @@ def open(
     errors: str | None = None,
     newline: str | None = None,
 ) -> TextIOWrapper: ...
+@overload
+def open(
+    file: StrOrBytesPath | _streams._Reader | SupportsWrite[bytes],
+    /,
+    mode: str,
+    *,
+    level: int | None = None,
+    options: Mapping[int, int] | None = None,
+    zstd_dict: ZstdDict | tuple[ZstdDict, int] | None = None,
+    encoding: str | None = None,
+    errors: str | None = None,
+    newline: str | None = None,
+) -> ZstdFile | TextIOWrapper: ...
