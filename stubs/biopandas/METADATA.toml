@@ -1,0 +1,8 @@
+version = "0.5.*"
+upstream-repository = "https://github.com/rasbt/biopandas"
+# requires a version of numpy with a `py.typed` file
+dependencies = ["numpy>=1.20", "pandas-stubs"]
+partial-stub = true
+
+[tool.stubtest]
+ignore-missing-stub = true
