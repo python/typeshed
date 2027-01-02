@@ -13,7 +13,7 @@ _SuiteClass: TypeAlias = Callable[[list[unittest.case.TestCase]], unittest.suite
 VALID_MODULE_NAME: Final[Pattern[str]]
 
 class TestLoader:
-    errors: list[type[BaseException]]
+    errors: list[str]
     testMethodPrefix: str
     sortTestMethodsUsing: _SortComparisonMethod
     testNamePatterns: list[str] | None
