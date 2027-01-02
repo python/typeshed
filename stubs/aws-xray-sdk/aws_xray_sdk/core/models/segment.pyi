@@ -12,7 +12,7 @@ ORIGIN_TRACE_HEADER_ATTR_KEY: Final = "_origin_trace_header"
 
 class SegmentContextManager:
     name: str | None
-    segment_kwargs: dict[str, str | bool | None]
+    segment_kwargs: dict[str, bool | int | str | None]
     recorder: AWSXRayRecorder
     segment: Segment | None
     def __init__(
@@ -22,7 +22,7 @@ class SegmentContextManager:
         *,
         traceid: str | None = None,
         parent_id: str | None = None,
-        sampling: bool | None = None,
+        sampling: bool | int | str | None = None,
     ) -> None: ...
     def __enter__(self) -> DummySegment | Segment: ...
     def __exit__(
@@ -36,7 +36,6 @@ class Segment(Entity):
     sampled: bool
     user: str | None
     ref_counter: AtomicCounter
-    parent_id: str
     service: dict[str, str]
     def __init__(
         self,

@@ -1,12 +1,14 @@
 from _typeshed import Incomplete
 from collections.abc import Callable
 from types import TracebackType
-from typing import Final
+from typing import Final, TypeVar
 
 from ..recorder import AWSXRayRecorder
 from .dummy_entities import DummySubsegment
 from .entity import Entity
 from .segment import Segment
+
+_F = TypeVar("_F", bound=Callable[..., object])
 
 SUBSEGMENT_RECORDING_ATTRIBUTE: Final = "_self___SUBSEGMENT_RECORDING_ATTRIBUTE__"
 
@@ -20,7 +22,8 @@ class SubsegmentContextManager:
     recorder: AWSXRayRecorder
     subsegment: Subsegment | None
     def __init__(self, recorder: AWSXRayRecorder, name: str | None = None, *, namespace: str = "local") -> None: ...
-    def __call__(self, wrapped, instance, args: list[Incomplete], kwargs: dict[str, Incomplete]): ...
+    # Decorated with subsegment_decorator(), so that it can be used as a decorator itself
+    def __call__(self, wrapped: _F, /) -> _F: ...
     def __enter__(self) -> DummySubsegment | Subsegment | None: ...
     def __exit__(
         self, exc_type: type[BaseException] | None, exc_val: BaseException | None, exc_tb: TracebackType | None
