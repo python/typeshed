@@ -58,19 +58,19 @@ class RefResolutionError(Exception):
     def __init__(self, cause: str) -> None: ...
 
 class UndefinedTypeCheck(Exception):
-    type: Incomplete
-    def __init__(self, type) -> None: ...
+    type: str
+    def __init__(self, type: str) -> None: ...
 
 class UnknownType(Exception):
-    type: Incomplete
-    instance: Incomplete
-    schema: Incomplete
-    def __init__(self, type, instance, schema) -> None: ...
+    type: str
+    instance: Any
+    schema: Mapping[str, Any] | bool
+    def __init__(self, type: str, instance: Any, schema: Mapping[str, Any] | bool) -> None: ...
 
 class FormatError(Exception):
-    message: Incomplete
-    cause: Incomplete
-    def __init__(self, message, cause=None) -> None: ...
+    message: str
+    cause: Exception | None
+    def __init__(self, message: str, cause: Exception | None = None) -> None: ...
 
 class ErrorTree:
     errors: MutableMapping[str | Unset | None, ValidationError]
@@ -88,4 +88,4 @@ def by_relevance(weak: Container[str] = ..., strong: Container[str] = ...) -> _R
 
 relevance: _RelevanceFuncType
 
-def best_match(errors: Iterable[ValidationError], key: _RelevanceFuncType = ...): ...
+def best_match(errors: Iterable[ValidationError], key: _RelevanceFuncType = ...) -> ValidationError | None: ...
