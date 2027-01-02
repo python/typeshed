@@ -1,3 +1,5 @@
+from typing import Final
+
 import _win32typing
 
 def CreateEnvironmentBlock(Token: int, Inherit): ...
@@ -12,8 +14,8 @@ def GetUserProfileDirectory(Token: int) -> str: ...
 def LoadUserProfile(hToken: int, ProfileInfo: _win32typing.PyPROFILEINFO) -> _win32typing.PyHKEY: ...
 def UnloadUserProfile(Token: int, Profile: _win32typing.PyHKEY) -> None: ...
 
-PI_APPLYPOLICY: int
-PI_NOUI: int
-PT_MANDATORY: int
-PT_ROAMING: int
-PT_TEMPORARY: int
+PI_NOUI: Final[int]
+PI_APPLYPOLICY: Final[int]
+PT_MANDATORY: Final[int]
+PT_ROAMING: Final[int]
+PT_TEMPORARY: Final[int]
