@@ -9,6 +9,11 @@ allowed-unresolved-imports = [
     "scipy.**",
     "twisted.**",
     "xyzservices",
+    # Partial stubs relying on types from their own runtime package.
+    # ty needs a `py.typed` marked `partial` to fall back to the runtime package,
+    # but that file is only generated when stub_uploader builds the wheel.
+    # TODO: Have ty_test.py generate it, then remove these entries.
+    "setuptools._distutils.**",
 ]
 
 [rules]
