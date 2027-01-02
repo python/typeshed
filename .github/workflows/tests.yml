@@ -218,14 +218,17 @@ jobs:
             printf '  %s\n' "${PACKAGE_ARGS[@]}"
             uv pip install --python-version ${{ matrix.python-version }} "${PACKAGE_ARGS[@]}"
           fi
+      - name: Generate the basic Pyright config
+        run: python tests/get_pyright_basic_config.py > pyrightconfig.basic.json
       - name: Activate the isolated venv for the rest of the job
         run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: List 3rd-party stub dependencies installed
         run: uv pip freeze
-      - name: Run pyright with basic settings on all the stubs
+      - name: Run pyright with basic settings on stubs excluded from stricter checks
         uses: jakebailey/pyright-action@8ec14b5cfe41f26e5f41686a31eb6012758217ef # v3.0.2
         with:
           version: PATH
+          project: ./pyrightconfig.basic.json
           python-platform: ${{ matrix.python-platform }}
           python-version: ${{ matrix.python-version }}
           annotate: ${{ matrix.python-version == '3.13' && matrix.python-platform == 'Linux' }} # Having each job create the same comment is too noisy.

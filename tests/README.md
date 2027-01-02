@@ -81,8 +81,15 @@ this script uses the same pyright version and configuration as the CI.
 
 `pyrightconfig.stricter.json` is a stricter configuration that enables additional
 checks that would typically fail on incomplete stubs (such as `Unknown` checks).
-In typeshed's CI, pyright is run with these configuration settings on a subset of
-the stubs in typeshed (including the standard library).
+In CI, only stubs excluded from the stricter checks run through the basic
+checks. This keeps a `# pyright: ignore` needed for a stricter check from
+triggering an unnecessary ignore error in the basic run. To reproduce the
+basic run locally, generate the config in the repository root.
+
+```bash
+(.venv)$ python3 tests/get_pyright_basic_config.py > pyrightconfig.basic.json
+(.venv)$ python3 tests/pyright_test.py -p pyrightconfig.basic.json
+```
 
 ## ty\_test.py
 
