@@ -1,6 +1,7 @@
 from _typeshed import FloatInt, Incomplete, Unused
 from collections.abc import Generator, Iterable, Mapping, MutableSet, Reversible
 from decimal import Decimal
+from typing import Any
 from typing_extensions import Never
 
 from networkx.classes.digraph import DiGraph
@@ -11,8 +12,11 @@ __all__ = ["check_planarity", "is_planar", "PlanarEmbedding"]
 
 @_dispatchable
 def is_planar(G: Graph[_Node]) -> bool: ...
+
+# The second item is a PlanarEmbedding if G is planar. Otherwise it is None,
+# or a Graph if counterexample=True.
 @_dispatchable
-def check_planarity(G: Graph[_Node], counterexample: bool = False) -> tuple[bool, Graph[Incomplete]]: ...
+def check_planarity(G: Graph[_Node], counterexample: bool = False) -> tuple[bool, PlanarEmbedding[_Node] | Any]: ...
 @_dispatchable
 def get_counterexample(G: Graph[_Node, _NodeData, _EdgeData]) -> Graph[_Node, _NodeData, _EdgeData]: ...
 @_dispatchable
