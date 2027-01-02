@@ -10,8 +10,8 @@ __all__ = ["FileDownloader", "get_suitable_downloader", "shorten_protocol_name"]
 def get_suitable_downloader(
     info_dict: _InfoDict,
     params: Mapping[str, Any] = {},
-    default: FileDownloader | type[NO_DEFAULT] = ...,
+    default: type[FileDownloader | NO_DEFAULT] | None = ...,
     protocol: str | None = None,
     to_stdout: bool = False,
-) -> FileDownloader: ...
+) -> type[FileDownloader] | None: ...
 def shorten_protocol_name(proto: str, simplify: bool = False) -> str: ...
