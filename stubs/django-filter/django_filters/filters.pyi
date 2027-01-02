@@ -202,7 +202,7 @@ class ModelMultipleChoiceFilter(QuerySetRequestMixin, MultipleChoiceFilter):
     ) -> None: ...
 
 class NumberFilter(Filter):
-    field_class: type[forms.DecimalField]
+    field_class: type[forms.IntegerField]
     def get_max_validator(self) -> Any: ...  # Validator can be various Django validator types
     @property
     def field(self) -> Field: ...
