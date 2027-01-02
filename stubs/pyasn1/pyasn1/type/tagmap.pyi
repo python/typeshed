@@ -1,14 +1,15 @@
 from collections.abc import Container, Mapping
 
 from pyasn1.type.base import Asn1Type
+from pyasn1.type.tag import TagSet
 
 __all__ = ["TagMap"]
 
 class TagMap:
     def __init__(
         self,
-        presentTypes: Mapping[TagMap, Asn1Type] | None = None,
-        skipTypes: Container[TagMap] | None = None,
+        presentTypes: Mapping[TagSet, Asn1Type] | None = None,
+        skipTypes: Container[TagSet] | None = None,
         defaultType: Asn1Type | None = None,
     ) -> None: ...
     def __contains__(self, tagSet) -> bool: ...

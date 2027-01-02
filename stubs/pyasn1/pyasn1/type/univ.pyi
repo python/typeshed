@@ -31,7 +31,6 @@ noValue: NoValue
 
 class Integer(base.SimpleAsn1Type):
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     namedValues: namedval.NamedValues
     typeId: int
     def __init__(self, value=..., **kwargs) -> None: ...
@@ -84,7 +83,6 @@ class Integer(base.SimpleAsn1Type):
 
 class Boolean(Integer):
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     namedValues: namedval.NamedValues
     typeId: int
 
@@ -96,7 +94,6 @@ class SizedInteger(int):
 
 class BitString(base.SimpleAsn1Type):
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     namedValues: namedval.NamedValues
     typeId: int
     defaultBinValue: str | base.NoValue
@@ -134,7 +131,6 @@ class BitString(base.SimpleAsn1Type):
 
 class OctetString(base.SimpleAsn1Type):
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     typeId: int
     defaultBinValue: str | base.NoValue
     defaultHexValue: str | base.NoValue
@@ -164,13 +160,11 @@ class OctetString(base.SimpleAsn1Type):
 
 class Null(OctetString):
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     typeId: int
     def prettyIn(self, value): ...
 
 class ObjectIdentifier(base.SimpleAsn1Type):
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     typeId: int
     def __add__(self, other): ...
     def __radd__(self, other): ...
@@ -187,7 +181,6 @@ class ObjectIdentifier(base.SimpleAsn1Type):
 class Real(base.SimpleAsn1Type):
     binEncBase: int | None
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     typeId: int
     def prettyIn(self, value): ...
     def prettyPrint(self, scope: int = 0): ...
@@ -236,20 +229,18 @@ class Real(base.SimpleAsn1Type):
 
 class Enumerated(Integer):
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     typeId: int
     namedValues: namedval.NamedValues
 
 class SequenceOfAndSetOfBase(base.ConstructedAsn1Type):
     componentType: base.Asn1Type | None
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     def __init__(
         self,
         *args,
         componentType: base.Asn1Type | None = ...,
         tagSet: TagSet = ...,
-        subtypeSpec: constraint.ConstraintsIntersection = ...,
+        subtypeSpec: constraint.AbstractConstraint = ...,
     ) -> None: ...
     def __getitem__(self, idx): ...
     def __setitem__(self, idx, value) -> None: ...
@@ -331,7 +322,6 @@ class SequenceAndSetBase(base.ConstructedAsn1Type):
 
 class Sequence(SequenceAndSetBase):
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     componentType: namedtype.NamedTypes
     typeId: int
     def getComponentTagMapNearPosition(self, idx): ...
@@ -340,7 +330,6 @@ class Sequence(SequenceAndSetBase):
 class Set(SequenceAndSetBase):
     tagSet: TagSet
     componentType: namedtype.NamedTypes
-    subtypeSpec: constraint.ConstraintsIntersection
     typeId: int
     def getComponent(self, innerFlag: bool = False): ...
     def getComponentByType(self, tagSet, default=..., instantiate: bool = True, innerFlag: bool = False): ...
@@ -359,7 +348,6 @@ class Set(SequenceAndSetBase):
 class Choice(Set):
     tagSet: TagSet
     componentType: namedtype.NamedTypes
-    subtypeSpec: constraint.ConstraintsIntersection
     typeId: int
     def __eq__(self, other): ...
     def __ne__(self, other): ...
@@ -392,7 +380,6 @@ class Choice(Set):
 
 class Any(OctetString):
     tagSet: TagSet
-    subtypeSpec: constraint.ConstraintsIntersection
     typeId: int
     @property
     def tagMap(self): ...
