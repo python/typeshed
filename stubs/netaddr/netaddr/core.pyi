@@ -1,6 +1,6 @@
 from _typeshed import SupportsWrite
 from collections.abc import Iterator, Mapping
-from typing import Final
+from typing import Any, Final
 
 BIG_ENDIAN_PLATFORM: bool
 INET_PTON: Final = 1
@@ -30,5 +30,8 @@ class Publisher:
 
 class DictDotLookup:
     def __init__(self, d: Mapping[str, object]) -> None: ...
-    def __getitem__(self, name: str) -> object: ...
+    # Returns Any because the type depends on the key: str, int, a nested DictDotLookup or a list. A missing key gives None
+    def __getitem__(self, name: str) -> Any: ...
     def __iter__(self) -> Iterator[str]: ...
+    # Arbitrary attributes are set in __init__ from the keys of `d`
+    def __getattr__(self, name: str, /) -> Any: ...
