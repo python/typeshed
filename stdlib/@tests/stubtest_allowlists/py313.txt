@@ -3,6 +3,9 @@
 # =========================
 # No way to express keyword-only ParamSpec
 copy.replace
+
+dataclasses.KW_ONLY  # white lies around defaults
+
 # ====================================
 # Pre-existing errors from Python 3.12
 # ====================================

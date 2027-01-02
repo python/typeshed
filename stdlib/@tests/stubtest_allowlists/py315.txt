@@ -2,8 +2,6 @@
 # TODO: Allowlist entries that should be fixed
 # ============================================
 
-dataclasses.MISSING
-dataclasses._MISSING_TYPE
 
 # =============================================================
 # Allowlist entries that cannot or should not be fixed; >= 3.15
