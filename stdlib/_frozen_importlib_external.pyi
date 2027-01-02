@@ -86,10 +86,10 @@ EXTENSION_SUFFIXES: Final[list[str]]
 
 class FileFinder(importlib.abc.PathEntryFinder):
     path: str
-    def __init__(self, path: str, *loader_details: tuple[type[importlib.abc.Loader], list[str]]) -> None: ...
+    def __init__(self, path: str, *loader_details: tuple[Callable[[str, str], importlib.abc.Loader], list[str]]) -> None: ...
     @classmethod
     def path_hook(
-        cls, *loader_details: tuple[type[importlib.abc.Loader], list[str]]
+        cls, *loader_details: tuple[Callable[[str, str], importlib.abc.Loader], list[str]]
     ) -> Callable[[str], importlib.abc.PathEntryFinder]: ...
 
     if sys.version_info >= (3, 15):
