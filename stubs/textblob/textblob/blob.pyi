@@ -110,9 +110,7 @@ class Sentence(BaseBlob):
     start_index: int
     end: int
     end_index: int
-    def __init__(
-        self, sentence: str, start_index: int = 0, end_index: int | None = None, *args, **kwargs
-    ) -> None: ...
+    def __init__(self, sentence: str, start_index: int = 0, end_index: int | None = None, *args, **kwargs) -> None: ...
     @property
     def dict(self) -> builtins.dict[str, Incomplete]: ...
 
