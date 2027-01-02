@@ -1,3 +1,8 @@
 # The runtime computes __all__ dynamically (dir(_pycurl) + AsyncCurlMulti), so
 # its exact contents depend on the libcurl feature set pycurl was built against.
 pycurl.__all__
+
+# The arguments are parsed in __new__, but only when the class itself is instantiated.
+# A __new__ in the stub would make pyright reject subclasses with their own __init__ signature.
+pycurl._pycurl.CurlMulti.__init__
+pycurl._pycurl.CurlShare.__init__
