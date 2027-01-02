@@ -97,7 +97,7 @@ def panther_similarity(
     eps: FloatInt | None = None,
     weight: str | None = "weight",
     seed: int | RandomState | None = None,
-) -> dict[bytes, bytes]: ...
+) -> dict[_Node, float]: ...
 @_dispatchable
 def panther_vector_similarity(
     G: Graph[_Node],
