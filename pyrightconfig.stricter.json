@@ -94,6 +94,7 @@
         "stubs/shapely",
         "stubs/simple-websocket",
         "stubs/tensorflow",
+        "stubs/textblob",
         "stubs/tqdm",
         "stubs/vobject",
         "stubs/workalendar",
