@@ -41,6 +41,7 @@ B901_COROUTINE_DECORATORS: Final[
         tuple[Literal["tornado"], Literal["gen"], Literal["coroutine"]],
     ]
 ]
+B018_DISPLAYS: Final[tuple[type[ast.expr], ...]]
 
 class Context(NamedTuple):
     node: ast.AST
@@ -86,9 +87,8 @@ class ExceptBaseExceptionVisitor(ast.NodeVisitor):
     def visit_ExceptHandler(self, node: ast.ExceptHandler) -> None: ...
 
 class B040CaughtException:
-    name: str
     has_note: bool
-    def __init__(self, name: str, has_note: bool) -> None: ...
+    def __init__(self, has_note: bool) -> None: ...
 
 class B041UnhandledKeyType: ...
 
@@ -108,9 +108,9 @@ class BugBearVisitor(ast.NodeVisitor):
     node_window: list[ast.AST]
     errors: list[error]
     contexts: list[Context]
-    b040_caught_exception: B040CaughtException | None
     NODE_WINDOW_SIZE: ClassVar[int] = 4
     in_trystar: str
+    b040_caught_exceptions: dict[str, B040CaughtException]
     def __init__(
         self,
         filename: str,
@@ -120,7 +120,7 @@ class BugBearVisitor(ast.NodeVisitor):
         node_window: list[ast.AST] = ...,
         errors: list[error] = ...,
         contexts: list[Context] = ...,
-        b040_caught_exception: B040CaughtException | None = None,
+        b040_caught_exceptions: dict[str, B040CaughtException] = ...,
         in_trystar: str = "",
     ) -> None: ...
     def add_error(self, code: str, node: AstPositionNode, *vars: object) -> None: ...
@@ -196,7 +196,7 @@ class BugBearVisitor(ast.NodeVisitor):
     def check_for_b050(self, node: ast.expr) -> None: ...
     def check_for_b031(self, node: ast.For | ast.ListComp | ast.SetComp | ast.DictComp | ast.GeneratorExp) -> None: ...
     def check_for_b035(self, node: ast.DictComp) -> None: ...
-    def check_for_b040_add_note(self, node: ast.Attribute) -> bool: ...
+    def check_for_b040_add_note(self, node: ast.Attribute) -> str | None: ...
     def check_for_b040_usage(self, node: ast.expr | list[ast.expr] | list[ast.keyword] | None) -> None: ...
     def check_for_b904(self, node: ast.Raise) -> None: ...
     def walk_function_body(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> Iterator[tuple[ast.AST, ast.AST]]: ...
@@ -249,9 +249,16 @@ class B909Checker(ast.NodeVisitor):
     name: str
     key: str | None
     check_subscript_assignments: bool
+    compare_key: bool
     mutations: dict[int, list[ast.Assign | ast.AnnAssign | ast.AugAssign | ast.Delete | ast.Call]]
     def __init__(
-        self, name: str, key: str | None, *, is_builtin: Callable[[ast.Name], bool], check_subscript_assignments: bool = True
+        self,
+        name: str,
+        key: str | None,
+        *,
+        is_builtin: Callable[[ast.Name], bool],
+        check_subscript_assignments: bool = True,
+        compare_key: bool = False,
     ) -> None: ...
     def visit_Assign(self, node: ast.Assign) -> None: ...
     def visit_AnnAssign(self, node: ast.AnnAssign) -> None: ...
