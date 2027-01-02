@@ -42,6 +42,8 @@ If you prefer to run the tests and formatting locally, it's
 possible too. Follow platform-specific instructions below.
 For more information about our available tests, see
 [tests/README.md](tests/README.md).
+If stubtest reports a difference between a stub and the runtime, see
+[Debugging stubtest failures](tests/README.md#debugging-stubtest-failures).
 
 Whichever platform you're using, you will need a
 virtual environment. If you're not familiar with what it is and how it works,
