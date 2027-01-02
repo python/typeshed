@@ -19,8 +19,8 @@ class LegendColEndCallout(LegendCallout):
     def __call__(self, legend, g, x, xt, y, width, lWidth) -> None: ...  # type: ignore[override]
 
 class Legend(Widget):
-    x: int
-    y: int
+    x: float | int
+    y: float | int
     alignment: str
     deltax: int
     deltay: int
@@ -85,10 +85,10 @@ class TotalAnnotator(LegendColEndCallout):
     def __call__(self, legend, g, x, xt, y, width, lWidth) -> None: ...  # type: ignore[override]
 
 class LineSwatch(Widget):
-    x: int
-    y: int
-    width: int
-    height: int
+    x: float | int
+    y: float | int
+    width: float | int
+    height: float | int
     strokeColor: Incomplete
     strokeDashArray: Incomplete
     strokeWidth: int

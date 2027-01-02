@@ -92,8 +92,8 @@ class SplitLinePlot(AreaLinePlot):
     def __init__(self) -> None: ...
 
 class ScatterPlot(LinePlot):
-    width: int
-    height: int
+    width: float | int
+    height: float | int
     outerBorderOn: int
     outerBorderColor: Incomplete
     background: Incomplete
