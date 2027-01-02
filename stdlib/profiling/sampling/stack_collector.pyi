@@ -2,16 +2,13 @@ from _typeshed import FloatInt, StrOrBytesPath, SupportsGet, SupportsKeysAndGet
 from abc import ABCMeta
 from collections import Counter
 from collections.abc import Sequence
-from typing import Literal, TypeAlias, TypedDict, type_check_only
+from typing import TypedDict, type_check_only
 from typing_extensions import Required
 
 from _remote_debugging import AwaitedInfo, InterpreterInfo
 
+from .binary_collector import CaptureFeatureKeys
 from .collector import Collector, _Frame, _Location, _Timestamps
-
-# type check only
-# TODO: move to binary_collector.pyi when that is added
-_CaptureFeatureKeys: TypeAlias = Literal["all_threads", "native", "gc", "opcodes", "blocking"]
 
 class StackTraceCollector(Collector, metaclass=ABCMeta):
     sample_interval_usec: int
@@ -74,7 +71,7 @@ class FlamegraphCollector(StackTraceCollector):
 class DiffFlamegraphCollector(FlamegraphCollector):
     baseline_binary_path: StrOrBytesPath
     mode: int | None
-    capture_config: SupportsKeysAndGet[_CaptureFeatureKeys, bool] | None
+    capture_config: SupportsKeysAndGet[CaptureFeatureKeys, bool] | None
 
     def __init__(
         self,
@@ -83,5 +80,5 @@ class DiffFlamegraphCollector(FlamegraphCollector):
         baseline_binary_path: StrOrBytesPath,
         skip_idle: bool = False,
         mode: int | None = None,
-        capture_config: SupportsKeysAndGet[_CaptureFeatureKeys, bool] | None = None,
+        capture_config: SupportsKeysAndGet[CaptureFeatureKeys, bool] | None = None,
     ) -> None: ...
