@@ -46,6 +46,14 @@ repos:
           - "flake8-pyi==26.5.0"
         types: [file]
         types_or: [python, pyi]
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: c3baf6bc5df5077455e9d9fc82f185a8c3b54fd7  # frozen: v0.4.4
+    hooks:
+      - id: rumdl-check
+        name: Check local Markdown links
+        # A renamed heading can break a link in an unchanged document.
+        pass_filenames: false
+        args: ["--enable", "MD051,MD057", "--no-cache", "."]
   - repo: meta
     hooks:
       - id: check-hooks-apply
