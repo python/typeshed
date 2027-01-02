@@ -5,7 +5,8 @@ from typing import Literal, overload
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
-from ._typing import Array1D, Array2D, ArrayLikeSeq, GeoArray, GeoT, OptGeoArrayLike, OptGeoArrayLikeSeq, OptGeoT
+from ._typing import Array1D, Array2D, ArrayLike1D, ArrayLikeSeq, GeoArray, GeoT, OptGeoArrayLike, OptGeoArrayLikeSeq, OptGeoT
+from .lib import Geometry
 
 __all__ = ["transform", "count_coordinates", "get_coordinates", "set_coordinates", "transform_coordseq"]
 
@@ -17,6 +18,14 @@ def transform(
     *,
     interleaved: bool = True,
 ) -> OptGeoT: ...
+@overload
+def transform(
+    geometry: ArrayLike1D[Geometry | None],
+    transformation: Callable[[Array2D[np.float64]], NDArray[np.float64]],
+    include_z: bool = False,
+    *,
+    interleaved: bool = True,
+) -> Array1D[np.object_]: ...
 @overload
 def transform(
     geometry: OptGeoArrayLikeSeq,
@@ -34,6 +43,22 @@ def transform_coordseq(
     include_z: bool | None = False,
     interleaved: bool = True,
 ) -> OptGeoT: ...
+@overload
+def transform_coordseq(
+    geometry: ArrayLike1D[Geometry | None],
+    transformation: Callable[[Array2D[np.float64]], NDArray[np.float64]],
+    *,
+    include_z: bool | None = False,
+    interleaved: bool = True,
+) -> Array1D[np.object_]: ...
+@overload
+def transform_coordseq(
+    geometry: ArrayLike1D[Geometry | None],
+    transformation: Callable[..., Sequence[ArrayLike] | NDArray[np.float64]],
+    *,
+    include_z: bool | None = False,
+    interleaved: Literal[False],
+) -> Array1D[np.object_]: ...
 @overload
 def transform_coordseq(
     geometry: OptGeoArrayLikeSeq,
@@ -84,5 +109,7 @@ def get_coordinates(
 
 @overload
 def set_coordinates(geometry: GeoT, coordinates: ArrayLikeSeq[FloatInt]) -> GeoT: ...
+@overload
+def set_coordinates(geometry: ArrayLike1D[Geometry | None], coordinates: ArrayLikeSeq[FloatInt]) -> Array1D[np.object_]: ...
 @overload
 def set_coordinates(geometry: OptGeoArrayLikeSeq, coordinates: ArrayLikeSeq[FloatInt]) -> GeoArray: ...

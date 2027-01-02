@@ -7,7 +7,7 @@ from numpy.typing import NDArray
 
 from ._enum import ParamEnum
 from ._ragged_array import from_ragged_array as from_ragged_array, to_ragged_array as to_ragged_array
-from ._typing import ArrayLikeSeq, GeoArray, OptGeoArrayLikeSeq, UFuncKwargs
+from ._typing import Array1D, ArrayLike1D, ArrayLikeSeq, GeoArray, OptGeoArrayLikeSeq, UFuncKwargs
 from .geometry.base import BaseGeometry
 from .lib import Geometry
 
@@ -42,6 +42,15 @@ def to_wkt(
     old_3d: bool = False,
     **kwargs: Unpack[UFuncKwargs],
 ) -> str: ...
+@overload
+def to_wkt(
+    geometry: ArrayLike1D[Geometry | None],
+    rounding_precision: int = 6,
+    trim: bool = True,
+    output_dimension: _OutputDimension | None = None,
+    old_3d: bool = False,
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.str_]: ...
 @overload
 def to_wkt(
     geometry: OptGeoArrayLikeSeq,
@@ -94,6 +103,26 @@ def to_wkb(
 ) -> bytes | str: ...
 @overload
 def to_wkb(
+    geometry: ArrayLike1D[Geometry | None],
+    hex: Literal[False] = False,
+    output_dimension: _OutputDimension | None = None,
+    byte_order: int = -1,
+    include_srid: bool = False,
+    flavor: Literal["iso", "extended"] = "extended",
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.bytes_]: ...
+@overload
+def to_wkb(
+    geometry: ArrayLike1D[Geometry | None],
+    hex: Literal[True],
+    output_dimension: _OutputDimension | None = None,
+    byte_order: int = -1,
+    include_srid: bool = False,
+    flavor: Literal["iso", "extended"] = "extended",
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.str_]: ...
+@overload
+def to_wkb(
     geometry: OptGeoArrayLikeSeq,
     hex: Literal[False] = False,
     output_dimension: _OutputDimension | None = None,
@@ -128,6 +157,10 @@ def to_geojson(geometry: None, indent: int | None = None, **kwargs: Unpack[UFunc
 @overload
 def to_geojson(geometry: Geometry, indent: int | None = None, **kwargs: Unpack[UFuncKwargs]) -> str: ...
 @overload
+def to_geojson(
+    geometry: ArrayLike1D[Geometry | None], indent: int | None = None, **kwargs: Unpack[UFuncKwargs]
+) -> Array1D[np.str_]: ...
+@overload
 def to_geojson(geometry: OptGeoArrayLikeSeq, indent: int | None = None, **kwargs: Unpack[UFuncKwargs]) -> NDArray[np.str_]: ...
 
 @overload
@@ -138,6 +171,12 @@ def from_wkt(
 def from_wkt(  # type: ignore[overload-overlap]
     geometry: str, on_invalid: Literal["raise", "warn", "ignore", "fix"] = "raise", **kwargs: Unpack[UFuncKwargs]
 ) -> BaseGeometry: ...
+@overload
+def from_wkt(
+    geometry: ArrayLike1D[str | None],
+    on_invalid: Literal["raise", "warn", "ignore", "fix"] = "raise",
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
 @overload
 def from_wkt(
     geometry: ArrayLikeSeq[str | None],
@@ -155,6 +194,12 @@ def from_wkb(  # type: ignore[overload-overlap]
 ) -> BaseGeometry: ...
 @overload
 def from_wkb(
+    geometry: ArrayLike1D[str | bytes | None],
+    on_invalid: Literal["raise", "warn", "ignore", "fix"] = "raise",
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
+@overload
+def from_wkb(
     geometry: ArrayLikeSeq[str | bytes | None],
     on_invalid: Literal["raise", "warn", "ignore", "fix"] = "raise",
     **kwargs: Unpack[UFuncKwargs],
@@ -168,6 +213,12 @@ def from_geojson(
 def from_geojson(  # type: ignore[overload-overlap]
     geometry: str | bytes, on_invalid: Literal["raise", "warn", "ignore", "fix"] = "raise", **kwargs: Unpack[UFuncKwargs]
 ) -> BaseGeometry: ...
+@overload
+def from_geojson(
+    geometry: ArrayLike1D[str | bytes | None],
+    on_invalid: Literal["raise", "warn", "ignore", "fix"] = "raise",
+    **kwargs: Unpack[UFuncKwargs],
+) -> Array1D[np.object_]: ...
 @overload
 def from_geojson(
     geometry: ArrayLikeSeq[str | bytes | None],

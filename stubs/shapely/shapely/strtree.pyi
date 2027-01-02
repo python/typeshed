@@ -5,7 +5,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from ._enum import ParamEnum
-from ._typing import Array1D, ArrayLike, GeoArrayLikeSeq, OptGeoArrayLike
+from ._typing import Array1D, Array2D, ArrayLike, GeoArrayLikeSeq, OptGeoArrayLike, OptGeoArrayLikeSeq
 from .lib import Geometry
 
 __all__ = ["STRtree"]
@@ -31,14 +31,22 @@ class STRtree:
     @property
     def geometries(self) -> Array1D[np.object_]: ...
 
+    # A scalar geometry gives the 1-D indices of the tree geometries, an array of geometries gives
+    # the (2, n) indices of the (input, tree) pairs.
+    @overload
+    def query(self, geometry: Geometry | None, predicate: Literal["dwithin"], distance: FloatInt) -> Array1D[np.int64]: ...
     @overload
     def query(
-        self, geometry: OptGeoArrayLike, predicate: Literal["dwithin"], distance: ArrayLike[FloatInt]
-    ) -> NDArray[np.int64]: ...
+        self, geometry: OptGeoArrayLikeSeq, predicate: Literal["dwithin"], distance: ArrayLike[FloatInt]
+    ) -> Array2D[np.int64]: ...
     @overload
     def query(
-        self, geometry: OptGeoArrayLike, predicate: _BinaryPredicate | None = None, distance: object = None
-    ) -> NDArray[np.int64]: ...
+        self, geometry: Geometry | None, predicate: _BinaryPredicate | None = None, distance: object = None
+    ) -> Array1D[np.int64]: ...
+    @overload
+    def query(
+        self, geometry: OptGeoArrayLikeSeq, predicate: _BinaryPredicate | None = None, distance: object = None
+    ) -> Array2D[np.int64]: ...
 
     # nearest may return `None` if the tree is empty, use the "Any trick"
     @overload
@@ -49,31 +57,59 @@ class STRtree:
     @overload  # return_distance=False
     def query_nearest(
         self,
-        geometry: OptGeoArrayLike,
+        geometry: Geometry | None,
         max_distance: FloatInt | None = None,
         return_distance: Literal[False] = False,
         exclusive: bool = False,
         all_matches: bool = True,
-    ) -> NDArray[np.int64]: ...
+    ) -> Array1D[np.int64]: ...
+    @overload
+    def query_nearest(
+        self,
+        geometry: OptGeoArrayLikeSeq,
+        max_distance: FloatInt | None = None,
+        return_distance: Literal[False] = False,
+        exclusive: bool = False,
+        all_matches: bool = True,
+    ) -> Array2D[np.int64]: ...
     @overload  # return_distance=True keyword
     def query_nearest(
         self,
-        geometry: OptGeoArrayLike,
+        geometry: Geometry | None,
         max_distance: FloatInt | None = None,
         *,
         return_distance: Literal[True],
         exclusive: bool = False,
         all_matches: bool = True,
-    ) -> tuple[NDArray[np.int64], Array1D[np.float64]]: ...
+    ) -> tuple[Array1D[np.int64], Array1D[np.float64]]: ...
+    @overload
+    def query_nearest(
+        self,
+        geometry: OptGeoArrayLikeSeq,
+        max_distance: FloatInt | None = None,
+        *,
+        return_distance: Literal[True],
+        exclusive: bool = False,
+        all_matches: bool = True,
+    ) -> tuple[Array2D[np.int64], Array1D[np.float64]]: ...
     @overload  # return_distance=True positional
     def query_nearest(
         self,
-        geometry: OptGeoArrayLike,
+        geometry: Geometry | None,
         max_distance: FloatInt | None,
         return_distance: Literal[True],
         exclusive: bool = False,
         all_matches: bool = True,
-    ) -> tuple[NDArray[np.int64], Array1D[np.float64]]: ...
+    ) -> tuple[Array1D[np.int64], Array1D[np.float64]]: ...
+    @overload
+    def query_nearest(
+        self,
+        geometry: OptGeoArrayLikeSeq,
+        max_distance: FloatInt | None,
+        return_distance: Literal[True],
+        exclusive: bool = False,
+        all_matches: bool = True,
+    ) -> tuple[Array2D[np.int64], Array1D[np.float64]]: ...
     @overload  # return_distance=bool fallback
     def query_nearest(
         self,
