@@ -1,7 +1,8 @@
+import itertools
 from _typeshed import ConvertibleToInt, FloatInt, Incomplete
 from collections.abc import Callable, Generator, Iterable, Iterator
 from typing import TypeVar, overload
-from typing_extensions import TypeIs
+from typing_extensions import Self, TypeIs
 
 _T = TypeVar("_T")
 _D = TypeVar("_D")
@@ -81,24 +82,21 @@ def get_path(root, path, default=...): ...
 def research(root, query=..., reraise: bool = False, enter=...): ...
 
 class GUIDerator:
-    size: Incomplete
-    count: Incomplete
+    size: int
+    count: itertools.count[int]
+    pid: int
+    salt: str
     def __init__(self, size: int = 24) -> None: ...
-    pid: Incomplete
-    salt: Incomplete
     def reseed(self) -> None: ...
-    def __iter__(self): ...
-    def __next__(self): ...
-    next: Incomplete
+    def __iter__(self) -> Self: ...
+    def __next__(self) -> str: ...
+    next = __next__
 
 class SequentialGUIDerator(GUIDerator):
-    start: Incomplete
-    def reseed(self) -> None: ...
-    def __next__(self): ...
-    next: Incomplete
+    start: int
 
-guid_iter: Incomplete
-seq_guid_iter: Incomplete
+guid_iter: GUIDerator
+seq_guid_iter: SequentialGUIDerator
 
 def soft_sorted(iterable, first=None, last=None, key=None, reverse: bool = False): ...
 def untyped_sorted(iterable, key=None, reverse: bool = False): ...
