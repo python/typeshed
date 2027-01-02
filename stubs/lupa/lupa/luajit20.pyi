@@ -1,7 +1,7 @@
 from _typeshed import MaybeNone
 from collections.abc import Callable, Iterator
 from typing import Any, Final, Generic, TypeVar, type_check_only
-from typing_extensions import disjoint_base
+from typing_extensions import Self, disjoint_base
 
 __all__ = [
     "LUA_VERSION",
@@ -73,8 +73,21 @@ class LuaRuntime:
     lua_implementation: Final[str]
     lua_version: Final[tuple[int, int]]
 
-    # @classmethod
-    # def __cinit__(cls, unpack_return_tuples: bool) -> None: ...
+    def __new__(
+        cls,
+        /,
+        encoding: str | bytes | bytearray | None = "UTF-8",
+        source_encoding: str | bytes | bytearray | None = None,
+        # The object can be anything, and Lua does not guarantee that attribute names are strings.
+        attribute_filter: Callable[[Any, Any, bool], object] | None = None,
+        attribute_handlers: tuple[Callable[[Any, Any], object] | None, Callable[[Any, Any, Any], object] | None] | None = None,
+        register_eval: bool = True,
+        unpack_returned_tuples: bool = False,
+        register_builtins: bool = True,
+        overflow_handler: Callable[[Any], object] | None = None,
+        max_memory: int | None = None,
+        string_hash_seed: int | None = None,
+    ) -> Self: ...
     # def add_pending_unref(self, ref: int) -> None: ...
     # def clean_up_pending_unrefs(self) -> int: ...
     def get_max_memory(self, total: bool = False) -> int | MaybeNone: ...
