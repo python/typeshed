@@ -9,7 +9,7 @@ _R = TypeVar("_R")
 
 class Adapter(Generic[_R], metaclass=ABCMeta):
     @classmethod
-    def from_adapter(cls, adapter: Adapter[_R]) -> Self: ...
+    def from_adapter(cls, adapter: Adapter[Any]) -> Self: ...
     base_uri: str
     token: str | None
     namespace: str | None
@@ -23,7 +23,7 @@ class Adapter(Generic[_R], metaclass=ABCMeta):
         base_uri: str = "http://localhost:8200",
         token: str | None = None,
         cert: tuple[str, str] | None = None,
-        verify: bool = True,
+        verify: bool | str = True,
         timeout: int = 30,
         proxies: Mapping[str, str] | None = None,
         allow_redirects: bool = True,
@@ -42,7 +42,7 @@ class Adapter(Generic[_R], metaclass=ABCMeta):
     def delete(self, url: str, **kwargs: Any) -> _R: ...
     def list(self, url: str, **kwargs: Any) -> _R: ...
     def head(self, url: str, **kwargs: Any) -> _R: ...
-    def login(self, url: str, use_token: bool = True, **kwargs: Any) -> Response: ...
+    def login(self, url: str, use_token: bool = True, **kwargs: Any) -> _R: ...
     @abstractmethod
     def get_login_token(self, response: _R) -> str: ...
     @abstractmethod

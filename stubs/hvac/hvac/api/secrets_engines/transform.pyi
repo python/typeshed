@@ -26,7 +26,7 @@ class Transform(VaultApiBase):
     def create_or_update_tokenization_transformation(
         self,
         name,
-        max_ttl: int = 0,
+        max_ttl: int | str = 0,
         mapping_mode: str = "default",
         allowed_roles=None,
         stores=None,
