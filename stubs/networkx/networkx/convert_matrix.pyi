@@ -1,6 +1,6 @@
 from _typeshed import FloatInt, Incomplete
-from collections.abc import Callable, Collection, Hashable, Iterable
-from typing import Literal, TypeAlias, TypeVar, overload
+from collections.abc import Callable, Collection, Iterable
+from typing import Any, Literal, TypeAlias, TypeVar, overload
 
 import numpy
 import numpy as np
@@ -15,7 +15,7 @@ _ExtensionDtype: TypeAlias = Incomplete
 # pandas._typing import Axes
 # _Axes: TypeAlias = Index | Series | np.ndarray | list | dict | range | tuple
 _Axes: TypeAlias = Collection[_Node]
-_G = TypeVar("_G", bound=Graph[Hashable])
+_G = TypeVar("_G", bound=Graph[Any, Any, Any])
 
 __all__ = [
     "from_pandas_adjacency",

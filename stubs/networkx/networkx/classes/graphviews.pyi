@@ -1,13 +1,13 @@
-from collections.abc import Callable, Hashable
-from typing import TypeVar, overload
+from collections.abc import Callable
+from typing import Any, TypeVar, overload
 
 from networkx.classes.digraph import DiGraph
-from networkx.classes.graph import Graph, _DataBound, _EdgeData, _Node, _NodeData
+from networkx.classes.graph import Graph, _EdgeData, _Node, _NodeData
 from networkx.classes.multidigraph import MultiDiGraph
 from networkx.classes.multigraph import MultiGraph
 
-_G = TypeVar("_G", bound=Graph[Hashable, _DataBound, _DataBound])
-_D = TypeVar("_D", bound=DiGraph[Hashable, _DataBound, _DataBound])
+_G = TypeVar("_G", bound=Graph[Any, Any, Any])
+_D = TypeVar("_D", bound=DiGraph[Any, Any, Any])
 
 __all__ = ["generic_graph_view", "subgraph_view", "reverse_view"]
 
