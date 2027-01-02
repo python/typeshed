@@ -1,9 +1,12 @@
 from collections.abc import Iterable, Mapping
-from typing import Any, Final, Literal, TypedDict, TypeVar, overload, type_check_only
+from typing import Any, Final, Literal, TypeAlias, TypedDict, TypeVar, overload, type_check_only
 
 from .healthcheck import Healthcheck
 
 _T = TypeVar("_T")
+# target_port or (target_port[, protocol[, publish_mode]])
+_ServicePort: TypeAlias = int | tuple[int] | tuple[int, str | None] | tuple[int, str | None, str]
+_ServicePortT = TypeVar("_ServicePortT", bound=_ServicePort)
 
 class TaskTemplate(dict[str, Any]):
     def __init__(
@@ -120,14 +123,20 @@ class DriverConfig(dict[str, Any]):
     def __init__(self, name: str, options: dict[str, str] | None = None) -> None: ...
 
 class EndpointSpec(dict[str, Any]):
-    def __init__(
-        self, mode: str | None = None, ports: Mapping[str, str | tuple[str | None, ...]] | list[dict[str, str]] | None = None
-    ) -> None: ...
+    # The overloads with a type variable accept variables with a narrower type, such as dict[int, int].
+    @overload
+    def __init__(self, mode: str | None = None, ports: dict[int, _ServicePort] | list[dict[str, Any]] | None = None) -> None: ...
+    @overload
+    def __init__(self, mode: str | None, ports: dict[int, _ServicePortT]) -> None: ...
+    @overload
+    def __init__(self, mode: str | None = None, *, ports: dict[int, _ServicePortT]) -> None: ...
 
 @overload
 def convert_service_ports(ports: list[_T]) -> list[_T]: ...
 @overload
-def convert_service_ports(ports: Mapping[str, str | tuple[str | None, ...]]) -> list[dict[str, str]]: ...
+def convert_service_ports(ports: dict[int, _ServicePort]) -> list[dict[str, str | int]]: ...
+@overload
+def convert_service_ports(ports: dict[int, _ServicePortT]) -> list[dict[str, str | int]]: ...
 
 class ServiceMode(dict[str, Any]):
     mode: Literal["replicated", "global", "ReplicatedJob", "GlobalJob"]
