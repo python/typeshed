@@ -1,15 +1,13 @@
 import re
 import threading
 from _typeshed import Incomplete, SupportsKeysAndGetItem
-from collections.abc import Callable, Generator, Iterable, Iterator
+from collections.abc import Callable, Generator, Iterable, Iterator, Sequence
 from datetime import date, datetime, time
 from decimal import Decimal
 from types import TracebackType
 from typing import Any, ClassVar, Final, Generic, Literal, NamedTuple, TypeAlias, TypedDict, overload, type_check_only
-from typing_extensions import Self, TypeIs, TypeVar, Unpack
+from typing_extensions import Self, TypeVar, Unpack
 from uuid import UUID
-
-def callable_(c: object) -> TypeIs[Callable[..., object]]: ...
 
 multi_types: tuple[type[Incomplete], ...]
 
@@ -726,17 +724,36 @@ class Delete(_WriteQuery):
 
 class Index(Node):
     def __init__(
-        self, name, table, expressions, unique: bool = False, safe: bool = False, where=None, using=None, nulls_distinct=None
+        self,
+        name: str,
+        table: Table | str,
+        expressions: Sequence[str | Node],
+        unique: bool = False,
+        safe: bool = False,
+        where: Node | None = None,
+        using: str | None = None,
+        nulls_distinct: bool | None = None,
+        options: dict[str, Incomplete] | None = None,
     ) -> None: ...
     def safe(self, _safe: bool = True) -> Self: ...
     def where(self, *expressions) -> Self: ...
     def using(self, _using=None) -> Self: ...
     def nulls_distinct(self, nulls_distinct=None) -> Self: ...
+    def options(self, _options: dict[str, Incomplete] | None = None) -> None: ...
     def __sql__(self, ctx): ...
 
 class ModelIndex(Index):
     def __init__(
-        self, model, fields, unique: bool = False, safe: bool = True, where=None, using=None, name=None, nulls_distinct=None
+        self,
+        model: Model,
+        fields: Sequence[Node | str],
+        unique: bool = False,
+        safe: bool = True,
+        where: Node | None = None,
+        using: str | None = None,
+        name: str | None = None,
+        nulls_distinct: bool | None = None,
+        options: dict[str, Incomplete] | None = None,
     ) -> None: ...
 
 class PeeweeException(Exception):
@@ -1282,6 +1299,7 @@ class Field(ColumnBase, Generic[_V]):
     def get_modifiers(self) -> list[int] | None: ...
     def ddl_datatype(self, ctx) -> SQL: ...
     def ddl(self, ctx) -> NodeList: ...
+    def get_index(self) -> ModelIndex: ...
 
 class AnyField(Field): ...
 
