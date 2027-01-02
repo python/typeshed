@@ -1,6 +1,6 @@
 from _typeshed import FloatInt, Incomplete, ReadableBuffer
 from collections.abc import Callable, Iterable
-from typing import Literal, TypedDict, overload, type_check_only
+from typing import Final, Literal, TypedDict, overload, type_check_only
 from typing_extensions import deprecated
 
 import _win32typing
@@ -330,47 +330,47 @@ def OpenThread(reqdAccess: int, bInherit, pid: int, /): ...
 def SleepEx(time: int, bAlterable=0, /) -> int: ...
 def VkKeyScanEx(char: str | bytes, hkl, /) -> int: ...
 
-NameCanonical: int
-NameCanonicalEx: int
-NameDisplay: int
-NameFullyQualifiedDN: int
-NameSamCompatible: int
-NameServicePrincipal: int
-NameUniqueId: int
-NameUnknown: int
-NameUserPrincipal: int
+STD_INPUT_HANDLE: Final[int]
+STD_OUTPUT_HANDLE: Final[int]
+STD_ERROR_HANDLE: Final[int]
 PyDISPLAY_DEVICEType = _win32typing.PyDISPLAY_DEVICE
-REG_NOTIFY_CHANGE_ATTRIBUTES: int
-REG_NOTIFY_CHANGE_LAST_SET: int
-REG_NOTIFY_CHANGE_NAME: int
-REG_NOTIFY_CHANGE_SECURITY: int
-STD_ERROR_HANDLE: int
-STD_INPUT_HANDLE: int
-STD_OUTPUT_HANDLE: int
-VFT_APP: int
-VFT_DLL: int
-VFT_DRV: int
-VFT_FONT: int
-VFT_STATIC_LIB: int
-VFT_UNKNOWN: int
-VFT_VXD: int
-VOS_DOS: int
-VOS_DOS_WINDOWS16: int
-VOS_DOS_WINDOWS32: int
-VOS_NT: int
-VOS_NT_WINDOWS32: int
-VOS_OS216: int
-VOS_OS216_PM16: int
-VOS_OS232: int
-VOS_OS232_PM32: int
-VOS_UNKNOWN: int
-VOS__PM16: int
-VOS__PM32: int
-VOS__WINDOWS16: int
-VOS__WINDOWS32: int
-VS_FF_DEBUG: int
-VS_FF_INFOINFERRED: int
-VS_FF_PATCHED: int
-VS_FF_PRERELEASE: int
-VS_FF_PRIVATEBUILD: int
-VS_FF_SPECIALBUILD: int
+NameUnknown: Final = 0
+NameFullyQualifiedDN: Final = 1
+NameSamCompatible: Final = 2
+NameDisplay: Final = 3
+NameUniqueId: Final = 6
+NameCanonical: Final = 7
+NameUserPrincipal: Final = 8
+NameCanonicalEx: Final = 9
+NameServicePrincipal: Final = 10
+REG_NOTIFY_CHANGE_NAME: Final = 0x00000001
+REG_NOTIFY_CHANGE_ATTRIBUTES: Final = 0x00000002
+REG_NOTIFY_CHANGE_LAST_SET: Final = 0x00000004
+REG_NOTIFY_CHANGE_SECURITY: Final = 0x00000008
+VOS_DOS: Final = 0x00010000
+VOS_NT: Final = 0x00040000
+VOS__WINDOWS16: Final = 0x00000001
+VOS__WINDOWS32: Final = 0x00000004
+VOS_OS216: Final = 0x00020000
+VOS_OS232: Final = 0x00030000
+VOS__PM16: Final = 0x00000002
+VOS__PM32: Final = 0x00000003
+VOS_UNKNOWN: Final = 0x00000000
+VOS_DOS_WINDOWS16: Final = 0x00010001
+VOS_DOS_WINDOWS32: Final = 0x00010004
+VOS_NT_WINDOWS32: Final = 0x00040004
+VOS_OS216_PM16: Final = 0x00020002
+VOS_OS232_PM32: Final = 0x00030003
+VFT_UNKNOWN: Final = 0x00000000
+VFT_APP: Final = 0x00000001
+VFT_DLL: Final = 0x00000002
+VFT_DRV: Final = 0x00000003
+VFT_FONT: Final = 0x00000004
+VFT_VXD: Final = 0x00000005
+VFT_STATIC_LIB: Final = 0x00000007
+VS_FF_DEBUG: Final = 0x00000001
+VS_FF_INFOINFERRED: Final = 0x00000010
+VS_FF_PATCHED: Final = 0x00000004
+VS_FF_PRERELEASE: Final = 0x00000002
+VS_FF_PRIVATEBUILD: Final = 0x00000008
+VS_FF_SPECIALBUILD: Final = 0x00000020

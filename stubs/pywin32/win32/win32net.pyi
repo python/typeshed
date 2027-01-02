@@ -1,5 +1,5 @@
 from _typeshed import Incomplete
-from typing import TypeAlias, overload
+from typing import Final, TypeAlias, overload
 
 from win32.lib.pywintypes import error as error
 
@@ -89,8 +89,8 @@ def NetLocalGroupEnum(server: str | None, level: int, resumeHandle: int | None =
 def NetLocalGroupGetInfo(server: str, groupname: str, level: int, /): ...
 def NetLocalGroupSetInfo(server: str, groupname: str, level: int, data, /) -> None: ...
 
-SERVICE_SERVER: str
-SERVICE_WORKSTATION: str
-USE_FORCE: int
-USE_LOTS_OF_FORCE: int
-USE_NOFORCE: int
+SERVICE_SERVER: Final = "LanmanServer"
+SERVICE_WORKSTATION: Final = "LanmanWorkstation"
+USE_NOFORCE: Final = 0
+USE_FORCE: Final = 1
+USE_LOTS_OF_FORCE: Final = 2
