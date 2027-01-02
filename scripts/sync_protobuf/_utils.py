@@ -37,7 +37,17 @@ def extract_archive(archive_path: StrPath, destination: StrPath) -> None:
 def run_protoc(
     proto_paths: Iterable[StrPath], mypy_out: StrPath, proto_globs: Iterable[str], cwd: StrOrBytesPath | None = None
 ) -> str:
-    """TODO: Describe parameters and return."""
+    """Run protoc to generate mypy stubs.
+
+    Args:
+        proto_paths: Directories to search for imported proto files.
+        mypy_out: Directory where generated stubs are written.
+        proto_globs: Proto files to compile.
+        cwd: Working directory for the protoc subprocess.
+
+    Returns:
+        The protoc version string.
+    """
     protoc_version = (
         subprocess.run([sys.executable, "-m", "grpc_tools.protoc", "--version"], capture_output=True, check=False)
         .stdout.decode()
