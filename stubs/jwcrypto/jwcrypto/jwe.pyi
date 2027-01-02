@@ -30,12 +30,12 @@ class JWE:
     def __init__(
         self,
         plaintext: str | bytes | None = None,
-        protected: str | None = None,
-        unprotected: str | None = None,
+        protected: dict[str, Any] | str | None = None,
+        unprotected: dict[str, Any] | str | None = None,
         aad: bytes | None = None,
         algs: list[LiteralString] | None = None,
-        recipient: str | None = None,
-        header: str | None = None,
+        recipient: JWK | None = None,
+        header: dict[str, Any] | str | None = None,
         header_registry: (
             SupportsKeysAndGetItem[LiteralString, JWSEHeaderParameter]
             | Iterable[tuple[LiteralString, JWSEHeaderParameter]]
