@@ -2,3 +2,6 @@ netaddr.tests.*
 
 # __getattr__ is not present at runtime but __init__ has `self.__dict__.update(kwargs)`
 netaddr.ip.iana.XMLRecordParser.__getattr__
+
+# __getattr__ is not present at runtime but __init__ fills `self.__dict__` from its argument
+netaddr.core.DictDotLookup.__getattr__
