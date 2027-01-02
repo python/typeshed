@@ -342,7 +342,7 @@ class _AssertRaisesContext(_AssertRaisesBaseContext, Generic[_E]):
     def __class_getitem__(cls, item: Any, /) -> GenericAlias: ...
 
 class _AssertWarnsContext(_AssertRaisesBaseContext):
-    warning: WarningMessage
+    warning: Warning
     filename: str
     lineno: int
     warnings: list[WarningMessage]
