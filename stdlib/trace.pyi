@@ -1,6 +1,6 @@
 import sys
 import types
-from _typeshed import Incomplete, StrPath, TraceFunction
+from _typeshed import StrPath, TraceFunction
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, ParamSpec, TypeAlias, TypeVar
 
@@ -51,8 +51,8 @@ class Trace:
     inifile: StrPath | None
     outfile: StrPath | None
     ignore: _Ignore
-    counts: dict[str, int]
-    pathtobasename: dict[Incomplete, Incomplete]
+    counts: dict[tuple[str, int], int]
+    pathtobasename: dict[str, str]
     donothing: int
     trace: int
     start_time: int | None
