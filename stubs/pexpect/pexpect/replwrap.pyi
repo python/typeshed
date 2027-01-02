@@ -1,27 +1,38 @@
 import sys
-from _typeshed import Incomplete
+from collections.abc import Awaitable, Iterable
+from typing import Literal, overload
 
-PY3: Incomplete
+from .pty_spawn import spawn
+
+PY3: bool
 basestring = str
 PEXPECT_PROMPT: str
 PEXPECT_CONTINUATION_PROMPT: str
 
 class REPLWrapper:
-    child: Incomplete
-    prompt: Incomplete
-    continuation_prompt: Incomplete
+    child: spawn[str]
+    prompt: str
+    continuation_prompt: str
     def __init__(
         self,
-        cmd_or_spawn,
-        orig_prompt,
-        prompt_change,
-        new_prompt="[PEXPECT_PROMPT>",
-        continuation_prompt="[PEXPECT_PROMPT+",
-        extra_init_cmd=None,
+        cmd_or_spawn: str | spawn[str],
+        orig_prompt: str,
+        prompt_change: str | None,
+        new_prompt: str = "[PEXPECT_PROMPT>",
+        continuation_prompt: str = "[PEXPECT_PROMPT+",
+        extra_init_cmd: str | None = None,
     ) -> None: ...
-    def set_prompt(self, orig_prompt, prompt_change) -> None: ...
-    def run_command(self, command, timeout: float | int | None = -1, async_: bool = False): ...
+    def set_prompt(self, orig_prompt: str, prompt_change: str) -> None: ...
 
-def python(command: str = sys.executable): ...
-def bash(command: str = "bash"): ...
-def zsh(command: str = "zsh", args=("--no-rcs", "-V", "+Z")): ...
+    @overload
+    def run_command(self, command: str, timeout: float | int | None = -1, async_: Literal[False] = False) -> str: ...
+    @overload
+    def run_command(self, command: str, timeout: float | int | None, async_: Literal[True]) -> Awaitable[str]: ...
+    @overload
+    def run_command(self, command: str, timeout: float | int | None = -1, *, async_: Literal[True]) -> Awaitable[str]: ...
+    @overload
+    def run_command(self, command: str, timeout: float | int | None = -1, async_: bool = False) -> str | Awaitable[str]: ...
+
+def python(command: str = sys.executable) -> REPLWrapper: ...
+def bash(command: str = "bash") -> REPLWrapper: ...
+def zsh(command: str = "zsh", args: Iterable[str] = ("--no-rcs", "-V", "+Z")) -> REPLWrapper: ...

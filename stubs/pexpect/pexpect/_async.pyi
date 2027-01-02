@@ -2,9 +2,10 @@ import asyncio
 from typing import AnyStr, Generic
 
 from .expect import Expecter
+from .replwrap import REPLWrapper
 
 async def expect_async(expecter: Expecter[AnyStr], timeout: float | int | None = None) -> int: ...
-async def repl_run_command_async(repl, cmdlines, timeout: float | int | None = -1): ...
+async def repl_run_command_async(repl: REPLWrapper, cmdlines: list[str], timeout: float | int | None = -1) -> str: ...
 
 class PatternWaiter(asyncio.Protocol, Generic[AnyStr]):
     transport: asyncio.ReadTransport | None
